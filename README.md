@@ -1,1 +1,50 @@
-# canon-research
+# Canon research
+
+An experimental investigation into software specifications as persistent, canonical knowledge, independent of any particular implementation.
+
+## Research question
+
+Can a recursively structured specification capture a system's behaviour sufficiently well that fresh agents can reconstruct its implementation, and can measurable differences between reconstructions and a reference system guide successive improvements?
+
+This is a hypothesis, not a claim of established equivalence or superior economics.
+
+## Minimal model
+
+- **Canon:** unique behavioural definitions, stable IDs and dependency edges. Shared definitions are referenced rather than repeated.
+- **Mapping:** version-specific many-to-many links between definitions and fingerprinted source ranges.
+- **Implementation:** replaceable code.
+- **Evidence:** executable observations, counterexamples and comparison results.
+
+Structural coverage is mechanically checkable. Semantic correctness of links, completeness of behaviour and intent require separate evidence and review.
+
+## Research loop
+
+Freeze a reference system and its scope. Describe its behaviour. Reconstruct an implementation. Compare observable results. Classify differences as missing or ambiguous specification, implementation error, intentional deviation, or uncertainty. Revise the smallest relevant definition or implementation, preserve the previous versions, and retest. Test on unused inputs and stress conditions. Eventually use independent, isolated reconstruction authors to establish whether knowledge really resides in the canon.
+
+## Baseline findings (4 December 2026)
+
+The initial lab uses a 97-line JavaScript audit engine (excluding a vendored parser). It mapped seven implementation snapshots across six experimental subjects.
+
+| Subject | Source tokens | Definitions | Structural coverage |
+|---|---:|---:|---:|
+| Clamp | 66 | 6 | 100% |
+| Basket | 167 | 6 | 100% |
+| ms | 586 | 12 | 100% |
+| Brace expansion + balanced-match | 1,564 | 17 | 100% |
+| CSS value parser | 2,765 | 22 | 100% |
+| Semver runtime library | 11,590 | 81 | 100% |
+| CSS reconstruction | 1,592 | 22 | 100% |
+
+CSS parser development differences fell from 19,035/24,762 to 1,703/24,762 to 0/24,762. A disjoint held-back input corpus showed 7,275/8,334, 786/8,334 and 0/8,334 differences respectively. The same author had seen the original source and revised both spec and code: this is not an independent reconstruction. The reconstructed parser was 42.4% smaller by syntax-token count, but fails at 5,000 and 10,000 nesting levels where the original succeeds. Incorrect but structurally valid map links can also pass every audit. These are important negative results.
+
+Semver (47 runtime files) has a first-pass map and eight passing smoke-test groups, not a full recreation.
+
+## Repository state
+
+The research charter is established. Import of the two historical lab archives and the extracted second-round source tree is pending. Their expected hashes and reproduction instructions are in [the baseline manifest](research/baseline.md). Do not treat this documentation-only initial commit as containing the original experiments.
+
+- [Research methodology and principles](research/methodology.md)
+- [Scaling research roadmap](research/roadmap.md)
+- [Agent guidance](AGENTS.md)
+
+Keep the core small until a concrete experiment demonstrates the need for a change. Canon is a research programme, not a new orchestration platform.
