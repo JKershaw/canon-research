@@ -45,6 +45,7 @@ The verified baseline contains both historical ZIPs in [`archives/`](archives/) 
 
 - [Second-round experimental record](lab/ROUND-2.md)
 - [Research methodology and principles](research/methodology.md)
+- [Definition of Done and research acceptance criteria](research/done.md)
 - [Scaling research roadmap](research/roadmap.md)
 - [Agent guidance](AGENTS.md)
 

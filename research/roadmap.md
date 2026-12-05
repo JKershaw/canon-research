@@ -1,6 +1,6 @@
 # Research roadmap
 
-Proposed sequence, subject to evidence and review. Avoid building unnecessary infrastructure.
+Proposed sequence, subject to evidence and review. Avoid building unnecessary infrastructure. The [Definition of Done](done.md) records the agreed research acceptance criteria.
 
 1. **Baseline preservation.** Both original archives and the extracted second-round lab are in the repository. Archive hashes, both rounds' audits, comparisons and known failures were verified. See the [baseline manifest](baseline.md) for results and replay commands.
 2. **Larger structural mapping.** Extend to approximately 25k, 50k and 100k source-token scopes where practical. Use existing licensed code and document selection, coupling, mapping granularity, time and review burden. Do not optimise the engine until a bottleneck is measured.
