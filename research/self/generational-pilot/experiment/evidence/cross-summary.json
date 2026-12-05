@@ -1,0 +1,36 @@
+[
+  {
+    "subject": "A",
+    "mutualReportsEqual": true,
+    "stats": {
+      "nodes": 14,
+      "anchors": 20,
+      "tokens": 2265,
+      "covered": 2265,
+      "shared": 0,
+      "tests": 7,
+      "passed": 7
+    },
+    "directSelfCLI": {
+      "status": 1,
+      "passed": 1
+    }
+  },
+  {
+    "subject": "B",
+    "mutualReportsEqual": true,
+    "stats": {
+      "nodes": 14,
+      "anchors": 19,
+      "tokens": 2178,
+      "covered": 2178,
+      "shared": 98,
+      "tests": 7,
+      "passed": 7
+    },
+    "directSelfCLI": {
+      "status": 0,
+      "passed": 7
+    }
+  }
+]
