@@ -1,0 +1,123 @@
+{
+  "title": "brace-expansion 2.0.1 + balanced-match 1.0.2",
+  "root": "expand",
+  "nodes": [
+    {
+      "id": "expand",
+      "rule": "Expand shell-like brace alternatives and sequences using a balanced delimiter matcher.",
+      "requires": [
+        "api",
+        "escapes",
+        "recursive",
+        "matcher"
+      ]
+    },
+    {
+      "id": "api",
+      "rule": "Export one expansion function; falsy input yields an empty array; preserve a leading empty brace pair before expansion.",
+      "requires": [
+        "escapes",
+        "recursive"
+      ]
+    },
+    {
+      "id": "escapes",
+      "rule": "Protect escaped slash, braces, comma and period with generated sentinel strings and restore them after expansion.",
+      "requires": []
+    },
+    {
+      "id": "recursive",
+      "rule": "Recursively expand the first balanced pair and its suffix; assemble the alternatives.",
+      "requires": [
+        "matcher",
+        "suffix",
+        "literal",
+        "alternatives",
+        "sequence",
+        "combine"
+      ]
+    },
+    {
+      "id": "suffix",
+      "rule": "Keep the prefix and recursively expand a nonempty suffix; use one empty suffix when absent.",
+      "requires": []
+    },
+    {
+      "id": "literal",
+      "rule": "Preserve strings without matched braces, dollar-prefixed brace pairs, and nonsequence/nonalternative braces, with the implemented unmatched-closing-brace recovery.",
+      "requires": [
+        "escapes",
+        "suffix"
+      ]
+    },
+    {
+      "id": "alternatives",
+      "rule": "Expand comma-separated alternatives recursively, preserving one outer pair for nested-only alternatives.",
+      "requires": [
+        "split",
+        "combine"
+      ]
+    },
+    {
+      "id": "split",
+      "rule": "Split at commas outside balanced brace pairs, retaining nested brace groups and empty members.",
+      "requires": [
+        "matcher"
+      ]
+    },
+    {
+      "id": "sequence",
+      "rule": "Recognize integer and single-letter sequences, optionally with a step; expand in order toward the endpoint, including it if reached.",
+      "requires": [
+        "step",
+        "values"
+      ]
+    },
+    {
+      "id": "step",
+      "rule": "Convert sequence bounds and step to numeric or character-code values; default to one and use absolute explicit step with direction selected by endpoint ordering. This version does not guard a zero step.",
+      "requires": []
+    },
+    {
+      "id": "values",
+      "rule": "Emit character values (backslash becomes empty) or decimal integers; preserve padding width when a sequence component has leading zero digits, including negative signs.",
+      "requires": []
+    },
+    {
+      "id": "combine",
+      "rule": "Combine each expanded member with each expanded suffix in order; suppress empty top-level nonsequence output.",
+      "requires": []
+    },
+    {
+      "id": "matcher",
+      "rule": "Expose balanced matching and its range helper, returning range indices and string slices when a match is found.",
+      "requires": [
+        "regex",
+        "range",
+        "slices"
+      ]
+    },
+    {
+      "id": "regex",
+      "rule": "Resolve RegExp delimiters to their first matched string or null when absent.",
+      "requires": []
+    },
+    {
+      "id": "slices",
+      "rule": "Return start/end indices and prefix, body and suffix slices for a matching range; otherwise propagate absence.",
+      "requires": []
+    },
+    {
+      "id": "range",
+      "rule": "Find a delimiter pair by scanning opener and closer positions, treating identical delimiters as a two-occurrence pair.",
+      "requires": [
+        "nested"
+      ]
+    },
+    {
+      "id": "nested",
+      "rule": "Track openers on a stack, return a completed outer pair, or use the recorded leftmost closed candidate when outer opens remain.",
+      "requires": []
+    }
+  ]
+}

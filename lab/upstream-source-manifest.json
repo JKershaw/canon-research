@@ -1,0 +1,224 @@
+[
+  {
+    "package": "postcss-value-parser",
+    "version": "4.2.0",
+    "source": "local Node.js 22.16.0 installed dependencies",
+    "files": [
+      {
+        "file": "lib/index.js",
+        "sha256": "b72197f798b185efdd013e8d9b9b405e9a940dd9c5e9c53931684474f447af92"
+      },
+      {
+        "file": "lib/parse.js",
+        "sha256": "7f57d3c73010b7a5f11cd5fd1b49fc61043a0a2b430f090b6eb9220b0b27e4f2"
+      },
+      {
+        "file": "lib/stringify.js",
+        "sha256": "bea6103af615bb9d65a2fc6dff1b2ab8a32b5ca33e263b5a2c8d458c4eff19fc"
+      },
+      {
+        "file": "lib/unit.js",
+        "sha256": "728de375616da4672cd8a2d0b1713fd9b61ec5774075b4d1ad3ef1076cbbd740"
+      },
+      {
+        "file": "lib/walk.js",
+        "sha256": "f954705a5401ddf0401d500088ed668a0307bd19259f2af104377704899cd09f"
+      }
+    ]
+  },
+  {
+    "package": "semver",
+    "version": "7.6.3",
+    "source": "local Node.js 22.16.0 installed dependencies",
+    "files": [
+      {
+        "file": "classes/comparator.js",
+        "sha256": "5e6c49b503b8dd4d62435cddf50763bbad210e180648ebc96311a5207c4b776e"
+      },
+      {
+        "file": "classes/index.js",
+        "sha256": "3eab3d0ab16e6b89eb282a8d97e0020f85d938b2d064386445c7d10858a2be98"
+      },
+      {
+        "file": "classes/range.js",
+        "sha256": "9c8e93a7d2976ad9155b57e4f473b209da99e1916bfc5e1f9c71841903be4b31"
+      },
+      {
+        "file": "classes/semver.js",
+        "sha256": "97fa6bb39568689fc8ea80f9cf4852296d5f72950aa77e0e9fd5e9ea33cb76b0"
+      },
+      {
+        "file": "functions/clean.js",
+        "sha256": "f539e00fdd674e57cec16ac7aa8c0d10483b31bf01c1c3f1f4bb202014b280ca"
+      },
+      {
+        "file": "functions/cmp.js",
+        "sha256": "19d0f4d1a269078002691b4b617240c7e3ee5957e4a3610e00c1408c63e9a4a9"
+      },
+      {
+        "file": "functions/coerce.js",
+        "sha256": "6451d7fd1d2ca73ac37f205b9a8ee80785a149b8460451fa7a93e0dc0d124cf1"
+      },
+      {
+        "file": "functions/compare-build.js",
+        "sha256": "56191fa0ed27633a33fed9c99d657e305cf5452b1e677dd38610948a050146e0"
+      },
+      {
+        "file": "functions/compare-loose.js",
+        "sha256": "9b75aece458d05e13a299afdd745de6ae6069287862e1d5bc718facb24da7692"
+      },
+      {
+        "file": "functions/compare.js",
+        "sha256": "cf3e198a250760cf344e0b575dbaad7d8b470cb56e25ce2152adbdf82fa3e5e8"
+      },
+      {
+        "file": "functions/diff.js",
+        "sha256": "c6694c00d8a5dd9592b9767c53b3cff370cdd039d3de43a2735be73aa4da7aa2"
+      },
+      {
+        "file": "functions/eq.js",
+        "sha256": "ee5dc50b4a4b35219e016730aa8631b25d122447dd7df56ec447dd202fd79ad4"
+      },
+      {
+        "file": "functions/gt.js",
+        "sha256": "0776eca71f280f369a20f6edbd03c192b1722dfe6a0681c40d63798bb81a6459"
+      },
+      {
+        "file": "functions/gte.js",
+        "sha256": "67f27bd87586a498c22954fd41f45971c079aea34cec7d63563becd62de0c810"
+      },
+      {
+        "file": "functions/inc.js",
+        "sha256": "cf98803f6d73f5a9954b3d1a548145bd41a0486b9fc0b354bca2802996242c3d"
+      },
+      {
+        "file": "functions/lt.js",
+        "sha256": "124f2039c547d2a4fe83b9a56e6c3b911d383289d47238f4f558ea4061c4348e"
+      },
+      {
+        "file": "functions/lte.js",
+        "sha256": "5ad1ce1860079ccf25a7fe62211361fe6cd2ac06a9fc4616a288fa3bb6ffa648"
+      },
+      {
+        "file": "functions/major.js",
+        "sha256": "c7e03fbb9bc1528ea1681c2433ad73d241b023c6200a7b13fa63ec083b81e017"
+      },
+      {
+        "file": "functions/minor.js",
+        "sha256": "a1bd5b53471eaf3d551c3bfb4b611f64832a0be79d82bc0a2d5ee0ff8b6892e4"
+      },
+      {
+        "file": "functions/neq.js",
+        "sha256": "e1acdf7fbb4cd40e372a37443d2ef2504fe1524e0f214317912418ed5a0a246e"
+      },
+      {
+        "file": "functions/parse.js",
+        "sha256": "7fc0f13440bef81f8a7fb4591f8ebaa8f2c219319d63e669e514710417d10806"
+      },
+      {
+        "file": "functions/patch.js",
+        "sha256": "6bc095689e62eb2aa401033b090870d24373aa4e992089c2256773133c994969"
+      },
+      {
+        "file": "functions/prerelease.js",
+        "sha256": "683e026b74f0d18374161c14c4b367ff0848e568da9fb8bfb3196bc985c26d95"
+      },
+      {
+        "file": "functions/rcompare.js",
+        "sha256": "5c95ff2fa2f8533041579f34835e2b4f5680ea9f4d8d08ff1f4d537cfd9f7896"
+      },
+      {
+        "file": "functions/rsort.js",
+        "sha256": "89dbdb1542343cb549ecd12cd8c79ae01e6111215445ea6b091f337faddd6ebe"
+      },
+      {
+        "file": "functions/satisfies.js",
+        "sha256": "dac3a0af5bbd5ebd2e9b8486582ed61ddec694a9fc9d6afb343b185a1fb3e59f"
+      },
+      {
+        "file": "functions/sort.js",
+        "sha256": "5e3e30991733d8c977afb5cef564a855c2bccd96c080d83e5422e3876cd512fd"
+      },
+      {
+        "file": "functions/valid.js",
+        "sha256": "d60b69794e2094b2aef35abbed5d17b9e14b41a4fef2ad5a38da4e2171d1c49f"
+      },
+      {
+        "file": "index.js",
+        "sha256": "02d8461fc6158ed3fdd4dad17905bee651a1638218db1fb5fbb84e83144aa3a9"
+      },
+      {
+        "file": "internal/constants.js",
+        "sha256": "0e3c33323906f2c612b0855895965f3ebac4865dd8fa9c6b4893cd4ea71e383e"
+      },
+      {
+        "file": "internal/debug.js",
+        "sha256": "9557f905ecf6e36f97653841e08fd30074ba37ad529070a090ba352986de4fa2"
+      },
+      {
+        "file": "internal/identifiers.js",
+        "sha256": "b8799f9187c52ceefee48a395e09073f1d1594c8468c012e84104e72d8f7014d"
+      },
+      {
+        "file": "internal/lrucache.js",
+        "sha256": "b6d63fb5bb131ff5fd0e5eac6ae830fd04495e180af03663154e0aa98d9eb5ad"
+      },
+      {
+        "file": "internal/parse-options.js",
+        "sha256": "481b04e12442738b4621d07fad8ee5b87bff5bab69830458731fa91611035972"
+      },
+      {
+        "file": "internal/re.js",
+        "sha256": "8f2f0bb0b0f1316070110bdcd0fa7461ac38d11a92f7ccea86cbde465cafc71d"
+      },
+      {
+        "file": "preload.js",
+        "sha256": "4117401437ccb64a0438e0b65f92215706fb892a4a1161367fbee215a4627716"
+      },
+      {
+        "file": "ranges/gtr.js",
+        "sha256": "3584a1c39f7482b8a2733cc4630777a6881c627cf2fb1065e7b3387134ae0899"
+      },
+      {
+        "file": "ranges/intersects.js",
+        "sha256": "64f5052c8850641901e2946af711de41f4a20c2ffeb4671c08d305c525d4fa22"
+      },
+      {
+        "file": "ranges/ltr.js",
+        "sha256": "9b2b8cad227317839a7e47c5b835a7f45e3e861270ca3e335c2bb693c1bd425a"
+      },
+      {
+        "file": "ranges/max-satisfying.js",
+        "sha256": "cbc560048c06fb1a3c75412638bf89ddb9782f373a744ffc4d8f2aa0b8d11c3c"
+      },
+      {
+        "file": "ranges/min-satisfying.js",
+        "sha256": "9ea81eb30019b58fd6218ff40f565af60e9e52574ac1cc882e6841fc75b3e8bd"
+      },
+      {
+        "file": "ranges/min-version.js",
+        "sha256": "639d348b2c5b0e1690c790fbf6daa4a619ebcf52a1b675002fdb8b4b99823500"
+      },
+      {
+        "file": "ranges/outside.js",
+        "sha256": "94adbe6d54f2da683d27c3c5ee7c98223400d96ad57a5851eb069743e11e8538"
+      },
+      {
+        "file": "ranges/simplify.js",
+        "sha256": "9120ea55b47227123790fc401f7496a60d85791d010a4311bb34d071f8718456"
+      },
+      {
+        "file": "ranges/subset.js",
+        "sha256": "47a24ce992a4ccf180ff865a5be97da6e33344ee0544da87dac9b6ac50323e8b"
+      },
+      {
+        "file": "ranges/to-comparators.js",
+        "sha256": "c809ef2c27b2e9e47cea6781d1b61e92adabccb139abfac009df253cfc4f6fd3"
+      },
+      {
+        "file": "ranges/valid.js",
+        "sha256": "4f6b4eb0d05fda0e9774ecb1b7464d6fc25c75f1d9df3423ace4cbb2ec466fc4"
+      }
+    ]
+  }
+]

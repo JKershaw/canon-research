@@ -1,0 +1,25 @@
+{
+  "name": "ms shared formatting refactor",
+  "specUnchanged": true,
+  "before": {
+    "nodes": 12,
+    "anchors": 16,
+    "tokens": 586,
+    "covered": 586,
+    "shared": 207,
+    "tests": 5,
+    "passed": 5
+  },
+  "after": {
+    "nodes": 12,
+    "anchors": 15,
+    "tokens": 536,
+    "covered": 536,
+    "shared": 97,
+    "tests": 5,
+    "passed": 5
+  },
+  "comparisons": 40366,
+  "errors": [],
+  "notes": "Differential test of numeric formatting only; parser and dispatch unchanged. Not a proof over all JavaScript numbers or inputs."
+}

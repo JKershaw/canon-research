@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Rewrite with Math.min/Math.max",
+    "expected": "Full coverage and all tests pass; spec unchanged.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 62,
+      "covered": 62,
+      "shared": 17,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [],
+    "warnings": [],
+    "signedZeroCounterexample": {
+      "input": "(-0, +0, 1)",
+      "original": "-0",
+      "rewritten": "+0",
+      "equivalent": false
+    }
+  },
+  {
+    "name": "Unmapped implementation appended",
+    "expected": "Coverage fails even though tests pass.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 71,
+      "covered": 66,
+      "shared": 0,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [
+      "Unmapped tokens in index.cjs, lines 7"
+    ],
+    "warnings": []
+  },
+  {
+    "name": "Edit implementation without updating its fingerprint",
+    "expected": "Fingerprint and tests fail.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 5,
+      "tokens": 68,
+      "covered": 57,
+      "shared": 0,
+      "tests": 6,
+      "passed": 4
+    },
+    "errors": [
+      "lower index.cjs:3,3: stale fingerprint",
+      "No implementation: lower",
+      "Unmapped tokens in index.cjs, lines 3",
+      "Test failed: Below lower bound",
+      "Test failed: Exhaustive small integer domain"
+    ],
+    "warnings": [
+      "No directly linked passing test: lower"
+    ]
+  },
+  {
+    "name": "Incorrect implementation with fresh fingerprint",
+    "expected": "Coverage passes, tests fail.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 68,
+      "covered": 68,
+      "shared": 0,
+      "tests": 6,
+      "passed": 4
+    },
+    "errors": [
+      "Test failed: Below lower bound",
+      "Test failed: Exhaustive small integer domain"
+    ],
+    "warnings": [
+      "No directly linked passing test: lower"
+    ]
+  },
+  {
+    "name": "Swap two valid but semantically wrong code references",
+    "expected": "Coverage and tests both pass, despite false traceability.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 66,
+      "covered": 66,
+      "shared": 0,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "Remove an implementation link",
+    "expected": "Coverage and missing implementation checks fail.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 5,
+      "tokens": 66,
+      "covered": 57,
+      "shared": 0,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [
+      "No implementation: lower",
+      "Unmapped tokens in index.cjs, lines 3"
+    ],
+    "warnings": []
+  },
+  {
+    "name": "Add a disconnected source file",
+    "expected": "Scope discovery rejects the unlisted implementation file.",
+    "specUnchanged": true,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 66,
+      "covered": 66,
+      "shared": 0,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [
+      "Unlisted implementation file: extra.cjs"
+    ],
+    "warnings": []
+  },
+  {
+    "name": "Create a specification dependency cycle",
+    "expected": "Dependency cycle rejected.",
+    "specUnchanged": false,
+    "stats": {
+      "nodes": 6,
+      "anchors": 6,
+      "tokens": 66,
+      "covered": 66,
+      "shared": 0,
+      "tests": 6,
+      "passed": 6
+    },
+    "errors": [
+      "Cycle at clamp"
+    ],
+    "warnings": []
+  }
+]

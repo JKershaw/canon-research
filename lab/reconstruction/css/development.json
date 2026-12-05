@@ -1,0 +1,7318 @@
+{
+  "v1": {
+    "development": {
+      "cases": 24762,
+      "mismatches": 19035,
+      "categories": {
+        "nodes": 4047,
+        "custom": 18304,
+        "text": 1397,
+        "pre": 1539,
+        "post": 1539,
+        "pruned": 1173,
+        "output": 1397
+      },
+      "samples": [
+        {
+          "input": "\\",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 2,
+                "value": "\\"
+              }
+            ],
+            "text": "\\",
+            "pre": [
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "pruned": [
+              "\\"
+            ],
+            "output": "\\",
+            "custom": [
+              "\\"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "\\"
+              }
+            ],
+            "text": "\\",
+            "pre": [
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "pruned": [
+              "\\"
+            ],
+            "output": "\\",
+            "custom": [
+              "\\"
+            ]
+          }
+        },
+        {
+          "input": "a ",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "space",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": " "
+              }
+            ],
+            "text": "a ",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              " "
+            ],
+            "output": "a ",
+            "custom": [
+              " ",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "space",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": " "
+              }
+            ],
+            "text": "a ",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              " "
+            ],
+            "output": "a ",
+            "custom": [
+              "a",
+              " "
+            ]
+          }
+        },
+        {
+          "input": "a,",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ",",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a,",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ","
+            ],
+            "output": "a,",
+            "custom": [
+              ",",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ",",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a,",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ","
+            ],
+            "output": "a,",
+            "custom": [
+              "a",
+              ","
+            ]
+          }
+        },
+        {
+          "input": "a:",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a:",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ":"
+            ],
+            "output": "a:",
+            "custom": [
+              ":",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a:",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ":"
+            ],
+            "output": "a:",
+            "custom": [
+              "a",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": "a/",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a/",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              "/"
+            ],
+            "output": "a/",
+            "custom": [
+              "/",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "a/",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              "/"
+            ],
+            "output": "a/",
+            "custom": [
+              "a",
+              "/"
+            ]
+          }
+        },
+        {
+          "input": "a\"",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "\"",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "a\"",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ""
+            ],
+            "output": "a\"",
+            "custom": [
+              "",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "\"",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": "a\"",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ""
+            ],
+            "output": "a\"",
+            "custom": [
+              "a",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "a'",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "'",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "a'",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ""
+            ],
+            "output": "a'",
+            "custom": [
+              "",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "'",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": "a'",
+            "pre": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              "a",
+              ""
+            ],
+            "output": "a'",
+            "custom": [
+              "a",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "a\\",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 3,
+                "value": "a\\"
+              }
+            ],
+            "text": "a\\",
+            "pre": [
+              [
+                "word",
+                "a\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a\\",
+                0
+              ]
+            ],
+            "pruned": [
+              "a\\"
+            ],
+            "output": "a\\",
+            "custom": [
+              "a\\"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 2,
+                "value": "a\\"
+              }
+            ],
+            "text": "a\\",
+            "pre": [
+              [
+                "word",
+                "a\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a\\",
+                0
+              ]
+            ],
+            "pruned": [
+              "a\\"
+            ],
+            "output": "a\\",
+            "custom": [
+              "a\\"
+            ]
+          }
+        },
+        {
+          "input": " a",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "a"
+              }
+            ],
+            "text": " a",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "a"
+            ],
+            "output": " a",
+            "custom": [
+              "a",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "a"
+              }
+            ],
+            "text": " a",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "a"
+            ],
+            "output": " a",
+            "custom": [
+              " ",
+              "a"
+            ]
+          }
+        },
+        {
+          "input": " (",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 2,
+                "nodes": [],
+                "unclosed": true
+              }
+            ],
+            "text": " (",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " (",
+            "custom": [
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": " (",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " (",
+            "custom": [
+              " ",
+              ""
+            ]
+          }
+        },
+        {
+          "input": " )",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ")"
+              }
+            ],
+            "text": " )",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ")"
+            ],
+            "output": " )",
+            "custom": [
+              ")",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ")"
+              }
+            ],
+            "text": " )",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ")"
+            ],
+            "output": " )",
+            "custom": [
+              " ",
+              ")"
+            ]
+          }
+        },
+        {
+          "input": " *",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "*"
+              }
+            ],
+            "text": " *",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "*",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "*",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "*"
+            ],
+            "output": " *",
+            "custom": [
+              "*",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "*"
+              }
+            ],
+            "text": " *",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "*",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "*",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "*"
+            ],
+            "output": " *",
+            "custom": [
+              " ",
+              "*"
+            ]
+          }
+        },
+        {
+          "input": " \"",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "\"",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": " \"",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " \"",
+            "custom": [
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "\"",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": " \"",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " \"",
+            "custom": [
+              " ",
+              ""
+            ]
+          }
+        },
+        {
+          "input": " '",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "'",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": " '",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " '",
+            "custom": [
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "'",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": " '",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " '",
+            "custom": [
+              " ",
+              ""
+            ]
+          }
+        },
+        {
+          "input": " \\",
+          "fields": [
+            "nodes",
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 3,
+                "value": "\\"
+              }
+            ],
+            "text": " \\",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "\\"
+            ],
+            "output": " \\",
+            "custom": [
+              "\\",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "\\"
+              }
+            ],
+            "text": " \\",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              "\\"
+            ],
+            "output": " \\",
+            "custom": [
+              " ",
+              "\\"
+            ]
+          }
+        },
+        {
+          "input": "(\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 3,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 2
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "(\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "('",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 3,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 2
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "('",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "('",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "(\\",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 2,
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "value": "\\"
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\\",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "\\",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\\",
+            "custom": [
+              "",
+              "\\"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "\\"
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "(\\",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "\\",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\\",
+            "custom": [
+              "",
+              "\\"
+            ]
+          }
+        },
+        {
+          "input": ") ",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "space",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": " "
+              }
+            ],
+            "text": ") ",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              " "
+            ],
+            "output": ") ",
+            "custom": [
+              " ",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "space",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": " "
+              }
+            ],
+            "text": ") ",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "space",
+                " ",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              " "
+            ],
+            "output": ") ",
+            "custom": [
+              ")",
+              " "
+            ]
+          }
+        },
+        {
+          "input": "),",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ",",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "),",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ","
+            ],
+            "output": "),",
+            "custom": [
+              ",",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ",",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "),",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ",",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ","
+            ],
+            "output": "),",
+            "custom": [
+              ")",
+              ","
+            ]
+          }
+        },
+        {
+          "input": "):",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "):",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ":"
+            ],
+            "output": "):",
+            "custom": [
+              ":",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": "):",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ":"
+            ],
+            "output": "):",
+            "custom": [
+              ")",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": ")/",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ")/",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              "/"
+            ],
+            "output": ")/",
+            "custom": [
+              "/",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ")/",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              "/"
+            ],
+            "output": ")/",
+            "custom": [
+              ")",
+              "/"
+            ]
+          }
+        },
+        {
+          "input": ")\"",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "\"",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": ")\"",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ""
+            ],
+            "output": ")\"",
+            "custom": [
+              "",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "\"",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": ")\"",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ""
+            ],
+            "output": ")\"",
+            "custom": [
+              ")",
+              ""
+            ]
+          }
+        },
+        {
+          "input": ")'",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "quote": "'",
+                "unclosed": true,
+                "value": "",
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": ")'",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ""
+            ],
+            "output": ")'",
+            "custom": [
+              "",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ")"
+              },
+              {
+                "type": "string",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "quote": "'",
+                "value": "",
+                "unclosed": true
+              }
+            ],
+            "text": ")'",
+            "pre": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ")",
+              ""
+            ],
+            "output": ")'",
+            "custom": [
+              ")",
+              ""
+            ]
+          }
+        },
+        {
+          "input": ")\\",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 3,
+                "value": ")\\"
+              }
+            ],
+            "text": ")\\",
+            "pre": [
+              [
+                "word",
+                ")\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")\\",
+                0
+              ]
+            ],
+            "pruned": [
+              ")\\"
+            ],
+            "output": ")\\",
+            "custom": [
+              ")\\"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "word",
+                "sourceIndex": 0,
+                "sourceEndIndex": 2,
+                "value": ")\\"
+              }
+            ],
+            "text": ")\\",
+            "pre": [
+              [
+                "word",
+                ")\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                ")\\",
+                0
+              ]
+            ],
+            "pruned": [
+              ")\\"
+            ],
+            "output": ")\\",
+            "custom": [
+              ")\\"
+            ]
+          }
+        },
+        {
+          "input": ",a",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "a"
+              }
+            ],
+            "text": ",a",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              "a"
+            ],
+            "output": ",a",
+            "custom": [
+              "a",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "a"
+              }
+            ],
+            "text": ",a",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                "a",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              "a"
+            ],
+            "output": ",a",
+            "custom": [
+              ",",
+              "a"
+            ]
+          }
+        },
+        {
+          "input": ",(",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 2,
+                "nodes": [],
+                "unclosed": true
+              }
+            ],
+            "text": ",(",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ""
+            ],
+            "output": ",(",
+            "custom": [
+              "",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": ",(",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ""
+            ],
+            "output": ",(",
+            "custom": [
+              ",",
+              ""
+            ]
+          }
+        },
+        {
+          "input": ",)",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ")"
+              }
+            ],
+            "text": ",)",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ")"
+            ],
+            "output": ",)",
+            "custom": [
+              ")",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "word",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ")"
+              }
+            ],
+            "text": ",)",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "word",
+                ")",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ")"
+            ],
+            "output": ",)",
+            "custom": [
+              ",",
+              ")"
+            ]
+          }
+        },
+        {
+          "input": ",:",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ",:",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ":"
+            ],
+            "output": ",:",
+            "custom": [
+              ":",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": ":",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ",:",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                ":",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              ":"
+            ],
+            "output": ",:",
+            "custom": [
+              ",",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": ",/",
+          "fields": [
+            "custom"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ",/",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              "/"
+            ],
+            "output": ",/",
+            "custom": [
+              "/",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "div",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": ",",
+                "before": "",
+                "after": ""
+              },
+              {
+                "type": "div",
+                "sourceIndex": 1,
+                "sourceEndIndex": 2,
+                "value": "/",
+                "before": "",
+                "after": ""
+              }
+            ],
+            "text": ",/",
+            "pre": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "div",
+                "/",
+                1
+              ]
+            ],
+            "pruned": [
+              ",",
+              "/"
+            ],
+            "output": ",/",
+            "custom": [
+              ",",
+              "/"
+            ]
+          }
+        }
+      ]
+    },
+    "unit": {
+      "cases": 3012,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "v2": {
+    "development": {
+      "cases": 24762,
+      "mismatches": 1703,
+      "categories": {
+        "nodes": 1703,
+        "pre": 173,
+        "post": 173,
+        "pruned": 12,
+        "custom": 173
+      },
+      "samples": [
+        {
+          "input": "(\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 3,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 2
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "(\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "('",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 3,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 2
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "('",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 2
+              }
+            ],
+            "text": "('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "('",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "a(\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "a",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "a(\"",
+            "pre": [
+              [
+                "function",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "a",
+                0
+              ]
+            ],
+            "pruned": [
+              "a"
+            ],
+            "output": "a(\"",
+            "custom": [
+              "a",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "a",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "a(\"",
+            "pre": [
+              [
+                "function",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "a",
+                0
+              ]
+            ],
+            "pruned": [
+              "a"
+            ],
+            "output": "a(\"",
+            "custom": [
+              "a",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "a('",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "a",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "a('",
+            "pre": [
+              [
+                "function",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "a",
+                0
+              ]
+            ],
+            "pruned": [
+              "a"
+            ],
+            "output": "a('",
+            "custom": [
+              "a",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "a",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "a('",
+            "pre": [
+              [
+                "function",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "a",
+                0
+              ]
+            ],
+            "pruned": [
+              "a"
+            ],
+            "output": "a('",
+            "custom": [
+              "a",
+              ""
+            ]
+          }
+        },
+        {
+          "input": " (\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": " (\"",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " (\"",
+            "custom": [
+              "",
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": " (\"",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " (\"",
+            "custom": [
+              "",
+              "",
+              " "
+            ]
+          }
+        },
+        {
+          "input": " ('",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": " ('",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " ('",
+            "custom": [
+              "",
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "space",
+                "sourceIndex": 0,
+                "sourceEndIndex": 1,
+                "value": " "
+              },
+              {
+                "type": "function",
+                "sourceIndex": 1,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": " ('",
+            "pre": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "space",
+                " ",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                1
+              ]
+            ],
+            "pruned": [
+              " ",
+              ""
+            ],
+            "output": " ('",
+            "custom": [
+              "",
+              "",
+              " "
+            ]
+          }
+        },
+        {
+          "input": "(a\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "a"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(a\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(a\"",
+            "custom": [
+              "",
+              "",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "a"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(a\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(a\"",
+            "custom": [
+              "",
+              "",
+              "a"
+            ]
+          }
+        },
+        {
+          "input": "(a'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "a"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(a'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(a'",
+            "custom": [
+              "",
+              "",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "a"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(a'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "a",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(a'",
+            "custom": [
+              "",
+              "",
+              "a"
+            ]
+          }
+        },
+        {
+          "input": "( \"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": " ",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "( \"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "( \"",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": " ",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "( \"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "( \"",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "( '",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": " ",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "( '",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "( '",
+            "custom": [
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": " ",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "( '",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "( '",
+            "custom": [
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "((\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "function",
+                    "sourceIndex": 1,
+                    "value": "",
+                    "before": "",
+                    "after": "",
+                    "sourceEndIndex": 4,
+                    "nodes": [
+                      {
+                        "type": "string",
+                        "sourceIndex": 2,
+                        "quote": "\"",
+                        "unclosed": true,
+                        "value": "",
+                        "sourceEndIndex": 3
+                      }
+                    ],
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "((\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "((\"",
+            "custom": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "function",
+                    "sourceIndex": 1,
+                    "value": "",
+                    "before": "",
+                    "after": "",
+                    "nodes": [
+                      {
+                        "type": "string",
+                        "sourceIndex": 2,
+                        "sourceEndIndex": 3,
+                        "quote": "\"",
+                        "value": "",
+                        "unclosed": true
+                      }
+                    ],
+                    "unclosed": true,
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "((\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "((\"",
+            "custom": [
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "(('",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "function",
+                    "sourceIndex": 1,
+                    "value": "",
+                    "before": "",
+                    "after": "",
+                    "sourceEndIndex": 4,
+                    "nodes": [
+                      {
+                        "type": "string",
+                        "sourceIndex": 2,
+                        "quote": "'",
+                        "unclosed": true,
+                        "value": "",
+                        "sourceEndIndex": 3
+                      }
+                    ],
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(('",
+            "custom": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "function",
+                    "sourceIndex": 1,
+                    "value": "",
+                    "before": "",
+                    "after": "",
+                    "nodes": [
+                      {
+                        "type": "string",
+                        "sourceIndex": 2,
+                        "sourceEndIndex": 3,
+                        "quote": "'",
+                        "value": "",
+                        "unclosed": true
+                      }
+                    ],
+                    "unclosed": true,
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(('",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(('",
+            "custom": [
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "input": "(,\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ",",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(,\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(,\"",
+            "custom": [
+              "",
+              "",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ",",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(,\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(,\"",
+            "custom": [
+              "",
+              "",
+              ","
+            ]
+          }
+        },
+        {
+          "input": "(,'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ",",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(,'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(,'",
+            "custom": [
+              "",
+              "",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ",",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(,'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ",",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(,'",
+            "custom": [
+              "",
+              "",
+              ","
+            ]
+          }
+        },
+        {
+          "input": "(:\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ":",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(:\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(:\"",
+            "custom": [
+              "",
+              "",
+              ":"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ":",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(:\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(:\"",
+            "custom": [
+              "",
+              "",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": "(:'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ":",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(:'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(:'",
+            "custom": [
+              "",
+              "",
+              ":"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": ":",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(:'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                ":",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(:'",
+            "custom": [
+              "",
+              "",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": "(/\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "/",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(/\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(/\"",
+            "custom": [
+              "",
+              "",
+              "/"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "/",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(/\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(/\"",
+            "custom": [
+              "",
+              "",
+              "/"
+            ]
+          }
+        },
+        {
+          "input": "(/'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "/",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(/'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(/'",
+            "custom": [
+              "",
+              "",
+              "/"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "div",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "/",
+                    "before": "",
+                    "after": ""
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(/'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "div",
+                "/",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(/'",
+            "custom": [
+              "",
+              "",
+              "/"
+            ]
+          }
+        },
+        {
+          "input": "(*\"",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "*"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(*\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(*\"",
+            "custom": [
+              "",
+              "",
+              "*"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "*"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(*\"",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(*\"",
+            "custom": [
+              "",
+              "",
+              "*"
+            ]
+          }
+        },
+        {
+          "input": "(*'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "*"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "quote": "'",
+                    "unclosed": true,
+                    "value": "",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(*'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(*'",
+            "custom": [
+              "",
+              "",
+              "*"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "word",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 2,
+                    "value": "*"
+                  },
+                  {
+                    "type": "string",
+                    "sourceIndex": 2,
+                    "sourceEndIndex": 3,
+                    "quote": "'",
+                    "value": "",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(*'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ]
+            ],
+            "post": [
+              [
+                "word",
+                "*",
+                0
+              ],
+              [
+                "string",
+                "",
+                1
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(*'",
+            "custom": [
+              "",
+              "",
+              "*"
+            ]
+          }
+        },
+        {
+          "input": "(\"a",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "a",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"a",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "a",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "a",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"a",
+            "custom": [
+              "",
+              "a"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "a",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"a",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "a",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "a",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"a",
+            "custom": [
+              "",
+              "a"
+            ]
+          }
+        },
+        {
+          "input": "(\" ",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": " ",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\" ",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                " ",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\" ",
+            "custom": [
+              "",
+              " "
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": " ",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\" ",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                " ",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                " ",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\" ",
+            "custom": [
+              "",
+              " "
+            ]
+          }
+        },
+        {
+          "input": "(\"(",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "(",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"(",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "(",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "(",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"(",
+            "custom": [
+              "",
+              "("
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "(",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"(",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "(",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "(",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"(",
+            "custom": [
+              "",
+              "("
+            ]
+          }
+        },
+        {
+          "input": "(\")",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": ")",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\")",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ")",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ")",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\")",
+            "custom": [
+              "",
+              ")"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": ")",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\")",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ")",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ")",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\")",
+            "custom": [
+              "",
+              ")"
+            ]
+          }
+        },
+        {
+          "input": "(\",",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": ",",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\",",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ",",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\",",
+            "custom": [
+              "",
+              ","
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": ",",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\",",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ",",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ",",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\",",
+            "custom": [
+              "",
+              ","
+            ]
+          }
+        },
+        {
+          "input": "(\":",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": ":",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\":",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ":",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ":",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\":",
+            "custom": [
+              "",
+              ":"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": ":",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\":",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                ":",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                ":",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\":",
+            "custom": [
+              "",
+              ":"
+            ]
+          }
+        },
+        {
+          "input": "(\"/",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "/",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"/",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "/",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "/",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"/",
+            "custom": [
+              "",
+              "/"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "/",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"/",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "/",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "/",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"/",
+            "custom": [
+              "",
+              "/"
+            ]
+          }
+        },
+        {
+          "input": "(\"*",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "*",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"*",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "*",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "*",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"*",
+            "custom": [
+              "",
+              "*"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "*",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"*",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "*",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "*",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"*",
+            "custom": [
+              "",
+              "*"
+            ]
+          }
+        },
+        {
+          "input": "(\"'",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "'",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "'",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "'",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"'",
+            "custom": [
+              "",
+              "'"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "'",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"'",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "'",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "'",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"'",
+            "custom": [
+              "",
+              "'"
+            ]
+          }
+        },
+        {
+          "input": "(\"\\",
+          "fields": [
+            "nodes"
+          ],
+          "original": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "sourceEndIndex": 4,
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "quote": "\"",
+                    "unclosed": true,
+                    "value": "\\",
+                    "sourceEndIndex": 3
+                  }
+                ],
+                "unclosed": true
+              }
+            ],
+            "text": "(\"\\",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "\\",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"\\",
+            "custom": [
+              "",
+              "\\"
+            ]
+          },
+          "recreated": {
+            "nodes": [
+              {
+                "type": "function",
+                "sourceIndex": 0,
+                "value": "",
+                "before": "",
+                "after": "",
+                "nodes": [
+                  {
+                    "type": "string",
+                    "sourceIndex": 1,
+                    "sourceEndIndex": 3,
+                    "quote": "\"",
+                    "value": "\\",
+                    "unclosed": true
+                  }
+                ],
+                "unclosed": true,
+                "sourceEndIndex": 3
+              }
+            ],
+            "text": "(\"\\",
+            "pre": [
+              [
+                "function",
+                "",
+                0
+              ],
+              [
+                "string",
+                "\\",
+                0
+              ]
+            ],
+            "post": [
+              [
+                "string",
+                "\\",
+                0
+              ],
+              [
+                "function",
+                "",
+                0
+              ]
+            ],
+            "pruned": [
+              ""
+            ],
+            "output": "(\"\\",
+            "custom": [
+              "",
+              "\\"
+            ]
+          }
+        }
+      ]
+    },
+    "unit": {
+      "cases": 3012,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "v3": {
+    "development": {
+      "cases": 24762,
+      "mismatches": 0,
+      "categories": {},
+      "samples": []
+    },
+    "unit": {
+      "cases": 3012,
+      "mismatches": 0,
+      "examples": []
+    }
+  }
+}

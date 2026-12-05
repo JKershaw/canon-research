@@ -1,0 +1,163 @@
+{
+  "title": "postcss-value-parser 4.2.0 (all runtime JavaScript)",
+  "root": "css",
+  "nodes": [
+    {
+      "id": "css",
+      "rule": "Parse CSS value strings to editable typed trees, traverse them, serialize them and split numeric units.",
+      "requires": [
+        "api",
+        "parse",
+        "walk",
+        "stringify",
+        "unit"
+      ]
+    },
+    {
+      "id": "api",
+      "rule": "Export a callable and constructible parser with nodes, chainable instance walk, string conversion (empty for nonarray nodes), and static helpers.",
+      "requires": [
+        "parse",
+        "walk",
+        "stringify",
+        "unit"
+      ]
+    },
+    {
+      "id": "parse",
+      "rule": "Scan a string into a source-indexed tree; preserve lexical text and incomplete constructs.",
+      "requires": [
+        "scan",
+        "offsets",
+        "space",
+        "quoted",
+        "comment",
+        "divider",
+        "calc",
+        "function",
+        "url",
+        "word",
+        "incomplete"
+      ]
+    },
+    {
+      "id": "scan",
+      "rule": "Process characters left to right until original input length; maintain current parent and sibling list; return top-level nodes.",
+      "requires": []
+    },
+    {
+      "id": "offsets",
+      "rule": "Each token has zero-based UTF-16 sourceIndex and exclusive sourceEndIndex including its delimiters and attached spacing when present.",
+      "requires": []
+    },
+    {
+      "id": "space",
+      "rule": "A run of character codes <=32 forms space unless adjacent to a divider or closing a nested function; attach to previous divider preferentially except at nested close.",
+      "requires": []
+    },
+    {
+      "id": "quoted",
+      "rule": "Single or double quote starts string; retain quote and contents; odd preceding backslashes escape closing quote. Missing close marks unclosed and ends at input length.",
+      "requires": []
+    },
+    {
+      "id": "comment",
+      "rule": "Slash-star starts comment; stop at first star-slash; missing terminator marks unclosed; omit delimiters from value.",
+      "requires": []
+    },
+    {
+      "id": "calc",
+      "rule": "Within exact lowercase calc, slash and star are separate word tokens except comments.",
+      "requires": []
+    },
+    {
+      "id": "divider",
+      "rule": "Slash (except calc or comment), comma and colon produce div nodes with before and after whitespace.",
+      "requires": [
+        "space",
+        "calc"
+      ]
+    },
+    {
+      "id": "function",
+      "rule": "Opening parenthesis creates function with immediately preceding word as name or empty name; attach following and preceding-close whitespace; nest other nodes; closing parenthesis closes only a currently open function.",
+      "requires": [
+        "space",
+        "url"
+      ]
+    },
+    {
+      "id": "url",
+      "rule": "Exact lowercase url with unquoted contents consumes up to an unescaped close as a single word; trim interior boundary whitespace into before and after; missing close marks unclosed.",
+      "requires": [
+        "quoted",
+        "space"
+      ]
+    },
+    {
+      "id": "word",
+      "rule": "Consume ordinary text up to whitespace, quotes, dividers, open parenthesis, nested close, or calc operators; backslash includes next character. A word before opening parenthesis becomes its function name. Recognize case-insensitive u+ followed by hex digits, question marks or hyphens as unicode-range.",
+      "requires": [
+        "calc"
+      ]
+    },
+    {
+      "id": "incomplete",
+      "rule": "Unclosed nested functions are marked unclosed and end at the input length.",
+      "requires": []
+    },
+    {
+      "id": "walk",
+      "rule": "Visit sibling nodes in order with node, index and sibling array; recurse into function children; default pre-order with false pruning, bubble selects post-order. Snapshot sibling length before traversal.",
+      "requires": []
+    },
+    {
+      "id": "stringify",
+      "rule": "Serialize a node or array; custom callback may override any node by returning a value other than undefined.",
+      "requires": [
+        "string-leaf",
+        "string-tree"
+      ]
+    },
+    {
+      "id": "string-leaf",
+      "rule": "Serialize words, spaces and unknown leaves as value; strings and comments restore opening delimiters and closed-only closing delimiters; div adds before and after.",
+      "requires": []
+    },
+    {
+      "id": "string-tree",
+      "rule": "Serialize children recursively; functions wrap with name, parentheses and boundary whitespace; omit closing parenthesis if unclosed; other nodes with children serialize children alone.",
+      "requires": [
+        "string-leaf"
+      ]
+    },
+    {
+      "id": "unit",
+      "rule": "Return false if no number at start; otherwise split the original spelling into number and remaining unit.",
+      "requires": [
+        "number-start",
+        "decimal",
+        "exponent"
+      ]
+    },
+    {
+      "id": "number-start",
+      "rule": "Number starts with ASCII digit, optional sign and digit, or optional sign and dot followed by digit.",
+      "requires": []
+    },
+    {
+      "id": "decimal",
+      "rule": "Consume optional sign, digits and optional fractional dot only when followed by digits.",
+      "requires": [
+        "number-start"
+      ]
+    },
+    {
+      "id": "exponent",
+      "rule": "Consume optional e/E, optional sign, and one or more digits only if valid.",
+      "requires": [
+        "decimal"
+      ]
+    }
+  ]
+}

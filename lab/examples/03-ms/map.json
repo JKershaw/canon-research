@@ -1,0 +1,155 @@
+{
+  "scope": [
+    "index.cjs"
+  ],
+  "links": {
+    "dispatch": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          26,
+          38
+        ],
+        "sha256": "72033b9a14115a5d8b27491d2ccd6f98c52cd81ea115f2a05aa991a6995af961"
+      }
+    ],
+    "units": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          5,
+          10
+        ],
+        "sha256": "b7f0d97907b8682257e64f19d4ea6896d5e03f3387ebefcb8e64ad08d2cf5cc4"
+      }
+    ],
+    "parse": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          48,
+          52
+        ],
+        "sha256": "1320e75d827a0c18ee645b6ee1ae1146aceae688d4aa22233f14ed234810140a"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          103,
+          103
+        ],
+        "sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2"
+      }
+    ],
+    "grammar": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          49,
+          58
+        ],
+        "sha256": "9a93c7174da619fb954356fb1c5802ee5ce94172b21c52b40acaa8b8d425f621"
+      }
+    ],
+    "scale": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          59,
+          102
+        ],
+        "sha256": "a2ec3691d9cc49fe522a8442a6a940b924cf223757dc15c2612820b25489479c"
+      }
+    ],
+    "magnitude": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          114,
+          124
+        ],
+        "sha256": "a769935b4b5adfb3ce7d0cf8cd324787b2788fd00d93aa502c9cf0ba42c85d07"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          139,
+          149
+        ],
+        "sha256": "9730c2cb57fe998b8cefb17cf08ad174b5e66460db2e8ba3a484bb9c6e6c408e"
+      }
+    ],
+    "rounding": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          116,
+          116
+        ],
+        "sha256": "3f392fcde344a2804b29eeb6dd3465d6c86bd47b2af2879bdc4904ce1f4973f5"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          119,
+          119
+        ],
+        "sha256": "7fb30d71c23a8cf4f10f0cc91c5d17b21b37d6761500b1961f05f0dd63042fba"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          122,
+          122
+        ],
+        "sha256": "9c7a75fd6d5540e231fdd0f007267e3552c24d6952e37594f1760a93d306935b"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          125,
+          125
+        ],
+        "sha256": "57634586f27c53d7f645e08aacd9557ed9e75907274494259a26131ff786c624"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          161,
+          161
+        ],
+        "sha256": "649b7b745c8271cce8f47250e152bae282f99f82cb5daf16b2c718aaa90cc6b5"
+      }
+    ],
+    "short": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          113,
+          128
+        ],
+        "sha256": "a9912badad69f2369cbbec155c79c377598b754ba5f577fe60794a76977050d1"
+      }
+    ],
+    "long": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          138,
+          153
+        ],
+        "sha256": "6f065e6e36651474c934e3a43bc5226ef6cf7a07c6cc510df58953126ca18f66"
+      }
+    ],
+    "plural": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          159,
+          162
+        ],
+        "sha256": "9060096386dbeb587517dce1c51cb321600a5194bee3a7ebe1f4bd38a4d08292"
+      }
+    ]
+  }
+}

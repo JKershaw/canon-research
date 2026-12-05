@@ -41,8 +41,9 @@ Semver (47 runtime files) has a first-pass map and eight passing smoke-test grou
 
 ## Repository state
 
-The research charter is established. Import of the two historical lab archives and the extracted second-round source tree is pending. Their expected hashes and reproduction instructions are in [the baseline manifest](research/baseline.md). Do not treat this documentation-only initial commit as containing the original experiments.
+The verified baseline contains both historical ZIPs in [`archives/`](archives/) and the complete second-round tree in [`lab/`](lab/). Both rounds' reports and explorers were reproduced byte for byte on Node.js 22.16.0, including the documented counterexamples. The [baseline manifest](research/baseline.md) records the archive hashes, upstream provenance and commands for rerunning the experiments in disposable copies.
 
+- [Second-round experimental record](lab/ROUND-2.md)
 - [Research methodology and principles](research/methodology.md)
 - [Scaling research roadmap](research/roadmap.md)
 - [Agent guidance](AGENTS.md)

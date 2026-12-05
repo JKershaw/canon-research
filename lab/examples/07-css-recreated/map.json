@@ -1,0 +1,311 @@
+{
+  "scope": [
+    "index.cjs"
+  ],
+  "links": {
+    "api": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          31,
+          32
+        ],
+        "sha256": "4cfa630d6d2486d5d8d343ba249e0fc582cd18e0f41a8856c64ffbad5f5421ff"
+      }
+    ],
+    "scan": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          4,
+          7
+        ],
+        "sha256": "99389d92cbf4172368a4d8371823e515037256cd43e22bc29b11df71dec6c57f"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          24,
+          28
+        ],
+        "sha256": "0348d9455ed75d59f699d1cdab463233ed9bbe7476b1c14dceee76617935d3de"
+      }
+    ],
+    "offsets": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          7,
+          12
+        ],
+        "sha256": "3eaf49466e22f037c8eed9c7297c33cf5c703585ce7e28bb1112e65d25381b4f"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          14,
+          17
+        ],
+        "sha256": "4d1f94e3c22d75ee772eef603239aeb9b5807b024f6fae4ce95639d893d90043"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          19,
+          22
+        ],
+        "sha256": "5e97840e0c5226d62603a4a00cf769f35a2e10720d11c520b529ffadb24dd04e"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "a881a8f0c6ff4e7ed8cff9f84f146ec5681053dff15fa666bac9b8a2a1c4dcf2"
+      }
+    ],
+    "space": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          2,
+          2
+        ],
+        "sha256": "323460941c40e15eb023416918bdbefb8847891f03436d1545e92a24ca27d662"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          8,
+          13
+        ],
+        "sha256": "40e150638501eff31db59f0ad06f38e47a7f69dc263d43c3f3d86c29a6a6b1ba"
+      }
+    ],
+    "quoted": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "98cca340e9b593a50b3bf17c08e1032b7e55064c7664404ddeb3ec56c3b2b217"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "6d2796ab522a11795d89e2cae358deaac9d96518eb7de796a64bdfe9986674dd"
+      }
+    ],
+    "comment": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "c9d7ecd579a02645adad7d87d5025d4a856f21c004eb482ff5c7133be121d79c"
+      }
+    ],
+    "calc": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "264b94865eb0bacc1756195b376700f01f4e5deb5218567292d9c20e9c8e8c67"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "5afd2b2c97663836555885a87e94d64aefbdd1e0ee50a046fa10bfb87f70a293"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "88b06cf21a10fd07682357efab6f073147974b20098876d7c95d13e44c5ef313"
+      }
+    ],
+    "divider": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "59f98864dc79c3c21548d1c5a8d695b3fd3f65a750778df7728b1293ae3e2490"
+      }
+    ],
+    "function": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "79575d64b12e0c458b0c97bc7d15e7728b10becc1b98bdf60fdcf78672a990b2"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          18,
+          21
+        ],
+        "sha256": "b516c71a88d3c76dffc434bc4b1eb8d6af1bdb6bf3efb19c8324b4e4a34b1caa"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "090aeb15f0ea0c5c53ef1a936fede9c12f5022c5ffadfead83e8d047d272282f"
+      }
+    ],
+    "url": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "98cca340e9b593a50b3bf17c08e1032b7e55064c7664404ddeb3ec56c3b2b217"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "c143de4129b53d7a77d688fa228a89defcb1d5e577950cf2c13e22e02039ec96"
+      }
+    ],
+    "word": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          19,
+          20
+        ],
+        "sha256": "d5cb49f85844b643b34dea71e9fc1b46079db793668e37e10ab83937b0ad1da7"
+      }
+    ],
+    "incomplete": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "6d2796ab522a11795d89e2cae358deaac9d96518eb7de796a64bdfe9986674dd"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "c143de4129b53d7a77d688fa228a89defcb1d5e577950cf2c13e22e02039ec96"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "a881a8f0c6ff4e7ed8cff9f84f146ec5681053dff15fa666bac9b8a2a1c4dcf2"
+      }
+    ],
+    "walk": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "f447344a0211212cbe2728d9df70d25af9402bf70a1ddbebd739ba45343c09bf"
+      }
+    ],
+    "stringify": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c3ec23c5b1355399995c634f03fed4fd53efe804f2508b1cee3ba46db779add1"
+      }
+    ],
+    "string-leaf": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c3ec23c5b1355399995c634f03fed4fd53efe804f2508b1cee3ba46db779add1"
+      }
+    ],
+    "string-tree": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c3ec23c5b1355399995c634f03fed4fd53efe804f2508b1cee3ba46db779add1"
+      }
+    ],
+    "unit": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "5bcfb62fcbac5ee92dfa265b9407757e27e890735fd550fedbbcb7ac46626272"
+      }
+    ],
+    "number-start": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "5bcfb62fcbac5ee92dfa265b9407757e27e890735fd550fedbbcb7ac46626272"
+      }
+    ],
+    "decimal": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "5bcfb62fcbac5ee92dfa265b9407757e27e890735fd550fedbbcb7ac46626272"
+      }
+    ],
+    "exponent": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "5bcfb62fcbac5ee92dfa265b9407757e27e890735fd550fedbbcb7ac46626272"
+      }
+    ]
+  }
+}

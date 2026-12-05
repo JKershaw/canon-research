@@ -1,0 +1,360 @@
+{
+  "scope": [
+    "index.cjs",
+    "node_modules/balanced-match/index.js"
+  ],
+  "links": {
+    "api": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          1,
+          3
+        ],
+        "sha256": "dac457b4347476d141ef83253a70c555ffbd2f70de039dab0b6939ad5a49b80f"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          64,
+          79
+        ],
+        "sha256": "919ba1d0df7c561ab78bb720fd489c0dfaf2b402643063a3d6ea49645c959229"
+      }
+    ],
+    "escapes": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "8ccfabbe4735eadeca3e965afc5c26257da866f7bf4efae203532581deac2248"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          17,
+          31
+        ],
+        "sha256": "507f7735c1b4558fc437a7018200d7719470742f5415fab1fef3950bee99284c"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          78,
+          78
+        ],
+        "sha256": "40ee366122c57d4c6a5e1a5190e22c7549612fed13310d7f3c73e39e595df3e2"
+      }
+    ],
+    "recursive": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          95,
+          99
+        ],
+        "sha256": "764a7797d68947c6fc7a3d8a3d40ca53471b5fe4b8ef2ea11a7451e48b99f7ae"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          112,
+          112
+        ],
+        "sha256": "40ad9bd1fbe28320c8bd4a321fcf2be72ff8d3b1dc14e282f3832de265745633"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          199,
+          202
+        ],
+        "sha256": "266dcd314bbc8ee4a0e1fac61d77598b91a7e2a5d4337cb87c8f4d23ba395268"
+      }
+    ],
+    "suffix": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          102,
+          105
+        ],
+        "sha256": "4d5787a3e5a5b01563f00ed363572165f4a0cf90fa4369fa905a307afebdba52"
+      }
+    ],
+    "literal": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          98,
+          99
+        ],
+        "sha256": "7e9a2d9f89d725161daa174f7b7168f411e62c2fe26d4425160e613a0b5a4e22"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          107,
+          111
+        ],
+        "sha256": "32a24e54feac59f75643a7b87f9009b20ec080446f2a82c62704b84599b7265e"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          113,
+          124
+        ],
+        "sha256": "17d44f385239e2af7326da845c5a6906dfb19786aabda30772b079ebf082ea22"
+      }
+    ],
+    "alternatives": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          81,
+          83
+        ],
+        "sha256": "07c24534c94b896a5a9cdf775b8944037fd0dc3f0dd06c753d706bea690b2489"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          126,
+          140
+        ],
+        "sha256": "6b2a4b6b49b502c8dc450b7198b47532a7f65ce199e76419cde1846e65875a27"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          184,
+          190
+        ],
+        "sha256": "46dbb6389addc5639ba1ab710ddf761bb93edd1f3c5f92166176e45b80b31dcb"
+      }
+    ],
+    "split": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          37,
+          62
+        ],
+        "sha256": "151f6d9a8e7a6fc8f8d0fbebf3515e9bd39a331510f5674fd4d4dba3a1e0562a"
+      }
+    ],
+    "sequence": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          113,
+          115
+        ],
+        "sha256": "7afcc1053a4b3399e54570c29959c0b3127df963f52b5bd323ea617296d8a47d"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          127,
+          128
+        ],
+        "sha256": "d900c3c2b318b495939778f5f11bac645a002c2aba8e0ab4ff88a9482eaf40be"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          144,
+          146
+        ],
+        "sha256": "1da5b2fe0066adce371407861d30f23c55f9be6b3d8a7311d386a7327b92c529"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          161,
+          165
+        ],
+        "sha256": "7823dbf203af7a44b6c2412bfa4edfb71e1cf6be71213c4b7df8dc3f9f0522cc"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          182,
+          184
+        ],
+        "sha256": "2d5cd335103348a79a2dd5f9bbafb092697245a83bdd52a6d53da0be7daa026d"
+      }
+    ],
+    "step": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          11,
+          15
+        ],
+        "sha256": "53a00dd1a51360b292410d1221f90ee6ca45d2cdcc86608b04ddea820888df6a"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          88,
+          94
+        ],
+        "sha256": "a2fc0e96ce93fd0560e47d0a652db5ea978917e6bb77a4f4c1005c96375320b4"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          147,
+          159
+        ],
+        "sha256": "5b42123fceb167cbdf8035068974d672bfe326d5ced66b0cf9fca5dcd5548040"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          163,
+          163
+        ],
+        "sha256": "84136b47aa35fca2deb7f12f1687af91f310d368c08634fd08f75a147a888606"
+      }
+    ],
+    "values": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          84,
+          86
+        ],
+        "sha256": "c07f5a584e52d6d8c910f76cfe7e1107f4bee6a6b4c817c52acf596ae3d3aaeb"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          149,
+          149
+        ],
+        "sha256": "42ee2864a60730b738fbf880171e52c3fd5aafbad488d62b8fd30cd682932ade"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          159,
+          159
+        ],
+        "sha256": "8918fbfba206b308d93ed9549c36be6c6324d33f052356dc0e41837cd2a7e0f4"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          164,
+          183
+        ],
+        "sha256": "58ed1b5561da6060f6c37f5fc3e57483441842f390d5a6f7bbc7770d0fdcfe7f"
+      }
+    ],
+    "combine": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          192,
+          198
+        ],
+        "sha256": "b66b7e61f405f0b219e221d8fd3e08ed3aea58a98bf82d00f97b0995139e2bbc"
+      }
+    ],
+    "matcher": [
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          1,
+          3
+        ],
+        "sha256": "a2be541123fb3b6c82150f5e4f3a586a86497d872d3cbba1ff73008fb8874948"
+      },
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "15ea10ba37eb381762da132c6c4dd4370dd5a46e4a06f785619389087558b4ef"
+      },
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2"
+      },
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "a91eb29bc92d17670131e177ccd19535f2bea237bbd0b8f5a0af811668add95a"
+      }
+    ],
+    "regex": [
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          4,
+          5
+        ],
+        "sha256": "49e9108b43c87f8a9fddc007b01a62610e812126df147f0f0cbc37b9a5de976f"
+      },
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          18,
+          21
+        ],
+        "sha256": "9fdb2728a6eea947b85e2cf6b39344514c4143ba66ea5d69be9154b610a9d4c5"
+      }
+    ],
+    "slices": [
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          9,
+          15
+        ],
+        "sha256": "97e4c0102944c3a5d9c40f82d3214d0434e998e51e04fb916c122e8b7d63d66e"
+      }
+    ],
+    "range": [
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          24,
+          36
+        ],
+        "sha256": "e3ab39fa01e80682fa2080b81e4aabe1cd24f37e8109bc547e995788dd484197"
+      },
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          59,
+          62
+        ],
+        "sha256": "b51b81e88f59bd2643b30cacf5ff2d4faaba07380d35de9e626e7d7ed5fde770"
+      }
+    ],
+    "nested": [
+      {
+        "file": "node_modules/balanced-match/index.js",
+        "lines": [
+          37,
+          58
+        ],
+        "sha256": "c420795790a0a7c197ed48296cde5698df5868635524ff54b905fba20948ea88"
+      }
+    ]
+  }
+}

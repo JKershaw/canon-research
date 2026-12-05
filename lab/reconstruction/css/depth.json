@@ -1,0 +1,52 @@
+{
+  "node": "v22.16.0",
+  "results": [
+    {
+      "depth": 100,
+      "original": {
+        "depth": 100
+      },
+      "recreated": {
+        "depth": 100
+      }
+    },
+    {
+      "depth": 1000,
+      "original": {
+        "depth": 1000
+      },
+      "recreated": {
+        "depth": 1000
+      }
+    },
+    {
+      "depth": 2000,
+      "original": {
+        "depth": 2000
+      },
+      "recreated": {
+        "depth": 2000
+      }
+    },
+    {
+      "depth": 5000,
+      "original": {
+        "depth": 5000
+      },
+      "recreated": {
+        "error": "RangeError",
+        "message": "Maximum call stack size exceeded"
+      }
+    },
+    {
+      "depth": 10000,
+      "original": {
+        "depth": 10000
+      },
+      "recreated": {
+        "error": "RangeError",
+        "message": "Maximum call stack size exceeded"
+      }
+    }
+  ]
+}

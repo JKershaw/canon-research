@@ -1,0 +1,17 @@
+// Shared formatting implementation.
+function unit(ms) {
+  var magnitude = Math.abs(ms);
+  if (magnitude >= d) return [d, 'd', 'day'];
+  if (magnitude >= h) return [h, 'h', 'hour'];
+  if (magnitude >= m) return [m, 'm', 'minute'];
+  if (magnitude >= s) return [s, 's', 'second'];
+}
+function format(ms, long) {
+  var u = unit(ms);
+  if (!u) return ms + (long ? ' ms' : 'ms');
+  var value = Math.round(ms / u[0]);
+  if (!long) return value + u[1];
+  return value + ' ' + u[2] + (Math.abs(ms) >= u[0] * 1.5 ? 's' : '');
+}
+function fmtShort(ms) { return format(ms, false); }
+function fmtLong(ms) { return format(ms, true); }

@@ -1,0 +1,668 @@
+{
+  "title": "semver 7.6.3 (runtime library, CLI excluded)",
+  "root": "semver",
+  "nodes": [
+    {
+      "id": "semver",
+      "rule": "Implement the npm semantic version and range library (runtime JS, excluding CLI).",
+      "requires": [
+        "exports",
+        "versions",
+        "comparators",
+        "ranges",
+        "helpers",
+        "range-helpers",
+        "grammar",
+        "options",
+        "identifiers",
+        "constants",
+        "debug",
+        "cache"
+      ]
+    },
+    {
+      "id": "exports",
+      "rule": "Expose package classes, functions, constants and grammar internals through main, preload and classes entrypoints.",
+      "requires": []
+    },
+    {
+      "id": "constants",
+      "rule": "Provide 2.0.0 spec version, length bounds, release types and option flag values.",
+      "requires": []
+    },
+    {
+      "id": "options",
+      "rule": "Normalize falsy options to shared frozen empty options; truthy nonobjects to frozen loose options; otherwise keep object identity.",
+      "requires": []
+    },
+    {
+      "id": "identifiers",
+      "rule": "Compare identifiers by numeric value when both digit-only, with numeric before nonnumeric; otherwise lexically compare, and expose reversed ordering.",
+      "requires": []
+    },
+    {
+      "id": "debug",
+      "rule": "Enable diagnostic logging when NODE_DEBUG requests semver; otherwise no-op.",
+      "requires": []
+    },
+    {
+      "id": "cache",
+      "rule": "Maintain a Map-backed cache of up to 1000 values, refreshing insertion order on successful get; set deletes existing entry and inserts only if deletion did not succeed and value is defined.",
+      "requires": []
+    },
+    {
+      "id": "grammar",
+      "rule": "Construct numbered grammar token names, regex sources, public and bounded internal regexes.",
+      "requires": [
+        "grammar-registry",
+        "version-grammar",
+        "range-grammar",
+        "coerce-grammar",
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "grammar-registry",
+      "rule": "Register regex source and ordinary/safe forms under incrementing token index; bound selected quantified character patterns in internal regexes.",
+      "requires": [
+        "constants",
+        "debug"
+      ]
+    },
+    {
+      "id": "version-grammar",
+      "rule": "Define strict and loose numeric identifiers, full triples, prerelease and build metadata forms; strict optional v, loose prefix and optional prerelease hyphen.",
+      "requires": []
+    },
+    {
+      "id": "range-grammar",
+      "rule": "Define comparator, wildcard, tilde, caret, hyphen, star and minimum-range patterns including trimming replacements.",
+      "requires": [
+        "version-grammar"
+      ]
+    },
+    {
+      "id": "coerce-grammar",
+      "rule": "Define left/right extraction of one to three numeric components with optional prerelease/build suffix.",
+      "requires": [
+        "constants",
+        "version-grammar"
+      ]
+    },
+    {
+      "id": "range-grammar-tail",
+      "rule": "Define remaining range token patterns and replacement strings.",
+      "requires": [
+        "range-grammar"
+      ]
+    },
+    {
+      "id": "versions",
+      "rule": "Represent versions, compare them and mutate them through release increments.",
+      "requires": [
+        "version-construct",
+        "version-format",
+        "version-compare",
+        "version-increment",
+        "version-build"
+      ]
+    },
+    {
+      "id": "version-construct",
+      "rule": "Reuse matching option instance or parse trimmed string with selected grammar; reject nonstrings, length above 256 or out-of-range core components; retain raw, options, numeric triple, prerelease identifiers and build strings.",
+      "requires": [
+        "options",
+        "grammar",
+        "identifiers",
+        "constants",
+        "debug",
+        "version-format"
+      ]
+    },
+    {
+      "id": "version-format",
+      "rule": "Build normalized triple with prerelease suffix but without build; update version and return it; toString returns stored version.",
+      "requires": []
+    },
+    {
+      "id": "version-compare",
+      "rule": "Compare normalized versions by core then prerelease, excluding build; coerce string inputs using stored options; equal version shortcuts.",
+      "requires": [
+        "version-main",
+        "version-pre"
+      ]
+    },
+    {
+      "id": "version-main",
+      "rule": "Compare major, minor, patch in order.",
+      "requires": [
+        "identifiers"
+      ]
+    },
+    {
+      "id": "version-pre",
+      "rule": "Stable release outranks prerelease; compare prerelease lists identifierwise, shorter equal-prefix list first.",
+      "requires": [
+        "identifiers"
+      ]
+    },
+    {
+      "id": "version-build",
+      "rule": "Compare build identifier arrays in sequence with shorter equal-prefix first.",
+      "requires": [
+        "identifiers"
+      ]
+    },
+    {
+      "id": "version-increment",
+      "rule": "Mutate version for release kind and return same instance; refresh raw including existing build. Reject unknown release.",
+      "requires": [
+        "increment-release",
+        "increment-pre",
+        "version-format"
+      ]
+    },
+    {
+      "id": "increment-release",
+      "rule": "Bump/reset components for major/minor/patch; promote appropriate prerelease without increment; premajor/preminor/prepatch and prerelease use pre increment.",
+      "requires": [
+        "increment-pre"
+      ]
+    },
+    {
+      "id": "increment-pre",
+      "rule": "Choose numeric base from identifierBase, increment rightmost numeric prerelease or append base; replace mismatching identifiers, support identifier-only false and reject specified invalid combinations.",
+      "requires": [
+        "identifiers"
+      ]
+    },
+    {
+      "id": "comparators",
+      "rule": "Represent, test and intersect single comparator constraints.",
+      "requires": [
+        "comparator-parse",
+        "comparator-test",
+        "comparator-intersect"
+      ]
+    },
+    {
+      "id": "comparator-parse",
+      "rule": "Normalize options and comparator text, reuse compatible instance; parse equality as empty operator, and empty version as ANY symbol.",
+      "requires": [
+        "options",
+        "version-construct",
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "comparator-test",
+      "rule": "ANY matches everything; parse version strings or return false for invalid; compare with stored operator.",
+      "requires": [
+        "comparator-parse",
+        "compare-op"
+      ]
+    },
+    {
+      "id": "comparator-intersect",
+      "rule": "Require Comparator instance; handle exact/ANY cases and null bounds; evaluate same-direction and opposing bound overlap with inclusive equality.",
+      "requires": [
+        "comparator-test"
+      ]
+    },
+    {
+      "id": "ranges",
+      "rule": "Represent disjunctions of conjunctions of comparators, normalize their syntax and test membership/intersection.",
+      "requires": [
+        "range-construct",
+        "range-format",
+        "range-normalize",
+        "range-test",
+        "range-intersect",
+        "range-support",
+        "shorthand"
+      ]
+    },
+    {
+      "id": "range-construct",
+      "rule": "Normalize whitespace and options, reuse compatible range or wrap comparator; split OR, parse each conjunction; discard invalid empty sets, collapse null alternatives or ANY where applicable.",
+      "requires": [
+        "options",
+        "range-normalize",
+        "comparator-parse"
+      ]
+    },
+    {
+      "id": "range-format",
+      "rule": "Lazily cache normalized representation: comparators joined by spaces and alternatives by || without spaces; format and toString return it.",
+      "requires": []
+    },
+    {
+      "id": "range-normalize",
+      "rule": "Memoize parsing by flags and text; expand hyphen, trim operators, normalize shorthand and remove redundant >=0, invalid loose entries, duplicate comparators and redundant ANY; null comparator dominates.",
+      "requires": [
+        "cache",
+        "hyphen",
+        "tilde",
+        "caret",
+        "wildcard",
+        "star",
+        "comparator-parse"
+      ]
+    },
+    {
+      "id": "range-intersect",
+      "rule": "For each pair of satisfiable comparator sets, check all pairwise comparator intersections; require a Range.",
+      "requires": [
+        "comparator-intersect",
+        "set-satisfiable"
+      ]
+    },
+    {
+      "id": "range-test",
+      "rule": "Return false for falsy or invalid version string; accept if any conjunction passes.",
+      "requires": [
+        "set-test",
+        "version-construct"
+      ]
+    },
+    {
+      "id": "range-support",
+      "rule": "Instantiate shared cache, import grammar, comparators and options; define null and ANY predicates.",
+      "requires": [
+        "cache",
+        "grammar"
+      ]
+    },
+    {
+      "id": "set-satisfiable",
+      "rule": "Check pairwise comparator intersections inside one conjunction.",
+      "requires": [
+        "comparator-intersect"
+      ]
+    },
+    {
+      "id": "shorthand",
+      "rule": "Normalize each comparator in caret, tilde, X-range and star order; recognize absent/x/X/star components.",
+      "requires": [
+        "caret",
+        "tilde",
+        "wildcard",
+        "star"
+      ]
+    },
+    {
+      "id": "tilde",
+      "rule": "Translate tilde to lower inclusive bound and next minor or major exclusive bound with -0 suffix, treating unspecified components as wildcards.",
+      "requires": [
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "caret",
+      "rule": "Translate caret to compatible upper bound at leftmost nonzero component (or wildcard boundary); account for prerelease option.",
+      "requires": [
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "wildcard",
+      "rule": "Expand omitted or x components to inclusive/exclusive bounds; handle operators, any and null sets, prerelease option.",
+      "requires": [
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "star",
+      "rule": "Remove star constraints and redundant minimum lower bounds depending on prerelease option.",
+      "requires": [
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "hyphen",
+      "rule": "Translate hyphen endpoint syntax to inclusive lower and upper bounds or next-component exclusive upper bound for partial endpoints; account for prereleases.",
+      "requires": [
+        "range-grammar-tail"
+      ]
+    },
+    {
+      "id": "set-test",
+      "rule": "Require every comparator and, unless includePrerelease, require a prerelease comparator with matching core triple for prerelease inputs.",
+      "requires": [
+        "comparator-test"
+      ]
+    },
+    {
+      "id": "helpers",
+      "rule": "Expose version convenience functions and predicates.",
+      "requires": [
+        "clean",
+        "compare-op",
+        "coerce",
+        "compare-build",
+        "compare-loose",
+        "compare",
+        "diff",
+        "eq",
+        "gt",
+        "gte",
+        "inc",
+        "lt",
+        "lte",
+        "major",
+        "minor",
+        "neq",
+        "parse",
+        "patch",
+        "prerelease",
+        "rcompare",
+        "rsort",
+        "satisfies",
+        "sort",
+        "valid"
+      ]
+    },
+    {
+      "id": "clean",
+      "rule": "Trim and strip leading equals/v before parse; return normalized version or null.",
+      "requires": [
+        "parse"
+      ]
+    },
+    {
+      "id": "compare-op",
+      "rule": "Dispatch comparison operators including strict string/version-property identity; reject unknown operators.",
+      "requires": [
+        "eq",
+        "neq",
+        "gt",
+        "gte",
+        "lt",
+        "lte"
+      ]
+    },
+    {
+      "id": "coerce",
+      "rule": "Extract numeric version from text/number, choose leftmost or rightmost nonshared terminus, fill missing components with zero; optionally retain suffixes.",
+      "requires": [
+        "parse",
+        "coerce-grammar"
+      ]
+    },
+    {
+      "id": "compare-build",
+      "rule": "Compare normal precedence, breaking ties by build identifiers.",
+      "requires": [
+        "version-compare",
+        "version-build"
+      ]
+    },
+    {
+      "id": "compare-loose",
+      "rule": "Compare using loose version grammar.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "compare",
+      "rule": "Construct both versions and compare precedence.",
+      "requires": [
+        "version-construct",
+        "version-compare"
+      ]
+    },
+    {
+      "id": "diff",
+      "rule": "Return null for equal precedence; otherwise classify highest differing component or prerelease, with special promotion rules.",
+      "requires": [
+        "parse",
+        "version-compare"
+      ]
+    },
+    {
+      "id": "eq",
+      "rule": "Return whether precedence comparison is zero.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "gt",
+      "rule": "Return whether precedence comparison is positive.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "gte",
+      "rule": "Return whether precedence comparison is nonnegative.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "inc",
+      "rule": "Create version and increment; allow overloaded identifier argument and return normalized version or null on error.",
+      "requires": [
+        "version-construct",
+        "version-increment"
+      ]
+    },
+    {
+      "id": "lt",
+      "rule": "Return whether precedence comparison is negative.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "lte",
+      "rule": "Return whether precedence comparison is nonpositive.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "major",
+      "rule": "Extract numeric major component.",
+      "requires": [
+        "version-construct"
+      ]
+    },
+    {
+      "id": "minor",
+      "rule": "Extract numeric minor component.",
+      "requires": [
+        "version-construct"
+      ]
+    },
+    {
+      "id": "neq",
+      "rule": "Return whether precedence comparison is nonzero.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "parse",
+      "rule": "Return existing SemVer unchanged; otherwise construct, returning null on error unless throwErrors.",
+      "requires": [
+        "version-construct"
+      ]
+    },
+    {
+      "id": "patch",
+      "rule": "Extract numeric patch component.",
+      "requires": [
+        "version-construct"
+      ]
+    },
+    {
+      "id": "prerelease",
+      "rule": "Extract nonempty prerelease list or return null.",
+      "requires": [
+        "parse"
+      ]
+    },
+    {
+      "id": "rcompare",
+      "rule": "Reverse precedence comparison arguments.",
+      "requires": [
+        "compare"
+      ]
+    },
+    {
+      "id": "rsort",
+      "rule": "Sort input list in place descending with build tiebreak.",
+      "requires": [
+        "compare-build"
+      ]
+    },
+    {
+      "id": "satisfies",
+      "rule": "Construct range or return false on failure, then test version.",
+      "requires": [
+        "range-construct",
+        "range-test"
+      ]
+    },
+    {
+      "id": "sort",
+      "rule": "Sort input list in place ascending with build tiebreak.",
+      "requires": [
+        "compare-build"
+      ]
+    },
+    {
+      "id": "valid",
+      "rule": "Return normalized parsed version or null.",
+      "requires": [
+        "parse"
+      ]
+    },
+    {
+      "id": "range-helpers",
+      "rule": "Expose operations on version sets and range relations.",
+      "requires": [
+        "gtr",
+        "ltr",
+        "intersects",
+        "max-satisfying",
+        "min-satisfying",
+        "min-version",
+        "outside",
+        "simplify",
+        "to-comparators",
+        "range-valid",
+        "subset"
+      ]
+    },
+    {
+      "id": "gtr",
+      "rule": "Test outside above range.",
+      "requires": [
+        "outside"
+      ]
+    },
+    {
+      "id": "ltr",
+      "rule": "Test outside below range.",
+      "requires": [
+        "outside"
+      ]
+    },
+    {
+      "id": "intersects",
+      "rule": "Construct two ranges and delegate intersection.",
+      "requires": [
+        "range-construct",
+        "range-intersect"
+      ]
+    },
+    {
+      "id": "max-satisfying",
+      "rule": "Return original highest satisfying input, first on tie, or null for none/invalid range.",
+      "requires": [
+        "range-test",
+        "version-compare"
+      ]
+    },
+    {
+      "id": "min-satisfying",
+      "rule": "Return original lowest satisfying input, first on tie, or null for none/invalid range.",
+      "requires": [
+        "range-test",
+        "version-compare"
+      ]
+    },
+    {
+      "id": "min-version",
+      "rule": "Try 0.0.0 then 0.0.0-0, derive maximum lower bound per set and minimum across sets; adjust strict lower bound and validate candidate.",
+      "requires": [
+        "range-construct",
+        "range-test",
+        "version-compare"
+      ]
+    },
+    {
+      "id": "outside",
+      "rule": "Reject satisfying versions; test each range alternative for whether version lies above/below its edges, flipping comparison direction.",
+      "requires": [
+        "range-construct",
+        "satisfies",
+        "gt",
+        "lt",
+        "gte",
+        "lte"
+      ]
+    },
+    {
+      "id": "simplify",
+      "rule": "Sort supplied version list, group consecutive satisfying entries and express as exact/star/bound/hyphen alternatives; return shorter representation or original.",
+      "requires": [
+        "satisfies",
+        "compare"
+      ]
+    },
+    {
+      "id": "to-comparators",
+      "rule": "Convert normalized range sets into arrays of comparator strings.",
+      "requires": [
+        "range-construct"
+      ]
+    },
+    {
+      "id": "range-valid",
+      "rule": "Return normalized range string or star for ANY; null on invalid.",
+      "requires": [
+        "range-construct",
+        "range-format"
+      ]
+    },
+    {
+      "id": "subset",
+      "rule": "Check whether every non-null simple subset alternative is contained in a simple domain alternative; identical inputs succeed.",
+      "requires": [
+        "range-construct",
+        "simple-subset"
+      ]
+    },
+    {
+      "id": "simple-subset",
+      "rule": "Normalize ANY and identify null sets, exact equalities and strongest bounds; compare domain bounds and prerelease tuple coverage.",
+      "requires": [
+        "bound-order",
+        "comparator-test",
+        "identifiers"
+      ]
+    },
+    {
+      "id": "bound-order",
+      "rule": "Select stricter lower or upper comparator, preferring exclusive on equal version.",
+      "requires": [
+        "version-compare"
+      ]
+    }
+  ]
+}

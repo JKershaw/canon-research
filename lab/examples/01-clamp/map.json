@@ -1,0 +1,65 @@
+{
+  "scope": [
+    "index.cjs"
+  ],
+  "links": {
+    "interface": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          1,
+          1
+        ],
+        "sha256": "cbfd7e07609c21869c8bfbdeda56f8d277c1b1545cb13d58b4f2a3d6f7c1e224"
+      },
+      {
+        "file": "index.cjs",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "df3982fd610173599241fca93c7c866683f58f541eced1c2098102145477164c"
+      }
+    ],
+    "valid": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          2,
+          2
+        ],
+        "sha256": "8c993c8273e64b72d102f161c4a8a57667ead9451f5abce17bf13aa60f14986c"
+      }
+    ],
+    "lower": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "977cf0b31890102ffe5bd271906ffb1c1b319082031d79941a0da832d465908c"
+      }
+    ],
+    "upper": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          4,
+          4
+        ],
+        "sha256": "b4b108069dae2f9acb0507977bd36ab851f9788557bd904b98ad994ff062205d"
+      }
+    ],
+    "inside": [
+      {
+        "file": "index.cjs",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "a24b1c440377a7f5e34f39c42c2f7d2199c8ea97d2e4286527c8f029793e3413"
+      }
+    ]
+  }
+}

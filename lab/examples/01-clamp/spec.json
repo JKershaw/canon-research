@@ -1,0 +1,42 @@
+{
+  "title": "Clamp a finite number",
+  "root": "clamp",
+  "nodes": [
+    {
+      "id": "clamp",
+      "rule": "Return the input constrained to an inclusive finite interval.",
+      "requires": [
+        "interface",
+        "valid",
+        "lower",
+        "upper",
+        "inside"
+      ]
+    },
+    {
+      "id": "interface",
+      "rule": "Expose a callable accepting the value, lower bound and upper bound.",
+      "requires": []
+    },
+    {
+      "id": "valid",
+      "rule": "Reject nonfinite inputs or reversed bounds with RangeError.",
+      "requires": []
+    },
+    {
+      "id": "lower",
+      "rule": "Return the lower bound when the value is below it.",
+      "requires": []
+    },
+    {
+      "id": "upper",
+      "rule": "Return the upper bound when the value is above it.",
+      "requires": []
+    },
+    {
+      "id": "inside",
+      "rule": "Return the original value when within the interval, including endpoints.",
+      "requires": []
+    }
+  ]
+}

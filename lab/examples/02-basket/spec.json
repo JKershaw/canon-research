@@ -1,0 +1,48 @@
+{
+  "title": "Basket and receipt",
+  "root": "basket",
+  "nodes": [
+    {
+      "id": "basket",
+      "rule": "Compute basket amounts and receipts in integer cents.",
+      "requires": [
+        "interface",
+        "receipt"
+      ]
+    },
+    {
+      "id": "interface",
+      "rule": "Expose subtotal, total and receipt; share the cents validator from the money module.",
+      "requires": []
+    },
+    {
+      "id": "receipt",
+      "rule": "Report subtotal, requested discount and payable total using the shared calculations.",
+      "requires": [
+        "subtotal",
+        "total",
+        "money"
+      ]
+    },
+    {
+      "id": "subtotal",
+      "rule": "Sum quantity times unit price; the empty basket has subtotal zero and all inputs and accumulated sums must satisfy the integer constraint.",
+      "requires": [
+        "money"
+      ]
+    },
+    {
+      "id": "total",
+      "rule": "Subtract the discount from subtotal with a floor of zero; default discount is zero.",
+      "requires": [
+        "subtotal",
+        "money"
+      ]
+    },
+    {
+      "id": "money",
+      "rule": "Accept nonnegative safe integers unchanged; reject other values with RangeError.",
+      "requires": []
+    }
+  ]
+}

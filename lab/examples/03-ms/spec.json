@@ -1,0 +1,89 @@
+{
+  "title": "ms 2.1.3 \u2014 duration conversion",
+  "root": "duration",
+  "nodes": [
+    {
+      "id": "duration",
+      "rule": "Convert between human-readable durations and milliseconds.",
+      "requires": [
+        "dispatch",
+        "parse",
+        "format"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "rule": "Expose one callable: parse nonempty strings, format finite numbers, otherwise throw an Error containing the rejected value; absent options mean short formatting.",
+      "requires": []
+    },
+    {
+      "id": "units",
+      "rule": "Use fixed unit lengths: 1000 ms per second, 60 seconds per minute, 60 minutes per hour, 24 hours per day, 7 days per week and 365.25 days per year.",
+      "requires": []
+    },
+    {
+      "id": "parse",
+      "rule": "Parse a duration string or return undefined when unsupported.",
+      "requires": [
+        "grammar",
+        "scale"
+      ]
+    },
+    {
+      "id": "grammar",
+      "rule": "Accept optional minus, decimal numeric text, optional literal spaces and an optional case-insensitive recognized unit alias; reject nonmatches and strings over 100 characters.",
+      "requires": []
+    },
+    {
+      "id": "scale",
+      "rule": "Convert parsed magnitude using its unit factor, default to milliseconds and return undefined for an unmatched unit.",
+      "requires": [
+        "units"
+      ]
+    },
+    {
+      "id": "format",
+      "rule": "Support compact and verbose duration formatting.",
+      "requires": [
+        "short",
+        "long",
+        "magnitude",
+        "rounding"
+      ]
+    },
+    {
+      "id": "magnitude",
+      "rule": "Choose the largest of day/hour/minute/second not exceeding absolute magnitude, or fall back to milliseconds.",
+      "requires": [
+        "units"
+      ]
+    },
+    {
+      "id": "rounding",
+      "rule": "Use JavaScript Math.round on the signed quotient for non-millisecond output.",
+      "requires": []
+    },
+    {
+      "id": "short",
+      "rule": "Return a rounded value and compact unit suffix, or raw milliseconds with ms suffix.",
+      "requires": [
+        "magnitude",
+        "rounding"
+      ]
+    },
+    {
+      "id": "long",
+      "rule": "Return a rounded value and spelled-out unit, or raw value followed by space and ms.",
+      "requires": [
+        "magnitude",
+        "rounding",
+        "plural"
+      ]
+    },
+    {
+      "id": "plural",
+      "rule": "For spelled-out units, use plural when absolute magnitude is at least 1.5 units.",
+      "requires": []
+    }
+  ]
+}
