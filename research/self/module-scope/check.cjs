@@ -7,6 +7,7 @@ const path = require('node:path');
 
 const engine = require(path.resolve(process.argv[2]));
 const reference = process.argv[3];
+const normalizedScope = process.argv.includes('--normalized-scope');
 const moduleName = 'lib/worker.js';
 const scriptName = 'legacy.mjs';
 const moduleCode = 'export const status = await Promise.resolve("ready");\n';
@@ -25,7 +26,7 @@ function fixture(declarations, check, moduleSource = moduleCode) {
       nodes: [{ id: 'root', rule: 'Describe both scoped files.', requires: [] }],
     }));
     const map = {
-      scope: ['./lib/worker.js', scriptName],
+      scope: [normalizedScope ? moduleName : './' + moduleName, scriptName],
       links: { root: [
         { file: moduleName, lines: [1, moduleSource.trimEnd().split('\n').length] },
         { file: scriptName, lines: [1, 1] },

@@ -4,7 +4,7 @@ You are reconstructing a small command-line and programmatic JavaScript engine u
 
 ## Interface contract
 
-The optional `map.json` field `sourceTypes` is an object such as `{"lib/index.js":"module","lib/legacy.mjs":"script"}`. Keys are exact normalized paths already in scope, using forward slashes. The source type applies to parsing and tokenizing only. With no valid declaration, use script. Audit reports invalid declarations alongside ordinary findings. Pin preserves the field and only updates fingerprints. Report structure and program entry points stay the same.
+The optional `map.json` field `sourceTypes` is an object such as `{"lib/index.js":"module","lib/legacy.mjs":"script"}`. Keys are exact normalized paths already in scope, using forward slashes. The source type applies to parsing and tokenizing only. With no valid declaration, use script. Audit reports invalid declarations alongside ordinary findings. Pin preserves the field and only updates fingerprints. Report structure and program entry points stay the same. Use Acorn to parse each complete scoped program as well as to tokenize it. Use its normal grammar in both source types. Existing scope entries and anchor paths may use relative aliases such as `./lib/index.js` or backslash separators. Normalize those to `lib/index.js` before use. Only `sourceTypes` keys must already be normalized. Preserve the order of first occurrences.
 
 
 - `module.exports = {audit,pin}`; `audit(dir,{runTests=true}={})` returns a plain synchronous report; `pin(dir)` updates map.json.

@@ -1,0 +1,76 @@
+{
+  "relative": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "dependent": [
+        [
+          "clamp",
+          "Return the input constrained to an inclusive finite interval."
+        ],
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "absolute": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "dependent": [
+        [
+          "clamp",
+          "Return the input constrained to an inclusive finite interval."
+        ],
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "missing": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "query: \"absent.cjs\" is not a readable scoped file"
+      ]
+    }
+  },
+  "outside": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "query: \"/tmp/canon-why-paths-p4c4066r/outside.cjs\" is not a readable scoped file"
+      ]
+    }
+  },
+  "past end": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "query: line 999 exceeds index.cjs line count 7"
+      ]
+    }
+  }
+}

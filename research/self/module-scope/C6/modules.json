@@ -1,0 +1,41 @@
+{
+  "checks": 7,
+  "passed": 0,
+  "outcomes": [
+    {
+      "name": "absent declarations retain script defaults even with module extensions and package metadata",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n3 !== 1\n"
+    },
+    {
+      "name": "module and script declarations can coexist with either extension",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nsourceTypes key \"lib/worker.js\": not an exact normalized scoped path\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n4 !== 0\n"
+    },
+    {
+      "name": "module parsing still rejects strict-mode syntax in a declared module",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nsourceTypes key \"lib/worker.js\": not an exact normalized scoped path\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n4 !== 1\n"
+    },
+    {
+      "name": "an unrecognized value reports an error and falls back to script",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nsourceTypes key \"lib/worker.js\": not an exact normalized scoped path\nsourceTypes \"legacy.mjs\": value must be \"script\" or \"module\"\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n5 !== 1\n"
+    },
+    {
+      "name": "aliases and out-of-scope keys are errors while valid entries still apply",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nsourceTypes key \"lib/worker.js\": not an exact normalized scoped path\nsourceTypes key \"./legacy.mjs\": not an exact normalized scoped path\nsourceTypes key \"other.js\": not an exact normalized scoped path\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n6 !== 2\n"
+    },
+    {
+      "name": "a malformed sourceTypes object is reported and script defaults remain",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nmap.json: sourceTypes must be an object\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n4 !== 1\n"
+    },
+    {
+      "name": "pinned Harbour warning code audits as native ECMAScript",
+      "passed": false,
+      "reason": "scope entry \"./lib/worker.js\": not a normalized relative path\nsourceTypes key \"lib/worker.js\": not an exact normalized scoped path\nundeclared JavaScript file: lib/worker.js\nanchor root[0]: file \"lib/worker.js\" is not a readable scoped file\n\n4 !== 0\n"
+    }
+  ]
+}

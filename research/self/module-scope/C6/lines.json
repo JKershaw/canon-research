@@ -1,0 +1,56 @@
+{
+  "1": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "root",
+          "Declare n."
+        ]
+      ],
+      "dependent": [
+        [
+          "root",
+          "Declare n."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "2": {
+    "exit": 0,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": []
+    }
+  },
+  "3": {
+    "exit": 0,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": []
+    }
+  },
+  "4": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "query: line 4 exceeds source.cjs line count 3"
+      ]
+    }
+  },
+  "99": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "query: line 99 exceeds source.cjs line count 3"
+      ]
+    }
+  }
+}
