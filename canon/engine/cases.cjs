@@ -78,6 +78,20 @@ module.exports = [
     const report = audit(directory, { runTests: false });
     assert(report.errors.some(error => error.includes('.nested/extra.cjs')));
   })],
+  [['scope'], 'audits only explicitly declared modules in module mode', () => fixture(directory => {
+    const name = 'value.js';
+    fs.writeFileSync(path.join(directory, name), 'export const value = 1;\n');
+    edit(directory, 'map', map => {
+      map.scope.push(name);
+      map.links.lower.push({ file: name, lines: [1, 1] });
+    });
+    pin(directory);
+    assert(audit(directory, { runTests: false }).errors.some(error => error.includes(name)));
+    edit(directory, 'map', map => { map.sourceTypes = { [name]: 'module' }; });
+    const report = audit(directory, { runTests: false });
+    assert.deepEqual(report.errors, []);
+    assert.equal(report.stats.covered, report.stats.tokens);
+  })],
   [['anchors', 'fingerprint', 'pin'], 'rejects a stale fingerprint and can repin it', () => fixture(directory => {
     edit(directory, 'map', map => { map.links.lower[0].sha256 = 'stale'; });
     assert(audit(directory, { runTests: false }).errors.length > 0);

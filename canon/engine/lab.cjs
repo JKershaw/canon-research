@@ -13,7 +13,7 @@ function getAcorn() {
   return acornLib;
 }
 
-const PARSE_OPTS = { ecmaVersion: 'latest', sourceType: 'script', locations: true };
+const PARSE_OPTS = { ecmaVersion: 'latest', locations: true };
 
 // ---------- helpers ----------
 function splitLines(text) { return text.split('\n'); }
@@ -161,17 +161,30 @@ function audit(dir, { runTests = true } = {}) {
     if (scopeSet.has(n)) continue;
     scopeSet.add(n); scope.push(n);
   }
+  const sourceTypes = new Map();
+  if (isPlainObject(map) && Object.hasOwn(map, 'sourceTypes')) {
+    if (!isPlainObject(map.sourceTypes)) {
+      errors.push('map.json sourceTypes must be an object');
+    } else {
+      for (const [name, mode] of Object.entries(map.sourceTypes)) {
+        if (!scopeSet.has(name)) errors.push(`sourceTypes path is not in normalized scope: ${name}`);
+        else if (mode !== 'script' && mode !== 'module') errors.push(`invalid sourceTypes mode for ${name}`);
+        else sourceTypes.set(name, mode);
+      }
+    }
+  }
   const files = new Map(); // name -> {name, source, lines, tokens:[{s,e,owners:Set}]}
   for (const name of scope) {
     let source;
     try { source = fs.readFileSync(path.join(dir, name), 'utf8'); }
     catch (e) { errors.push(`cannot read scoped file ${name}: ${e.message}`); continue; }
     const acorn = getAcorn();
-    try { acorn.parse(source, PARSE_OPTS); }
+    const parseOptions = { ...PARSE_OPTS, sourceType: sourceTypes.get(name) ?? 'script' };
+    try { acorn.parse(source, parseOptions); }
     catch (e) { errors.push(`syntax error in ${name}: ${e.message}`); }
     let tokens = [];
     try {
-      for (const t of acorn.tokenizer(source, PARSE_OPTS)) {
+      for (const t of acorn.tokenizer(source, parseOptions)) {
         tokens.push({ s: t.loc.start.line, e: t.loc.end.line, owners: new Set() });
       }
     } catch (e) { tokens = []; }
