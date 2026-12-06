@@ -20,6 +20,6 @@ Both runs used `claude-opus-5-5`, a fresh tool-free request and the same system 
 
 - Read the two definitions and compare them with the version switcher on the second page. The archived first page contains the initial model’s guesses as experiment evidence.
 - Run `python3 research/external/canon-website/check.py 1` and `python3 research/external/canon-website/check.py 2` from the checkout with Python Playwright and Chromium. The checker intercepts requests and serves only the committed HTML bytes.
-- Use the `review/canon-v0.1` branch and `/docs` as the GitHub Pages source. `docs/index.html` is the current frozen build and `docs/v1/index.html` is the first. The available GitHub integration received HTTP 403 when enabling Pages, so the repository owner needs to select that source in Pages settings.
+- Set the GitHub Pages source to `main` and `/docs` once. `docs/index.html` is the current frozen build and `docs/v1/index.html` is the first. The available GitHub integration received HTTP 403 when enabling Pages, so the repository owner needs to select that source in Pages settings.
 
 The next definition change can be as large as the project needs. Freeze the revision and its observable requirements first, rebuild the whole page in a fresh session, keep the returned source, and compare the old and new versions with the same browser entry points.
