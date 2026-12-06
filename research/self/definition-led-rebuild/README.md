@@ -25,3 +25,5 @@ Run the new checks from this directory with `python3 acceptance.py /absolute/pat
 ## Results
 
 [C2](C2/README.md) passed the frozen suite and exposed a query exit-status failure. [C3](C3/README.md) passed the same suite and the supplemental query probe from the unchanged packet. C3 is the baseline for the next exploratory change.
+
+The [definition-first line validation experiment](why-line-change/README.md) records the next frozen requirement, the baseline counterexample and C4's results.
