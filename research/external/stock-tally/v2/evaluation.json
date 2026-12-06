@@ -1,0 +1,21 @@
+{
+  "definition": "v2",
+  "seed": 13246502,
+  "runtimes": {
+    "node": {
+      "runtime": "v24.22.3",
+      "sourceSha256": "bbc6aa478beaadc561069588511bd0f752428aca8f6e70a8577ac72f9fd56d31",
+      "cases": 72,
+      "passed": 72,
+      "mismatches": []
+    },
+    "python": {
+      "runtime": "Python 3.12.14",
+      "sourceSha256": "e5d1e317d3ab5573fa1f6883b7580df142824a24d5eafe0083f6d221b6deff0b",
+      "cases": 72,
+      "passed": 72,
+      "mismatches": []
+    }
+  },
+  "crossRuntimeDifferences": []
+}

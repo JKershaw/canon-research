@@ -4,11 +4,14 @@ import argparse
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import random
+import select
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 
 ROOT = Path(__file__).resolve().parent
@@ -93,6 +96,22 @@ def version_one():
     return [*baseline(), Case("csv-not-yet-supported", b"", failure("usage"), ("--format=csv",))]
 
 
+def version_two():
+    csv = ("--format=csv",)
+    return [
+        *baseline(),
+        Case("empty-csv", b"", success(b"code,total\n"), csv),
+        Case("csv-case-order-and-signed-totals", records([("z", 2), ("A", -8), ("Z", -2), ("9-A", 3)]),
+             success(b"code,total\n9-A,3\nA,-8\nZ,0\n"), csv),
+        Case("csv-matches-json-totals", records([("b-4", 3), ("A", 1), ("B-4", -5), ("1", 4), ("a", -1)]),
+             success(b"code,total\n1,4\nA,0\nB-4,-2\n"), csv),
+        Case("csv-does-not-emit-partial-output", b'["a","1"]\r\n\t\n["b",4]', failure("input:3"), csv),
+        Case("csv-encoding-precedence", b'broken\n\xff', failure("input:encoding"), csv),
+        Case("duplicate-csv-argument", b"", failure("usage"), csv + csv),
+        Case("mixed-format-arguments", b"", failure("usage"), csv + ("--format=json",)),
+    ]
+
+
 def captured(run):
     return (run.returncode, run.stdout, run.stderr)
 
@@ -109,7 +128,38 @@ def check_open_input(command, cwd):
         return (child.returncode, child.stdout.read(), child.stderr.read()) == failure("usage")
 
 
-def check_candidate(path, runtime, cases):
+def run_open_limit(command, cwd, size):
+    data = b" " * size
+    with subprocess.Popen(command, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE) as child:
+        try:
+            fd = child.stdin.fileno()
+            os.set_blocking(fd, False)
+            deadline = monotonic() + 3
+            offset = 0
+            while offset < len(data):
+                _, writable, _ = select.select([], [fd], [], max(deadline - monotonic(), 0))
+                if not writable:
+                    return {"written": offset, "error": "input write timed out"}
+                offset += os.write(fd, data[offset:])
+            try:
+                child.wait(timeout=0.75)
+                exited_early = True
+            except subprocess.TimeoutExpired:
+                exited_early = False
+                child.stdin.close()
+                child.wait(timeout=3)
+            return {"written": offset, "exitedBeforeEOF": exited_early, "output": repr(
+                (child.returncode, child.stdout.read(), child.stderr.read())
+            )}
+        except (BrokenPipeError, subprocess.TimeoutExpired) as error:
+            return {"written": offset, "error": type(error).__name__}
+        finally:
+            if child.poll() is None:
+                child.kill()
+
+
+def check_candidate(path, runtime, cases, version):
     executable, filename = RUNTIMES[runtime]
     matches, mismatches = {}, []
     with TemporaryDirectory(prefix="canon-stock-check-") as directory:
@@ -130,24 +180,39 @@ def check_candidate(path, runtime, cases):
                                    "expected": repr(case.expected), "actual": repr(output)[:1200]})
         if not check_open_input(command, sandbox):
             mismatches.append({"case": "arguments-rejected-before-stdin-closes"})
+        stream_cases = 0
+        if version == "v2":
+            for size, early, expected in [(65536, False, success(b"[]\n")), (65537, True, failure("input:size"))]:
+                stream_cases += 1
+                actual = run_open_limit(command, sandbox, size)
+                if actual != {"written": size, "exitedBeforeEOF": early, "output": repr(expected)}:
+                    mismatches.append({"case": f"still-open-stream-{size}", "actual": actual})
         if set(sandbox.iterdir()) != {sandbox / filename}:
             mismatches.append({"case": "unexpected-local-file-effects"})
+    case_count = len(cases) + 2 + stream_cases
     summary = {"runtime": subprocess.check_output([executable, "--version"], text=True).strip(),
-               "sourceSha256": sha256(path.read_bytes()).hexdigest(), "cases": len(cases) + 2,
-               "passed": len(cases) + 2 - len(mismatches), "mismatches": mismatches}
+               "sourceSha256": sha256(path.read_bytes()).hexdigest(), "cases": case_count,
+               "passed": case_count - len(mismatches), "mismatches": mismatches}
     return summary, matches
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=["v1"])
+    parser.add_argument("version", choices=["v1", "v2"])
+    parser.add_argument("--probe-open-limit", action="store_true", help="Record open-input behaviour outside the gate")
     args = parser.parse_args()
-    cases = version_one()
+    if args.probe_open_limit:
+        with TemporaryDirectory(prefix="canon-stock-probe-") as sandbox:
+            probes = {runtime: run_open_limit([executable, str(ROOT / args.version / runtime / filename)], sandbox, 65537)
+                      for runtime, (executable, filename) in RUNTIMES.items()}
+        print(json.dumps(probes, indent=2))
+        return 0
+    cases = version_one() if args.version == "v1" else version_two()
     result = {"definition": args.version, "seed": SEED, "runtimes": {}}
     observed = {}
     for runtime, (_, filename) in RUNTIMES.items():
         result["runtimes"][runtime], observed[runtime] = check_candidate(
-            ROOT / args.version / runtime / filename, runtime, cases
+            ROOT / args.version / runtime / filename, runtime, cases, args.version
         )
     result["crossRuntimeDifferences"] = [case.name for case in cases
                                         if observed["node"].get(case.name) != observed["python"].get(case.name)]

@@ -1,0 +1,12 @@
+{
+  "node": {
+    "written": 65537,
+    "exitedBeforeEOF": false,
+    "output": "(2, b'', b'input:size\\n')"
+  },
+  "python": {
+    "written": 65537,
+    "exitedBeforeEOF": true,
+    "output": "(2, b'', b'input:size\\n')"
+  }
+}
