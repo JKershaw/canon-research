@@ -1,0 +1,12 @@
+{
+  "name": "canon-stock-tally",
+  "private": true,
+  "main": "stock-tally.cjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node stock-tally.cjs",
+    "test": "node --test smoke.test.cjs"
+  }
+}
