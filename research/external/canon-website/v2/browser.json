@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "screens": [
+    {
+      "title": "Canon: maintain the definition, rebuild the software",
+      "headings": [
+        "Maintain the definition. Rebuild the software.",
+        "The method",
+        "Two results so far",
+        "This website is an experiment too",
+        "Where the research stands"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 1440,
+      "checks": [
+        "Research results and links",
+        "Version 2 selected by default",
+        "Keyboard version switching"
+      ]
+    },
+    {
+      "title": "Canon: maintain the definition, rebuild the software",
+      "headings": [
+        "Maintain the definition. Rebuild the software.",
+        "The method",
+        "Two results so far",
+        "This website is an experiment too",
+        "Where the research stands"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 390,
+      "checks": [
+        "Research results and links",
+        "Version 2 selected by default",
+        "Keyboard version switching"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}

@@ -4,6 +4,8 @@ Canon asks whether a software definition can carry enough knowledge to replace t
 
 ## Start with one example
 
+The [website rebuild](external/canon-website/README.md) starts with one sentence and builds an entire website twice. The first build guessed what Canon was. The second uses the improved definition and lets visitors compare both results.
+
 The queue is the shortest complete example. Read its six rules, look at the two implementations, then compare them against the same stateful evaluator. Both passed all 15,625 operation sequences. They also converged on very similar code. The run leaves open how much the definition taught the model about an already public library. [Definition](external/yocto-queue-0.1.0/reference/spec.json) · [Experiment and replay](external/yocto-queue-0.1.0/README.md)
 
 For a larger example, look at what happened when the Harbour slice’s definition used the word “meaningful” for an execution label. The first reconstruction hid a label that Harbour showed. Making the placeholder rule explicit led to a fresh rebuild passing all eight browser check groups at both tested widths. A separate probe showed that the reconstructions behaved differently when refreshes overlapped, an interaction outside that definition. [Harbour queue rebuild](external/harbour-queue/v2/README.md)

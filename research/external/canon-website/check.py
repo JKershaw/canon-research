@@ -22,13 +22,13 @@ RESULT_LINKS = [
 
 
 def control(page, name):
-    label = re.compile(r"^" + name + r"(?:\b|$)", re.I)
+    label = re.compile(r"^(?:✓\s*)?" + name + r"(?:\b|$)", re.I)
     return page.get_by_role("button", name=label).or_(
         page.get_by_role("tab", name=label)
     ).or_(page.get_by_role("radio", name=label)).first
 
 
-def inspect(page, version, width):
+def inspect(page, version, width, capture_dir):
     page.goto(BASE + ("v1/" if version == 1 else ""), wait_until="load")
     result = page.evaluate("""() => ({
         title: document.title,
@@ -42,6 +42,8 @@ def inspect(page, version, width):
     assert "Canon" in result["title"], result["title"]
     assert not result["brokenFragments"], result["brokenFragments"]
     assert not result["horizontalOverflow"], "Page overflows the viewport"
+    if capture_dir:
+        page.screenshot(path=str(capture_dir / f"canon-v{version}-{width}.png"))
 
     if version == 1:
         content = page.locator("body").inner_text()
@@ -51,25 +53,32 @@ def inspect(page, version, width):
         return result
 
     visible_text = page.locator("body").inner_text()
+    assert re.search(r"rebuild", page.locator("h1").inner_text(), re.I)
     assert re.search(r"\b512\b", visible_text)
     assert re.search(r"independen", visible_text, re.I)
     assert re.search(r"v0\.1", visible_text, re.I)
+    assert "github.com/your-org/canon.git" not in visible_text
     for url in RESULT_LINKS:
         expect(page.locator(f'a[href="{url}"]').first).to_be_visible()
     v1, v2 = control(page, "Version 1"), control(page, "Version 2")
     current_definition = page.locator(f'a[href="{SECOND_DEFINITION}"]').first
     expect(current_definition).to_be_visible()
+    expect(v2).to_have_attribute("aria-pressed", "true")
     before = page.evaluate("performance.timeOrigin")
     v1.focus()
     v1.press("Enter")
+    expect(v1).to_have_attribute("aria-pressed", "true")
     expect(page.get_by_text(FIRST_DEFINITION, exact=False).filter(visible=True).first).to_be_visible()
     archive = page.get_by_role("link").filter(has_text=re.compile(r"version 1", re.I))
     archive = archive.and_(page.locator('a[href$="/v1/"], a[href="v1/"]')).first
     expect(archive).to_be_visible()
+    assert archive.evaluate("link => link.href") == BASE + "v1/"
     assert page.evaluate("performance.timeOrigin") == before, "Version 1 control loaded a new page"
     v2.focus()
     v2.press("Enter")
+    expect(v2).to_have_attribute("aria-pressed", "true")
     expect(current_definition).to_be_visible()
+    expect(archive).to_be_hidden()
     assert page.evaluate("performance.timeOrigin") == before, "Version 2 control loaded a new page"
     result["checks"] = ["Research results and links", "Version 2 selected by default", "Keyboard version switching"]
     return result
@@ -78,7 +87,10 @@ def inspect(page, version, width):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("version", choices=(1, 2), type=int)
+    parser.add_argument("--capture-dir", type=Path)
     args = parser.parse_args()
+    if args.capture_dir:
+        args.capture_dir.mkdir(parents=True, exist_ok=True)
     routes = {BASE + "v1/": (REPO / "docs/v1/index.html").read_bytes()}
     if args.version == 2:
         routes[BASE] = (REPO / "docs/index.html").read_bytes()
@@ -100,7 +112,7 @@ def main():
                 errors, external = [], set()
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("request", lambda request: external.add(request.url) if request.url not in routes else None)
-                report["screens"].append(inspect(page, args.version, width))
+                report["screens"].append(inspect(page, args.version, width, args.capture_dir))
                 assert not errors, errors
                 assert not external, sorted(external)
                 context.close()
