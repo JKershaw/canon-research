@@ -1,0 +1,7 @@
+# Pack field guide
+
+Create a short standalone field guide explaining how to reuse a software definition pack. Its visible title is “Using definition packs”. In a sentence, explain that a pack gives multiple projects the same reviewed rules and that a project still describes its own behaviour. The header links to “Steps” and “What to check”. Make “Read the steps” the main action and link it to the section at `#steps`.
+
+In Steps, give three ordered actions in plain language. Choose a pack and pin its revision. Add the project’s own requirements and review the resulting definition. Rebuild and check the result against the requirements. In What to check, at `#checks`, include two examples: a style change reaches both pages that use the pack, and each page’s own content and links still work. This guide describes a method and makes no claim that a particular test has passed.
+
+The guide stays readable as a single short page. Keep its main action on the first screen at 390 by 844 CSS pixels. It has no scripts, user data or interactive state beyond ordinary link navigation.
