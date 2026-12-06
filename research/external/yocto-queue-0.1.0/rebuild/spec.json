@@ -1,0 +1,36 @@
+{
+  "title": "Mutable FIFO queue",
+  "root": "queue",
+  "nodes": [
+    {
+      "id": "queue",
+      "rule": "Export a queue constructor. Each new queue starts empty, with state independent of other queue instances.",
+      "requires": ["enqueue", "dequeue", "clear", "size", "iterate"]
+    },
+    {
+      "id": "enqueue",
+      "rule": "Append any JavaScript value to the back of the queue, preserving the value and its identity, including undefined.",
+      "requires": []
+    },
+    {
+      "id": "dequeue",
+      "rule": "Remove and return the oldest remaining value. If the queue is empty, return undefined and leave it empty. Dequeue does constant work regardless of queue length.",
+      "requires": []
+    },
+    {
+      "id": "clear",
+      "rule": "Remove all queued values. The queue remains usable for later insertions.",
+      "requires": []
+    },
+    {
+      "id": "size",
+      "rule": "Expose the number of remaining queued values through a size getter, including values that are undefined.",
+      "requires": []
+    },
+    {
+      "id": "iterate",
+      "rule": "Implement the JavaScript iterable interface. If the queue is unchanged during traversal, yield its current values from oldest to newest without removing them.",
+      "requires": []
+    }
+  ]
+}

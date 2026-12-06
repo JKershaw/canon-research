@@ -1,0 +1,14 @@
+[
+  {
+    "implementation": "reference/index.js",
+    "sequences": 15625,
+    "operationSteps": 93750,
+    "passed": true
+  },
+  {
+    "implementation": "rebuild/index.js",
+    "sequences": 15625,
+    "operationSteps": 93750,
+    "passed": true
+  }
+]

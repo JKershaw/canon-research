@@ -1,0 +1,91 @@
+{
+  "scope": [
+    "index.js"
+  ],
+  "links": {
+    "queue": [
+      {
+        "file": "index.js",
+        "lines": [
+          1,
+          1
+        ],
+        "sha256": "8e8cc72e61ff6f6c0c945a976756d112732c499cd64fc5b207bb213fc84a1e40"
+      },
+      {
+        "file": "index.js",
+        "lines": [
+          10,
+          17
+        ],
+        "sha256": "941cc34c8f7dd6a579af663196ba819874f7dad7a5255dbadb27dd92d84f3c2c"
+      },
+      {
+        "file": "index.js",
+        "lines": [
+          66,
+          68
+        ],
+        "sha256": "9197721810ef88e0293cbbf18b2ec7faa1efbe04e457ba23bc7321f96a566193"
+      }
+    ],
+    "enqueue": [
+      {
+        "file": "index.js",
+        "lines": [
+          3,
+          8
+        ],
+        "sha256": "43dfe7e52cc9a386ee7d7f13ed747fd813a1d0c449212e3ca5003c7598f2b5ff"
+      },
+      {
+        "file": "index.js",
+        "lines": [
+          19,
+          31
+        ],
+        "sha256": "75d120f5e28e548a89307ae16c5e46ca141c6e2aa31f0c39c0e961a66dafacd2"
+      }
+    ],
+    "dequeue": [
+      {
+        "file": "index.js",
+        "lines": [
+          33,
+          46
+        ],
+        "sha256": "e8cd40cfb851e83fa9bd1d9462f447554cde587e120034421fdc9aa35a5d3c88"
+      }
+    ],
+    "clear": [
+      {
+        "file": "index.js",
+        "lines": [
+          48,
+          52
+        ],
+        "sha256": "4c0415177adbcb4e01d66b22ffbd9b9b3d2c3c0794b227cdfee6d35d76b2974c"
+      }
+    ],
+    "size": [
+      {
+        "file": "index.js",
+        "lines": [
+          54,
+          56
+        ],
+        "sha256": "a94be8607ad1835210a02dfd2703e483873448d14434fb891542899adc4559b9"
+      }
+    ],
+    "iterate": [
+      {
+        "file": "index.js",
+        "lines": [
+          58,
+          65
+        ],
+        "sha256": "8a54ac424c8ba66fb844cab992bec63e83519fa931ffb441ec3d44ec7a4f66d2"
+      }
+    ]
+  }
+}
