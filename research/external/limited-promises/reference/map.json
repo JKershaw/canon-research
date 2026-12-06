@@ -1,0 +1,178 @@
+{
+  "scope": [
+    "reference/p-limit/index.js"
+  ],
+  "sourceTypes": {
+    "reference/p-limit/index.js": "module"
+  },
+  "links": {
+    "factory": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          1,
+          8
+        ],
+        "sha256": "a0c9e8d0d719ce9752c4b62466ca8f9d84a3a4b03145118ae301293dc0fea7d8"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          57,
+          61
+        ],
+        "sha256": "c63b820f62d9a6075d51253726d8f8a24302016ed46c3425b9afb05c88f92681"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          88,
+          91
+        ],
+        "sha256": "02d68d782c570be48e43385069cdaad648c5ac5f219cf4c381ff8bccdf58a3fd"
+      }
+    ],
+    "capacity": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          4,
+          4
+        ],
+        "sha256": "38ca3781efa6a930bed6b302cf98a99bdc031bd782093bb3f7184cdb1e321569"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "280635540d6c44b73378738cc8ded84b8d3cf91d49d1e086988dc336057cb536"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          73,
+          87
+        ],
+        "sha256": "1cc04c9d394ae710b52d66a7df9c7ec0a9dc6b95bfab7e518711aa2291a1cd40"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          100,
+          104
+        ],
+        "sha256": "2cfaca26fc343c2935cdac7aac7ae55705e4b6ba812c18b764183c07f497e604"
+      }
+    ],
+    "admission": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "635e59a09729fac2cf851cf2abf1fab8ff0016a0fa15e9fdaddf2272145fa65f"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          9,
+          15
+        ],
+        "sha256": "43966cf80c6b8295cabb6965f51222069908885a661ca804bb049d513642acc9"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "c09d569acb8195b603306e88342ad2cbeac606b01ffcdfd09461905b8f6639ef"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          35,
+          55
+        ],
+        "sha256": "c8a4f3748ae97a5d6b11cd6df87b6e3f036b11d9fab5ab7729a849ae1f37c2dd"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          57,
+          59
+        ],
+        "sha256": "88640182684f4cbc2cfa89869cb64f9b6041e2859e19b161e328b34a9bc6198a"
+      }
+    ],
+    "settlement": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          17,
+          33
+        ],
+        "sha256": "aeb22f4b1fbd136716b7446e60c77631dadb41728eaca86cc0102701a7e4edf6"
+      }
+    ],
+    "counts": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "10b4effd468861ac0da6e3479c4cb8a53a3df152c14adb08823dd88d70788259"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          9,
+          19
+        ],
+        "sha256": "ffe82dc6e15ac708d6bc07934fc31ced8a6ab5d640e1fe0d94251c693b2efe51"
+      },
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          62,
+          67
+        ],
+        "sha256": "9276558dc9b86d66ccc44a6c54291ee030f5de828663312994d49a2aa7d8f2af"
+      }
+    ],
+    "discard": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          68,
+          72
+        ],
+        "sha256": "df4e4b8e8ce2b23acc5aeb5ba67f97a229952ba2c3e28eccb2a572576aaf9e28"
+      }
+    ],
+    "context": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          35,
+          42
+        ],
+        "sha256": "81ddc2ce3a14d04d423d63e7ca902dcded2b95b8be4ec3cd4decd0b34395b9e7"
+      }
+    ],
+    "wrapper": [
+      {
+        "file": "reference/p-limit/index.js",
+        "lines": [
+          93,
+          98
+        ],
+        "sha256": "d53c9ee4c49de969dd809ea23f1fed6089791f72ee391c6882bc8e3457901e96"
+      }
+    ]
+  }
+}
