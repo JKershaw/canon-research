@@ -1,0 +1,618 @@
+{
+  "pristine": {
+    "archived B": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "evidence imports running engine": {
+    "archived B": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [
+        "No directly linked passing test: interface",
+        "No directly linked passing test: valid",
+        "No directly linked passing test: upper",
+        "No directly linked passing test: inside"
+      ],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 1,
+        "passed": 1
+      },
+      "evidence": [
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "running exports",
+          "pass": true
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [
+        "evidence: leaf interface has no passing directly linked evidence",
+        "evidence: leaf valid has no passing directly linked evidence",
+        "evidence: leaf upper has no passing directly linked evidence",
+        "evidence: leaf inside has no passing directly linked evidence"
+      ],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 1,
+        "passed": 1
+      },
+      "evidence": [
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "running exports",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "failed evidence": {
+    "archived B": {
+      "exit": 1,
+      "errors": [
+        "Test failed: failing case"
+      ],
+      "warnings": [
+        "No directly linked passing test: interface",
+        "No directly linked passing test: valid",
+        "No directly linked passing test: lower",
+        "No directly linked passing test: upper",
+        "No directly linked passing test: inside"
+      ],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 1,
+        "passed": 0
+      },
+      "evidence": [
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "failing case",
+          "pass": false,
+          "error": "fixture failure"
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [
+        "evidence: leaf interface has no passing directly linked evidence",
+        "evidence: leaf valid has no passing directly linked evidence",
+        "evidence: leaf lower has no passing directly linked evidence",
+        "evidence: leaf upper has no passing directly linked evidence",
+        "evidence: leaf inside has no passing directly linked evidence"
+      ],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 1,
+        "passed": 0
+      },
+      "evidence": [
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "failing case",
+          "pass": false,
+          "error": "fixture failure"
+        }
+      ]
+    }
+  },
+  "unmapped tokens": {
+    "archived B": {
+      "exit": 1,
+      "errors": [
+        "Unmapped tokens in index.cjs, lines 8"
+      ],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 71,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 71,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "unlisted dot directory": {
+    "archived B": {
+      "exit": 1,
+      "errors": [
+        "Unlisted implementation file: .nested/extra.cjs"
+      ],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "unlisted dependencies directory": {
+    "archived B": {
+      "exit": 1,
+      "errors": [
+        "Unlisted implementation file: node_modules/extra.cjs"
+      ],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    },
+    "exploratory C1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "nodes": 6,
+        "anchors": 6,
+        "tokens": 66,
+        "covered": 66,
+        "shared": 0,
+        "tests": 6,
+        "passed": 6
+      },
+      "evidence": [
+        {
+          "ids": [
+            "valid"
+          ],
+          "name": "Reject reversed or nonfinite bounds and values",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower"
+          ],
+          "name": "Below lower bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "upper"
+          ],
+          "name": "Above upper bound",
+          "pass": true
+        },
+        {
+          "ids": [
+            "inside"
+          ],
+          "name": "Within bounds including endpoints",
+          "pass": true
+        },
+        {
+          "ids": [
+            "interface"
+          ],
+          "name": "Callable export",
+          "pass": true
+        },
+        {
+          "ids": [
+            "lower",
+            "upper",
+            "inside"
+          ],
+          "name": "Exhaustive small integer domain",
+          "pass": true
+        }
+      ]
+    }
+  }
+}

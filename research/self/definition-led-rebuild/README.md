@@ -1,6 +1,6 @@
 # Definition-led rebuilding checkpoint
 
-The purpose is to see whether another implementation can satisfy the same stated behaviour well enough to use it for a further definition-first change. The original 97-line lab and the exploratory C1 result are historical controls.
+The purpose is to see whether another implementation can satisfy the same stated behaviour well enough to use it for a further definition-first change. The original 97-line lab and the [exploratory C1 result](C1/README.md) are historical controls. A separate [round-trip experiment](../roundtrip-c1/README.md) studied how descriptions change as code and definitions are reconstructed in turn.
 
 ## Frozen before reconstruction
 

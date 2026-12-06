@@ -1,0 +1,54 @@
+{
+  "output": "I2.cjs",
+  "capture": false,
+  "input": "D1.md",
+  "input_sha256": "cf10c453200b11188e1f29db722b7c22cbb1d065ac8465dc246d166d33f475ee",
+  "output_sha256": "29daca9aba87d930d9c7d230288d51e11a661290f9a3046074b946ff761c3054",
+  "bytes": 17173,
+  "roles": [
+    "user",
+    "system"
+  ],
+  "tools": 0,
+  "added_user_reminders": [
+    "c92ff547324a9227c88a2807123099fadaab2a25b07127a15e4e2629c4e39da3"
+  ],
+  "model": "claude-opus-5-5",
+  "request_sha256": "6a95e8b879dc52862d41a6d93eafc8ad59553d9c5de983ffbc3bc92d52161880",
+  "response_sha256": "ccd5076643aef5809be2826bbf318d95dcaaed0f5a5943d4cc27712d230f23e2",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7447,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 10528,
+    "output_tokens_details": {
+      "thinking_tokens": 3245
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7447,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 10528,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 7447,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7447
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "reported_list_cost_usd": 0.270144
+}
