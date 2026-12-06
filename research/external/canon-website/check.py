@@ -19,6 +19,13 @@ RESULT_LINKS = [
     GITHUB + "/blob/review/canon-v0.1/research/external/harbour-queue/v2/README.md",
     REVIEW,
 ]
+WEBSITE_RECORD = GITHUB + "/blob/main/research/external/canon-website/"
+RESEARCH_RECORD = GITHUB + "/blob/afade9199e6d723864e2a0033452f8e83716c3f4/"
+TRACE_LINKS = [
+    RESEARCH_RECORD + "canon/definition/spec.json#L32-L35",
+    RESEARCH_RECORD + "research/self/module-scope/C7/lab.cjs#L178-L188",
+    RESEARCH_RECORD + "research/self/module-scope/C7/modules.json",
+]
 
 
 def control(page, name):
@@ -28,8 +35,77 @@ def control(page, name):
     ).or_(page.get_by_role("radio", name=label)).first
 
 
+def inspect_comparison(page, width, height):
+    cta = page.get_by_role("link", name="See what changed", exact=True)
+    assert (cta.get_attribute("href") or "").startswith("#"), "The primary action leaves the page"
+    assert cta.bounding_box()["y"] < height, "The primary action is below the first screen"
+    if width == 390:
+        for phrase in (r"Canon has a website|one.sentence definition", r"knowledge[ -]base|team wiki"):
+            matches = page.get_by_text(re.compile(phrase, re.I)).filter(visible=True).all()
+            assert any(0 <= loc.bounding_box()["y"] < height for loc in matches), f"First screen misses {phrase}"
+
+    navigation = page.get_by_role("navigation").first
+    targets = [navigation.get_by_role("link", name=name, exact=True).bounding_box() for name in ("Experiment", "Evidence")]
+    assert all(box["height"] >= 44 and box["width"] >= 44 for box in targets), "Navigation touch target is below 44 pixels"
+    assert abs(targets[0]["y"] - targets[1]["y"]) < 5, "Navigation wraps"
+    cta.press("Enter")
+    assert page.evaluate("location.hash") == cta.get_attribute("href"), "Primary action missed the comparison"
+
+    def version_control(name):
+        return page.get_by_role("button", name=name, exact=True).or_(
+            page.get_by_role("tab", name=name, exact=True)
+        ).or_(page.get_by_role("radio", name=name, exact=True)).first
+
+    def selected(button):
+        assert button.evaluate("""el => el.checked || ['aria-pressed', 'aria-selected', 'aria-checked']
+            .some(name => el.getAttribute(name) === 'true')"""), "No accessible selection state"
+
+    def evidence_links(version, archive):
+        hrefs = page.locator("a[href]").filter(visible=True).evaluate_all("links => links.map(link => link.href)")
+        assert BASE + archive in hrefs, f"Version {version} archive link is missing or incorrect"
+        assert all(WEBSITE_RECORD + f"v{version}/" + file in hrefs for file in ("definition.txt", "browser.json")), \
+            f"Version {version} evidence links are missing"
+
+    first, second = version_control("Version 1"), version_control("Version 2")
+    selected(first)
+    assert all(button.bounding_box()["height"] >= 44 for button in (first, second))
+    def document_position(label):
+        heading = page.get_by_role("heading", name=re.compile(r"^" + label + r"\b", re.I)).first
+        return heading.evaluate("""el => {
+            const {x, y} = el.getBoundingClientRect();
+            return {x: x + scrollX, y: y + scrollY};
+        }""")
+
+    definition, outcome = document_position("Definition"), document_position("Observed result")
+    if width >= 1000:
+        assert abs(definition["y"] - outcome["y"]) < 5 and definition["x"] < outcome["x"], \
+            "Desktop comparison should show the definition beside the result"
+    else:
+        assert definition["y"] < outcome["y"] and abs(definition["x"] - outcome["x"]) < 10, \
+            "Mobile comparison should stack the definition above the result"
+    expect(page.get_by_text(FIRST_DEFINITION, exact=True).filter(visible=True).first).to_be_visible()
+    evidence_links(1, "v1/")
+    before = page.evaluate("performance.timeOrigin")
+    second.press("Enter")
+    selected(second)
+    expect(second).to_be_focused()
+    evidence_links(2, "v2.html")
+    first.press("Enter")
+    selected(first)
+    expect(first).to_be_focused()
+    expect(page.get_by_text(FIRST_DEFINITION, exact=True).filter(visible=True).first).to_be_visible()
+    assert page.evaluate("performance.timeOrigin") == before, "Comparison reloaded the page"
+    for url in TRACE_LINKS:
+        expect(page.locator(f'a[href="{url}"]').filter(visible=True).first).to_be_visible()
+    body = page.locator("main").inner_text()
+    assert "exploratory" in body.lower() and re.search(r"independen", body, re.I)
+    assert re.search(r"\b(?:seven|7) module checks\b", body, re.I)
+    return ["Primary action and mobile first-screen example", "Navigation touch targets",
+            "Responsive comparison and keyboard controls", "Verified archive and evidence links"]
+
+
 def inspect(page, version, width, capture_dir):
-    page.goto(BASE + ("v1/" if version == 1 else ""), wait_until="load")
+    page.goto(BASE + {1: "v1/", 2: "v2.html", 3: ""}[version], wait_until="load")
     result = page.evaluate("""() => ({
         title: document.title,
         headings: [...document.querySelectorAll('h1, h2')].map(e => e.innerText.trim()),
@@ -44,6 +120,10 @@ def inspect(page, version, width, capture_dir):
     assert not result["horizontalOverflow"], "Page overflows the viewport"
     if capture_dir:
         page.screenshot(path=str(capture_dir / f"canon-v{version}-{width}.png"))
+
+    if version == 3:
+        result["checks"] = inspect_comparison(page, width, page.viewport_size["height"])
+        return result
 
     if version == 1:
         content = page.locator("body").inner_text()
@@ -86,13 +166,16 @@ def inspect(page, version, width, capture_dir):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("version", choices=(1, 2), type=int)
+    parser.add_argument("version", choices=(1, 2, 3), type=int)
     parser.add_argument("--capture-dir", type=Path)
     args = parser.parse_args()
     if args.capture_dir:
         args.capture_dir.mkdir(parents=True, exist_ok=True)
     routes = {BASE + "v1/": (REPO / "docs/v1/index.html").read_bytes()}
-    if args.version == 2:
+    if args.version >= 2:
+        archive = REPO / "docs/v2.html"
+        routes[BASE + "v2.html"] = (archive if archive.exists() else REPO / "docs/index.html").read_bytes()
+    if args.version == 3:
         routes[BASE] = (REPO / "docs/index.html").read_bytes()
 
     def handle(route):
@@ -105,8 +188,9 @@ def main():
     with sync_playwright() as playwright:
         with playwright.chromium.launch(executable_path="/usr/bin/chromium", args=["--disable-gpu"]) as browser:
             report["chromium"] = browser.version
-            for width in (1440, 390):
-                context = browser.new_context(viewport={"width": width, "height": 950}, service_workers="block")
+            for width in ((1440, 390, 320) if args.version == 3 else (1440, 390)):
+                height = 844 if args.version == 3 and width < 500 else 950
+                context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
                 context.route("**/*", handle)
                 page = context.new_page()
                 errors, external = [], set()
