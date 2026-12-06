@@ -119,6 +119,7 @@ module.exports = [
     const why = query(directory, 'why', directory, 'index.cjs', '3');
     assert.equal(why.status, 0);
     assert(why.report.direct.some(([id]) => id === 'lower'));
+    assert.deepEqual(query(directory, 'why', directory, path.join(directory, 'index.cjs'), '3'), why);
     const outside = query(directory, 'why', directory, 'index.cjs', '999');
     assert.notEqual(outside.status, 0);
     assert.deepEqual(outside.report.direct, []);

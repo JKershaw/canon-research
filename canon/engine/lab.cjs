@@ -339,7 +339,7 @@ function why(dir, file, line) {
   const report = audit(dir, { runTests: false });
   const errors = report.errors.slice();
   const empty = { direct: [], dependent: [], errors };
-  const name = normRel(file);
+  const name = normRel(path.isAbsolute(file) ? path.relative(path.resolve(dir), file) : file);
   const ln = Number(line);
   if (name === null) { errors.push(`invalid file: ${file}`); return empty; }
   const f = report.files.find((x) => x.name === name);

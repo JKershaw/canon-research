@@ -1,4 +1,4 @@
-# Canon v0.1 candidate engine
+# Canon working engine
 
 Run this candidate from the checkout with Node.js 22.16.0. The engine uses the checkout's vendored Acorn 8.15.0.
 
@@ -12,4 +12,4 @@ The first command audits the candidate's own source and runs its linked evidence
 
 For another subject directory, replace `canon/engine` with that directory. `pin DIR` updates the subject's fingerprints after an intentional source change. Audit evidence executes code from `cases.cjs`, so use trusted fixtures.
 
-The [definition](../definition/spec.json) is the proposed v5 canon. The [map](map.json) links it to this engine revision. The [candidate record](../../research/self/v01-candidate/README.md) has the results, reconstruction input hashes, and remaining release gates. The [historical lab](../../lab/README.md) remains available for comparison.
+This research checkout uses the [v6 definition](../definition/spec.json), including equal treatment of relative and absolute paths to the same scoped file. The [map](map.json) links it to this engine revision. The [receipt experiment](../../research/self/reconstruction-receipt/README.md) records the v6 rebuild. The staged v5 release candidate is documented separately. The [historical lab](../../lab/README.md) remains available for comparison.

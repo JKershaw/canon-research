@@ -1,0 +1,33 @@
+{
+  "frozen bytes": {
+    "exit": 0,
+    "verified": true,
+    "profile": "exploratory",
+    "errors": []
+  },
+  "changed output": {
+    "exit": 1,
+    "verified": false,
+    "profile": "unverified",
+    "errors": [
+      "Frozen source hash or byte count mismatch"
+    ]
+  },
+  "changed definition": {
+    "exit": 1,
+    "verified": false,
+    "profile": "unverified",
+    "errors": [
+      "Definition hash mismatch",
+      "Observed user text differs from the frozen packet"
+    ]
+  },
+  "earlier conversation": {
+    "exit": 1,
+    "verified": false,
+    "profile": "unverified",
+    "errors": [
+      "The request had earlier messages"
+    ]
+  }
+}
