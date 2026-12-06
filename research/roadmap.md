@@ -1,14 +1,28 @@
 # Research roadmap
 
-Proposed sequence, subject to evidence and review. Avoid building unnecessary infrastructure. The [Definition of Done](done.md) records the agreed research acceptance criteria.
+Follow the results. Advance a project when its current scope is understood, and pause to investigate gaps that could invalidate the next comparison. The [Definition of Done](done.md) records the research acceptance criteria.
 
-1. **Baseline preservation.** Both original archives and the extracted second-round lab are in the repository. Archive hashes, both rounds' audits, comparisons and known failures were verified. See the [baseline manifest](baseline.md) for results and replay commands.
-2. **Larger structural mapping.** Extend to approximately 25k, 50k and 100k source-token scopes where practical. Use existing licensed code and document selection, coupling, mapping granularity, time and review burden. Do not optimise the engine until a bottleneck is measured.
-3. **Independent reconstruction.** Start with a bounded Semver subsystem and the CSS parser. Freeze spec, scope and evaluator; use isolated agents and repeated trials per revision. Compare documentation-only and spec arms, with matched budgets. Preserve all attempts.
-4. **Complexity beyond size.** Use stateful caches, event emitters, asynchronous queues and persistent systems. Compare sequences and observable side effects, not just single-function outputs.
-5. **Application slices.** Progress to HTTP API, persistence and cross-module invariants, then complete bounded applications. Use public or expressly authorised code only.
-6. **Evolution.** Introduce changes to intended behaviour, track spec and mapping maintenance, review burden and regression accuracy. Compare alternative implementations and ordinary agent-led maintenance.
-7. **Economics and synthesis.** Compare total costs, human time, accuracy, transfer across agents, and maintenance effort. Record failure regimes as well as successes.
+## Sequence of experiments
+
+| Stage | Subject and change | Evidence to collect |
+| --- | --- | --- |
+| 1. Make the loop visible | Give the Canon homepage a small interactive example of changing a rule and checking both changed and preserved behaviour. Rebuild the page from its revised definition. | Exercise both rule versions with the same inputs, alongside the live site's existing content and keyboard checks. The [two-site pack trial](external/definition-packs/README.md) already provides a small example of a shared change applied deterministically. |
+| 2. Move beyond a website | Use the draft Node pack for a small local command that transforms structured input. Define its exit status and error behaviour. Make a proper feature change, such as adding a documented output mode. | Compare success, malformed input and output compatibility after rebuilding. Carry the same application contract to a second language, with a different runtime contract, and record which rules transfer directly. Use the Node pack again on the service stage to see whether its rules survive a second project. |
+| 3. Capture an existing project | Pick a bounded slice of an open-source project with a compatible license, a stable public interface and usable reference cases. Compare a small library or CLI with an existing UI slice such as the Harbour queue. | Preserve the upstream revision and license, map the captured rules, then run separate success and failure comparisons. Keep the baseline and holdout cases outside the builder's input. Where independent execution is available, compare reconstruction from Canon with ordinary documentation or tests under matched budgets. |
+| 4. Evolve a stateful application | Move from a small HTTP API to durable state and concurrent operations. Introduce a feature and a bug fix in separate rounds. Try replacing an implementation after the system has evolved. | Check restarts, retries, ordering, concurrent changes and failure responses, as well as normal flows. Keep the same declared behaviour checks across replacements. Record which knowledge the definition needed and which choices either implementation could make. |
+| 5. Scale and compare | Move through roughly 25k and 50k source syntax tokens towards the agreed 100k target. Grow coupling and state as well as code size. | Record scoped structural coverage and semantic spot checks, agreement on the declared behaviours, model calls and tokens, rebuild time, review effort and observable cost. Use multiple builders and a conventional agent-led baseline. Preserve timeouts, rejected candidates and counterexamples. |
+
+Continue the [Canon v0.1 release work](v0.1.md) alongside these trials. The reviewed engine candidate has exploratory evidence. Its independent rebuild, promotion and verified post-promotion change remain release work. The [baseline manifest](baseline.md) records both reproduced historical rounds, their scopes and replay commands.
+
+## Work from the definition
+
+For an intended behaviour change, edit and review the relevant definition or pack first. Freeze its inputs, rebuild through Harbour or a deterministic tool, then run the separate checks for new and preserved behaviour. Accept a candidate against the definition and the declared evidence. If a rebuild diverges, classify the mismatch before revising anything. Clarify ambiguous intent in the definition. Correct a builder, renderer or evaluator when its existing contract already settles the matter. Keep each round's inputs and results so the next round starts with evidence.
+
+## Review generality after each stage
+
+- Keep product and stack assumptions in the project definition, its interface contract or a reusable pack. Before adding a core capability, reproduce the same need in a second different context or identify a concrete gap in Canon's own stated contract.
+- Try a materially different project or runtime before treating a result as general. Inspect which rules transferred, which needed project-specific overrides and which only made sense for the first project. Track shared rules that are actually used and changes that propagate without duplicate edits.
+- Compare both what changed and what had to stay stable. Review link semantics and held-back behaviour as well as coverage. Escalate size or complexity after the results support a meaningful next experiment. Publish enough evidence to see where the workflow gets harder.
 
 ## Open problems from round two
 
