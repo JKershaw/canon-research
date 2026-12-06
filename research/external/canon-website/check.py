@@ -26,6 +26,14 @@ TRACE_LINKS = [
     RESEARCH_RECORD + "research/self/module-scope/C7/lab.cjs#L178-L188",
     RESEARCH_RECORD + "research/self/module-scope/C7/modules.json",
 ]
+BUILDS = {
+    1: ("v1/", "docs/v1/index.html"),
+    2: ("v2.html", "docs/v2.html"),
+    3: ("v3.html", "docs/v3.html"),
+    4: ("v4.html", "docs/v4.html"),
+    5: ("v5.html", "research/external/canon-website/v5/index.html"),
+    6: ("", "docs/index.html"),
+}
 
 
 def control(page, name):
@@ -33,6 +41,13 @@ def control(page, name):
     return page.get_by_role("button", name=label).or_(
         page.get_by_role("tab", name=label)
     ).or_(page.get_by_role("radio", name=label)).first
+
+
+def inspect_navigation(page, first_link):
+    navigation = page.get_by_role("navigation").first
+    targets = [navigation.get_by_role("link", name=name, exact=True).bounding_box() for name in (first_link, "Evidence")]
+    assert all(box["height"] >= 44 and box["width"] >= 44 for box in targets), "Navigation touch target is below 44 pixels"
+    assert abs(targets[0]["y"] - targets[1]["y"]) < 5, "Navigation wraps"
 
 
 def inspect_comparison(page, width, height):
@@ -44,10 +59,7 @@ def inspect_comparison(page, width, height):
             matches = page.get_by_text(re.compile(phrase, re.I)).filter(visible=True).all()
             assert any(0 <= loc.bounding_box()["y"] < height for loc in matches), f"First screen misses {phrase}"
 
-    navigation = page.get_by_role("navigation").first
-    targets = [navigation.get_by_role("link", name=name, exact=True).bounding_box() for name in ("Experiment", "Evidence")]
-    assert all(box["height"] >= 44 and box["width"] >= 44 for box in targets), "Navigation touch target is below 44 pixels"
-    assert abs(targets[0]["y"] - targets[1]["y"]) < 5, "Navigation wraps"
+    inspect_navigation(page, "Experiment")
     cta.press("Enter")
     assert page.evaluate("location.hash") == cta.get_attribute("href"), "Primary action missed the comparison"
 
@@ -104,8 +116,74 @@ def inspect_comparison(page, width, height):
             "Responsive comparison and keyboard controls", "Verified archive and evidence links"]
 
 
+def inspect_milestones(page, version):
+    inspect_navigation(page, "Milestones")
+    width = page.viewport_size["width"]
+    if version == 6:
+        header = page.get_by_role("banner")
+        wordmark = header.get_by_text("Canon", exact=True).first
+        milestones_link = header.get_by_role("link", name="Milestones", exact=True)
+        expect(wordmark).to_be_visible()
+        wordmark_box = wordmark.bounding_box()
+        link_box = milestones_link.bounding_box()
+        assert abs((wordmark_box["y"] + wordmark_box["height"] / 2) - (link_box["y"] + link_box["height"] / 2)) < 5, \
+            "The wordmark and navigation must stay in one row"
+    if version >= 5:
+        preview = page.get_by_role("complementary", name="Now and next").or_(
+            page.get_by_role("region", name="Now and next")
+        ).first
+        expect(preview).to_contain_text(re.compile(r"exploratory", re.I))
+        expect(preview).to_contain_text("v0.1")
+        if width in (1440, 390):
+            box = preview.bounding_box()
+            assert box["y"] >= 0 and box["y"] + box["height"] <= page.viewport_size["height"], \
+                "The complete Now and next preview should fit in the first viewport"
+        assert preview.evaluate("el => el.closest('section').nextElementSibling?.id") == "milestones", \
+            "The first section after the hero should be the roadmap"
+    cta = page.get_by_role("link", name="Explore the milestones", exact=True).first
+    assert cta.get_attribute("href") == "#milestones"
+    box = cta.bounding_box()
+    assert box["height"] >= 44 and box["y"] + box["height"] <= page.viewport_size["height"]
+    cta.press("Enter")
+    assert page.evaluate("location.hash") == "#milestones"
+    milestones = page.locator("#milestones").inner_text()
+    names = ["Where we are", "Canon v0.1", "Rebuild an existing application",
+             "Evolve it through the definition", "Prove it at scale"]
+    positions = [milestones.casefold().find(name.casefold()) for name in names]
+    assert min(positions) >= 0 and positions == sorted(positions), "Missing or misordered milestone"
+    assert re.search(r"100,?000 source syntax tokens", milestones, re.I)
+    assert "pending" in milestones.lower() and "independent rebuild" in milestones.lower()
+
+    hrefs = page.locator("a[href]").filter(visible=True).evaluate_all("links => links.map(link => link.href)")
+    expected_links = TRACE_LINKS + [
+        WEBSITE_RECORD + f"v{version}/definition.txt",
+        RESEARCH_RECORD + "canon/definition/spec.json",
+        GITHUB + "/blob/main/research/done.md",
+        GITHUB + "/blob/review/canon-v0.1/research/v0.1.md#release-gate",
+        BASE + "v3.html",
+    ]
+    assert all(url in hrefs for url in expected_links), "A research, definition, or archive link is missing"
+    history = page.get_by_role("link", name=re.compile(r"Website rebuild history", re.I)).first
+    expect(history).to_be_visible()
+    assert history.evaluate("link => link.href") == BASE + "v3.html"
+    for role in ("button", "radio", "tab"):
+        assert page.get_by_role(role, name=re.compile(r"\bVersion [12]\b", re.I)).count() == 0, \
+            "The homepage still has comparison controls"
+    body = page.locator("main").inner_text()
+    assert re.search(r"\b(?:seven|7) module checks\b", body, re.I) and "exploratory" in body.lower()
+    checks = ["Keyboard navigation and milestone order", "Release status and agreed target",
+              "Separate definitions and evidence links", "Archived comparison linked"]
+    if version >= 5:
+        checks.append("The roadmap directly follows the hero")
+        if width in (1440, 390):
+            checks.append("Now and next fits in the first viewport")
+    if version == 6:
+        checks.append("The wordmark and navigation share one row")
+    return checks
+
+
 def inspect(page, version, width, capture_dir):
-    page.goto(BASE + {1: "v1/", 2: "v2.html", 3: ""}[version], wait_until="load")
+    page.goto(BASE + BUILDS[version][0], wait_until="load")
     result = page.evaluate("""() => ({
         title: document.title,
         headings: [...document.querySelectorAll('h1, h2')].map(e => e.innerText.trim()),
@@ -120,6 +198,10 @@ def inspect(page, version, width, capture_dir):
     assert not result["horizontalOverflow"], "Page overflows the viewport"
     if capture_dir:
         page.screenshot(path=str(capture_dir / f"canon-v{version}-{width}.png"))
+
+    if version >= 4:
+        result["checks"] = inspect_milestones(page, version)
+        return result
 
     if version == 3:
         result["checks"] = inspect_comparison(page, width, page.viewport_size["height"])
@@ -166,17 +248,12 @@ def inspect(page, version, width, capture_dir):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("version", choices=(1, 2, 3), type=int)
+    parser.add_argument("version", choices=tuple(BUILDS), type=int)
     parser.add_argument("--capture-dir", type=Path)
     args = parser.parse_args()
     if args.capture_dir:
         args.capture_dir.mkdir(parents=True, exist_ok=True)
-    routes = {BASE + "v1/": (REPO / "docs/v1/index.html").read_bytes()}
-    if args.version >= 2:
-        archive = REPO / "docs/v2.html"
-        routes[BASE + "v2.html"] = (archive if archive.exists() else REPO / "docs/index.html").read_bytes()
-    if args.version == 3:
-        routes[BASE] = (REPO / "docs/index.html").read_bytes()
+    routes = {BASE + route: (REPO / filename).read_bytes() for route, filename in BUILDS.values()}
 
     def handle(route):
         if route.request.url in routes:
@@ -188,8 +265,8 @@ def main():
     with sync_playwright() as playwright:
         with playwright.chromium.launch(executable_path="/usr/bin/chromium", args=["--disable-gpu"]) as browser:
             report["chromium"] = browser.version
-            for width in ((1440, 390, 320) if args.version == 3 else (1440, 390)):
-                height = 844 if args.version == 3 and width < 500 else 950
+            for width in ((1440, 390, 320) if args.version >= 3 else (1440, 390)):
+                height = 844 if args.version >= 3 and width < 500 else (900 if args.version >= 5 else 950)
                 context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
                 context.route("**/*", handle)
                 page = context.new_page()

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon — change the definition, rebuild, check</title>
+<meta name="description" content="Canon is a research method for maintaining software through its reviewed definition: change the definition, rebuild the software, then check the result with separate evidence.">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --card:#fffdf8;
+    --ink:#1b1a17;
+    --muted:#4a463f;
+    --rule:#d6cdbc;
+    --accent:#9b2c12;
+    --accent-soft:#f1e3da;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.55;overflow-x:hidden}
+  a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+  @media (min-width:40rem){.wrap{padding:0 2rem}}
+  .skip{position:absolute;left:-999px;top:.5rem;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
+  .skip:focus{left:.5rem}
+
+  /* Header */
+  header.top{border-bottom:1px solid var(--rule);background:var(--paper)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.25rem;min-height:3.5rem}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.3rem;letter-spacing:.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding-right:.25rem;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  nav.primary ul{list-style:none;margin:0;padding:0;display:flex;gap:.125rem}
+  nav.primary a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .55rem;font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;border-radius:4px}
+  nav.primary a:hover{background:var(--accent-soft)}
+
+  /* Hero */
+  .hero{padding:1.25rem 0 2.5rem}
+  .hero-grid{display:grid;gap:1.25rem}
+  @media (min-width:56rem){.hero{padding:4rem 0 4.5rem}.hero-grid{grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}}
+  .kicker{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+  h1{font-size:1.72rem;line-height:1.15;margin:0 0 .7rem;font-weight:700;letter-spacing:-.01em;max-width:22ch}
+  h1 .step{display:block}
+  h1 em{font-style:italic;color:var(--accent)}
+  @media (min-width:56rem){h1{font-size:2.9rem}}
+  .lede{margin:0 0 1rem;max-width:36rem;color:var(--muted);font-size:1rem}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.25rem;background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;font-size:1rem;text-decoration:none;border-radius:4px}
+  .cta:hover{background:#000;text-decoration:none}
+  .cta svg{flex:none}
+  .quiet{font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+  .quiet a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+
+  /* Specimen (hero preview) */
+  .specimen{background:var(--card);border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 var(--rule),0 12px 28px -18px rgba(27,26,23,.35)}
+  .specimen-head{display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .9rem;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .specimen-body{padding:.9rem}
+  .spec-label{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .3rem}
+  .spec-label .tag{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .def-line{font-family:var(--mono);font-size:.95rem;line-height:1.45;margin:0;padding:.55rem .7rem;background:var(--paper);border-left:3px solid var(--ink);overflow-wrap:anywhere}
+  .arrow{display:flex;align-items:center;gap:.5rem;margin:.55rem 0;font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+  .arrow::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+  .outcome{margin:0;font-size:.98rem}
+  .outcome mark{background:none;color:inherit;border-bottom:2px solid var(--accent);padding:0}
+
+  /* Sections */
+  section.block{padding:3rem 0;border-top:1px solid var(--rule)}
+  @media (min-width:56rem){section.block{padding:4.5rem 0}}
+  .sec-head{max-width:44rem;margin-bottom:1.75rem}
+  .sec-num{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+  h2{font-size:1.9rem;line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+  @media (min-width:56rem){h2{font-size:2.3rem}}
+  .sec-head p{margin:0;color:var(--muted);max-width:40rem}
+
+  /* Comparison controls */
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-bottom:1.25rem}
+  .switch{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+  .switch button{font:inherit;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:48px;min-width:44px;padding:0 1.1rem;border:0;background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+  .switch button + button{border-left:2px solid var(--ink)}
+  .switch button .mk{display:inline-block;width:.85rem;height:.85rem;border:2px solid currentColor;border-radius:50%;flex:none}
+  .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .switch button[aria-pressed="true"] .mk{background:currentColor;box-shadow:inset 0 0 0 2px var(--ink)}
+  .switch button:focus-visible{outline:3px solid var(--accent);outline-offset:-6px}
+  .switch button[aria-pressed="false"]:hover{background:var(--accent-soft)}
+  .status{font-family:var(--sans);font-size:.95rem;margin:0}
+  .status strong{font-weight:800}
+
+  .panels{display:grid;gap:1rem}
+  @media (min-width:48rem){.panels{grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:6px;background:var(--card)}}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1.25rem}
+  @media (min-width:48rem){.panel{border:0;border-radius:0;padding:1.75rem}.panel + .panel{border-left:1px solid var(--rule)}}
+  .panel h3{font-family:var(--sans);font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 1rem;display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+  .panel h3 .ver{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);font-size:.9rem}
+  .panel .def-line{font-size:1.05rem;padding:.8rem 1rem}
+  .note{font-size:.98rem;color:var(--muted);margin:.9rem 0 0;max-width:34rem}
+  .summary-list{margin:.25rem 0 0;padding-left:1.2rem}
+  .summary-list li{margin:.3rem 0}
+  .summary-list li::marker{color:var(--accent);font-weight:700}
+  .links{list-style:none;padding:0;margin:1.1rem 0 0;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.95rem}
+  .links li{border-bottom:1px solid var(--rule)}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.35rem 0;text-decoration:none;font-weight:600}
+  .links a span.k{color:var(--muted);font-weight:500;font-size:.85rem}
+  .links a:hover .t{text-decoration:underline}
+  .hist{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);padding:.15rem .45rem;border-radius:3px;margin:1.1rem 0 0}
+  .hist + .links{margin-top:.5rem}
+
+  /* Evidence */
+  .ev-grid{display:grid;gap:2rem}
+  @media (min-width:56rem){.ev-grid{grid-template-columns:1.7fr 1fr;gap:3rem;align-items:start}}
+  .before{background:var(--card);border:1px dashed var(--muted);border-radius:6px;padding:1rem 1.15rem;margin:0 0 1.5rem}
+  .before p{margin:0}
+  .trace{list-style:none;margin:0;padding:0;counter-reset:t;position:relative}
+  .trace li{position:relative;padding:0 0 1.75rem 3.25rem;counter-increment:t}
+  .trace li::before{content:counter(t);position:absolute;left:0;top:0;width:2.25rem;height:2.25rem;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:800;background:var(--paper)}
+  .trace li:not(:last-child)::after{content:"";position:absolute;left:1.08rem;top:2.4rem;bottom:.25rem;border-left:2px solid var(--ink)}
+  .trace h3{font-family:var(--sans);font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:.45rem 0 .4rem}
+  .trace p{margin:0 0 .35rem;max-width:36rem}
+  .trace .rec{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:.92rem;font-weight:600}
+  .trace .rec code{background:none;padding:0;margin-left:.35rem;color:var(--muted);font-weight:500}
+  aside.limits{background:var(--ink);color:#f6f2ea;border-radius:6px;padding:1.4rem 1.4rem .9rem}
+  @media (min-width:56rem){aside.limits{position:sticky;top:1.5rem}}
+  aside.limits h3{font-family:var(--sans);font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .75rem;color:#fff}
+  aside.limits ul{margin:0 0 1rem;padding-left:1.1rem}
+  aside.limits li{margin:.45rem 0}
+  aside.limits a{color:#ffd8c7}
+  aside.limits a:focus-visible{outline-color:#ffd8c7}
+  aside.limits .links{border-top-color:#4a463f}
+  aside.limits .links li{border-bottom-color:#4a463f}
+
+  footer{border-top:1px solid var(--rule);padding:1.75rem 0 2.5rem;font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;justify-content:space-between}
+  footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+  footer p{margin:0}
+
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:22rem){
+    .brand{font-size:1.15rem}
+    nav.primary a{padding:0 .45rem;font-size:.9rem}
+    h1{font-size:1.55rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Canon<span aria-hidden="true">.</span></a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        <li><a href="#experiment">Experiment</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">A research method, shown by example</p>
+        <h1 id="hero-title">
+          <span class="step">Change the definition.</span>
+          <span class="step">Rebuild the software.</span>
+          <span class="step">Check it with <em>separate evidence.</em></span>
+        </h1>
+        <p class="lede">Canon maintains software through its reviewed definition. A map links rules to the code implementing them. This website is a worked example.</p>
+        <div class="cta-row">
+          <a class="cta" href="#experiment">See what changed
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5 13 8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <span class="quiet"><a href="https://github.com/JKershaw/canon-research">Repository on GitHub</a></span>
+        </div>
+      </div>
+
+      <figure class="specimen" aria-labelledby="spec-cap" style="margin:0">
+        <figcaption class="specimen-head" id="spec-cap"><span>This site’s first definition</span><span>Version 1</span></figcaption>
+        <div class="specimen-body">
+          <p class="spec-label">Definition <span class="tag">· exact sentence</span></p>
+          <p class="def-line">Canon has a website hosted as a GitHub Page.</p>
+          <div class="arrow" aria-hidden="true">Rebuilt as</div>
+          <p class="spec-label">Observed result <span class="tag">· summary</span></p>
+          <p class="outcome">A functioning landing page that <mark>guessed Canon was a team knowledge base</mark> and supplied a <mark>placeholder clone command</mark>.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="experiment" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-num">Experiment · this website</p>
+        <h2 id="exp-title">Same method, two definitions</h2>
+        <p>Version 1 built a working page about the wrong thing. Version 2 refined the definition, and the rebuild followed. Choose a version to update both panels.</p>
+      </div>
+
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Choose definition version">
+          <button type="button" id="btn-v1" aria-pressed="true" aria-controls="panels" data-v="1"><span class="mk" aria-hidden="true"></span>Version 1</button>
+          <button type="button" id="btn-v2" aria-pressed="false" aria-controls="panels" data-v="2"><span class="mk" aria-hidden="true"></span>Version 2</button>
+        </div>
+        <p class="status" id="status" aria-live="polite">Showing <strong>Version 1</strong> of 2</p>
+      </div>
+
+      <div class="panels" id="panels">
+        <article class="panel" aria-labelledby="p-def">
+          <h3 id="p-def">Definition <span class="ver" data-ver-label>· Version 1</span></h3>
+
+          <div data-for="1">
+            <p class="spec-label">Exact sentence</p>
+            <p class="def-line">Canon has a website hosted as a GitHub Page.</p>
+            <p class="note">Why it needed refinement: the sentence names a website but not what Canon is, so the build had to guess.</p>
+            <ul class="links">
+              <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v1/definition.txt"><span class="t">Frozen definition</span><span class="k">v1/definition.txt</span></a></li>
+            </ul>
+          </div>
+
+          <div data-for="2" hidden>
+            <p class="spec-label">Summary of what Version 2 added <span class="tag">· not the full text</span></p>
+            <ul class="summary-list">
+              <li>Canon’s actual purpose</li>
+              <li>Links to real research evidence</li>
+              <li>A keyboard-operated version comparison</li>
+            </ul>
+            <ul class="links">
+              <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v2/definition.txt"><span class="t">Frozen definition</span><span class="k">v2/definition.txt</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="p-res">
+          <h3 id="p-res">Observed result <span class="ver" data-ver-label>· Version 1</span></h3>
+
+          <div data-for="1">
+            <p class="spec-label">Summary of the build</p>
+            <p style="margin:0">A functioning landing page. It guessed Canon was a team knowledge base and supplied a placeholder clone command.</p>
+            <p class="hist">Historical experimental build</p>
+            <ul class="links">
+              <li><a href="./v1/"><span class="t">Built page, Version 1</span><span class="k">./v1/</span></a></li>
+              <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v1/browser.json"><span class="t">Browser report</span><span class="k">v1/browser.json</span></a></li>
+            </ul>
+          </div>
+
+          <div data-for="2" hidden>
+            <p class="spec-label">Summary of the build</p>
+            <p style="margin:0">The rebuilt page demonstrated Canon’s purpose, the evidence links and the keyboard-operated comparison at desktop and mobile widths.</p>
+            <p class="hist">Historical experimental build</p>
+            <ul class="links">
+              <li><a href="./v2.html"><span class="t">Built page, Version 2</span><span class="k">./v2.html</span></a></li>
+              <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v2/browser.json"><span class="t">Browser report</span><span class="k">v2/browser.json</span></a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="evidence" aria-labelledby="ev-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-num">Evidence · one software change</p>
+        <h2 id="ev-title">From rule, to code, to check</h2>
+        <p>One entry from the map, traced through Canon’s own engine. Each step links to its exact record.</p>
+      </div>
+
+      <div class="ev-grid">
+        <div>
+          <div class="before">
+            <p class="spec-label">The problem · exploratory rebuild C6</p>
+            <p>It tokenized source without validating the full program, and accepted an <code>export</code> in script mode.</p>
+          </div>
+
+          <ol class="trace">
+            <li>
+              <h3>Rule</h3>
+              <p>The v8 scope rule explicitly required parsing a complete program in the declared mode, separately from tokenization.</p>
+              <a class="rec" href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/canon/definition/spec.json#L32-L35">Definition record <code>spec.json L32–35</code></a>
+            </li>
+            <li>
+              <h3>Code</h3>
+              <p>In the rebuilt engine, C7, the code calls <code>acorn.parse</code> with the selected source type before tokenization.</p>
+              <a class="rec" href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/research/self/module-scope/C7/lab.cjs#L178-L188">Implementation <code>C7/lab.cjs L178–188</code></a>
+            </li>
+            <li>
+              <h3>Check</h3>
+              <p>The C7 rebuild passed all seven module checks. These are bounded test results.</p>
+              <a class="rec" href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/research/self/module-scope/C7/modules.json">Check results <code>C7/modules.json</code></a>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="limits" aria-labelledby="lim-title">
+          <h3 id="lim-title">Limits</h3>
+          <ul>
+            <li>The rebuilds are exploratory: Claude Code supplied extra context.</li>
+            <li>The live independent rebuild for v0.1 is still pending.</li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://github.com/JKershaw/canon-research/blob/review/canon-v0.1/research/REVIEW.md"><span class="t">Research review guide</span><span class="k">REVIEW.md</span></a></li>
+            <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v3/definition.txt"><span class="t">This website’s definition</span><span class="k">v3</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Canon — maintaining software through its reviewed definition.</p>
+    <a href="https://github.com/JKershaw/canon-research">github.com/JKershaw/canon-research</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.switch button');
+  var status = document.getElementById('status');
+  function select(v){
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false');
+    });
+    document.querySelectorAll('#panels [data-for]').forEach(function(el){
+      el.hidden = el.getAttribute('data-for') !== v;
+    });
+    document.querySelectorAll('[data-ver-label]').forEach(function(el){
+      el.textContent = '· Version ' + v;
+    });
+    status.innerHTML = 'Showing <strong>Version ' + v + '</strong> of 2';
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ select(b.getAttribute('data-v')); });
+  });
+})();
+</script>
+</body>
+</html>
