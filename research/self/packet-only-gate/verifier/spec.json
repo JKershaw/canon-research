@@ -14,7 +14,7 @@
     },
     {
       "id": "request",
-      "rule": "Require one non-streaming Messages request with exactly model, max_tokens, system and messages. Require a non-empty model and positive integer output budget, the fixed system framing, and one user message with precisely the frozen packet text. Reject extra fields, messages and content.",
+      "rule": "Require the exact UTF-8 JSON.stringify serialization of one non-streaming Messages request with model, max_tokens, system and messages in that order. Require a non-empty model and positive integer output budget, the fixed system framing, and one user message with role then content containing precisely the frozen packet text. Reject extra fields, messages and content, including duplicated JSON keys.",
       "requires": []
     },
     {
