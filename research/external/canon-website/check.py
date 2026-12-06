@@ -32,7 +32,9 @@ BUILDS = {
     3: ("v3.html", "docs/v3.html"),
     4: ("v4.html", "docs/v4.html"),
     5: ("v5.html", "research/external/canon-website/v5/index.html"),
-    6: ("", "docs/index.html"),
+    6: ("v6.html", "docs/v6.html"),
+    7: ("v7.html", "docs/v7.html"),
+    8: ("", "docs/index.html"),
 }
 
 
@@ -119,7 +121,7 @@ def inspect_comparison(page, width, height):
 def inspect_milestones(page, version):
     inspect_navigation(page, "Milestones")
     width = page.viewport_size["width"]
-    if version == 6:
+    if version >= 6:
         header = page.get_by_role("banner")
         wordmark = header.get_by_text("Canon", exact=True).first
         milestones_link = header.get_by_role("link", name="Milestones", exact=True)
@@ -138,8 +140,14 @@ def inspect_milestones(page, version):
             box = preview.bounding_box()
             assert box["y"] >= 0 and box["y"] + box["height"] <= page.viewport_size["height"], \
                 "The complete Now and next preview should fit in the first viewport"
-        assert preview.evaluate("el => el.closest('section').nextElementSibling?.id") == "milestones", \
-            "The first section after the hero should be the roadmap"
+        if version >= 7:
+            assert preview.evaluate("el => el.closest('section').nextElementSibling?.id") == "demo", \
+                "The example should directly follow the opening"
+            assert page.locator("#demo").evaluate("el => el.nextElementSibling?.id") == "milestones", \
+                "The roadmap should directly follow the example"
+        else:
+            assert preview.evaluate("el => el.closest('section').nextElementSibling?.id") == "milestones", \
+                "The first section after the hero should be the roadmap"
     cta = page.get_by_role("link", name="Explore the milestones", exact=True).first
     assert cta.get_attribute("href") == "#milestones"
     box = cta.bounding_box()
@@ -162,6 +170,8 @@ def inspect_milestones(page, version):
         GITHUB + "/blob/review/canon-v0.1/research/v0.1.md#release-gate",
         BASE + "v3.html",
     ]
+    if version >= 7:
+        expected_links.append(GITHUB + "/blob/main/research/roadmap.md")
     assert all(url in hrefs for url in expected_links), "A research, definition, or archive link is missing"
     history = page.get_by_role("link", name=re.compile(r"Website rebuild history", re.I)).first
     expect(history).to_be_visible()
@@ -174,12 +184,84 @@ def inspect_milestones(page, version):
     checks = ["Keyboard navigation and milestone order", "Release status and agreed target",
               "Separate definitions and evidence links", "Archived comparison linked"]
     if version >= 5:
-        checks.append("The roadmap directly follows the hero")
+        checks.append("Example and roadmap follow the hero" if version >= 7 else "The roadmap directly follows the hero")
         if width in (1440, 390):
             checks.append("Now and next fits in the first viewport")
-    if version == 6:
+    if version >= 6:
         checks.append("The wordmark and navigation share one row")
     return checks
+
+
+def inspect_demo(page, version, capture_dir, width):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(BASE + BUILDS[version][0], wait_until="load")
+    cta = page.get_by_role("link", name="Try a definition change", exact=True)
+    assert cta.get_attribute("href") == "#demo"
+    box = cta.bounding_box()
+    assert min(box["height"], box["width"]) >= 44 and box["y"] + box["height"] <= page.viewport_size["height"]
+    cta.press("Enter")
+    assert page.evaluate("location.hash") == "#demo"
+    demo = page.locator("#demo")
+    table = demo.get_by_role("table", name="Check the same baskets")
+    announcement = demo.locator('[aria-live="polite"], [role="status"]').first
+    low, high = (control(page, f"£{value} threshold") for value in (30, 50))
+
+    def choice_box(choice):
+        return choice.evaluate("el => el.labels?.[0]?.getBoundingClientRect().toJSON()") or choice.bounding_box()
+
+    for choice in (low, high):
+        dimensions = choice_box(choice)
+        assert dimensions and min(dimensions["height"], dimensions["width"]) >= 44, "Threshold target is too small"
+
+    def selected(choice):
+        return choice.evaluate("""el => el.checked || ['aria-pressed', 'aria-selected', 'aria-checked']
+            .some(name => el.getAttribute(name) === 'true')""")
+
+    def outcomes(amount, middle):
+        rows = table.get_by_role("row").filter(has=page.get_by_text(re.compile(r"^£(?:20|40|60)$")))
+        expect(rows).to_have_count(3)
+        for row, basket, delivery in zip((rows.nth(i) for i in range(3)), (20, 40, 60),
+                                          ("Delivery charged", middle, "Free delivery"), strict=True):
+            expect(row).to_contain_text(f"£{basket}")
+            expect(row).to_contain_text(delivery)
+        inclusive_rule = re.compile(rf"(?:£{amount}\s+or more|at least\s+£{amount}|at or above\s+£{amount})", re.I)
+        expect(demo).to_contain_text(inclusive_rule, use_inner_text=True)
+        if version >= 8 and width == 390:
+            boxes = [choice_box(low), choice_box(high), table.bounding_box()]
+            assert all(box and box["y"] >= 0 and box["y"] + box["height"] <= page.viewport_size["height"]
+                       for box in boxes), "Show both choices and the complete table together on a phone"
+
+    assert selected(low) and not selected(high), "Incorrect default threshold"
+    outcomes(30, "Free delivery")
+    high.press("Space")
+    assert selected(high) and not selected(low), "Revised threshold was not selected"
+    expect(high).to_be_focused()
+    outcomes(50, "Delivery charged")
+    expect(announcement).to_contain_text("£50")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "The revised table overflows"
+    if capture_dir:
+        demo.screenshot(path=str(capture_dir / f"canon-v{version}-demo-{width}.png"))
+    low.press("Space")
+    assert selected(low) and not selected(high)
+    expect(low).to_be_focused()
+    outcomes(30, "Free delivery")
+    expect(announcement).to_contain_text("£30")
+    checks = ["Both demo rules, three shared inputs, and restored original outcomes",
+              "Keyboard selection, focus, and a live result announcement"]
+    if version >= 8 and width == 390:
+        checks.append("Both threshold controls and all results share one phone screen")
+    return checks
+
+
+def inspect_demo_without_scripts(page, version):
+    page.goto(BASE + BUILDS[version][0], wait_until="load")
+    demo = page.locator("#demo")
+    expect(demo).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "The static example overflows"
+    for phrase in ("£30", "£50", "£40", "Free delivery", "Delivery charged"):
+        expect(demo).to_contain_text(re.compile(re.escape(phrase), re.I), use_inner_text=True)
+    assert not any(control(page, f"£{value} threshold").count() for value in (30, 50)), \
+        "Inoperative threshold controls are available without JavaScript"
 
 
 def inspect(page, version, width, capture_dir):
@@ -201,6 +283,8 @@ def inspect(page, version, width, capture_dir):
 
     if version >= 4:
         result["checks"] = inspect_milestones(page, version)
+        if version >= 7:
+            result["checks"].extend(inspect_demo(page, version, capture_dir, width))
         return result
 
     if version == 3:
@@ -276,6 +360,12 @@ def main():
                 report["screens"].append(inspect(page, args.version, width, args.capture_dir))
                 assert not errors, errors
                 assert not external, sorted(external)
+                context.close()
+            if args.version >= 7:
+                context = browser.new_context(viewport={"width": 320, "height": 844}, java_script_enabled=False)
+                context.route("**/*", handle)
+                inspect_demo_without_scripts(context.new_page(), args.version)
+                report["withoutJavaScript"] = "The static example explains both thresholds without inoperative controls"
                 context.close()
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

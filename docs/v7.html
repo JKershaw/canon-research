@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon: maintaining software through its reviewed definition</title>
+<meta name="description" content="Canon is a research method for maintaining software through its reviewed definition: change the definition, rebuild the complete implementation, and check it against separate evidence.">
+<script>document.documentElement.className += " js";</script>
+<style>
+  :root {
+    --paper: #faf6ee;
+    --paper-deep: #f2ebdd;
+    --card: #fffdf8;
+    --ink: #1d1a16;
+    --ink-soft: #46403a;
+    --rule: #d9cfbd;
+    --accent: #8a2f12;
+    --accent-ink: #ffffff;
+    --accent-soft: #f6e4d8;
+    --ok: #1f5135;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+  .skip {
+    position: absolute; left: 0.5rem; top: -4rem; z-index: 10;
+    background: var(--ink); color: var(--paper); padding: 0.75rem 1rem;
+    font-family: var(--sans); min-height: 44px;
+  }
+  .skip:focus { top: 0.5rem; }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--rule); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.5rem; min-height: 3.5rem; padding-left: 1rem; padding-right: 1rem;
+    flex-wrap: nowrap;
+  }
+  .wordmark {
+    font-family: var(--serif); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.01em;
+    color: var(--ink); text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem;
+    white-space: nowrap;
+  }
+  .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.125rem; }
+  .site-header nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.6rem;
+    font-family: var(--sans); font-size: 0.95rem; color: var(--ink); text-decoration: none;
+    white-space: nowrap; border-radius: 4px;
+  }
+  .site-header nav a:hover { background: var(--paper-deep); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: 1.25rem 0 1.75rem; }
+  .hero-grid { display: grid; gap: 1.25rem; align-items: start; }
+  .hero h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; margin: 0 0 0.6rem;
+    font-weight: 600; letter-spacing: -0.01em;
+  }
+  .lead { margin: 0 0 0.6rem; font-size: 1.05rem; color: var(--ink-soft); max-width: 38rem; }
+  .loop {
+    margin: 0 0 0.6rem; padding: 0; list-style: none; counter-reset: step;
+    font-family: var(--sans); font-size: 0.92rem; line-height: 1.35; max-width: 38rem;
+  }
+  .loop li { counter-increment: step; display: flex; gap: 0.55rem; padding: 0.2rem 0; }
+  .loop li::before {
+    content: counter(step); flex: 0 0 1.35rem; height: 1.35rem; border-radius: 50%;
+    background: var(--ink); color: var(--paper); font-size: 0.75rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 0.05rem;
+  }
+  .map-note { margin: 0 0 0.9rem; font-family: var(--sans); font-size: 0.92rem; color: var(--ink-soft); max-width: 38rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0.55rem 1.1rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-family: var(--sans); font-weight: 600; font-size: 0.98rem; text-decoration: none;
+  }
+  .btn:hover { background: #6e240c; text-decoration: underline; }
+  .quiet {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem;
+    font-family: var(--sans); font-size: 0.95rem; color: var(--ink);
+  }
+
+  .preview {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 0.9rem 1rem 0.6rem;
+  }
+  .preview h2 {
+    font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+    margin: 0 0 0.5rem; color: var(--ink-soft); font-weight: 700;
+  }
+  .preview dl { margin: 0; }
+  .preview .row { padding: 0.45rem 0; border-top: 1px solid var(--rule); }
+  .preview .row:first-child { border-top: 0; padding-top: 0; }
+  .preview dt { font-family: var(--sans); font-weight: 700; font-size: 0.95rem; }
+  .preview dt span {
+    display: inline-block; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em;
+    padding: 0.05rem 0.45rem; border-radius: 999px; margin-left: 0.35rem; vertical-align: 0.1em;
+  }
+  .tag-observed { background: #e1ecdf; color: var(--ok); }
+  .tag-future { background: var(--accent-soft); color: var(--accent); }
+  .preview dd { margin: 0.15rem 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--ink-soft); }
+
+  @media (min-width: 860px) {
+    .hero { padding: 3rem 0 3rem; }
+    .hero-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; }
+    .preview { margin-top: 0.4rem; padding: 1.25rem 1.4rem 0.9rem; }
+    .lead { font-size: 1.2rem; }
+    .loop, .map-note { font-size: 1rem; }
+  }
+
+  /* Sections */
+  section.block { padding: 2.5rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 0.5rem; }
+  section.block h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; margin: 0 0 0.75rem; font-weight: 600; }
+  .intro { max-width: 42rem; color: var(--ink-soft); margin: 0 0 1.25rem; }
+  h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.4rem; }
+
+  /* Demo */
+  .demo-bg { background: var(--paper-deep); }
+  .steps {
+    list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.5rem;
+    font-family: var(--sans); font-size: 0.95rem;
+  }
+  .steps li { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.6rem 0.8rem; }
+  .steps strong { display: block; color: var(--accent); }
+  @media (min-width: 760px) {
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .steps li { border-radius: 0; position: relative; padding-right: 1.6rem; }
+    .steps li:first-child { border-radius: 8px 0 0 8px; }
+    .steps li:last-child { border-radius: 0 8px 8px 0; }
+    .steps li + li { border-left: 0; }
+    .steps li:not(:last-child)::after {
+      content: "→"; position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
+      color: var(--ink-soft);
+    }
+  }
+  .demo-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .demo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; } }
+  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; }
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+  legend { font-family: var(--sans); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; padding: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .choice {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 0.9rem;
+    border: 2px solid var(--rule); border-radius: 8px; background: var(--paper);
+    font-family: var(--sans); font-size: 0.98rem; cursor: pointer;
+  }
+  .choice input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .choice input:focus-visible { outline: none; }
+  .definition {
+    border-left: 4px solid var(--accent); background: var(--paper); padding: 0.7rem 0.9rem; margin: 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .definition .label {
+    display: block; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.2rem;
+  }
+  .definition p { margin: 0; font-size: 1.05rem; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.98rem; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; font-size: 1rem; }
+  th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  thead th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  tr.changed td, tr.changed th { background: var(--accent-soft); }
+  tr.changed td { font-weight: 700; }
+  .change-note { font-family: var(--sans); font-size: 0.95rem; margin: 0.75rem 0 0; }
+  .browser-note { font-family: var(--sans); font-size: 0.92rem; color: var(--ink-soft); margin: 1.25rem 0 0; max-width: 46rem; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .js-only { display: none; }
+  .js .js-only { display: block; }
+  .js .nojs-only { display: none; }
+
+  /* Milestones */
+  .observed {
+    background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--ok);
+    border-radius: 0 10px 10px 0; padding: 1rem 1.1rem; margin: 0 0 2rem; max-width: 50rem;
+  }
+  .kicker {
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin: 0 0 0.35rem;
+  }
+  .kicker.ok { color: var(--ok); }
+  .kicker.next { color: var(--accent); }
+  .observed p:last-child, .milestones li p:last-child { margin-bottom: 0; }
+  .milestones { list-style: none; margin: 0.75rem 0 0; padding: 0; counter-reset: ms; max-width: 50rem; }
+  .milestones li {
+    counter-increment: ms; position: relative; padding: 0 0 1.6rem 3rem;
+  }
+  .milestones li::before {
+    content: counter(ms); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%;
+    border: 2px solid var(--accent); color: var(--accent); background: var(--paper);
+    font-family: var(--sans); font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .milestones li:not(:last-child)::after {
+    content: ""; position: absolute; left: calc(1rem - 1px); top: 2.1rem; bottom: 0.2rem; width: 2px; background: var(--rule);
+  }
+  .milestones p { margin: 0 0 0.5rem; }
+  .pending { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); }
+  .endpoint {
+    max-width: 50rem; margin: 0.5rem 0 1.25rem; padding: 1.1rem 1.2rem; border-radius: 10px;
+    background: var(--ink); color: var(--paper);
+  }
+  .endpoint h3 { color: var(--paper); }
+  .endpoint p { margin: 0 0 0.6rem; }
+  .endpoint a { color: #ffd2b8; }
+  .endpoint a:focus-visible { outline-color: #ffd2b8; }
+  .link-line { font-family: var(--sans); margin: 0; }
+  .link-line a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Evidence */
+  .trace { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 860px) { .trace { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .trace li { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; }
+  .trace .kicker { color: var(--accent); }
+  .trace p { margin: 0 0 0.5rem; }
+  .trace code, .context code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--paper-deep); padding: 0.05em 0.3em; border-radius: 3px; }
+  .result-pair { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .result { font-family: var(--sans); font-weight: 700; color: var(--ok); }
+  .qualification {
+    font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft);
+    border-left: 3px solid var(--rule); padding-left: 0.6rem;
+  }
+  .trace .link-line { margin-top: auto; }
+  .context { max-width: 46rem; }
+  .defs { max-width: 46rem; }
+  .defs ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+  .defs li { margin: 0.15rem 0; }
+  .defs li a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); }
+  footer p { margin: 0; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 360px) {
+    .site-header .wrap { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .site-header nav a { padding: 0 0.45rem; font-size: 0.9rem; }
+    .wrap { padding-left: 1rem; padding-right: 1rem; }
+    .choice { padding: 0.45rem 0.7rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="./">Canon</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Change the definition. Rebuild the software.</h1>
+        <p class="lead">Canon is a research method for maintaining software through its reviewed definition rather than by patching code.</p>
+        <ol class="loop" aria-label="The Canon loop">
+          <li>Capture the behaviour that matters.</li>
+          <li>Change the definition when behaviour needs to change.</li>
+          <li>Rebuild the complete implementation.</li>
+          <li>Check the result against separate evidence.</li>
+        </ol>
+        <p class="map-note">A map links each rule in the definition to the code that carries it out.</p>
+        <div class="actions">
+          <a class="btn" href="#demo">Try a definition change</a>
+          <a class="quiet" href="#milestones">Explore the milestones</a>
+        </div>
+      </div>
+
+      <aside class="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Now and next</h2>
+        <dl>
+          <div class="row">
+            <dt>Now <span class="tag-observed">Observed</span></dt>
+            <dd>Tested exploratory rebuilds have picked up definition changes and passed checks within their declared scopes.</dd>
+          </div>
+          <div class="row">
+            <dt>Next <span class="tag-future">Canon v0.1</span></dt>
+            <dd>Prove Canon can rebuild its own engine from its reviewed definition.</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block demo-bg" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title">Try a definition change</h2>
+      <p class="intro">A checkout offers free delivery for baskets at or above a threshold. The initial definition says £30. The revised definition says £50.</p>
+
+      <ol class="steps" aria-label="How the change flows">
+        <li><strong>Rule</strong>describes the desired change.</li>
+        <li><strong>New build</strong>applies the revised rule.</li>
+        <li><strong>Same cases</strong>check the change and the behaviour that should hold.</li>
+      </ol>
+
+      <!-- Interactive version (shown only when scripts run) -->
+      <div class="js-only">
+        <div class="demo-grid">
+          <div class="panel">
+            <fieldset>
+              <legend>Choose the definition</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="threshold" value="30" checked> £30 threshold</label>
+                <label class="choice"><input type="radio" name="threshold" value="50"> £50 threshold</label>
+              </div>
+            </fieldset>
+            <div class="definition">
+              <span class="label" id="def-label">Initial definition</span>
+              <p id="def-text">Free delivery when the basket total is £30 or more. Otherwise, delivery is charged.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <table>
+              <caption>Check the same baskets</caption>
+              <thead><tr><th scope="col">Basket</th><th scope="col">Delivery outcome</th></tr></thead>
+              <tbody id="results">
+                <tr data-total="20"><th scope="row">£20</th><td>Delivery charged</td></tr>
+                <tr data-total="40"><th scope="row">£40</th><td>Free delivery</td></tr>
+                <tr data-total="60"><th scope="row">£60</th><td>Free delivery</td></tr>
+              </tbody>
+            </table>
+            <p class="change-note" id="change-note">These are the outcomes under the initial £30 definition.</p>
+          </div>
+        </div>
+        <p class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <!-- Plain-text version (shown when scripts do not run) -->
+      <div class="nojs-only">
+        <div class="demo-grid">
+          <div class="panel">
+            <div class="definition">
+              <span class="label">Initial definition</span>
+              <p>Free delivery when the basket total is £30 or more. Otherwise, delivery is charged.</p>
+            </div>
+            <div class="definition" style="margin-top:0.75rem">
+              <span class="label">Revised definition</span>
+              <p>Free delivery when the basket total is £50 or more. Otherwise, delivery is charged.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <table>
+              <caption>Check the same baskets</caption>
+              <thead><tr><th scope="col">Basket</th><th scope="col">Before (£30)</th><th scope="col">After (£50)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">£20</th><td>Delivery charged</td><td>Delivery charged</td></tr>
+                <tr class="changed"><th scope="row">£40</th><td>Free delivery</td><td>Delivery charged</td></tr>
+                <tr><th scope="row">£60</th><td>Free delivery</td><td>Free delivery</td></tr>
+              </tbody>
+            </table>
+            <p class="change-note">Only the £40 basket changes. The £20 and £60 outcomes stay the same.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="browser-note">This illustration runs a small example rule in your browser. In a Canon project, a builder produces a new implementation from the reviewed definition, and separate checks evaluate it.</p>
+    </div>
+  </section>
+
+  <section class="block" id="milestones" aria-labelledby="milestones-title">
+    <div class="wrap">
+      <h2 id="milestones-title">Milestones</h2>
+      <p class="intro">The first entry records what we have observed so far. Everything after it is future work. Each future milestone says what would count as reaching it, and those criteria, not dates, are how progress is measured.</p>
+
+      <div class="observed">
+        <p class="kicker ok">Observed evidence</p>
+        <h3>Where we are</h3>
+        <p>Exploratory rebuilds of Canon's small engine, a Harbour queue UI slice, and this website have picked up changes in their definitions and passed checks within their declared scopes. Claude Code supplied extra context in these trials.</p>
+      </div>
+
+      <p class="kicker next">Future milestones</p>
+      <ol class="milestones">
+        <li>
+          <h3>Canon v0.1</h3>
+          <p>Freeze and review Canon's own engine definition and interface. A fresh builder given only that input must produce an acceptable engine. Two conforming implementations must audit each other. Promote an accepted build, then make and verify one further change through the definition.</p>
+          <p class="pending">The live independent rebuild and the release are pending. <a href="https://github.com/JKershaw/canon-research/blob/review/canon-v0.1/research/v0.1.md#release-gate">Read the v0.1 release criteria</a>.</p>
+        </li>
+        <li>
+          <h3>Rebuild an existing application</h3>
+          <p>Capture an existing application's intended behaviour and map the source. Give a fresh builder the frozen definition and interface, keep the original implementation and evaluator separate, and compare the complete rebuild against a declared set of normal and failure cases.</p>
+        </li>
+        <li>
+          <h3>Evolve it through the definition</h3>
+          <p>Carry a real feature and a bug fix through successive definitions, rebuild after changes, and check that behaviour outside the changes is preserved. Show that another implementation can take over after the system evolves.</p>
+        </li>
+        <li>
+          <h3>Prove it at scale</h3>
+          <p>Demonstrate the loop on interconnected software with state, persistence, concurrency, and external interfaces. The agreed target is at least 100,000 source syntax tokens, complete declared structural coverage, multiple independent builders, and zero unexplained differences in the substantial declared evaluation domain. Measure cost and human effort alongside conventional agent-led work, and keep the experiments repeatable.</p>
+        </li>
+      </ol>
+
+      <div class="endpoint">
+        <h3>The endpoint</h3>
+        <p>A canon is operationally complete when the original implementation can be discarded and the reviewed definition plus its contract still yields an acceptable implementation in the agreed scope.</p>
+        <p>A successful research programme shows that this continues to hold as software evolves and grows.</p>
+        <p class="link-line"><a href="https://github.com/JKershaw/canon-research/blob/main/research/done.md">Read the agreed Definition of Done</a></p>
+      </div>
+
+      <p class="link-line"><a href="https://github.com/JKershaw/canon-research/blob/main/research/roadmap.md">Read the research roadmap</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <h2 id="evidence-title">Evidence</h2>
+      <p class="intro">Evidence in Canon is a trace: a rule in the definition, the code that carries it out, and the checks that test it. Here is one from the engine's module-scope trial.</p>
+      <p class="context">Build C6 accepted an <code>export</code> in script mode, because it tokenized the source without parsing the full program.</p>
+
+      <ol class="trace" aria-label="Rule, code, check trace">
+        <li>
+          <p class="kicker">Rule</p>
+          <p>The v8 scope rule clarified that the full program is parsed.</p>
+          <p class="link-line"><a href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/canon/definition/spec.json#L32-L35">View the rule</a></p>
+        </li>
+        <li>
+          <p class="kicker">Code</p>
+          <p>Build C7 calls <code>acorn.parse</code> before tokenization.</p>
+          <p class="link-line"><a href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/research/self/module-scope/C7/lab.cjs#L178-L188">View the code</a></p>
+        </li>
+        <li>
+          <p class="kicker">Check</p>
+          <div class="result-pair">
+            <p class="result">Passed all seven module checks.</p>
+            <p class="qualification">Exploratory: checked within the trial's declared scope, before the independent rebuild planned for v0.1.</p>
+          </div>
+          <p class="link-line"><a href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/research/self/module-scope/C7/modules.json">View the checks</a></p>
+        </li>
+      </ol>
+
+      <div class="defs">
+        <h3>Two definitions, one repository</h3>
+        <p>The engine definition describes Canon's own engine. The website definition describes this site. They are separate artifacts kept in the same repository.</p>
+        <ul>
+          <li><a href="https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/canon/definition/spec.json">Engine definition, v8 research candidate</a></li>
+          <li><a href="https://github.com/JKershaw/canon-research/blob/main/research/external/canon-website/v7/definition.txt">Current website definition</a></li>
+          <li><a href="https://github.com/JKershaw/canon-research/blob/review/canon-v0.1/research/REVIEW.md">Research review guide</a></li>
+          <li><a href="https://github.com/JKershaw/canon-research">Repository</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./v3.html">Website rebuild history</a></p>
+    <p>Earlier versions remain available from that page.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var radios = document.querySelectorAll('input[name="threshold"]');
+  var rows = document.querySelectorAll('#results tr');
+  var defLabel = document.getElementById('def-label');
+  var defText = document.getElementById('def-text');
+  var note = document.getElementById('change-note');
+  var announce = document.getElementById('announce');
+  var INITIAL = 30;
+  if (!radios.length) return;
+
+  function outcome(total, threshold) {
+    return total >= threshold ? 'Free delivery' : 'Delivery charged';
+  }
+
+  function render(threshold, speak) {
+    var parts = [];
+    var changed = [];
+    var held = [];
+    for (var i = 0; i < rows.length; i++) {
+      var total = Number(rows[i].getAttribute('data-total'));
+      var now = outcome(total, threshold);
+      var before = outcome(total, INITIAL);
+      rows[i].querySelector('td').textContent = now;
+      var isChanged = now !== before;
+      rows[i].classList.toggle('changed', isChanged);
+      (isChanged ? changed : held).push('£' + total);
+      parts.push('£' + total + ': ' + now);
+    }
+    defLabel.textContent = threshold === INITIAL ? 'Initial definition' : 'Revised definition';
+    defText.textContent = 'Free delivery when the basket total is £' + threshold + ' or more. Otherwise, delivery is charged.';
+    if (threshold === INITIAL) {
+      note.textContent = 'These are the outcomes under the initial £30 definition.';
+    } else {
+      note.textContent = 'Under the revised £' + threshold + ' rule, only the ' + changed.join(', ') +
+        ' basket changes. The ' + held.join(' and ') + ' outcomes stay the same.';
+    }
+    if (speak) {
+      announce.textContent = '£' + threshold + ' threshold selected. ' + parts.join('. ') + '.';
+    }
+  }
+
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener('change', function (e) {
+      if (e.target.checked) render(Number(e.target.value), true);
+    });
+  }
+  var checked = document.querySelector('input[name="threshold"]:checked');
+  render(checked ? Number(checked.value) : INITIAL, false);
+})();
+</script>
+</body>
+</html>

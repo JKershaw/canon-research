@@ -1,0 +1,79 @@
+{
+  "version": 8,
+  "screens": [
+    {
+      "title": "Canon: change the definition, rebuild the software",
+      "headings": [
+        "Change the definition. Rebuild the software.",
+        "NOW AND NEXT",
+        "Try a definition change",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 1440,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked",
+        "Example and roadmap follow the hero",
+        "Now and next fits in the first viewport",
+        "The wordmark and navigation share one row",
+        "Both demo rules, three shared inputs, and restored original outcomes",
+        "Keyboard selection, focus, and a live result announcement"
+      ]
+    },
+    {
+      "title": "Canon: change the definition, rebuild the software",
+      "headings": [
+        "Change the definition. Rebuild the software.",
+        "NOW AND NEXT",
+        "Try a definition change",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 390,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked",
+        "Example and roadmap follow the hero",
+        "Now and next fits in the first viewport",
+        "The wordmark and navigation share one row",
+        "Both demo rules, three shared inputs, and restored original outcomes",
+        "Keyboard selection, focus, and a live result announcement",
+        "Both threshold controls and all results share one phone screen"
+      ]
+    },
+    {
+      "title": "Canon: change the definition, rebuild the software",
+      "headings": [
+        "Change the definition. Rebuild the software.",
+        "NOW AND NEXT",
+        "Try a definition change",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 320,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked",
+        "Example and roadmap follow the hero",
+        "The wordmark and navigation share one row",
+        "Both demo rules, three shared inputs, and restored original outcomes",
+        "Keyboard selection, focus, and a live result announcement"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "withoutJavaScript": "The static example explains both thresholds without inoperative controls"
+}
