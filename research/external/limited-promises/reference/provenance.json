@@ -1,0 +1,28 @@
+[
+  {
+    "name": "p-limit",
+    "version": "6.2.0",
+    "license": "MIT",
+    "gitHead": "7d14b3f04aa990f621a853e24e2a4b796baf1ec9",
+    "tarball": "https://registry.npmjs.org/p-limit/-/p-limit-6.2.0.tgz",
+    "integrity": "sha512-kuUqqHNUqoIWp/c467RI4X6mmyuojY5jGutNU0wVTmEOOfcuwLqyMVoAi9MKi2Ak+5i9+nhmrK4ufZE8069kHA==",
+    "files": {
+      "p-limit/index.js": "4c87c6def171663d055c973f0afad6b85012483d5d3ddd8c17d3763c77e90279",
+      "p-limit/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "p-limit/package.json": "88ccdc4ca196ffb634f9e4b2e7bcf5d20c3211dcfdca96584ccc316b80312f6c"
+    }
+  },
+  {
+    "name": "yocto-queue",
+    "version": "1.1.1",
+    "license": "MIT",
+    "gitHead": "0ac610dfa4e5cbd929b2e9b8fc34f5417f2f788b",
+    "tarball": "https://registry.npmjs.org/yocto-queue/-/yocto-queue-1.1.1.tgz",
+    "integrity": "sha512-b4JR1PFR10y1mKjhHY9LaGo6tmrgjit7hxVIeAmyMw3jegXR4dhYqLaQF5zMXZxY7tLpMyJeLjr1C4rLmkVe8g==",
+    "files": {
+      "yocto-queue/index.js": "e2b3e45bb9a4bd84915e5e784ba0e24fdc22c2a8ca9c921318e657749adb91f1",
+      "yocto-queue/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "yocto-queue/package.json": "57c36106923e10d7ee786ffc5d10bb39627edaa0035a5cfb84bf8b3db43d06eb"
+    }
+  }
+]

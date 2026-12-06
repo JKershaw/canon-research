@@ -1,0 +1,51 @@
+{
+  "title": "Limit concurrent promise-returning calls",
+  "root": "limit",
+  "nodes": [
+    {
+      "id": "limit",
+      "rule": "Enforce a per-limiter maximum on concurrent calls while scheduling eligible work in submission order.",
+      "requires": ["factory", "capacity", "admission", "settlement", "counts", "discard", "context", "wrapper"]
+    },
+    {
+      "id": "factory",
+      "rule": "The default export takes an initial concurrency and returns a fresh callable with its own queue and counters. The callable accepts a function and zero or more arguments and returns a promise.",
+      "requires": []
+    },
+    {
+      "id": "capacity",
+      "rule": "Accept positive integer numbers and positive infinity as concurrency. Other values throw TypeError with message 'Expected `concurrency` to be a number from 1 and up'. The concurrency property reads the current value. A valid assignment changes it synchronously and schedules admission of queued work on a microtask. A lower limit preserves admitted calls and permits new reservations when the active count is below the new limit. A failed assignment leaves the existing limit in place.",
+      "requires": []
+    },
+    {
+      "id": "admission",
+      "rule": "On submission a call joins the waiting queue during the current turn. A slot is reserved asynchronously in FIFO order when capacity is available. For an idle limiter and one synchronous submission, the first subsequently awaited Promise.resolve checkpoint sees the slot reserved and the callback still uncalled. The next such checkpoint sees the callback called with the submitted arguments. Reserving a slot removes it from the waiting queue.",
+      "requires": []
+    },
+    {
+      "id": "settlement",
+      "rule": "Resolve the returned promise to the callback's value or reject with the same reason, including synchronous throws. A callback may return a value, a promise or a thenable. Release its slot once the result settles, in either direction, and admit the next eligible call. Callbacks execute once.",
+      "requires": []
+    },
+    {
+      "id": "counts",
+      "rule": "Expose activeCount and pendingCount as read-only getters. An active call has a reserved slot and may still be waiting for its callback to run. A pending call is still in the waiting queue. Both counts start at zero and return to zero after all admitted and waiting work settles.",
+      "requires": []
+    },
+    {
+      "id": "discard",
+      "rule": "clearQueue() synchronously discards all currently waiting calls and returns undefined. Their submitted promises remain unsettled. It leaves reserved and running work alone and permits later submissions.",
+      "requires": []
+    },
+    {
+      "id": "context",
+      "rule": "On the Node.js runtime, execute each callback in the async context of its own submission, including when admission occurs after a different call's completion. This preserves the caller's AsyncLocalStorage store.",
+      "requires": []
+    },
+    {
+      "id": "wrapper",
+      "rule": "The named export limitFunction takes a callback and an options object containing concurrency. It returns a callable that uses one persistent limiter for repeated invocations of that callback. Forward every argument and preserve the callback outcome. Each wrapper has its own limiter.",
+      "requires": []
+    }
+  ]
+}
