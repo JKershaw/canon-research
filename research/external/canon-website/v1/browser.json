@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "title": "Canon — The single source of truth",
+      "headings": [
+        "One place for what is true.",
+        "Built for knowledge that has to stay correct.",
+        "From scattered notes to settled truth.",
+        "Up and running in a minute.",
+        "Questions, answered.",
+        "Make it canon."
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 1440,
+      "observations": [
+        "Knowledge-base description",
+        "Placeholder clone command"
+      ]
+    },
+    {
+      "title": "Canon — The single source of truth",
+      "headings": [
+        "One place for what is true.",
+        "Built for knowledge that has to stay correct.",
+        "From scattered notes to settled truth.",
+        "Up and running in a minute.",
+        "Questions, answered.",
+        "Make it canon."
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 390,
+      "observations": [
+        "Knowledge-base description",
+        "Placeholder clone command"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}

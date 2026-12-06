@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon — The single source of truth</title>
+<meta name="description" content="Canon is the single source of truth for your team's knowledge, decisions, and definitions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M44 22a14 14 0 1 0 0 20' stroke='%23f5c451' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --text:#14161c; --muted:#5b6170;
+    --line:#e7e4dc; --accent:#c8901a; --accent-soft:#f8ecd0; --ink:#111827;
+    --radius:16px; --max:1120px;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  [data-theme="dark"]{
+    --bg:#0e1015; --surface:#161922; --text:#eceae4; --muted:#a2a7b4;
+    --line:#262a36; --accent:#f5c451; --accent-soft:#2a2414; --ink:#f5c451;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.4rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+  .brand svg{width:30px;height:30px}
+  .links{display:flex;gap:28px;align-items:center}
+  .links a{text-decoration:none;color:var(--muted);font-size:.95rem}
+  .links a:hover{color:var(--text)}
+  .icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem}
+  @media (max-width:720px){.links a:not(.keep){display:none}}
+
+  /* Hero */
+  .hero{padding:110px 0 80px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto;height:600px;background:radial-gradient(closest-side,var(--accent-soft),transparent);z-index:-1}
+  .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:var(--surface);margin-bottom:28px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:1.05;letter-spacing:-.02em;max-width:880px;margin:0 auto}
+  h1 em{color:var(--accent);font-style:italic}
+  .lede{font-size:1.2rem;color:var(--muted);max-width:620px;margin:26px auto 40px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.98rem;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--text);color:var(--bg);box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+  .btn-ghost{border:1px solid var(--line);background:var(--surface)}
+
+  /* Sections */
+  section{padding:90px 0}
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.01em}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:1.08rem}
+  .kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .card .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.3rem;margin-bottom:18px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px;counter-reset:s}
+  .step{border-top:2px solid var(--line);padding-top:22px;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--accent);display:block;line-height:1;margin-bottom:14px}
+  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step p{color:var(--muted)}
+
+  /* Code */
+  .split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+  @media (max-width:860px){.split{grid-template-columns:1fr}}
+  .code{background:#0f1218;color:#e6e3da;border-radius:var(--radius);overflow:hidden;border:1px solid #232733;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .code-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #232733;font-size:.8rem;color:#8b91a0}
+  .dots span{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#3a3f4c}
+  .copy{background:#1c2029;border:1px solid #2c3140;color:#cfd3dc;border-radius:8px;padding:5px 11px;font-size:.78rem;cursor:pointer}
+  pre{padding:22px 24px;font-family:var(--mono);font-size:.9rem;line-height:1.75;overflow-x:auto}
+  .c{color:#6b7385}.k{color:#f5c451}.s{color:#9ad1a4}
+  .checks{list-style:none;margin-top:24px}
+  .checks li{padding:8px 0 8px 30px;position:relative;color:var(--muted)}
+  .checks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  /* Quote */
+  .quote{text-align:center;max-width:820px;margin:0 auto}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.35;font-style:italic}
+  .quote cite{display:block;margin-top:22px;color:var(--muted);font-style:normal;font-size:.95rem}
+
+  /* FAQ */
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-weight:600;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:12px;max-width:760px}
+
+  /* CTA band */
+  .band{background:var(--text);color:var(--bg);border-radius:24px;padding:64px 40px;text-align:center}
+  .band h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4vw,2.7rem)}
+  .band p{opacity:.75;margin:12px auto 30px;max-width:520px}
+  .band .btn{background:var(--accent);color:#14161c}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top" aria-label="Canon home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M44 22a14 14 0 1 0 0 20" stroke="#f5c451" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        Canon
+      </a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Get started</a>
+        <a href="#faq">FAQ</a>
+        <button class="icon-btn keep" id="theme" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Open · Versioned · Trustworthy</span>
+      <h1>One place for what is <em>true</em>.</h1>
+      <p class="lede">Canon is the single source of truth for your team's knowledge, decisions and definitions. You write each one once, every change is tracked, and everyone can find it.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">Get started →</a>
+        <a class="btn btn-ghost" href="#features">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Features</div>
+        <h2>Built for knowledge that has to stay correct.</h2>
+        <p>Documents drift, wikis rot and chat threads get buried. Canon keeps what matters accurate and easy to find.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal"><div class="ico">📜</div><h3>Canonical entries</h3><p>Each concept has exactly one authoritative definition. Duplicates and contradictions show up before they spread.</p></div>
+        <div class="card reveal"><div class="ico">🕰️</div><h3>Full history</h3><p>Every change is versioned with an author and a reason, so you can see why something changed as well as when.</p></div>
+        <div class="card reveal"><div class="ico">🔗</div><h3>Linked by default</h3><p>Entries reference each other. If one changes, every entry that depends on it is flagged for review.</p></div>
+        <div class="card reveal"><div class="ico">🔍</div><h3>Instant search</h3><p>Results come back as you type, across every entry, alias and past revision.</p></div>
+        <div class="card reveal"><div class="ico">🧾</div><h3>Plain text at heart</h3><p>Your content lives in readable files you own. You can work with it in any editor and keep it in Git.</p></div>
+        <div class="card reveal"><div class="ico">🌐</div><h3>Publish anywhere</h3><p>Canon produces a static site, so you can host it on GitHub Pages or any static host for free.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">How it works</div>
+        <h2>From scattered notes to settled truth.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Write</h3><p>Write an entry in plain Markdown. Give it a name, a definition and links to related entries.</p></div>
+        <div class="step reveal"><h3>Review</h3><p>Proposed changes go through review. Nothing becomes canon until someone agrees it should.</p></div>
+        <div class="step reveal"><h3>Publish</h3><p>Merged changes are built into a fast, searchable site and deployed automatically.</p></div>
+        <div class="step reveal"><h3>Trust</h3><p>Everyone reads from the same place, so nobody has to ask which version is current.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="kicker">Get started</div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2>Up and running in a minute.</h2>
+          <p>Clone the repository, add your first entry and publish it. The build needs no server and no database.</p>
+        </div>
+        <ul class="checks">
+          <li>Works with GitHub Pages out of the box</li>
+          <li>Content stored as plain Markdown</li>
+          <li>Free and open to contribute</li>
+        </ul>
+      </div>
+      <div class="code reveal">
+        <div class="code-bar"><div class="dots"><span></span><span></span><span></span></div><span>terminal</span><button class="copy" id="copy">Copy</button></div>
+<pre id="snippet"><span class="c"># 1. Get the project</span>
+<span class="k">git</span> clone https://github.com/your-org/canon.git
+<span class="k">cd</span> canon
+
+<span class="c"># 2. Add your first entry</span>
+<span class="k">echo</span> <span class="s">"# Canon\nThe single source of truth."</span> &gt; entries/canon.md
+
+<span class="c"># 3. Publish</span>
+<span class="k">git</span> add . &amp;&amp; <span class="k">git</span> commit -m <span class="s">"First entry"</span>
+<span class="k">git</span> push</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap quote reveal">
+      <blockquote>“A fact written in two places will eventually be wrong in one of them.”</blockquote>
+      <cite>— The principle behind Canon</cite>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">FAQ</div>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="reveal">
+        <details><summary>What is Canon?</summary><p>Canon is a lightweight system for keeping a single, authoritative record of the things your team needs to agree on, such as definitions, decisions, policies and reference material.</p></details>
+        <details><summary>How is it different from a wiki?</summary><p>Wikis encourage you to add more pages. Canon encourages you to keep one correct page per idea. Every entry is reviewed and versioned, and links between entries are tracked, so stale information gets flagged.</p></details>
+        <details><summary>Where is this site hosted?</summary><p>This site is a static page served by GitHub Pages. It is a single HTML file with no external dependencies, so it loads quickly and is simple to maintain.</p></details>
+        <details><summary>How can I contribute?</summary><p>Open an issue or a pull request on the GitHub repository. Corrections and new entries go through the same review process as everything else.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band reveal">
+        <h2>Make it canon.</h2>
+        <p>Give your team one reliable place to look things up.</p>
+        <a class="btn" href="#start">Get started →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Canon. Hosted on GitHub Pages.</span>
+    <span><a href="#features">Features</a> · <a href="#start">Get started</a> · <a href="#faq">FAQ</a> · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme
+  const root = document.documentElement;
+  const saved = localStorage.getItem('canon-theme');
+  if (saved) root.dataset.theme = saved;
+  else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+  document.getElementById('theme').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('canon-theme', next);
+  });
+
+  // Copy snippet
+  document.getElementById('copy').addEventListener('click', async (e) => {
+    const text = document.getElementById('snippet').innerText;
+    try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied!'; }
+    catch { e.target.textContent = 'Press ⌘C'; }
+    setTimeout(() => e.target.textContent = 'Copy', 1600);
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
