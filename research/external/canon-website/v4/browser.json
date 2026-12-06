@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "screens": [
+    {
+      "title": "Canon: maintaining software through its reviewed definition",
+      "headings": [
+        "Maintain software through its reviewed definition.",
+        "The loop",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 1440,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked"
+      ]
+    },
+    {
+      "title": "Canon: maintaining software through its reviewed definition",
+      "headings": [
+        "Maintain software through its reviewed definition.",
+        "The loop",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 390,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked"
+      ]
+    },
+    {
+      "title": "Canon: maintaining software through its reviewed definition",
+      "headings": [
+        "Maintain software through its reviewed definition.",
+        "The loop",
+        "Milestones",
+        "Evidence"
+      ],
+      "brokenFragments": [],
+      "horizontalOverflow": false,
+      "width": 320,
+      "checks": [
+        "Keyboard navigation and milestone order",
+        "Release status and agreed target",
+        "Separate definitions and evidence links",
+        "Archived comparison linked"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}
