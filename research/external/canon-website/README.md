@@ -37,3 +37,5 @@ Each run used `claude-opus-5-5`, a fresh tool-free request and the same system f
 - GitHub Pages serves `main` from `/docs`. `docs/index.html` is the current frozen build. Earlier builds live at `docs/v1/index.html`, `docs/v2.html`, `docs/v3.html` and `docs/v4.html`.
 
 The next definition change can be as large as the project needs. Freeze the revision and its observable requirements first, rebuild the whole page in a fresh session, keep the returned source, and compare the old and new versions with the same browser entry points.
+
+A follow-on experiment used this homepage and a second site to test reusable static-page and editorial-style rules. [Definition pack trial](../definition-packs/README.md)

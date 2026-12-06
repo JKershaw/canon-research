@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using definition packs</title>
+  <meta name="description" content="A short field guide to reusing a software definition pack across projects.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: #faf6ee;
+      color: #1f1b16;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+    .wrap {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .site-header {
+      border-bottom: 1px solid #e3dac9;
+      background: #f5efe3;
+    }
+    .site-header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+    .site-name {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5a4f42;
+    }
+    .nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.75rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.9375rem;
+      color: #2b241c;
+      text-underline-offset: 0.2em;
+    }
+    main { padding-bottom: 3rem; }
+    .intro { padding: 2rem 0 1.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .lede {
+      margin: 0 0 1.5rem;
+      font-size: 1.125rem;
+      color: #3a3229;
+    }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 0 1.5rem;
+      border-radius: 4px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    section {
+      padding: 1.5rem 0;
+      border-top: 1px solid #e3dac9;
+      scroll-margin-top: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    ol, ul.examples { margin: 0; padding-left: 1.5rem; }
+    li { margin-bottom: 0.75rem; }
+    li strong { color: #1f1b16; }
+    .note {
+      margin: 1rem 0 0;
+      font-size: 0.9375rem;
+      color: #5a4f42;
+    }
+    a { color: #6b3a12; }
+    .site-footer {
+      border-top: 1px solid #e3dac9;
+      padding: 1rem 0 2rem;
+      font-size: 0.875rem;
+      color: #5a4f42;
+    }
+  </style>
+  <link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="site-name">Field guide</span>
+      <nav class="nav" aria-label="Sections">
+        <ul>
+          <li><a href="#steps">Steps</a></li>
+          <li><a href="#checks">What to check</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="intro">
+      <h1>Using definition packs</h1>
+      <p class="lede">A definition pack gives several projects the same reviewed rules, while each project still describes its own behaviour.</p>
+      <a class="action" href="#steps" data-primary-action>Read the steps</a>
+    </div>
+
+    <section id="steps" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Steps</h2>
+      <ol>
+        <li><strong>Choose a pack and pin its revision.</strong> Pick the pack that fits your project and record the exact revision you use, so later changes to the pack never arrive by surprise.</li>
+        <li><strong>Add your project’s own requirements, then review the result.</strong> Write down what your project needs on top of the pack, and read the combined definition to make sure the two fit together.</li>
+        <li><strong>Rebuild and check the result against the requirements.</strong> Build the project again and compare what you get with both the pack’s rules and your own requirements.</li>
+      </ol>
+    </section>
+
+    <section id="checks" aria-labelledby="checks-heading">
+      <h2 id="checks-heading">What to check</h2>
+      <ul class="examples">
+        <li><strong>Shared changes reach every page.</strong> When the pack’s style changes, both pages that use the pack should show the new style.</li>
+        <li><strong>Each page keeps its own work.</strong> Each page’s own content and links should still work after the rebuild.</li>
+      </ul>
+      <p class="note">These are examples of what to look for. This guide describes a method; it does not report the result of any particular test.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Using definition packs — a short field guide. <a href="#main">Back to the top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

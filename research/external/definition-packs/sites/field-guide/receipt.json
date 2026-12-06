@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "inputs": {
+    "definition.txt": "bd819cf72999d37a0822cbd84a5453ad3fe1d669af181edafd5979aaaff57b20"
+  },
+  "request": {
+    "capture": "messages-request-response",
+    "bodySha256": "6ed1946068038721d3481d438c52ba944135b0778ac8e8272285ec3b2afe20cc",
+    "userTextSha256": "bd819cf72999d37a0822cbd84a5453ad3fe1d669af181edafd5979aaaff57b20",
+    "framingSha256": "a2764f716a03f04338e3f6e2289a15a4eff607e98caa6b4a8826e34999a7c807",
+    "roles": [
+      "user",
+      "system"
+    ],
+    "toolCount": 0,
+    "previousMessageCount": 0,
+    "context": [
+      {
+        "location": "user",
+        "sha256": "0647d0372d94ab35e919e528f1d616f02a146325ee2ace311a71c770eaded572"
+      },
+      {
+        "location": "system-prompt",
+        "sha256": "66e1d80ae276350faf6761379d91bdf700d351b50891d157a06bbde9f5ea1c27"
+      },
+      {
+        "location": "system-prompt",
+        "sha256": "e2ef99071b6f79c0ce60992a3ad887de02fc4dfbe22f18ff0c85427fea138719"
+      },
+      {
+        "location": "system-message",
+        "sha256": "18857c931bfeff82e71a7462fd690e861f82e8a843c911103918ab5e8b863271"
+      }
+    ],
+    "transportFields": [
+      "betas",
+      "context_management",
+      "data_flow",
+      "diagnostics",
+      "metadata",
+      "thread"
+    ]
+  },
+  "response": {
+    "bodySha256": "cfeaab811636459db9a7e66d6ed671a9ea5c63610a158097edae4dde288bb35a",
+    "model": "claude-opus-5-5",
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 2522,
+      "cache_creation_input_tokens": 1605,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "source": {
+    "sha256": "7ff195f37d9df5847556d7dd748a7f07c83891eb75f13acdf544a1735cb34c9f",
+    "bytes": 5281
+  }
+}

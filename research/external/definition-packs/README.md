@@ -22,4 +22,25 @@ test "$(sha256sum /tmp/canon-pack-definition.txt | cut -d ' ' -f 1)" = "$(cat "s
 sha256sum -c palettes.sha256
 ```
 
-The planned check rebuilds the two pages in separate fresh Harbour sessions. Run browser checks with both frozen palettes, check that the primary action and keyboard focus take the palette colour, and verify that each page retains the same HTML bytes, content and keyboard navigation. The palette change must need zero additional model calls. The homepage trial is a research copy alongside the existing live site.
+## Results
+
+The definitions, palette revisions and comparison were frozen at `e494d87`. Two separate Harbour sessions returned the site HTML from one captured, tool-free `claude-opus-5-5` request each. The receipts verify the composed user-message hashes and preserve the returned source hashes. Claude Code added four context blocks to each request, so these are exploratory builds.
+
+| Project | Harbour dispatch | Inner output tokens | Evidence |
+| --- | --- | ---: | --- |
+| Canon homepage | `b1eea68b-00b4-4c23-9d10-12b577309f89` | 8,198 | [HTML](sites/website/index.html) · [Receipt](sites/website/receipt.json) |
+| Pack field guide | `55a9915b-9341-47d2-863b-542eaaa22034` | 2,522 | [HTML](sites/field-guide/index.html) · [Receipt](sites/field-guide/receipt.json) |
+
+Changing from the rust palette to the blue palette rebuilt the shared stylesheet for both sites with **zero further model calls**. The HTML bytes for each site stayed identical. Chromium observed the new action and focus colours on both sites at 1440, 390 and 320 CSS pixels, and the checked content, layout constraints and keyboard navigation passed with both palettes. An empty stylesheet failed the colour check for both sites at 390 pixels. The trial addresses one shared change with a stable stylesheet interface. It did not price the setup, measure author or reviewer time, or test conflicting rules or a pack interface change. The homepage trial is a research copy. [Browser results](browser.json)
+
+## Build a page from the frozen artefacts
+
+The HTML is the Harbour result. The palette and renderer produce its companion stylesheet. This example assembles a local deployment of the field guide with the second palette.
+
+```sh
+site=$(mktemp -d)
+cp sites/field-guide/index.html "$site/"
+python3 render_theme.py packs/editorial-palette-v2.json > "$site/theme.css"
+```
+
+Run `python3 check.py` with Python Playwright and Chromium to replay both palettes on both sites with the network blocked. The same stylesheet bytes are used across the two sites for each palette. A change to the stylesheet interface would go through a revised pack and fresh site builds. The palette revision changes only the values inside that interface.
