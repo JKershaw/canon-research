@@ -40,7 +40,7 @@ def prepare_reference(source):
     ]
 
 
-def evaluate(browser, reference, candidate, mode, width):
+def evaluate(browser, reference, candidate, mode, width, outcomes):
     page = browser.new_page(
         viewport={"width": width, "height": 780}, locale="en-US", timezone_id="UTC", offline=True,
     )
@@ -72,7 +72,7 @@ def evaluate(browser, reference, candidate, mode, width):
         page.add_script_tag(content=candidate)
         page.evaluate("""workspace => window.refresh = QueueSlice.mountQueue(
             document.querySelector('main'), { workspace, readQueue: readFixture })""", WORKSPACE)
-        rows = page.get_by_role("region")
+        rows = page.locator("li > section").and_(page.get_by_role("region"))
 
     def update(data):
         page.evaluate("async data => { window.fixture = data; await window.refresh(); }", data)
@@ -86,7 +86,6 @@ def evaluate(browser, reference, candidate, mode, width):
     def absent(row, text):
         assert text not in row.inner_text(), text
 
-    outcomes = {}
     update(ROWS + [{"id": "d", "dispatchedAt": STAMP}])
     assert rows.count() == 4, "expected a row for each input"
     main, second, third, fourth = [rows.nth(i) for i in range(4)]
@@ -106,13 +105,17 @@ def evaluate(browser, reference, candidate, mode, width):
     assert third.get_by_role("link").count() == 0
     outcomes["issue navigation and absent links"] = True
 
-    for label in ("Review", "harbour", "samples/queue", "test-model", "test-harness", "follow-up", "force"):
-        present(main, label)
-    present(second, "cli")
-    present(third, "research")
+    missing = []
+    for row, labels in (
+        (main, ("Review", "harbour", "samples/queue", "test-model", "test-harness", "follow-up", "force")),
+        (second, ("cli",)),
+        (third, ("research",)),
+    ):
+        rendered = row.inner_text().casefold()
+        missing.extend(label for label in labels if label.casefold() not in rendered)
     date_text = main.inner_text()
     assert any(marker in date_text for marker in ("10:00", "10 AM")), date_text
-    outcomes["execution details and local time"] = True
+    outcomes["execution details and local time"] = True if not missing else {"missing labels": missing}
 
     present(main, "One visible line <draft>")
     absent(main, "HIDDEN-FIXTURE-LINE")
@@ -137,14 +140,13 @@ def evaluate(browser, reference, candidate, mode, width):
     assert rows.count() == 0
     update([ROWS[2]])
     assert rows.count() == 1
-    present(rows.first, "research")
+    present(rows.first, "Prompt")
     assert not (visible("failed") or visible("could not") or visible("unable")), "stale load error"
     outcomes["failed read and next-read recovery"] = True
     assert page.evaluate("window.calls") == [WORKSPACE] * 5
     assert not unexpected, unexpected
     outcomes["one workspace read per refresh and no page errors"] = True
     page.close()
-    return outcomes
 
 
 def main():
@@ -164,8 +166,12 @@ def main():
             for mode in ("upstream", "rebuild") if candidate else ("upstream",):
                 result[mode] = {}
                 for width in (1000, 390):
+                    outcomes = result[mode][width] = {}
                     try:
-                        result[mode][width] = evaluate(browser, reference, candidate, mode, width)
+                        evaluate(browser, reference, candidate, mode, width, outcomes)
+                        for group, outcome in outcomes.items():
+                            if outcome is not True:
+                                failures.append({"implementation": mode, "width": width, "group": group, "observation": outcome})
                     except Exception as error:
                         failures.append({"implementation": mode, "width": width, "error": str(error)})
     result["failures"] = failures

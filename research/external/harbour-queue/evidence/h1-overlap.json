@@ -1,0 +1,12 @@
+{
+  "upstream": {
+    "newerShownFirst": true,
+    "olderOverwroteNewer": true,
+    "finalShowsNewer": false
+  },
+  "rebuild": {
+    "newerShownFirst": true,
+    "olderOverwroteNewer": false,
+    "finalShowsNewer": true
+  }
+}
