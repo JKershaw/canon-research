@@ -31,7 +31,7 @@
     },
     {
       "id": "scope",
-      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs.",
+      "rule": "Normalize relative scope entries and anchor paths by replacing backslashes with forward slashes and applying POSIX path normalization. Reject absolute paths and paths escaping the subject directory. Keep the first occurrence of each normalized scoped path. Parse each readable scoped JavaScript file as a complete program using the latest ECMAScript grammar and its declared source type, with standard script or module rules. Report a syntax error when parsing fails, including when an export appears in script mode or a with statement appears in module mode. Tokenize separately with the same source type, retaining locations and excluding EOF. Report syntax errors even when all tokens are covered. The optional map.json sourceTypes object maps exact normalized scoped paths to script or module. This choice is per file and independent of its extension or package metadata. Default to script when no valid declaration exists. Report an audit error for a non-object sourceTypes value, a key that is not an exact normalized scoped path, or a value other than script or module. Valid declarations still apply when other entries are invalid. Report recursively discovered undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
       "requires": []
     },
     {
@@ -46,19 +46,19 @@
     },
     {
       "id": "anchors",
-      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure.",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership. An anchor must contain at least one complete syntax token. Report an anchor with no complete syntax tokens as an audit error and exclude it from accepted anchors.",
       "requires": [
         "fingerprint"
       ]
     },
     {
       "id": "coverage",
-      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file.",
+      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file. Add an audit error if any scoped syntax token has no owner.",
       "requires": []
     },
     {
       "id": "evidence",
-      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence.",
+      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence. Add an audit error for each failed test.",
       "requires": []
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "id": "why",
-      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors.",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting. Accept relative and absolute paths that resolve to the same readable scoped source file and return the same result for both. Reject file paths that do not resolve to a readable scoped file with empty matches and an error.",
       "requires": []
     },
     {

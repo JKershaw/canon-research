@@ -1,0 +1,277 @@
+{
+  "scope": [
+    "lab.cjs"
+  ],
+  "links": {
+    "queue-display": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          1,
+          2
+        ],
+        "sha256": "e89349ec4a9e03ce1ce658e8cc13985dd162ea8a133d59e4e83931c93b07cc38"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "1c69f170bcc1f611455ea843ffbf0dca2f044393b3d1bff227717a91eca39ccc"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          36,
+          39
+        ],
+        "sha256": "b25ca51e0419a337795abcc6af3eb30437ef827aa269c36ea03d8b9b45c9e78e"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          77,
+          82
+        ],
+        "sha256": "96027f531de5f20ba6d9e08419fa51b492ff88ba8cc0ad37a154e012d545753c"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          85,
+          109
+        ],
+        "sha256": "2fbaf45677bbcf3a98a537e576499d6d03e0902890e572e571611b7c870a0494"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          222,
+          228
+        ],
+        "sha256": "98aa9b7c8e27ac6379daa78750a7fafbf8cb0786a278f811e03dd7812be84684"
+      }
+    ],
+    "warning-policy": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "27b5f1b7020edd61da854a801834bbd588903bda376f79947a9d40753cb58c7f"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          8,
+          12
+        ],
+        "sha256": "72b8454343cbbd9966263a9a287433350b8752eefcc998512aa9867b273b757a"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          29,
+          34
+        ],
+        "sha256": "cccb795b3da52fa3b7a1bdd18eed9572263bde3cbb56cfc5eb5386b4dc5303ba"
+      }
+    ],
+    "warning-clock": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "90a03e623a4aefdacb469ac991dcfd92d1efec0ce15fe2938f102872c9425543"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          13,
+          29
+        ],
+        "sha256": "5ab9d99ec54bfeb3336f9559b620726ac6ff3459ca7e09f11ff61c1bcfe4cc62"
+      }
+    ],
+    "refresh": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          83,
+          83
+        ],
+        "sha256": "4a1a6b45bc4b56e24a61cf8ee269eed7ab9cdfe3e0d2c64889a2e4c454a2970e"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          191,
+          207
+        ],
+        "sha256": "09487be2e6b8c97a16671bf2f287696f389d56a39ac0cf3de20f3a3c3119ebde"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          209,
+          210
+        ],
+        "sha256": "7fc84b8ef3af53a1cb6d17a5501120270d9df528f8208c26b9713b412ba50fb3"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          219,
+          220
+        ],
+        "sha256": "61fb85a58f17d6128f25279ac2cdf993bec67aa27071690c8bbbaaa03b939e3f"
+      }
+    ],
+    "list": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          187,
+          189
+        ],
+        "sha256": "1fda161563c709e964f094d9d75744960b7486765cb9b71ee792114f4803820c"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          208,
+          208
+        ],
+        "sha256": "d3f796158c86641c4d9e56c704dbe0961d4a6cb77c2cf691d0ba61f58332d2f2"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          211,
+          218
+        ],
+        "sha256": "40763e791a67bf2a0d16d04ff2b948384d7953e735b6f75e60a3dfc6f7eb8ae7"
+      }
+    ],
+    "row": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          118,
+          125
+        ],
+        "sha256": "3f631a69011ad217d9944fe9701a78a18c0f182058a2c6a42cc47f2088d022b8"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          183,
+          185
+        ],
+        "sha256": "85d9631732937a557055ee2d4d8fab46456adcc20b1f35e68a2d2ebafe3a6c31"
+      }
+    ],
+    "title": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          40,
+          44
+        ],
+        "sha256": "818d3ff8dec549c55535e25b3c90946da343468fbea2cae022010771b1a3b700"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          126,
+          129
+        ],
+        "sha256": "08787d8f16db78f1639a31f4160168bf82bc3d2b914c8b0a1f84d7c99bd15a8a"
+      }
+    ],
+    "issue-links": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          59,
+          64
+        ],
+        "sha256": "160f7b6df5a51978657a7581c465c8dbb7cfd418d9e3fb57371153bed55a8d75"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          138,
+          155
+        ],
+        "sha256": "5d7d2d1573c16681a1d5a2334c3918af6eb9d8255111300e8b20225c50920bfe"
+      }
+    ],
+    "execution": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          66,
+          75
+        ],
+        "sha256": "6e6f210cad42f1945e84c73e0f892021560da9ea689da4abd9030400e05c86b9"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          111,
+          116
+        ],
+        "sha256": "942379e376b912d82722d0ef5216a2ca7389d183212c4122949ba846568a2f69"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          157,
+          174
+        ],
+        "sha256": "cc57c013f486b3f07ff3a3cace604dec5090b3e28e2cb34953399ec03eb47c84"
+      }
+    ],
+    "prompt-preview": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          4,
+          4
+        ],
+        "sha256": "8b331c4163f515aa4d8a19d5d1749db2fff8a037348457de209510a87284e8ff"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          46,
+          57
+        ],
+        "sha256": "4e1cdd51bfc13447ab7e7177e8ab6ad5ed3469e64489dd13974875c416ec2b6f"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          176,
+          181
+        ],
+        "sha256": "5609a86dc67839c80b8a04cd05b9530f6a6e81845e3feffb0135aab6efe9c7c2"
+      }
+    ],
+    "warning-display": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          131,
+          136
+        ],
+        "sha256": "8bddac6231cb4c11e8380424c2404404b155cbc27bff0d3d2c359b9d74d93a1d"
+      }
+    ]
+  }
+}

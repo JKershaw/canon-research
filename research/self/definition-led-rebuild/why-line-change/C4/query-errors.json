@@ -1,0 +1,18 @@
+{
+  "audit": {
+    "exit": 1,
+    "errors": [
+      "uncovered tokens in index.cjs at lines 8"
+    ]
+  },
+  "why": {
+    "exit": 1,
+    "errors": [
+      "uncovered tokens in index.cjs at lines 8"
+    ]
+  },
+  "where": {
+    "exit": 0,
+    "errors": null
+  }
+}

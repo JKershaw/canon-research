@@ -1,0 +1,56 @@
+[
+  {
+    "subject": "01-clamp",
+    "exact": true,
+    "closureOrderDifferences": 0,
+    "closureMembershipAgrees": true
+  },
+  {
+    "subject": "02-basket",
+    "exact": false,
+    "closureOrderDifferences": 3,
+    "closureMembershipAgrees": true
+  },
+  {
+    "subject": "03-ms",
+    "exact": false,
+    "closureOrderDifferences": 7,
+    "closureMembershipAgrees": true
+  },
+  {
+    "subject": "04-braces",
+    "exact": false,
+    "closureOrderDifferences": 7,
+    "closureMembershipAgrees": true
+  },
+  {
+    "subject": "05-css",
+    "exact": false,
+    "closureOrderDifferences": 10,
+    "closureMembershipAgrees": true
+  },
+  {
+    "subject": "06-semver",
+    "exact": false,
+    "closureOrderDifferences": 72,
+    "closureMembershipAgrees": true,
+    "warningWording": {
+      "working": [
+        "leaf exports has no passing directly linked evidence",
+        "leaf constants has no passing directly linked evidence",
+        "leaf debug has no passing directly linked evidence"
+      ],
+      "rebuild": [
+        "leaf without passing evidence: exports",
+        "leaf without passing evidence: constants",
+        "leaf without passing evidence: debug"
+      ]
+    }
+  },
+  {
+    "subject": "07-css-recreated",
+    "exact": false,
+    "closureOrderDifferences": 10,
+    "closureMembershipAgrees": true
+  }
+]

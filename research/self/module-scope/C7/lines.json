@@ -1,0 +1,56 @@
+{
+  "1": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "root",
+          "Declare n."
+        ]
+      ],
+      "dependent": [
+        [
+          "root",
+          "Declare n."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "2": {
+    "exit": 0,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": []
+    }
+  },
+  "3": {
+    "exit": 0,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": []
+    }
+  },
+  "4": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid line: 4"
+      ]
+    }
+  },
+  "99": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid line: 99"
+      ]
+    }
+  }
+}

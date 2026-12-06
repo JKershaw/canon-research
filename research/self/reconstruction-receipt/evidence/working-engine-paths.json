@@ -1,0 +1,76 @@
+{
+  "relative": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "dependent": [
+        [
+          "clamp",
+          "Return the input constrained to an inclusive finite interval."
+        ],
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "absolute": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "dependent": [
+        [
+          "clamp",
+          "Return the input constrained to an inclusive finite interval."
+        ],
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "missing": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "file not in readable scope: absent.cjs"
+      ]
+    }
+  },
+  "outside": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid file: /tmp/canon-why-paths-qi1ropy8/outside.cjs"
+      ]
+    }
+  },
+  "past end": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "line 999 exceeds line count of index.cjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "archived v2 B": {
+    "exit": 1,
+    "stats": {
+      "nodes": 3,
+      "anchors": 1,
+      "tokens": 5,
+      "covered": 5,
+      "shared": 0,
+      "tests": 1,
+      "passed": 1
+    },
+    "errors": [
+      "comment subject.cjs:2,2: no complete tokens",
+      "No implementation: comment"
+    ]
+  },
+  "v4 candidate": {
+    "exit": 0,
+    "stats": {
+      "nodes": 3,
+      "anchors": 2,
+      "tokens": 5,
+      "covered": 5,
+      "shared": 0,
+      "tests": 1,
+      "passed": 1
+    },
+    "errors": []
+  }
+}

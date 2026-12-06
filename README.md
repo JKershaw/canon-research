@@ -2,6 +2,8 @@
 
 An experimental investigation into software specifications as persistent, canonical knowledge, independent of any particular implementation.
 
+**Start with the [review guide](research/REVIEW.md).** It walks through a complete example, summarises the current evidence and links to the results worth inspecting. The [working engine](canon/engine/README.md) uses the v8 definition. The [v0.1 release gate](research/v0.1.md) remains open.
+
 ## Research question
 
 Can a recursively structured specification capture a system's behaviour sufficiently well that fresh agents can reconstruct its implementation, and can measurable differences between reconstructions and a reference system guide successive improvements?
@@ -38,6 +40,10 @@ The initial lab uses a 97-line JavaScript audit engine (excluding a vendored par
 CSS parser development differences fell from 19,035/24,762 to 1,703/24,762 to 0/24,762. A disjoint held-back input corpus showed 7,275/8,334, 786/8,334 and 0/8,334 differences respectively. The same author had seen the original source and revised both spec and code: this is not an independent reconstruction. The reconstructed parser was 42.4% smaller by syntax-token count, but fails at 5,000 and 10,000 nesting levels where the original succeeds. Incorrect but structurally valid map links can also pass every audit. These are important negative results.
 
 Semver (47 runtime files) has a first-pass map and eight passing smoke-test groups, not a full recreation.
+
+## Try the working engine
+
+From the checkout root, run `node canon/engine/lab.cjs audit canon/engine` using Node.js 22.16.0. The [engine guide](canon/engine/README.md) includes examples of tracing a line of code back to a rule. The [earlier v5 staging record](research/self/v01-candidate/README.md) records the candidate that preceded the v8 research engine.
 
 ## Repository state
 

@@ -1,0 +1,147 @@
+{
+  "scope": [
+    "gate.cjs"
+  ],
+  "links": {
+    "admission": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          1,
+          4
+        ],
+        "sha256": "18ecf2d889f73d9f2e7f787fb3974bfe2f918941c0acc84ea1c172e1b7d54111"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          41,
+          42
+        ],
+        "sha256": "8a12d42cf2dd743c83c430806df09faffdae38d994a1c7dfb1953cc57763a46b"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          67,
+          69
+        ],
+        "sha256": "df05b7f051ab4dacb577197062b905b60ebb8545486d53a8a153e2bf730e6169"
+      }
+    ],
+    "packet": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "15bdb38898f3c8ce46e4bc63300caed066c756f0ea0a24deb1095ad67f3e5dc0"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "ca6de701c92037ef67e34fc92a6b82e7c17eb8acb2672caf114d1171a2bee0ee"
+      }
+    ],
+    "request": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "acfd6cc43c3792ee06eee131a123760930c486ffb8560fa6195c480ce9f11268"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          9,
+          11
+        ],
+        "sha256": "ac26f6f91e678a13dba521fc437f68ae0ef5a0b9f0de98317928efc02f98c1ab"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          13,
+          17
+        ],
+        "sha256": "d0d67091e1f7511e05c0440f60099ac5dcc36d4aac90c7b69132918c53a2714f"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          43,
+          51
+        ],
+        "sha256": "5f03ebfd5eab0ac311e376cd72244cf0f76d09e10226d572eb4561e78b1cd0d2"
+      }
+    ],
+    "response": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          19,
+          29
+        ],
+        "sha256": "b3cd694138fa25bbd187b28ffdaf4bdc87eb4a1c5d483589aadc905df6c3b563"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          52,
+          54
+        ],
+        "sha256": "9bc12520d23fc67c4e04e9ac0724382744ad31bf2fde7f6fb14ba34bb6b51ced"
+      }
+    ],
+    "artifact": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          30,
+          31
+        ],
+        "sha256": "7a3a3806781715f6b91f5b7b0ad3b287c07235f77ba1e5a239187420b2ee0632"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          55,
+          58
+        ],
+        "sha256": "fc5be17d325261816c515128f75e6b02e25bd8761274c4c2a67bb33f257a17a7"
+      }
+    ],
+    "report": [
+      {
+        "file": "gate.cjs",
+        "lines": [
+          33,
+          39
+        ],
+        "sha256": "2312fcfeffc4b0f6868cee88ac2511ca6b41ac24e77f87069102fe7c93fac123"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          59,
+          66
+        ],
+        "sha256": "a5e3329ba5c2cac9fb5fd6361d3d4201184b37852b869a91dd1adaf7850cab06"
+      },
+      {
+        "file": "gate.cjs",
+        "lines": [
+          71,
+          81
+        ],
+        "sha256": "db4d4b857712c5644762981a87d785f4c791671bcf472473c671aa874311b744"
+      }
+    ]
+  }
+}

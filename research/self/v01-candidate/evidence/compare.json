@@ -1,0 +1,97 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "reciprocal": [
+    {
+      "subject": "archived v2 B",
+      "auditor": "archived v2 B",
+      "stats": {
+        "nodes": 14,
+        "anchors": 19,
+        "tokens": 2178,
+        "covered": 2178,
+        "shared": 98,
+        "tests": 7,
+        "passed": 7
+      }
+    },
+    {
+      "subject": "archived v2 B",
+      "auditor": "v5 candidate",
+      "stats": {
+        "nodes": 14,
+        "anchors": 19,
+        "tokens": 2178,
+        "covered": 2178,
+        "shared": 98,
+        "tests": 7,
+        "passed": 7
+      }
+    },
+    {
+      "subject": "v5 candidate",
+      "auditor": "archived v2 B",
+      "stats": {
+        "nodes": 14,
+        "anchors": 24,
+        "tokens": 4681,
+        "covered": 4681,
+        "shared": 205,
+        "tests": 8,
+        "passed": 8
+      }
+    },
+    {
+      "subject": "v5 candidate",
+      "auditor": "v5 candidate",
+      "stats": {
+        "nodes": 14,
+        "anchors": 24,
+        "tokens": 4681,
+        "covered": 4681,
+        "shared": 205,
+        "tests": 8,
+        "passed": 8
+      }
+    }
+  ],
+  "performance": {
+    "subject": "06-semver",
+    "syntaxTokens": 11590,
+    "runTests": false,
+    "warmups": 3,
+    "timings": [
+      {
+        "name": "archived v2 B",
+        "samplesMs": [
+          55.92884000000004,
+          28.479941000000053,
+          21.195052999999916,
+          18.57771700000012,
+          14.044497999999976,
+          13.708818999999949,
+          17.105975999999828,
+          18.936173999999937,
+          16.421718000000055
+        ],
+        "medianMs": 18.57771700000012
+      },
+      {
+        "name": "v5 candidate",
+        "samplesMs": [
+          34.8629820000001,
+          26.92760199999998,
+          53.418664000000035,
+          45.093789000000015,
+          15.36605899999995,
+          15.902078999999958,
+          17.24645499999997,
+          14.782173000000057,
+          9.307420999999977
+        ],
+        "medianMs": 17.24645499999997
+      }
+    ]
+  }
+}

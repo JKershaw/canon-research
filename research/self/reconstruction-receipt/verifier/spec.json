@@ -1,0 +1,31 @@
+{
+  "title": "Canon reconstruction receipt",
+  "root": "receipt",
+  "nodes": [
+    {
+      "id": "receipt",
+      "rule": "Read a version 1 receipt, a frozen definition, the interface instructions and returned source. Return a JSON verification report. Invalid or inconsistent receipts exit nonzero with a reported error.",
+      "requires": ["inputs", "request", "artifact", "profile"]
+    },
+    {
+      "id": "inputs",
+      "rule": "Require exactly spec.json and INSTRUCTIONS.md in the input manifest. Match each SHA-256 to its bytes and match the observed user text SHA-256 to their fixed filename framing in interface-then-definition order.",
+      "requires": []
+    },
+    {
+      "id": "request",
+      "rule": "Require observations from an exact Messages request capture. Record SHA-256 of the raw request and approved system framing. Require one user message, zero tools and zero earlier messages. Record all additional model context by location and digest, including every additional system message.",
+      "requires": []
+    },
+    {
+      "id": "artifact",
+      "rule": "Record the exact response SHA-256 and model ID. Match the returned lab.cjs byte count and SHA-256 against the frozen source.",
+      "requires": []
+    },
+    {
+      "id": "profile",
+      "rule": "Classify consistent evidence as packet-only when the recorded additional context and transport fields are empty, or exploratory when either is present. Verification describes observed evidence and leaves release independence to reviewer assessment.",
+      "requires": []
+    }
+  ]
+}

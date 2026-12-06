@@ -1,0 +1,36 @@
+{
+  "checks": 7,
+  "passed": 5,
+  "outcomes": [
+    {
+      "name": "absent declarations retain script defaults even with module extensions and package metadata",
+      "passed": false,
+      "reason": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "module and script declarations can coexist with either extension",
+      "passed": true
+    },
+    {
+      "name": "module parsing still rejects strict-mode syntax in a declared module",
+      "passed": false,
+      "reason": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "an unrecognized value reports an error and falls back to script",
+      "passed": true
+    },
+    {
+      "name": "aliases and out-of-scope keys are errors while valid entries still apply",
+      "passed": true
+    },
+    {
+      "name": "a malformed sourceTypes object is reported and script defaults remain",
+      "passed": true
+    },
+    {
+      "name": "pinned Harbour warning code audits as native ECMAScript",
+      "passed": true
+    }
+  ]
+}

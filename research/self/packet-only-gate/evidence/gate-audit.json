@@ -1,0 +1,279 @@
+{
+  "title": "Packet-only reconstruction admission",
+  "root": "admission",
+  "nodes": [
+    {
+      "id": "admission",
+      "rule": "Determine whether the captured model exchange and immutable reconstruction match the frozen input, returning a machine-readable result. Reject invalid or missing evidence without evaluating the reconstruction. The caller supplies captures from a trusted observer. Capture provenance is outside this content check.",
+      "requires": [
+        "packet",
+        "request",
+        "response",
+        "artifact",
+        "report"
+      ],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            1,
+            4
+          ],
+          "sha256": "18ecf2d889f73d9f2e7f787fb3974bfe2f918941c0acc84ea1c172e1b7d54111"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            41,
+            42
+          ],
+          "sha256": "8a12d42cf2dd743c83c430806df09faffdae38d994a1c7dfb1953cc57763a46b"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            67,
+            69
+          ],
+          "sha256": "df05b7f051ab4dacb577197062b905b60ebb8545486d53a8a153e2bf730e6169"
+        }
+      ],
+      "closure": [
+        "admission",
+        "packet",
+        "request",
+        "response",
+        "artifact",
+        "report"
+      ]
+    },
+    {
+      "id": "packet",
+      "rule": "Use the frozen INSTRUCTIONS.md and spec.json as UTF-8. Construct the only user text by joining the exact files with their fixed filename headings and a single separator newline.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            7,
+            7
+          ],
+          "sha256": "15bdb38898f3c8ce46e4bc63300caed066c756f0ea0a24deb1095ad67f3e5dc0"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            12,
+            12
+          ],
+          "sha256": "ca6de701c92037ef67e34fc92a6b82e7c17eb8acb2672caf114d1171a2bee0ee"
+        }
+      ],
+      "closure": [
+        "packet"
+      ]
+    },
+    {
+      "id": "request",
+      "rule": "Require the exact UTF-8 JSON.stringify serialization of one non-streaming Messages request with model, max_tokens, system and messages in that order. Require a non-empty model and positive integer output budget, the fixed system framing, and one user message with role then content containing precisely the frozen packet text. Reject extra fields, messages and content, including duplicated JSON keys.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            6,
+            6
+          ],
+          "sha256": "acfd6cc43c3792ee06eee131a123760930c486ffb8560fa6195c480ce9f11268"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            9,
+            11
+          ],
+          "sha256": "ac26f6f91e678a13dba521fc437f68ae0ef5a0b9f0de98317928efc02f98c1ab"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "d0d67091e1f7511e05c0440f60099ac5dcc36d4aac90c7b69132918c53a2714f"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            43,
+            51
+          ],
+          "sha256": "5f03ebfd5eab0ac311e376cd72244cf0f76d09e10226d572eb4561e78b1cd0d2"
+        }
+      ],
+      "closure": [
+        "request"
+      ]
+    },
+    {
+      "id": "response",
+      "rule": "Require a completed assistant message from the requested model, ending normally and carrying exactly one text block. Require one JavaScript fenced source block followed by optional plain assumptions.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            19,
+            29
+          ],
+          "sha256": "b3cd694138fa25bbd187b28ffdaf4bdc87eb4a1c5d483589aadc905df6c3b563"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            52,
+            54
+          ],
+          "sha256": "9bc12520d23fc67c4e04e9ac0724382744ad31bf2fde7f6fb14ba34bb6b51ced"
+        }
+      ],
+      "closure": [
+        "response"
+      ]
+    },
+    {
+      "id": "artifact",
+      "rule": "Compare the submitted source bytes with the source body frozen from the captured model response. Reject any difference before evaluation.",
+      "requires": [
+        "response"
+      ],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            30,
+            31
+          ],
+          "sha256": "7a3a3806781715f6b91f5b7b0ad3b287c07235f77ba1e5a239187420b2ee0632"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            55,
+            58
+          ],
+          "sha256": "fc5be17d325261816c515128f75e6b02e25bd8761274c4c2a67bb33f257a17a7"
+        }
+      ],
+      "closure": [
+        "artifact",
+        "response"
+      ]
+    },
+    {
+      "id": "report",
+      "rule": "On success, identify the model and SHA-256 of each frozen file, raw request, raw response and source. On failure, emit fixed diagnostic codes without echoing source, prompts or credentials. The CLI exits nonzero unless the exchange passes.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "gate.cjs",
+          "lines": [
+            33,
+            39
+          ],
+          "sha256": "2312fcfeffc4b0f6868cee88ac2511ca6b41ac24e77f87069102fe7c93fac123"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            59,
+            66
+          ],
+          "sha256": "a5e3329ba5c2cac9fb5fd6361d3d4201184b37852b869a91dd1adaf7850cab06"
+        },
+        {
+          "file": "gate.cjs",
+          "lines": [
+            71,
+            81
+          ],
+          "sha256": "db4d4b857712c5644762981a87d785f4c791671bcf472473c671aa874311b744"
+        }
+      ],
+      "closure": [
+        "report"
+      ]
+    }
+  ],
+  "scope": [
+    "gate.cjs"
+  ],
+  "stats": {
+    "nodes": 6,
+    "anchors": 16,
+    "tokens": 699,
+    "covered": 699,
+    "shared": 0,
+    "tests": 6,
+    "passed": 6
+  },
+  "files": [
+    {
+      "name": "gate.cjs",
+      "tokens": 699,
+      "covered": 699,
+      "shared": 0,
+      "missing": []
+    }
+  ],
+  "evidence": [
+    {
+      "ids": [
+        "admission",
+        "packet",
+        "request",
+        "report"
+      ],
+      "name": "checks a complete synthetic exchange and hashes exact bytes",
+      "pass": true
+    },
+    {
+      "ids": [
+        "packet",
+        "request"
+      ],
+      "name": "rejects changes to packet text, framing, message shape and conversation history",
+      "pass": true
+    },
+    {
+      "ids": [
+        "request"
+      ],
+      "name": "rejects extra tools or transport fields, duplicate keys and a non-canonical request",
+      "pass": true
+    },
+    {
+      "ids": [
+        "response"
+      ],
+      "name": "rejects the wrong model, a truncated response and unexpected response blocks",
+      "pass": true
+    },
+    {
+      "ids": [
+        "artifact"
+      ],
+      "name": "rejects edited source and a second fenced program",
+      "pass": true
+    },
+    {
+      "ids": [
+        "report"
+      ],
+      "name": "rejects invalid JSON and does not treat a metadata-only receipt as a raw request",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

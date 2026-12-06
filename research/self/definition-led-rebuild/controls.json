@@ -1,0 +1,107 @@
+{
+  "Archived B": {
+    "passed": 11,
+    "total": 11,
+    "checks": [
+      {
+        "name": "valid audit and programmatic report",
+        "pass": true
+      },
+      {
+        "name": "uncovered syntax makes audit fail",
+        "pass": true
+      },
+      {
+        "name": "failed evidence makes audit fail",
+        "pass": true
+      },
+      {
+        "name": "unknown owners cannot add coverage, sharing, or accepted anchors",
+        "pass": true
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in nested",
+        "pass": true
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in .hidden",
+        "pass": true
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in node_modules",
+        "pass": true
+      },
+      {
+        "name": "complete closure even when a graph is rejected",
+        "pass": true
+      },
+      {
+        "name": "evidence can import the running CLI's public API",
+        "pass": true
+      },
+      {
+        "name": "queries skip evidence and preserve closure semantics",
+        "pass": true
+      },
+      {
+        "name": "pin rewrites exact fingerprints and trailing newline",
+        "pass": true
+      }
+    ]
+  },
+  "Exploratory C1": {
+    "passed": 6,
+    "total": 11,
+    "checks": [
+      {
+        "name": "valid audit and programmatic report",
+        "pass": true
+      },
+      {
+        "name": "uncovered syntax makes audit fail",
+        "pass": false,
+        "reason": "CLI reported success"
+      },
+      {
+        "name": "failed evidence makes audit fail",
+        "pass": false,
+        "reason": "CLI reported success"
+      },
+      {
+        "name": "unknown owners cannot add coverage, sharing, or accepted anchors",
+        "pass": true
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in nested",
+        "pass": true
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in .hidden",
+        "pass": false,
+        "reason": "CLI reported success"
+      },
+      {
+        "name": "discover undeclared nested cases.cjs in node_modules",
+        "pass": false,
+        "reason": "CLI reported success"
+      },
+      {
+        "name": "complete closure even when a graph is rejected",
+        "pass": true
+      },
+      {
+        "name": "evidence can import the running CLI's public API",
+        "pass": true
+      },
+      {
+        "name": "queries skip evidence and preserve closure semantics",
+        "pass": false,
+        "reason": "[['root', 'Describe the subject.']]"
+      },
+      {
+        "name": "pin rewrites exact fingerprints and trailing newline",
+        "pass": true
+      }
+    ]
+  }
+}

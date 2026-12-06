@@ -1,0 +1,77 @@
+{
+  "chromium": "156.0.8078.79",
+  "upstream": {
+    "1000": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    },
+    "390": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    }
+  },
+  "rebuild": {
+    "1000": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": {
+        "missing labels": [
+          "research"
+        ]
+      },
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    },
+    "390": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": {
+        "missing labels": [
+          "research"
+        ]
+      },
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    }
+  },
+  "failures": [
+    {
+      "implementation": "rebuild",
+      "width": 1000,
+      "group": "execution details and local time",
+      "observation": {
+        "missing labels": [
+          "research"
+        ]
+      }
+    },
+    {
+      "implementation": "rebuild",
+      "width": 390,
+      "group": "execution details and local time",
+      "observation": {
+        "missing labels": [
+          "research"
+        ]
+      }
+    }
+  ]
+}

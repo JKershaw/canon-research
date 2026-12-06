@@ -1,0 +1,57 @@
+{
+  "C3": {
+    "relative scoped": {
+      "exit": 0,
+      "direct": [
+        "lower"
+      ],
+      "dependent": [
+        "clamp",
+        "lower"
+      ],
+      "error_count": 0
+    },
+    "absolute scoped": {
+      "exit": 0,
+      "direct": [
+        "lower"
+      ],
+      "dependent": [
+        "clamp",
+        "lower"
+      ],
+      "error_count": 0
+    },
+    "missing": {
+      "exit": 0,
+      "direct": [],
+      "dependent": [],
+      "error_count": 0
+    }
+  },
+  "C4": {
+    "relative scoped": {
+      "exit": 0,
+      "direct": [
+        "lower"
+      ],
+      "dependent": [
+        "clamp",
+        "lower"
+      ],
+      "error_count": 0
+    },
+    "absolute scoped": {
+      "exit": 1,
+      "direct": [],
+      "dependent": [],
+      "error_count": 1
+    },
+    "missing": {
+      "exit": 1,
+      "direct": [],
+      "dependent": [],
+      "error_count": 1
+    }
+  }
+}

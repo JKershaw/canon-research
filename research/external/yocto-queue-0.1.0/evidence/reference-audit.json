@@ -1,0 +1,205 @@
+{
+  "title": "Mutable FIFO queue",
+  "root": "queue",
+  "nodes": [
+    {
+      "id": "queue",
+      "rule": "Export a queue constructor. Each new queue starts empty, with state independent of other queue instances.",
+      "requires": [
+        "enqueue",
+        "dequeue",
+        "clear",
+        "size",
+        "iterate"
+      ],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            13,
+            21
+          ],
+          "sha256": "352065831ea24a1f3b4f73f49714db9e92625f2e6278c1483f2591b0179a17f0"
+        },
+        {
+          "file": "index.js",
+          "lines": [
+            66,
+            68
+          ],
+          "sha256": "9197721810ef88e0293cbbf18b2ec7faa1efbe04e457ba23bc7321f96a566193"
+        }
+      ],
+      "closure": [
+        "queue",
+        "enqueue",
+        "dequeue",
+        "clear",
+        "size",
+        "iterate"
+      ]
+    },
+    {
+      "id": "enqueue",
+      "rule": "Append any JavaScript value to the back of the queue, preserving the value and its identity, including undefined.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            1,
+            11
+          ],
+          "sha256": "079bac9603be30770b6c91e67c39f3b974d718f807477ad96824f5b56cabbe28"
+        },
+        {
+          "file": "index.js",
+          "lines": [
+            23,
+            35
+          ],
+          "sha256": "5da95d766a7b3057e6b63b95a398300c8510cdb73ef141b5193a0217146b5e94"
+        }
+      ],
+      "closure": [
+        "enqueue"
+      ]
+    },
+    {
+      "id": "dequeue",
+      "rule": "Remove and return the oldest remaining value. If the queue is empty, return undefined and leave it empty. Dequeue does constant work regardless of queue length.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            37,
+            46
+          ],
+          "sha256": "92631a4590a96d51a4f84fc4ce0f575eaba3683848c0b3468db550ed0f2a772f"
+        }
+      ],
+      "closure": [
+        "dequeue"
+      ]
+    },
+    {
+      "id": "clear",
+      "rule": "Remove all queued values. The queue remains usable for later insertions.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            48,
+            52
+          ],
+          "sha256": "57b3a6e1b6910e6f4079a245dce54970d924b8b6b7ad68d8439a9dd153075466"
+        }
+      ],
+      "closure": [
+        "clear"
+      ]
+    },
+    {
+      "id": "size",
+      "rule": "Expose the number of remaining queued values through a size getter, including values that are undefined.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            54,
+            56
+          ],
+          "sha256": "12d908258ca63d106dd8fe6577f4b7e0a00d6cce7fed6b1941d4e706d8ef236d"
+        }
+      ],
+      "closure": [
+        "size"
+      ]
+    },
+    {
+      "id": "iterate",
+      "rule": "Implement the JavaScript iterable interface. If the queue is unchanged during traversal, yield its current values from oldest to newest without removing them.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "index.js",
+          "lines": [
+            58,
+            65
+          ],
+          "sha256": "2369a8c9e724574d826ac4bea02994544719930b442491b7b8ba92d3c15e60e9"
+        }
+      ],
+      "closure": [
+        "iterate"
+      ]
+    }
+  ],
+  "scope": [
+    "index.js"
+  ],
+  "stats": {
+    "nodes": 6,
+    "anchors": 8,
+    "tokens": 209,
+    "covered": 209,
+    "shared": 0,
+    "tests": 5,
+    "passed": 5
+  },
+  "files": [
+    {
+      "name": "index.js",
+      "tokens": 209,
+      "covered": 209,
+      "shared": 0,
+      "missing": []
+    }
+  ],
+  "evidence": [
+    {
+      "ids": [
+        "queue",
+        "size"
+      ],
+      "name": "new queues have separate empty state",
+      "pass": true
+    },
+    {
+      "ids": [
+        "enqueue",
+        "dequeue",
+        "size"
+      ],
+      "name": "the oldest value leaves first and retains identity",
+      "pass": true
+    },
+    {
+      "ids": [
+        "enqueue",
+        "size"
+      ],
+      "name": "undefined is a stored value",
+      "pass": true
+    },
+    {
+      "ids": [
+        "clear"
+      ],
+      "name": "clear discards earlier entries and allows reuse",
+      "pass": true
+    },
+    {
+      "ids": [
+        "iterate"
+      ],
+      "name": "iteration is FIFO and leaves the queue intact",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

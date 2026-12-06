@@ -1,0 +1,38 @@
+{
+  "archived B": {
+    "audit": {
+      "exit": 1,
+      "errors": [
+        "Unmapped tokens in index.cjs, lines 8"
+      ]
+    },
+    "why": {
+      "exit": 1,
+      "errors": [
+        "Unmapped tokens in index.cjs, lines 8"
+      ]
+    },
+    "where": {
+      "exit": 1,
+      "errors": null
+    }
+  },
+  "exploratory C2": {
+    "audit": {
+      "exit": 1,
+      "errors": [
+        "coverage: 'index.cjs' has 5 uncovered tokens"
+      ]
+    },
+    "why": {
+      "exit": 0,
+      "errors": [
+        "coverage: 'index.cjs' has 5 uncovered tokens"
+      ]
+    },
+    "where": {
+      "exit": 0,
+      "errors": null
+    }
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "title": "Canon core self-description pilot",
+  "root": "engine",
+  "nodes": [
+    {
+      "id": "engine",
+      "rule": "Expose a command-line and programmatic tool for pinning and auditing a scoped specification and code mapping, and traversing relationships.",
+      "requires": [
+        "audit",
+        "pin",
+        "cli"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            1,
+            4
+          ],
+          "sha256": "8a65bd1fb7f47d6920e616d096be1b17d163a2e017016d668fe1a41bb428a245"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            97,
+            97
+          ],
+          "sha256": "2f398edf84d15475ef6032c34e84fd1d59f2deb560c3e0a9b989b55093725e01"
+        }
+      ],
+      "closure": [
+        "engine",
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "fingerprint",
+        "coverage",
+        "evidence",
+        "report",
+        "pin",
+        "cli",
+        "why",
+        "where"
+      ]
+    },
+    {
+      "id": "audit",
+      "rule": "Load spec.json and map.json, audit their structure and scope, optionally execute evidence, and return a report.",
+      "requires": [
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "coverage",
+        "evidence",
+        "report"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            5,
+            5
+          ],
+          "sha256": "a481e1eece2ebd9e386d97872cb878dcdf5047d9e6d130f693ef166987a58548"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            16,
+            18
+          ],
+          "sha256": "1a21f8fa5e5af57a325a6092da1590d327e818803b1223c02a5144925625ccce"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            83,
+            83
+          ],
+          "sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2"
+        }
+      ],
+      "closure": [
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "fingerprint",
+        "coverage",
+        "evidence",
+        "report"
+      ]
+    },
+    {
+      "id": "definitions",
+      "rule": "Index nodes by unique ID and reject empty or duplicate rules after trimming, collapsing whitespace and lowercasing.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "050e46df844bd9ae3c20f3c099963aa94997443ee548f8f783de6814eb8a29be"
+        }
+      ],
+      "closure": [
+        "definitions"
+      ]
+    },
+    {
+      "id": "scope",
+      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            7,
+            10
+          ],
+          "sha256": "974cdb14ca45b89e8d36c61fd94bfc542c0f735a3712db804d01c9d4e289ec2c"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            25,
+            38
+          ],
+          "sha256": "6f8d21185e928a169c049814f5cfb74c81051b5109d806f887cb76e947a1c005"
+        }
+      ],
+      "closure": [
+        "scope"
+      ]
+    },
+    {
+      "id": "closure",
+      "rule": "Compute reflexive transitive dependencies, report unknown IDs, cycles and nodes unreachable from root.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            39,
+            49
+          ],
+          "sha256": "301d9f15ea91b6124b6de465c00b900adb154e5d22f31bdafe6e20ed937aa783"
+        }
+      ],
+      "closure": [
+        "closure"
+      ]
+    },
+    {
+      "id": "fingerprint",
+      "rule": "Use SHA-256 of the exact UTF-8 text of an inclusive one-based valid line range joined by newline.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            6,
+            6
+          ],
+          "sha256": "2e9933661bde93939a71b45ed387e5d3ba8aead4e088529369d126f403248def"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            11,
+            15
+          ],
+          "sha256": "3f60e72fec8c5b2acb45dcb7f23cdfb7b00d00869e8a4d55ce04317d57c6d6df"
+        }
+      ],
+      "closure": [
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "anchors",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure.",
+      "requires": [
+        "fingerprint"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            50,
+            65
+          ],
+          "sha256": "09f9e92cbd61d3302c0ba1091edf8674991371d64953c21dcb868666ec3bd0d3"
+        }
+      ],
+      "closure": [
+        "anchors",
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "coverage",
+      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            66,
+            73
+          ],
+          "sha256": "75210c912221fd1644f89d3ad2cfc626768de499653bb0214a696cd48b3b669c"
+        }
+      ],
+      "closure": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "evidence",
+      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            74,
+            81
+          ],
+          "sha256": "9e110f8273d2a15987b4a35833ab84f43badf206a5930d82adaf8010988508b5"
+        }
+      ],
+      "closure": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "report",
+      "rule": "Return title, root, enriched nodes, scope, statistics, file details including source, evidence, errors and warnings.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            82,
+            82
+          ],
+          "sha256": "2d0c8098eaffdafe6750e612342d3b0d835cb93ad9933586e932d08929e2f539"
+        }
+      ],
+      "closure": [
+        "report"
+      ]
+    },
+    {
+      "id": "pin",
+      "rule": "Update all mapping fingerprints and write formatted JSON with terminal newline; do not assert semantic validity.",
+      "requires": [
+        "fingerprint"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            84,
+            88
+          ],
+          "sha256": "394794b13fe6802ef2ff82dd9072dca27fed6ede3f6839278920187c8069cd9d"
+        }
+      ],
+      "closure": [
+        "pin",
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "cli",
+      "rule": "Resolve directory and dispatch pin, audit, why or where; report errors with nonzero status, omit source from audit CLI output and disable tests for queries.",
+      "requires": [
+        "pin",
+        "audit",
+        "why",
+        "where"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            89,
+            92
+          ],
+          "sha256": "7c46e9cf39352fed62c605471feb04b44cadd0eb092aa9c84c60eab85a352b71"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            95,
+            96
+          ],
+          "sha256": "349ae87c6057e993b1f12266b9df1399d4d585a1b20912c0abdcbeed391a59f6"
+        }
+      ],
+      "closure": [
+        "cli",
+        "pin",
+        "fingerprint",
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "coverage",
+        "evidence",
+        "report",
+        "why",
+        "where"
+      ]
+    },
+    {
+      "id": "why",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            93,
+            93
+          ],
+          "sha256": "3ce6ff306eb0a63c98839ffd507c839411dc64bcddad77eafbc2fb09025fec5d"
+        }
+      ],
+      "closure": [
+        "why"
+      ]
+    },
+    {
+      "id": "where",
+      "rule": "Return definitions and anchors in the specified definition closure, rejecting an unknown ID.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            94,
+            94
+          ],
+          "sha256": "c2eedf74ae16306061b97687086dba51a4573f0428fb3575fdf8d86ba38ec6ee"
+        }
+      ],
+      "closure": [
+        "where"
+      ]
+    }
+  ],
+  "scope": [
+    "lab.cjs"
+  ],
+  "stats": {
+    "nodes": 14,
+    "anchors": 20,
+    "tokens": 2265,
+    "covered": 2265,
+    "shared": 0,
+    "tests": 7,
+    "passed": 1
+  },
+  "files": [
+    {
+      "name": "lab.cjs",
+      "tokens": 2265,
+      "covered": 2265,
+      "shared": 0,
+      "missing": []
+    }
+  ],
+  "evidence": [
+    {
+      "ids": [
+        "engine",
+        "audit",
+        "coverage",
+        "report",
+        "evidence",
+        "scope"
+      ],
+      "name": "valid clamp report",
+      "pass": false,
+      "error": "audit is not a function"
+    },
+    {
+      "ids": [
+        "definitions",
+        "closure"
+      ],
+      "name": "duplicate and unreachable",
+      "pass": false,
+      "error": "audit is not a function"
+    },
+    {
+      "ids": [
+        "anchors",
+        "fingerprint",
+        "pin",
+        "coverage"
+      ],
+      "name": "stale anchor and repin",
+      "pass": false,
+      "error": "audit is not a function"
+    },
+    {
+      "ids": [
+        "scope"
+      ],
+      "name": "unlisted file",
+      "pass": false,
+      "error": "audit is not a function"
+    },
+    {
+      "ids": [
+        "closure"
+      ],
+      "name": "unknown dependency and cycle",
+      "pass": false,
+      "error": "audit is not a function"
+    },
+    {
+      "ids": [
+        "cli",
+        "why",
+        "where"
+      ],
+      "name": "query and exit behaviour",
+      "pass": true
+    },
+    {
+      "ids": [
+        "evidence"
+      ],
+      "name": "test failure and warning",
+      "pass": false,
+      "error": "audit is not a function"
+    }
+  ],
+  "errors": [
+    "Test failed: valid clamp report",
+    "Test failed: duplicate and unreachable",
+    "Test failed: stale anchor and repin",
+    "Test failed: unlisted file",
+    "Test failed: unknown dependency and cycle",
+    "Test failed: test failure and warning"
+  ],
+  "warnings": [
+    "No directly linked passing test: definitions",
+    "No directly linked passing test: scope",
+    "No directly linked passing test: closure",
+    "No directly linked passing test: fingerprint",
+    "No directly linked passing test: coverage",
+    "No directly linked passing test: evidence",
+    "No directly linked passing test: report"
+  ]
+}

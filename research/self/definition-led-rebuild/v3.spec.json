@@ -1,0 +1,97 @@
+{
+  "title": "Canon core self-description pilot",
+  "root": "engine",
+  "nodes": [
+    {
+      "id": "engine",
+      "rule": "Expose a command-line and programmatic tool for pinning and auditing a scoped specification and code mapping, and traversing relationships.",
+      "requires": [
+        "audit",
+        "pin",
+        "cli"
+      ]
+    },
+    {
+      "id": "audit",
+      "rule": "Load spec.json and map.json, audit their structure and scope, optionally execute evidence, and return a report.",
+      "requires": [
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "coverage",
+        "evidence",
+        "report"
+      ]
+    },
+    {
+      "id": "definitions",
+      "rule": "Index nodes by unique ID and reject empty or duplicate rules after trimming, collapsing whitespace and lowercasing.",
+      "requires": []
+    },
+    {
+      "id": "scope",
+      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs. Report undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
+      "requires": []
+    },
+    {
+      "id": "closure",
+      "rule": "Compute reflexive transitive dependencies, report unknown IDs, cycles and nodes unreachable from root. Include all reachable known definitions in each closure even if a cycle exists; reject cycles and unreachable definitions. The exact diagnostic sequence for invalid graphs is not normative.",
+      "requires": []
+    },
+    {
+      "id": "fingerprint",
+      "rule": "Use SHA-256 of the exact UTF-8 text of an inclusive one-based valid line range joined by newline.",
+      "requires": []
+    },
+    {
+      "id": "anchors",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership.",
+      "requires": [
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "coverage",
+      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file. Add an audit error if any scoped syntax token has no owner.",
+      "requires": []
+    },
+    {
+      "id": "evidence",
+      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence. Add an audit error for each failed test.",
+      "requires": []
+    },
+    {
+      "id": "report",
+      "rule": "Return title, root, enriched nodes, scope, statistics, file details including source, evidence, errors and warnings.",
+      "requires": []
+    },
+    {
+      "id": "pin",
+      "rule": "Update all mapping fingerprints and write formatted JSON with terminal newline; do not assert semantic validity.",
+      "requires": [
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "cli",
+      "rule": "Resolve directory and dispatch pin, audit, why or where; report errors with nonzero status, omit source from audit CLI output and disable tests for queries. Make the public audit and pin API available before CLI execution, including when evidence imports the running engine.",
+      "requires": [
+        "pin",
+        "audit",
+        "why",
+        "where"
+      ]
+    },
+    {
+      "id": "why",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure.",
+      "requires": []
+    },
+    {
+      "id": "where",
+      "rule": "Return definitions and anchors in the specified definition closure, rejecting an unknown ID. Return matching nodes in their specification declaration order, not traversal order.",
+      "requires": []
+    }
+  ]
+}

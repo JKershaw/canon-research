@@ -1,0 +1,70 @@
+{
+  "native": {
+    "stats": {
+      "nodes": 2,
+      "anchors": 2,
+      "tokens": 129,
+      "covered": 129,
+      "shared": 0,
+      "tests": 0,
+      "passed": 0
+    },
+    "errors": [
+      "syntax error in warning.mjs: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"
+    ],
+    "scope": [
+      "warning.mjs"
+    ]
+  },
+  "script": {
+    "stats": {
+      "nodes": 2,
+      "anchors": 2,
+      "tokens": 126,
+      "covered": 126,
+      "shared": 0,
+      "tests": 0,
+      "passed": 0
+    },
+    "errors": [],
+    "scope": [
+      "warning.js"
+    ]
+  },
+  "implicitAssets": {
+    "stats": {
+      "nodes": 2,
+      "anchors": 2,
+      "tokens": 126,
+      "covered": 126,
+      "shared": 0,
+      "tests": 0,
+      "passed": 0
+    },
+    "errors": [],
+    "scope": [
+      "warning.js"
+    ]
+  },
+  "explicitAssets": {
+    "stats": {
+      "nodes": 2,
+      "anchors": 2,
+      "tokens": 133,
+      "covered": 126,
+      "shared": 0,
+      "tests": 0,
+      "passed": 0
+    },
+    "errors": [
+      "syntax error in queue.html: Unexpected token (1:0)",
+      "syntax error in queue.css: Unexpected token (1:0)",
+      "uncovered tokens in queue.css at lines 1"
+    ],
+    "scope": [
+      "warning.js",
+      "queue.html",
+      "queue.css"
+    ]
+  }
+}

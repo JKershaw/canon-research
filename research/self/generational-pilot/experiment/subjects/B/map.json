@@ -1,0 +1,187 @@
+{
+  "scope": [
+    "lab.cjs"
+  ],
+  "links": {
+    "engine": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          1,
+          6
+        ],
+        "sha256": "8d20b6cd401fa75b3e32e477857a9bfdb1e2cd433ff2e0236cd1931bf9aad65d"
+      }
+    ],
+    "audit": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          24,
+          26
+        ],
+        "sha256": "22840e5d6d8c09eb8e40578022202b381ca5de0350e641f4d2c420438ce574bd"
+      }
+    ],
+    "definitions": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          27,
+          32
+        ],
+        "sha256": "698c548cbd0ff29f36dedd79309872a107a6f8c69c97f79e6bb8c0d11475a3b9"
+      }
+    ],
+    "scope": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "526dbbaed83dc15111db9623b892e50254f1810f45810f519b49d43ae05ad7fa"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          17,
+          23
+        ],
+        "sha256": "1fcd24c5f39361a27f045ca8f7add05420b22e66a2c138313660220ebd9b9c7b"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          33,
+          40
+        ],
+        "sha256": "59f162c5b1aff192e5c84725396e74d3efb399160ef369592f86fdad62b1c01c"
+      }
+    ],
+    "closure": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          41,
+          58
+        ],
+        "sha256": "42214643c456331e1aab6ba8439fcf99bdfbf841723011b4eb8e200a4992f361"
+      }
+    ],
+    "fingerprint": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          6,
+          11
+        ],
+        "sha256": "068927c140ea9727f424239e40fa1cd720d537c7c05f695eaf9069047e24a7ff"
+      }
+    ],
+    "anchors": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          59,
+          75
+        ],
+        "sha256": "6b8785078854abacb2f01835b57ad8cab61c6c5aac2389629ae0e90f3e539870"
+      }
+    ],
+    "coverage": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          67,
+          70
+        ],
+        "sha256": "36075c6fd2d01bb15cc9822a4d1958b064ff4787f216bfba9980309683738185"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          76,
+          81
+        ],
+        "sha256": "7e9e155627a0820ee1d6924cb82057d5c8605c867fbd17e7335ccfe530f37578"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          89,
+          89
+        ],
+        "sha256": "536b4c3693812eee0c564682a88fe9e6b2758a33f040519d2f30a321e1d49bbd"
+      }
+    ],
+    "evidence": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          82,
+          88
+        ],
+        "sha256": "2b94c1c55bf171161c2037856a11f5c89e2998658aa1618fc0c77150795b7f2d"
+      }
+    ],
+    "report": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          90,
+          91
+        ],
+        "sha256": "0bd0b32182c00f4a61d2e4963a02307685d0436f4c3ee3bc1a204717ea0c3717"
+      }
+    ],
+    "pin": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          12,
+          16
+        ],
+        "sha256": "4765087a3c0a86199751c6aa7f36b99718e14f6d046c731743b74aba9322f988"
+      }
+    ],
+    "cli": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          92,
+          99
+        ],
+        "sha256": "417555aec0f2dbdbb74eb51a5173479b49050b153b0565226d50e2639f9511e9"
+      },
+      {
+        "file": "lab.cjs",
+        "lines": [
+          109,
+          111
+        ],
+        "sha256": "826a3cdbd89c61261730a2d47c2a14d43474e9b522b228a4e6096fbd1f55f46b"
+      }
+    ],
+    "why": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          100,
+          104
+        ],
+        "sha256": "c8e527baaff5240d8d7abad3c9bd3cdc45795e54e24c6c5de036a20f854af653"
+      }
+    ],
+    "where": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          105,
+          108
+        ],
+        "sha256": "8859825324ecd5bb4b7c8d85a922a47001230d74b64246fb534b48516cb57311"
+      }
+    ]
+  }
+}

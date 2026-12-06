@@ -1,0 +1,36 @@
+{
+  "title": "Packet-only reconstruction admission",
+  "root": "admission",
+  "nodes": [
+    {
+      "id": "admission",
+      "rule": "Determine whether the captured model exchange and immutable reconstruction match the frozen input, returning a machine-readable result. Reject invalid or missing evidence without evaluating the reconstruction. The caller supplies captures from a trusted observer. Capture provenance is outside this content check.",
+      "requires": ["packet", "request", "response", "artifact", "report"]
+    },
+    {
+      "id": "packet",
+      "rule": "Use the frozen INSTRUCTIONS.md and spec.json as UTF-8. Construct the only user text by joining the exact files with their fixed filename headings and a single separator newline.",
+      "requires": []
+    },
+    {
+      "id": "request",
+      "rule": "Require the exact UTF-8 JSON.stringify serialization of one non-streaming Messages request with model, max_tokens, system and messages in that order. Require a non-empty model and positive integer output budget, the fixed system framing, and one user message with role then content containing precisely the frozen packet text. Reject extra fields, messages and content, including duplicated JSON keys.",
+      "requires": []
+    },
+    {
+      "id": "response",
+      "rule": "Require a completed assistant message from the requested model, ending normally and carrying exactly one text block. Require one JavaScript fenced source block followed by optional plain assumptions.",
+      "requires": []
+    },
+    {
+      "id": "artifact",
+      "rule": "Compare the submitted source bytes with the source body frozen from the captured model response. Reject any difference before evaluation.",
+      "requires": ["response"]
+    },
+    {
+      "id": "report",
+      "rule": "On success, identify the model and SHA-256 of each frozen file, raw request, raw response and source. On failure, emit fixed diagnostic codes without echoing source, prompts or credentials. The CLI exits nonzero unless the exchange passes.",
+      "requires": []
+    }
+  ]
+}

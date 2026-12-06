@@ -1,0 +1,39 @@
+{
+  "checks": 7,
+  "passed": 2,
+  "outcomes": [
+    {
+      "name": "absent declarations retain script defaults even with module extensions and package metadata",
+      "passed": true
+    },
+    {
+      "name": "module and script declarations can coexist with either extension",
+      "passed": false,
+      "reason": "syntax error in lib/worker.js: 'import' and 'export' may appear only with 'sourceType: module' (1:0)\n\n1 !== 0\n"
+    },
+    {
+      "name": "module parsing still rejects strict-mode syntax in a declared module",
+      "passed": false,
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(report.errors[0].includes(scriptName))\n"
+    },
+    {
+      "name": "an unrecognized value reports an error and falls back to script",
+      "passed": true
+    },
+    {
+      "name": "aliases and out-of-scope keys are errors while valid entries still apply",
+      "passed": false,
+      "reason": "syntax error in lib/worker.js: 'import' and 'export' may appear only with 'sourceType: module' (1:0)\n\n1 !== 2\n"
+    },
+    {
+      "name": "a malformed sourceTypes object is reported and script defaults remain",
+      "passed": false,
+      "reason": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "pinned Harbour warning code audits as native ECMAScript",
+      "passed": false,
+      "reason": "syntax error in lib/worker.js: 'import' and 'export' may appear only with 'sourceType: module' (1:0)\n\n1 !== 0\n"
+    }
+  ]
+}

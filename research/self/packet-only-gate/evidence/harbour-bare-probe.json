@@ -1,0 +1,30 @@
+{
+  "dispatchId": "625fd751-6892-4302-9167-dd5a49696673",
+  "date": "2026-12-06",
+  "cliVersion": "2.1.336",
+  "mode": "bare",
+  "inferenceCredentialsPresent": {
+    "anthropicApiKey": false,
+    "openRouterApiKey": false,
+    "openAiApiKey": false,
+    "anthropicCloudProviderFlags": false
+  },
+  "status": "authentication_required",
+  "completedModelCall": false,
+  "locallyCapturedRequest": {
+    "exactUserText": true,
+    "exactSystemFramingPresent": true,
+    "extraUserBlocks": 0,
+    "extraSystemBlocks": 2,
+    "extraSystemMessages": 1,
+    "extraSystemMessageWasEmpty": true,
+    "tools": 0,
+    "unexpectedTopLevelFields": [
+      "betas",
+      "context_management",
+      "diagnostics",
+      "output_config",
+      "thread"
+    ]
+  }
+}

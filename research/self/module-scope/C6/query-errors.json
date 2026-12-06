@@ -1,0 +1,18 @@
+{
+  "audit": {
+    "exit": 1,
+    "errors": [
+      "coverage index.cjs: 5 uncovered syntax token(s)"
+    ]
+  },
+  "why": {
+    "exit": 1,
+    "errors": [
+      "coverage index.cjs: 5 uncovered syntax token(s)"
+    ]
+  },
+  "where": {
+    "exit": 0,
+    "errors": null
+  }
+}
