@@ -46,7 +46,7 @@
     },
     {
       "id": "anchors",
-      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership.",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership. An anchor must contain at least one complete syntax token. Report an anchor with no complete syntax tokens as an audit error and exclude it from accepted anchors.",
       "requires": [
         "fingerprint"
       ]

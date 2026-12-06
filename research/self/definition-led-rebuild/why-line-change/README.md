@@ -2,7 +2,7 @@
 
 C3, the [exploratory baseline](../C3/README.md), treats a query on a valid blank line and a query past the end of the same file as the same empty success. This makes an invalid input indistinguishable from a valid line with no mapped definition.
 
-The [v4 definition](../../../../canon/definition/spec.json) requires `why` to report a query error and exit nonzero for an out-of-range line in a readable scoped file. It preserves success for valid blank lines, including the terminal empty line counted by fingerprinting. The `why` result still has the same three fields. The change is confined to the `why` rule.
+The [frozen v4 definition](v4.spec.json) requires `why` to report a query error and exit nonzero for an out-of-range line in a readable scoped file. It preserves success for valid blank lines, including the terminal empty line counted by fingerprinting. The `why` result still has the same three fields. The change is confined to the `why` rule.
 
 ## Frozen before rebuilding
 
