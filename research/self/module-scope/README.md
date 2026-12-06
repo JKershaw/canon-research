@@ -12,6 +12,14 @@ C6 passed the earlier 11 acceptance checks and 512 graph cases, but rejected `./
 
 The [v8 definition](../../../canon/definition/spec.json) explicitly requires complete-program parsing as well as tokenization, and describes the existing normalization of paths in scope and anchors. The key in `sourceTypes` is still the normalized path. This wording was frozen in `7f2ee25` before sending another reconstruction. The working engine already does both operations, so this definition refinement required no further engine edit.
 
+## Second rebuild
+
+Harbour dispatch `bdda18ac-3693-41af-8652-743688ae28e2` sent the v8 packet in one Claude Opus 5.5 request. The input ZIP SHA-256 was `ad514865be8e8b26a0ae31b996941b4da68174a1d0cb2b57ce63b61731302d53`. The run spent about 7 seconds in the queue and 120 seconds from claim to completion. The [receipt](C7/receipt.json) binds the returned code and exact packet. It verified as exploratory because the request carried additional CLI context. [C7 source](C7/lab.cjs) · [Verification](C7/verification.json)
+
+C7 passed all [seven module checks](C7/modules.json) with the legacy path alias and all [seven normalized-path controls](C7/normalized-modules.json). It passed the [11 earlier acceptance checks](C7/regressions.json), [512 graph cases](C7/graph.json), and the supplemental checks for [line bounds](C7/lines.json), [queries](C7/query-errors.json), and [absolute versus relative file paths](C7/paths.json). The [seven historical reports](C7/historical.json) agree on closure membership, token coverage and evidence. Six reports reorder some closure entries, and the semver report words three equivalent warnings differently. The [C7 audit of the working engine](C7/working-engine-audit.json) also passed all nine linked groups with 4,842/4,842 scoped tokens mapped.
+
+The change is usable in the working engine branch. The formal v0.1 checks still include packet-only independence, candidate review and promotion. The related [Harbour label rebuild](../../external/harbour-queue/v2/README.md) passed all eight browser groups at both widths.
+
 ## Replay
 
 Use Node.js 22.16.0 and the pinned `warning-reference.mjs` from the [Harbour reference instructions](../../external/harbour-queue/README.md#reference-and-replay).
@@ -24,6 +32,8 @@ node "$trial/check.cjs" "$trial/C6/lab.cjs" "$reference/warning-reference.mjs"
 node research/self/reconstruction-receipt/verifier/verify.cjs \
   "$trial/C6/receipt.json" "$trial/v7.spec.json" \
   "$trial/v7.INSTRUCTIONS.md" "$trial/C6/lab.cjs"
+node "$trial/check.cjs" "$trial/C7/lab.cjs" "$reference/warning-reference.mjs"
+node "$trial/C7/lab.cjs" audit canon/engine
 ```
 
 The two C6 check commands exit with status 1 for the recorded compatibility and syntax differences.
