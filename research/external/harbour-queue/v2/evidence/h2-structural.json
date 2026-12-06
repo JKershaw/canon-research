@@ -1,0 +1,418 @@
+{
+  "title": "Dispatch queue and runner visibility",
+  "root": "queue-display",
+  "nodes": [
+    {
+      "id": "queue-display",
+      "rule": "Display the current dispatch queue for one workspace so a reader can see what is waiting, identify the related issue and see any live runner warning.",
+      "requires": [
+        "refresh",
+        "list",
+        "row",
+        "warning-policy"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            2,
+            11
+          ],
+          "sha256": "a9fb0bcdb065276384df7c303e4fbd053386dca9936c461b0e2df6d577789810"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            17,
+            19
+          ],
+          "sha256": "b4da868c00ad55ce04dede04ec06730e83cf4ac1d8f68e1a97c432c949adf66d"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            94,
+            98
+          ],
+          "sha256": "ef315f02bc3702f538ea2e47f06d454363733b8cb4c5d6de349a6af958b2a8eb"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            186,
+            214
+          ],
+          "sha256": "4c3fc60b6dc542d93b3cdaaea732adb4f6b3057697c46c8d2f47a761c4510a12"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            219,
+            219
+          ],
+          "sha256": "a974771bf8590e9706b468eb51f74efeb177f6b3ec5629378d639cc34b16dbca"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            252,
+            255
+          ],
+          "sha256": "eeac23a496363e04faad68ce43650e723c304015089ee261f59d3bba89fc9c8f"
+        }
+      ],
+      "closure": [
+        "queue-display",
+        "refresh",
+        "list",
+        "row",
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display",
+        "warning-policy",
+        "warning-clock"
+      ]
+    },
+    {
+      "id": "warning-policy",
+      "rule": "For a queued row, distinguish never having polled from the most recent live poll being over 20 minutes old. Return a warning explaining a queued dispatch may wait for a runner, or null if recent, future-dated, invalid, or the status is anything other than queued.",
+      "requires": [
+        "warning-clock"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            22,
+            26
+          ],
+          "sha256": "8ee0cb2adf8892b7232541a2fc0b44da54b1529072df7c2972bc0557edbcaf93"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            36,
+            41
+          ],
+          "sha256": "61668f4c7c1a36efaad89d1be4e426a97be43258b0353b8022e6906f1b02407f"
+        }
+      ],
+      "closure": [
+        "warning-policy",
+        "warning-clock"
+      ]
+    },
+    {
+      "id": "warning-clock",
+      "rule": "Compare the supplied live poll time with the supplied clock. The stale boundary is strictly greater than 20 elapsed minutes. For a stale poll include its supplied timestamp in the warning. A null live poll is the never-polled case.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            13,
+            13
+          ],
+          "sha256": "90a03e623a4aefdacb469ac991dcfd92d1efec0ce15fe2938f102872c9425543"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            27,
+            36
+          ],
+          "sha256": "94f574cec884f275a64e3cdddaa92f935cc4f719452cdee74930ec90b42381b3"
+        }
+      ],
+      "closure": [
+        "warning-clock"
+      ]
+    },
+    {
+      "id": "refresh",
+      "rule": "Each refresh reads the current workspace queue once using the injected reader and replaces the previous result. A rejected read shows a visible load failure and lets the next refresh recover.",
+      "requires": [
+        "list"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            225,
+            239
+          ],
+          "sha256": "e2415e77fcbf9116099e1a97372039a2f646500eb5fd553410a676cb53fa28fc"
+        }
+      ],
+      "closure": [
+        "refresh",
+        "list",
+        "row",
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display"
+      ]
+    },
+    {
+      "id": "list",
+      "rule": "Show one row per dispatch in the reader’s order. A successful empty read visibly reports an empty queue and clears all earlier rows and errors.",
+      "requires": [
+        "row"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            215,
+            217
+          ],
+          "sha256": "974ed6466db164f3e27c4fcd07e6dae26a070aeb8ed6cbf0d96bf38912c9cfc0"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            221,
+            223
+          ],
+          "sha256": "1fda161563c709e964f094d9d75744960b7486765cb9b71ee792114f4803820c"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            240,
+            251
+          ],
+          "sha256": "8d8b40ad381f865e953ce46b53b1a94ffb60cfcefbe58a62c7e6b1397b8b3ccb"
+        }
+      ],
+      "closure": [
+        "list",
+        "row",
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display"
+      ]
+    },
+    {
+      "id": "row",
+      "rule": "Present each dispatch as a distinct visible group with its title, metadata, navigation, prompt preview and runner warning when available.",
+      "requires": [
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            15,
+            15
+          ],
+          "sha256": "bb66e9f4dc7fc2158890124bdfe908838afa2751966c9b8e7c029b09a9010bfa"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            111,
+            116
+          ],
+          "sha256": "e8b67a0d14065d53041871f1f84cbd9c91488bada4f58082f8f4e373bd502e47"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            182,
+            184
+          ],
+          "sha256": "e4b742bb46664b54c44e9c0e7f77356ec6b70c6fc0e6ae4157602d89cdc95ed3"
+        }
+      ],
+      "closure": [
+        "row",
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display"
+      ]
+    },
+    {
+      "id": "title",
+      "rule": "Use the issue title when present, then the prompt name, then Prompt.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            44,
+            48
+          ],
+          "sha256": "9bc039596b54a564cae01498494a35a7b82f04fe91da153f6b6d467c981dc5d9"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            117,
+            122
+          ],
+          "sha256": "787cae9fa596a3b52d8815344343cb457a21319ff45fcf07dd31c9bc4f79f2ce"
+        }
+      ],
+      "closure": [
+        "title"
+      ]
+    },
+    {
+      "id": "issue-links",
+      "rule": "Show the issue identifier when present. It links to the source issue when a URL is available. Provide a separate link to that issue’s task page in this workspace, preserving the provider selector if supplied. Omit issue navigation for an issueless row.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            81,
+            86
+          ],
+          "sha256": "412ec4fe47d2ceeee304d00a46c0dbd20675dd30109b543fc8f5070fd201b5bf"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            134,
+            152
+          ],
+          "sha256": "062d894191547cf5f4d5c42acdd4cb287be7144586a5d0927fa5cd8acc0a3be9"
+        }
+      ],
+      "closure": [
+        "issue-links"
+      ]
+    },
+    {
+      "id": "execution",
+      "rule": "Show dispatch time in browser local time, target, and any repository, model, harness, follow-up and force indications. Display target local as harbour and a missing target as cli. For the execution label, use a non-empty prompt name other than the exact placeholder Prompt. Otherwise use a non-empty kind other than custom. Omit the execution label if it matches the displayed row title, or if neither choice supplies a label.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            51,
+            63
+          ],
+          "sha256": "086591722732960d69ad0e37179ef7151ac29b75d5f0edae2bdd965275e2fc86"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            88,
+            92
+          ],
+          "sha256": "6351df99034722b5dfe124c9be62c16cd765ce40804edcad479a682117c9ad24"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            100,
+            109
+          ],
+          "sha256": "3477077a63d08ead0f21e77301c5bf5b47c7533e124caa7aad295c2a1e8317c1"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            155,
+            170
+          ],
+          "sha256": "03800e0a07a6516146a119978b2bbdbe5cd273b5e7031b0071453abc6a43a52a"
+        }
+      ],
+      "closure": [
+        "execution"
+      ]
+    },
+    {
+      "id": "prompt-preview",
+      "rule": "Show only the first non-empty trimmed prompt line, as plain text. If it exceeds 140 UTF-16 code units, take the first 139, trim trailing whitespace and append an ellipsis. Ignore later lines and omit an absent or blank preview.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            14,
+            14
+          ],
+          "sha256": "bf039b41029512a0b824b22ae7d07b9bb893e668e22e6d6587ae02d7ac9254b8"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            66,
+            79
+          ],
+          "sha256": "b4dcc56532c68cb4d3f1999499797add3ef10756ecc00ae94f6b17f7f45eeb20"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            173,
+            180
+          ],
+          "sha256": "ec12862c9d8e12eee078fab0aa18cddb1bfe4ea019f368489a242e0560e4beb1"
+        }
+      ],
+      "closure": [
+        "prompt-preview"
+      ]
+    },
+    {
+      "id": "warning-display",
+      "rule": "Present the server-supplied warning as plain text when non-empty. Leave it absent otherwise. Keep the warning and metadata visible without expanding the row.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            125,
+            131
+          ],
+          "sha256": "9fc34547a6ef1208f66e42c3164a72995df3d237314b2256b440eff08791768a"
+        }
+      ],
+      "closure": [
+        "warning-display"
+      ]
+    }
+  ],
+  "scope": [
+    "lab.cjs"
+  ],
+  "stats": {
+    "nodes": 11,
+    "anchors": 29,
+    "tokens": 1831,
+    "covered": 1831,
+    "shared": 7,
+    "tests": 0,
+    "passed": 0
+  },
+  "files": [
+    {
+      "name": "lab.cjs",
+      "tokens": 1831,
+      "covered": 1831,
+      "shared": 7,
+      "missing": []
+    }
+  ],
+  "evidence": [],
+  "errors": [],
+  "warnings": []
+}

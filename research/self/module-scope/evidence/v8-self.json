@@ -1,0 +1,490 @@
+{
+  "title": "Canon core self-description pilot",
+  "root": "engine",
+  "nodes": [
+    {
+      "id": "engine",
+      "rule": "Expose a command-line and programmatic tool for pinning and auditing a scoped specification and code mapping, and traversing relationships.",
+      "requires": [
+        "audit",
+        "pin",
+        "cli"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            1,
+            5
+          ],
+          "sha256": "28d4beee99f6059fe85d74e730f385a83a9bba9e4b0d49862465f2c9e12ad6f4"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            340,
+            340
+          ],
+          "sha256": "92708d00ca81d36203decd0cafc435344730af94f2a207afbaef3337fcdd1f85"
+        }
+      ],
+      "closure": [
+        "engine",
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "fingerprint",
+        "coverage",
+        "evidence",
+        "report",
+        "pin",
+        "cli",
+        "why",
+        "where"
+      ]
+    },
+    {
+      "id": "audit",
+      "rule": "Load spec.json and map.json, audit their structure and scope, optionally execute evidence, and return a report.",
+      "requires": [
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "coverage",
+        "evidence",
+        "report"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            35,
+            42
+          ],
+          "sha256": "244be5744fcc7d33d8e67e170d1fe18df496a8c9e28ad945b5f869b594a798fd"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            63,
+            68
+          ],
+          "sha256": "9d79d31cf305d63b12fd3010d75950cb8405524ebc561955c23b37a58c11a321"
+        }
+      ],
+      "closure": [
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "fingerprint",
+        "coverage",
+        "evidence",
+        "report"
+      ]
+    },
+    {
+      "id": "definitions",
+      "rule": "Index nodes by unique ID and reject empty or duplicate rules after trimming, collapsing whitespace and lowercasing.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            70,
+            106
+          ],
+          "sha256": "7f68fbddf65ea653920c3440c839fe02086dc6fd32fa1881fa7e2ec769f8df35"
+        }
+      ],
+      "closure": [
+        "definitions"
+      ]
+    },
+    {
+      "id": "scope",
+      "rule": "Normalize relative scope entries and anchor paths by replacing backslashes with forward slashes and applying POSIX path normalization. Reject absolute paths and paths escaping the subject directory. Keep the first occurrence of each normalized scoped path. Parse each readable scoped JavaScript file as a complete program using the latest ECMAScript grammar and its declared source type, with standard script or module rules. Report a syntax error when parsing fails, including when an export appears in script mode or a with statement appears in module mode. Tokenize separately with the same source type, retaining locations and excluding EOF. Report syntax errors even when all tokens are covered. The optional map.json sourceTypes object maps exact normalized scoped paths to script or module. This choice is per file and independent of its extension or package metadata. Default to script when no valid declaration exists. Report an audit error for a non-object sourceTypes value, a key that is not an exact normalized scoped path, or a value other than script or module. Valid declarations still apply when other entries are invalid. Report recursively discovered undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            7,
+            16
+          ],
+          "sha256": "d605c1c643032cf05cac9786a66c3f87a2194919e7a07f6e363ca81290173ef4"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            27,
+            34
+          ],
+          "sha256": "5e7633a32dd6f24351d693e7a97f6f2028decbce1f499c42f174631b2949248e"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            43,
+            56
+          ],
+          "sha256": "43629311d38747a3ffb90fa8f021960c08aed9dcc43ccf8d863297b90b9f27ba"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            154,
+            201
+          ],
+          "sha256": "3b51ec1070ea3bab2653875d19f9bdbaa6a07f03cb0b44e374d34d300fc1bdce"
+        }
+      ],
+      "closure": [
+        "scope"
+      ]
+    },
+    {
+      "id": "closure",
+      "rule": "Compute reflexive transitive dependencies, report unknown IDs, cycles and nodes unreachable from root. Include all reachable known definitions in each closure even if a cycle exists; reject cycles and unreachable definitions. The exact diagnostic sequence for invalid graphs is not normative.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            98,
+            105
+          ],
+          "sha256": "b3f9de67f2e37d87ea333a8bc0f7e0699e266c9fa49af706c4fd492dc7166d3d"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            109,
+            151
+          ],
+          "sha256": "81386ca727268f5714d1018088775864de147bb9b4aeb5bec2ef1839f926be3d"
+        }
+      ],
+      "closure": [
+        "closure"
+      ]
+    },
+    {
+      "id": "fingerprint",
+      "rule": "Use SHA-256 of the exact UTF-8 text of an inclusive one-based valid line range joined by newline.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            19,
+            26
+          ],
+          "sha256": "eaead980493467fbb6a7605b5bf3d87c0c57ff7036d6d56bfea5f037679ab0df"
+        }
+      ],
+      "closure": [
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "anchors",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership. An anchor must contain at least one complete syntax token. Report an anchor with no complete syntax tokens as an audit error and exclude it from accepted anchors.",
+      "requires": [
+        "fingerprint"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            204,
+            243
+          ],
+          "sha256": "5bdfde07295d43e68159971ce85160130ada16d0e40ebeb6e6ffb99c7605361b"
+        }
+      ],
+      "closure": [
+        "anchors",
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "coverage",
+      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file. Add an audit error if any scoped syntax token has no owner.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            246,
+            259
+          ],
+          "sha256": "819ea6ad6b9be58fbaecc9f9fa721b2c8a90bffccb933975ecf60224378bd509"
+        }
+      ],
+      "closure": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "evidence",
+      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence. Add an audit error for each failed test.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            57,
+            60
+          ],
+          "sha256": "ec735ffcca840b39251a76dfc1b72c219d217e024d404fc780fe3688c9a03d9a"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            262,
+            289
+          ],
+          "sha256": "16c850785cdec24f60f7a97a7ed26f51d86aefce30542e5b9ad18bcab9b29763"
+        }
+      ],
+      "closure": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "report",
+      "rule": "Return title, root, enriched nodes, scope, statistics, file details including source, evidence, errors and warnings.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            292,
+            307
+          ],
+          "sha256": "865758f5bf36597511da552bf14c1a46a486f4fd31d01f5bb2b759c61d3b5abc"
+        }
+      ],
+      "closure": [
+        "report"
+      ]
+    },
+    {
+      "id": "pin",
+      "rule": "Update all mapping fingerprints and write formatted JSON with terminal newline; do not assert semantic validity.",
+      "requires": [
+        "fingerprint"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            310,
+            338
+          ],
+          "sha256": "3c9bbc06c328dc719af57ffb85d063bec67148bef2e851842aede31bfc695714"
+        }
+      ],
+      "closure": [
+        "pin",
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "cli",
+      "rule": "Resolve directory and dispatch pin, audit, why or where; report errors with nonzero status, omit source from audit CLI output and disable tests for queries. Make the public audit and pin API available before CLI execution, including when evidence imports the running engine.",
+      "requires": [
+        "pin",
+        "audit",
+        "why",
+        "where"
+      ],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            57,
+            60
+          ],
+          "sha256": "ec735ffcca840b39251a76dfc1b72c219d217e024d404fc780fe3688c9a03d9a"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            340,
+            340
+          ],
+          "sha256": "92708d00ca81d36203decd0cafc435344730af94f2a207afbaef3337fcdd1f85"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            378,
+            412
+          ],
+          "sha256": "aa43247897744d7253f25441960c1812bf41c2f6de412f415e27085d00b85236"
+        }
+      ],
+      "closure": [
+        "cli",
+        "pin",
+        "fingerprint",
+        "audit",
+        "definitions",
+        "scope",
+        "closure",
+        "anchors",
+        "coverage",
+        "evidence",
+        "report",
+        "why",
+        "where"
+      ]
+    },
+    {
+      "id": "why",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting. Accept relative and absolute paths that resolve to the same readable scoped source file and return the same result for both. Reject file paths that do not resolve to a readable scoped file with empty matches and an error.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            343,
+            367
+          ],
+          "sha256": "609b4e946dd3d265d3e1b5fd9c02aaf56731670884f7cbf6902db705289097d7"
+        }
+      ],
+      "closure": [
+        "why"
+      ]
+    },
+    {
+      "id": "where",
+      "rule": "Return definitions and anchors in the specified definition closure, rejecting an unknown ID. Return matching nodes in their specification declaration order, not traversal order.",
+      "requires": [],
+      "anchors": [
+        {
+          "file": "lab.cjs",
+          "lines": [
+            343,
+            350
+          ],
+          "sha256": "c224fbd631cc7eb0334e0d045cb8a5cfb15f5e13c6fbbb5c889ab2351223a70f"
+        },
+        {
+          "file": "lab.cjs",
+          "lines": [
+            368,
+            375
+          ],
+          "sha256": "8be67f961b0fbfe4718603b754277618a607ae0379cc6eb5390ac646e8014d1b"
+        }
+      ],
+      "closure": [
+        "where"
+      ]
+    }
+  ],
+  "scope": [
+    "lab.cjs"
+  ],
+  "stats": {
+    "nodes": 14,
+    "anchors": 24,
+    "tokens": 4842,
+    "covered": 4842,
+    "shared": 205,
+    "tests": 9,
+    "passed": 9
+  },
+  "files": [
+    {
+      "name": "lab.cjs",
+      "tokens": 4842,
+      "covered": 4842,
+      "shared": 205,
+      "missing": []
+    }
+  ],
+  "evidence": [
+    {
+      "ids": [
+        "engine",
+        "audit",
+        "coverage",
+        "report"
+      ],
+      "name": "valid audit reports full coverage and source",
+      "pass": true
+    },
+    {
+      "ids": [
+        "definitions"
+      ],
+      "name": "rejects duplicate normalized rules",
+      "pass": true
+    },
+    {
+      "ids": [
+        "closure"
+      ],
+      "name": "retains complete known closure while rejecting a cycle",
+      "pass": true
+    },
+    {
+      "ids": [
+        "scope"
+      ],
+      "name": "reports unlisted JavaScript inside a hidden directory",
+      "pass": true
+    },
+    {
+      "ids": [
+        "scope"
+      ],
+      "name": "audits only explicitly declared modules in module mode",
+      "pass": true
+    },
+    {
+      "ids": [
+        "anchors",
+        "fingerprint",
+        "pin"
+      ],
+      "name": "rejects a stale fingerprint and can repin it",
+      "pass": true
+    },
+    {
+      "ids": [
+        "anchors",
+        "coverage"
+      ],
+      "name": "comment-only anchor cannot implement a definition",
+      "pass": true
+    },
+    {
+      "ids": [
+        "evidence"
+      ],
+      "name": "records failed tests as audit errors",
+      "pass": true
+    },
+    {
+      "ids": [
+        "cli",
+        "why",
+        "where"
+      ],
+      "name": "queries skip evidence and reject nonexistent lines",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

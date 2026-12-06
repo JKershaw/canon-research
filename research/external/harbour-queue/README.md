@@ -20,6 +20,8 @@ The one remaining difference is an ambiguity in the definition. Harbour treats t
 
 The overlap probe showed an implementation choice in the other direction. H1 tracks refresh generations and kept the newer result once the older response arrived. Upstream displayed the late older result. Since overlapping reads were outside the frozen contract, the observation identifies a candidate rule for wider polling rather than a defect against this experiment. [Overlap comparison](evidence/h1-overlap.json)
 
+The [definition revision and H2 rebuild](v2/README.md) test the clarified execution label against the same browser cases.
+
 ## Source audit boundary
 
 The existing engine parses scoped files as classic JavaScript scripts. The native ES module is executable by Node and passes the warning cases. Canon maps 129/129 tokens but still reports a syntax error on `export`. Removing the three `export` keywords gives a script control at 126/126 without an error. That control tests the parser setting and does not represent a source migration. Adding separate HTML and CSS silently leaves them outside automatic discovery, and putting them explicitly in scope attempts to parse them as JavaScript. Full JavaScript token coverage cannot account for those browser assets. [Audit probe results](evidence/audit-boundary.json)

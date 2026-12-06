@@ -1,0 +1,78 @@
+{
+  "title": "Dispatch queue and runner visibility",
+  "root": "queue-display",
+  "nodes": [
+    {
+      "id": "queue-display",
+      "rule": "Display the current dispatch queue for one workspace so a reader can see what is waiting, identify the related issue and see any live runner warning.",
+      "requires": [
+        "refresh",
+        "list",
+        "row",
+        "warning-policy"
+      ]
+    },
+    {
+      "id": "warning-policy",
+      "rule": "For a queued row, distinguish never having polled from the most recent live poll being over 20 minutes old. Return a warning explaining a queued dispatch may wait for a runner, or null if recent, future-dated, invalid, or the status is anything other than queued.",
+      "requires": [
+        "warning-clock"
+      ]
+    },
+    {
+      "id": "warning-clock",
+      "rule": "Compare the supplied live poll time with the supplied clock. The stale boundary is strictly greater than 20 elapsed minutes. For a stale poll include its supplied timestamp in the warning. A null live poll is the never-polled case.",
+      "requires": []
+    },
+    {
+      "id": "refresh",
+      "rule": "Each refresh reads the current workspace queue once using the injected reader and replaces the previous result. A rejected read shows a visible load failure and lets the next refresh recover.",
+      "requires": [
+        "list"
+      ]
+    },
+    {
+      "id": "list",
+      "rule": "Show one row per dispatch in the reader’s order. A successful empty read visibly reports an empty queue and clears all earlier rows and errors.",
+      "requires": [
+        "row"
+      ]
+    },
+    {
+      "id": "row",
+      "rule": "Present each dispatch as a distinct visible group with its title, metadata, navigation, prompt preview and runner warning when available.",
+      "requires": [
+        "title",
+        "issue-links",
+        "execution",
+        "prompt-preview",
+        "warning-display"
+      ]
+    },
+    {
+      "id": "title",
+      "rule": "Use the issue title when present, then the prompt name, then Prompt.",
+      "requires": []
+    },
+    {
+      "id": "issue-links",
+      "rule": "Show the issue identifier when present. It links to the source issue when a URL is available. Provide a separate link to that issue’s task page in this workspace, preserving the provider selector if supplied. Omit issue navigation for an issueless row.",
+      "requires": []
+    },
+    {
+      "id": "execution",
+      "rule": "Show dispatch time in browser local time, target, and any repository, model, harness, follow-up and force indications. Display target local as harbour and a missing target as cli. For the execution label, use a non-empty prompt name other than the exact placeholder Prompt. Otherwise use a non-empty kind other than custom. Omit the execution label if it matches the displayed row title, or if neither choice supplies a label.",
+      "requires": []
+    },
+    {
+      "id": "prompt-preview",
+      "rule": "Show only the first non-empty trimmed prompt line, as plain text. If it exceeds 140 UTF-16 code units, take the first 139, trim trailing whitespace and append an ellipsis. Ignore later lines and omit an absent or blank preview.",
+      "requires": []
+    },
+    {
+      "id": "warning-display",
+      "rule": "Present the server-supplied warning as plain text when non-empty. Leave it absent otherwise. Keep the warning and metadata visible without expanding the row.",
+      "requires": []
+    }
+  ]
+}
