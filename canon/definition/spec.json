@@ -31,7 +31,7 @@
     },
     {
       "id": "scope",
-      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs.",
+      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs. Report undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
       "requires": []
     },
     {
@@ -46,19 +46,19 @@
     },
     {
       "id": "anchors",
-      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure.",
+      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure. Report anchors under unknown node IDs as audit errors and exclude them from accepted anchors and token ownership.",
       "requires": [
         "fingerprint"
       ]
     },
     {
       "id": "coverage",
-      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file.",
+      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file. Add an audit error if any scoped syntax token has no owner.",
       "requires": []
     },
     {
       "id": "evidence",
-      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence.",
+      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence. Add an audit error for each failed test.",
       "requires": []
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "id": "why",
-      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors.",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure.",
       "requires": []
     },
     {
