@@ -85,7 +85,7 @@
     },
     {
       "id": "why",
-      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting.",
+      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting. Accept relative and absolute paths that resolve to the same readable scoped source file and return the same result for both. Reject file paths that do not resolve to a readable scoped file with empty matches and an error.",
       "requires": []
     },
     {

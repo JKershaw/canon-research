@@ -1,6 +1,6 @@
 # v0.1 release candidate
 
-The [candidate engine](../../../canon/engine/README.md) is available from the repository checkout. Its basis is the [frozen exploratory C4 rebuild](../definition-led-rebuild/why-line-change/README.md). The engine carries a corrected provenance comment and one four-line guard enforcing the [v5 definition](../../../canon/definition/spec.json). The historical C4 code and the [v4 definition](../definition-led-rebuild/why-line-change/v4.spec.json) remain intact.
+The [candidate engine](../../../canon/engine/README.md) is available from the repository checkout. Its basis is the [frozen exploratory C4 rebuild](../definition-led-rebuild/why-line-change/README.md). The engine carries a corrected provenance comment and one four-line guard enforcing the [frozen v5 definition](v5.spec.json). The historical C4 code and the [v4 definition](../definition-led-rebuild/why-line-change/v4.spec.json) remain intact.
 
 ## Why v5 requires an executable anchor
 

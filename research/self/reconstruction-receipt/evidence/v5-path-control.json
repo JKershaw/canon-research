@@ -1,0 +1,64 @@
+{
+  "relative": {
+    "exit": 0,
+    "report": {
+      "direct": [
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "dependent": [
+        [
+          "clamp",
+          "Return the input constrained to an inclusive finite interval."
+        ],
+        [
+          "lower",
+          "Return the lower bound when the value is below it."
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "absolute": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid file: /tmp/canon-why-paths-956dt8cf/subject/index.cjs"
+      ]
+    }
+  },
+  "missing": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "file not in readable scope: absent.cjs"
+      ]
+    }
+  },
+  "outside": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid file: /tmp/canon-why-paths-956dt8cf/outside.cjs"
+      ]
+    }
+  },
+  "past end": {
+    "exit": 1,
+    "report": {
+      "direct": [],
+      "dependent": [],
+      "errors": [
+        "invalid file: /tmp/canon-why-paths-956dt8cf/subject/index.cjs"
+      ]
+    }
+  }
+}
