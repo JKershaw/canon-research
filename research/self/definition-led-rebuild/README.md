@@ -4,7 +4,7 @@ The purpose is to see whether another implementation can satisfy the same stated
 
 ## Frozen before reconstruction
 
-The [candidate definition](../../../canon/definition/spec.json) resolves the contract choices exposed by C1. Uncovered scoped tokens and failed evidence cause audit errors. Anchors under unknown IDs cannot count toward accepted anchors, ownership or coverage. Recursive discovery includes hidden directories and `node_modules`, with the root `cases.cjs` exception. A direct owner also belongs in the dependent list because its closure is reflexive. Complete cyclic closure and public API availability before CLI evidence execution carry forward from v2.
+The [frozen v3 definition](v3.spec.json) resolves the contract choices exposed by C1. Uncovered scoped tokens and failed evidence cause audit errors. Anchors under unknown IDs cannot count toward accepted anchors, ownership or coverage. Recursive discovery includes hidden directories and `node_modules`, with the root `cases.cjs` exception. A direct owner also belongs in the dependent list because its closure is reflexive. Complete cyclic closure and public API availability before CLI evidence execution carry forward from v2.
 
 | Item | SHA-256 |
 |---|---|
@@ -21,3 +21,7 @@ With Node.js 22.16.0 and Acorn 8.15.0, run the [11 acceptance checks](acceptance
 The [control reports](controls.json) were generated before dispatch. Archived B passes 11/11. Exploratory C1 passes 6/11. B and the graph oracle are preserved in [evaluator import PR #7](https://github.com/JKershaw/canon-research/pull/7) at `be19f52902df394a029041422c09a7e513334538`.
 
 Run the new checks from this directory with `python3 acceptance.py /absolute/path/to/lab.cjs node`. Each check uses a disposable, synthetic three-node subject and a 15-second CLI timeout. The candidate needs the pinned parser at `vendor/acorn.cjs` beside its engine file. Record failures against the exact frozen candidate before deciding whether to clarify a rule or retry with the same definition. Once a candidate satisfies the checkpoint, use it as the baseline for a small definition-first behaviour change. The wider v0.1 release criteria continue to apply.
+
+## Results
+
+[C2](C2/README.md) passed the frozen suite and exposed a query exit-status failure. [C3](C3/README.md) passed the same suite and the supplemental query probe from the unchanged packet. C3 is the baseline for the next exploratory change.
