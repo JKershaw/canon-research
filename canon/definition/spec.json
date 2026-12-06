@@ -31,7 +31,7 @@
     },
     {
       "id": "scope",
-      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs. Report undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
+      "rule": "Validate and tokenize each unique scoped JavaScript file with the same declared source type, retaining token locations and excluding EOF. The optional map.json sourceTypes object maps exact normalized scoped paths to script or module. This choice is per file and independent of its extension or package metadata. Default to script when no valid declaration exists. Report an audit error for a non-object sourceTypes value, a key that is not an exact normalized scoped path, or a value other than script or module. Valid declarations still apply when other entries are invalid. Report recursively discovered undeclared JavaScript files as audit errors, including files in hidden directories and node_modules. Only cases.cjs at the audited directory root is exempt.",
       "requires": []
     },
     {
