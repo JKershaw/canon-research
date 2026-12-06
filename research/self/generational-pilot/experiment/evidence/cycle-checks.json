@@ -1,0 +1,12 @@
+[
+  {
+    "name": "mutual cycle",
+    "completeReachability": true,
+    "bothReject": true
+  },
+  {
+    "name": "unreachable cycle",
+    "completeReachability": true,
+    "bothReject": true
+  }
+]
