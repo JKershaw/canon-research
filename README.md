@@ -39,6 +39,10 @@ CSS parser development differences fell from 19,035/24,762 to 1,703/24,762 to 0/
 
 Semver (47 runtime files) has a first-pass map and eight passing smoke-test groups, not a full recreation.
 
+## Try the v0.1 candidate
+
+From the checkout root, run `node canon/engine/lab.cjs audit canon/engine` using Node.js 22.16.0. The [candidate guide](canon/engine/README.md) includes query examples. The [candidate record](research/self/v01-candidate/README.md) tracks the independent reconstruction, compatibility review and promotion still required for release.
+
 ## Repository state
 
 The verified baseline contains both historical ZIPs in [`archives/`](archives/) and the complete second-round tree in [`lab/`](lab/). Both rounds' reports and explorers were reproduced byte for byte on Node.js 22.16.0, including the documented counterexamples. The [baseline manifest](research/baseline.md) records the archive hashes, upstream provenance and commands for rerunning the experiments in disposable copies.

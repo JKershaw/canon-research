@@ -1,0 +1,23 @@
+{
+  "direct": [
+    [
+      "why",
+      "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting."
+    ]
+  ],
+  "dependent": [
+    [
+      "engine",
+      "Expose a command-line and programmatic tool for pinning and auditing a scoped specification and code mapping, and traversing relationships."
+    ],
+    [
+      "cli",
+      "Resolve directory and dispatch pin, audit, why or where; report errors with nonzero status, omit source from audit CLI output and disable tests for queries. Make the public audit and pin API available before CLI execution, including when evidence imports the running engine."
+    ],
+    [
+      "why",
+      "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting."
+    ]
+  ],
+  "errors": []
+}

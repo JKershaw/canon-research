@@ -1,0 +1,16 @@
+[
+  {
+    "id": "why",
+    "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors. Include direct owners in the dependent list because each definition belongs to its own closure. For a readable scoped source file, a line number greater than the file's line count returns empty matches and a query error in errors, with nonzero CLI status. Use the same line splitting as fingerprinting.",
+    "anchors": [
+      {
+        "file": "lab.cjs",
+        "lines": [
+          330,
+          354
+        ],
+        "sha256": "dcf206ff1a2322348a6d1a98dcefdbd2ab65610ebea5a4eb9905e4584a0f9acb"
+      }
+    ]
+  }
+]
