@@ -16,9 +16,9 @@ All remain provisional. The current lab supplies preliminary structural and same
 3. Audit scope, reachable mappings, anchors, stale fingerprints, cycles and code token coverage. Review sampled and adversarial semantic links independently.
 4. Freeze the specification and implement a reconstruction. For the independent arm use fresh isolated sessions; no oracle source, previous reconstruction, mapping or evaluator artefacts.
 5. Compare results against the oracle using a fixed development corpus and separate held-back corpus. Count mismatches per input and observation class; include errors, effects, ordering, state sequences and resource constraints as applicable.
-6. Classify discrepancies as spec omissions/ambiguity, implementation defects, intentional deviations or unresolved. Record general rules rather than memorising cases. Revise and retain history.
+6. Classify discrepancies as specification omissions or ambiguity, implementation defects, allowed variation or intentional deviations, evaluator defects, or unresolved differences. Count each class against the declared set of observations. Record the general rule that settles a consequential gap. Revise and retain history.
 7. Repeat with fresh reconstruction authors, and compare against baseline arms given ordinary documentation and/or tests with matched budgets. Do not reuse exposed holdouts as independent validation.
-8. Record source/spec sizes, mapping counts and overlap, review time, machine runtime, agent/model/version and costs, accuracy and stress failures. Preserve scripts, seeds, outputs and counterexamples.
+8. Record source/spec sizes, mapping counts and overlap, machine runtime, agent/model/version and costs, accuracy and stress failures. Track time spent generating maps and human time spent reviewing them separately. Record meaningful mapping errors found in a reviewed sample. Preserve scripts, seeds, outputs and counterexamples.
 
 ## Principles
 
