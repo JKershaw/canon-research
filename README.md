@@ -2,6 +2,12 @@
 
 An experimental investigation into software specifications as persistent, canonical knowledge, independent of any particular implementation.
 
+## Start here
+
+- Read the idea and see what it would mean to replace an implementation. [If we lost the code](VISION.md)
+- Give a builder one file with the rules, interfaces and a worked example for the Canon engine. [Standalone Canon definition](CANON.md)
+- Follow the experiments, counterexamples and instructions for a fresh build or evaluation. [Research record](research/record.md)
+
 ## Research question
 
 Can a recursively structured specification capture a system's behaviour sufficiently well that fresh agents can reconstruct its implementation, and can measurable differences between reconstructions and a reference system guide successive improvements?
