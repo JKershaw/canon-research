@@ -18,7 +18,7 @@ SOURCE = Path(__file__).with_name('service.cjs')
 
 @contextmanager
 def server(state_file):
-    config = dict(os.environ, PORT='0', STOCK_FILE=str(state_file))
+    config = {'PATH': os.environ['PATH'], 'PORT': '0', 'STOCK_FILE': str(state_file)}
     child = subprocess.Popen(['node', str(SOURCE)], cwd=state_file.parent, env=config, stdout=subprocess.PIPE)
     try:
         assert select.select([child.stdout], [], [], 5)[0], 'Service did not start'
