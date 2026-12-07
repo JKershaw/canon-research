@@ -1,0 +1,24 @@
+{
+  "verdict": "problem",
+  "finding": "The fresh builder's v3 candidate passed the accepted v1 (4/4) and v2 (6/6) checks and the new exact-filter checks, but it read v2-written state as empty, because the v2 storage encoding exists only in the withheld v2 source, so the repo handoff cannot specify the v2-to-v3 upgrade it requires.",
+  "checks": {
+    "v1ScenariosOnV3": "4/4",
+    "v2ApiBrowserOnV3": "6/6",
+    "filterOnV3State": {
+      "apiRequests": 18,
+      "browser320px": 1,
+      "passed": true
+    },
+    "v2StateUpgrade": "0/1 (totals [] instead of 3 codes)"
+  },
+  "tooling": "Node v25.9.0 (24 not installed); Playwright and /usr/bin/chromium missing, so I used a local venv Playwright 1.65.3 and cached Chromium 1228; v2 check hardcodes /usr/bin/chromium; README lists no setup for macOS or Node 24",
+  "handoffGaps": [
+    "v2 storage encoding not documented outside source",
+    "no Chromium path override in v2 check",
+    "no documented builder-invocation recipe for operators"
+  ],
+  "definitionSha256": "773943159ccb539878950fc30f3e687044aac503cea9af5a133206bb44255dfb",
+  "sourceSha256": "b15db62c4365690b4349dd40a177b0ec2234a1d273e0723b7d8ae49e6db9a899",
+  "builder": "1 tool-free claude -p call in an empty dir, claude-opus-5-5, 25696 output tokens, about 3.6 min",
+  "artifact": "patch staged locally, not pushed; 5 parts; sha256 bf6c510500aece8a2945c74863a3cc2390c24d0e8ba6efe0cb2303e733076093; v1/v2 untouched; candidate unpatched"
+}

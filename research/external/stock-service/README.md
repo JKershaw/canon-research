@@ -7,3 +7,5 @@ On Node 24.22.3, the separate check passed all four scenarios. It verified inven
 Run `npm --silent test` from this directory with Node 24 and Python 3. The check uses a temporary state file and a loopback port assigned by the operating system.
 
 The next generation adds retry-safe adjustments and a browser UI over the existing inventory. [Stock service v2](v2/README.md)
+
+The first operator handoff built a stock-code filter and exposed a v2-to-v3 storage contract gap. [Stock service v3 trial](v3/README.md)

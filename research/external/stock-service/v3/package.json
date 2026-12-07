@@ -1,0 +1,7 @@
+{
+  "name": "canon-stock-service",
+  "private": true,
+  "main": "service.cjs",
+  "engines": { "node": "24.x" },
+  "scripts": { "start": "node service.cjs", "test": "python3 check.py" }
+}

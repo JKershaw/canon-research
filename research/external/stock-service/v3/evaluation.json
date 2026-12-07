@@ -1,0 +1,35 @@
+{
+  "runtime": {
+    "node": "v25.9.0 (Node 24 not available locally)",
+    "python": "3.13.5",
+    "playwright": "1.65.3 in a local venv",
+    "chromium": "Playwright cache chromium-1228 (not /usr/bin/chromium)"
+  },
+  "sourceSha256": "b15db62c4365690b4349dd40a177b0ec2234a1d273e0723b7d8ae49e6db9a899",
+  "results": [
+    {
+      "check": "v1 check.py scenarios against v3 source",
+      "scenarios": 4,
+      "passed": 4
+    },
+    {
+      "check": "v2 check.py against v3 source (HERE and Chromium path substituted)",
+      "scenarios": 6,
+      "passed": 6
+    },
+    {
+      "check": "v3/check.py: v2-written state then v3 filter",
+      "passed": false,
+      "failure": "AssertionError ('', b'[]'): v3 read a v2 state file as empty. The v2 file starts with a {\"format\":\"stock-tally-v2\",...} header and stores numeric adjustments with keys. v3 skipped every line as invalid, so totals and key history were lost in memory. The file bytes were unchanged on open."
+    },
+    {
+      "check": "v3/check.py variant seeded by v3 itself",
+      "apiRequests": 18,
+      "browserScenarios": 1,
+      "passed": true,
+      "note": "Its first label, 'v2 keyed state opens under v3', does not apply to this variant."
+    }
+  ],
+  "diagnosis": "Contract gap, not a builder deviation. v3/definition.md requires the v2 state file to open unchanged, but v2 left the storage encoding to the builder and recorded it only in the accepted v2 source, which was withheld from the v3 builder.",
+  "candidatePatched": false
+}
