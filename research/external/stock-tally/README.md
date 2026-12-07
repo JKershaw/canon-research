@@ -18,9 +18,9 @@ The [open-input probe](v1/open-limit.json) gave v1 65,537 bytes and kept stdin o
 | v2 Node | `a4c5f5b3-9861-4fef-8636-62aeddd2b2ac` | 2,816 | [Receipt](v2/node/receipt.json) |
 | v2 Python | `c37e486d-cd8e-4628-bf8c-8bc1d8f5a16a` | 2,028 | [Receipt](v2/python/receipt.json) |
 
-Each runtime received the same application definition, its own runtime contract and, for Node, the Node app pack. The requests used `claude-opus-5-5` with tools disabled and no previous messages. They carried four additional Claude Code context blocks per receipt and count as exploratory. Only the inner response tokens were measured.
+Each runtime received the same application definition, its own runtime contract and, for Node, the Node app pack. The requests used `claude-opus-5-5` with tools disabled and no previous messages. They carried four additional Claude Code context blocks per receipt and count as exploratory. Token counts cover the inner requests and responses.
 
-The application rules transferred without runtime-specific overrides. Node used Promise and stream APIs and Python used synchronous file-descriptor reads. The Node pack's dependency and normal entry-point rules were exercised with the same separately maintained package files for both revisions. One smoke runner attempt captured empty output from Node's `spawnSync` pipe descriptors in this environment, including with a trivial stdin reader. The smoke test uses ordinary file descriptors, and piped input was exercised separately through the CLI and `npm start`. We measured observable agreement under Linux, with no source maps, full behavioural equivalence or independent rebuild claim for this trial.
+The application rules transferred without runtime-specific overrides. Node used event-driven streams and Python used synchronous file-descriptor reads. The Node pack's dependency and normal entry-point rules were exercised with the same separately maintained package files for both revisions. One smoke runner attempt captured empty output from Node's `spawnSync` pipe descriptors in this environment, including with a trivial stdin reader. The smoke test uses ordinary file descriptors, and piped input was exercised separately through the CLI and `npm start`. The evidence covers the observed Linux cases and does not include source maps or independent rebuilds.
 
 ## Replay
 
