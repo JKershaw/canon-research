@@ -1,0 +1,3 @@
+`stock.record` Each non-blank line must be a valid JSON array containing exactly two strings, the stock code and the adjustment. The stock code has one to eight characters. Its first character is an ASCII letter or digit, and each subsequent character is an ASCII letter, digit or hyphen. The adjustment is `0` or an optional minus sign followed by a nonzero ASCII digit and at most two more ASCII digits. Its numeric value is an integer in −999 to 999.
+
+`stock.totals` Convert the stock code to ASCII uppercase and sum all adjustments by code. Include every seen code, even if its total is zero or negative. Sort distinct codes in ascending ASCII lexicographic order.
