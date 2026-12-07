@@ -40,6 +40,8 @@ Cheap rebuilds can make unnoticed drift accumulate quickly. Before accepting a b
 
 The same inventory rules have produced working Node and Python commands in a bounded trial. That is a small example of changing languages while keeping the system’s contract. [Portable stock tally](research/external/stock-tally/README.md)
 
-Canon is itself a test case. Give its standalone definition to someone who had no part in writing it. Have them build Canon with tools that suit their environment, then use their engine on the same project definitions and mappings. Record where they had to make an assumption. Then change a rule, build again, and check that the new engine still works. Harbour, the external tool we use to dispatch work to runners, can organise those runs. [Build Canon from its definition](CANON.md)
+Canon is itself a test case. Give its standalone definition to someone who had no part in writing it. Have them build Canon with tools that suit their environment, then use their engine on the same project definitions and mappings. Record where they had to make an assumption. Then change a rule, build again, and check that the new engine still works. [Build Canon from its definition](CANON.md)
+
+Canon defines what to build. Harbour, which I built, dispatches builds and checks and collects the evidence. That keeps the rebuild loop cheap to coordinate. [Harbour](https://harbour.cat)
 
 The first question is how much a fresh builder can recover from the definition. As the systems grow, the question is how much knowledge survives repeated changes, and at what cost in build time and human review. [Research record](research/record.md) · [Definition of Done](research/done.md)
