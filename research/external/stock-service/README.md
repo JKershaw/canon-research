@@ -5,3 +5,5 @@ The [service definition](definition.md) reuses the stock tally record and totals
 On Node 24.22.3, the separate check passed all four scenarios. It verified inventory grouping and totals across forced process stops, rejected invalid requests without changing durable state, and recovered all six acknowledged concurrent updates after another restart. This is a local process-restart test. Each valid submission still counts separately. [Results](evaluation.json)
 
 Run `npm --silent test` from this directory with Node 24 and Python 3. The check uses a temporary state file and a loopback port assigned by the operating system.
+
+The next generation adds retry-safe adjustments and a browser UI over the existing inventory. [Stock service v2](v2/README.md)

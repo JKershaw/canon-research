@@ -1,0 +1,10 @@
+{
+  "runtime": "v24.22.3",
+  "sourceSha256": "feb26039cf80299210f28ed346d5acf30e95ddf4495293252f75b7bab2e57948",
+  "passed": [
+    "empty state and route handling",
+    "inventory totals after forced restart",
+    "invalid records preserve durable state",
+    "concurrent acknowledgements survive restart"
+  ]
+}

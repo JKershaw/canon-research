@@ -1,6 +1,7 @@
 """Verify the upgrade, retries, browser controls and generated theme."""
 from concurrent.futures import ThreadPoolExecutor
 import json
+from http.client import HTTPConnection
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -13,7 +14,6 @@ import check as base
 
 
 def submit(port, record, key):
-    from http.client import HTTPConnection
     with_response = HTTPConnection("127.0.0.1", port, timeout=3)
     try:
         with_response.request("POST", "/adjustments", json.dumps(record).encode(),
@@ -36,15 +36,27 @@ def browser_check(port):
         page.get_by_label("Adjustment", exact=True).fill("3")
         page.get_by_label("Adjustment ID", exact=True).fill("browser-1")
         action = page.get_by_role("button", name="Record adjustment")
+        status = page.locator('[role="status"], [aria-live="polite"], [aria-live="assertive"]').first
         expect(action).to_have_css("background-color", "rgb(139, 47, 34)")
-        action.press("Enter")
-        expect(page.get_by_role("status")).to_contain_text("Recorded", ignore_case=True)
+
+        def click_and_check(expected):
+            with page.expect_response(lambda response: response.url == url + "/adjustments" and
+                                      response.request.method == "POST") as submitted:
+                action.press("Enter")
+            assert submitted.value.status == expected
+
+        click_and_check(204)
+        expect(status).to_contain_text("Recorded", ignore_case=True)
         expect(page.get_by_text("5", exact=True)).to_be_visible()
-        action.press("Enter")
-        expect(page.get_by_role("status")).to_contain_text("Recorded", ignore_case=True)
+        expect(page.get_by_label("Adjustment ID", exact=True)).to_have_value("browser-1")
+        page.get_by_label("Stock code", exact=True).fill("A")
+        page.get_by_label("Adjustment", exact=True).fill("3")
+        click_and_check(204)
+        expect(status).to_contain_text("Recorded", ignore_case=True)
+        page.get_by_label("Stock code", exact=True).fill("A")
         page.get_by_label("Adjustment", exact=True).fill("4")
-        action.press("Enter")
-        expect(page.get_by_role("status")).to_contain_text("Conflict", ignore_case=True)
+        click_and_check(409)
+        expect(status).to_contain_text("Conflict", ignore_case=True)
         expect(page.get_by_text("5", exact=True)).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
