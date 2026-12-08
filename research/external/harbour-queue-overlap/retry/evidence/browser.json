@@ -1,0 +1,48 @@
+{
+  "chromium": "149.0.7827.55",
+  "upstream": {
+    "1000": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    },
+    "390": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    }
+  },
+  "rebuild": {
+    "1000": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    },
+    "390": {
+      "row count, order and title fallbacks": true,
+      "issue navigation and absent links": true,
+      "execution details and local time": true,
+      "plain preview, hidden lines and truncation": true,
+      "visible warning and removal on refresh": true,
+      "successful empty read": true,
+      "failed read and next-read recovery": true,
+      "one workspace read per refresh and no page errors": true
+    }
+  },
+  "failures": []
+}

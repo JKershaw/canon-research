@@ -30,3 +30,5 @@ Harbour dispatch `8c10a114-668d-40dc-ac7d-20a30ec96820` returned the [operator r
 ## Reference recovery
 
 A separate unauthenticated fetch from the cloud evaluator returned all three original files. Each file's Git blob hash matched the earlier record. The runner's HTTP 404 did not reproduce on this access path. The retry will use only the byte-verified excerpts needed by the evaluator, passed temporarily to the outer Harbour operator. The builder's input remains the frozen definition and contract.
+
+The retry recovered the upstream comparison. [Completed compatibility capture](retry/README.md)

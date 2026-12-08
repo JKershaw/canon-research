@@ -1,0 +1,23 @@
+{
+  "dispatch": "d102313f-98c8-4514-81de-f4189d354ce3",
+  "freezeCommit": "3e2a3752c0c6f8b473630314ff709853d839c655",
+  "freezeCommitNote": "local disposable commit, not pushed; parent 9b22e5cbae2705aaf4a852ff3c21345a0cb87b02",
+  "builder": {
+    "command": "claude -p --model claude-opus-5-5 --tools \"\" --no-session-persistence --output-format json < packet.md",
+    "cwd": "empty disposable directory",
+    "claudeCode": "2.1.336",
+    "numTurns": 1,
+    "durationMs": 84185,
+    "costUsd": 0.26593380000000005,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4667,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 11423
+    },
+    "webRequests": 0,
+    "profile": "exploratory: Claude Code adds its own system context; no tools were enabled and no earlier messages were supplied"
+  },
+  "packetSha256": "31b2b502850a40a8965655971a974b26f295ca04822f2d943aae061a0a4c91e2",
+  "candidateSha256": "4a09cd848b75e94494062012bbe860c71b47c1b650cf26a5ad9255d2ce9b130e"
+}

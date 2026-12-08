@@ -1,0 +1,71 @@
+{
+  "trial": "canon-v1-trial-3b",
+  "verdict": "completed",
+  "finding": "Re-verified with the existing check-overlap.py: the pinned upstream shows the later-arriving result even when it came from the older request. This was frozen as a single extension node, refresh-overlap, refining v2 refresh. One fresh tool-free Opus 5.5 builder call produced a candidate that matched upstream on the overlap probe and passed every older check. This is a compatibility capture, not a product decision. Not an independent reconstruction claim.",
+  "olderChecks": {
+    "warning": {
+      "upstream": "56/56",
+      "candidate": "56/56"
+    },
+    "browser1000": {
+      "upstream": "8/8",
+      "candidate": "8/8"
+    },
+    "browser390": {
+      "upstream": "8/8",
+      "candidate": "8/8"
+    }
+  },
+  "newCheck": {
+    "overlap": {
+      "upstream": {
+        "newerShownFirst": true,
+        "olderOverwroteNewer": true,
+        "finalShowsNewer": false
+      },
+      "candidate": {
+        "newerShownFirst": true,
+        "olderOverwroteNewer": true,
+        "finalShowsNewer": false
+      },
+      "agreement": "3/3 observations"
+    }
+  },
+  "runtimes": {
+    "builderSeconds": 84,
+    "warningSeconds": 0.5,
+    "browserSeconds": 7,
+    "overlapSeconds": 3,
+    "node": "v25.9.0 (recorded 22.16.0)",
+    "chromium": "149.0.7827.55 Playwright build 1228 (recorded 156)",
+    "pythonPlaywright": "1.65.3 in disposable venv",
+    "claudeCode": "2.1.336",
+    "builderOutputTokens": 11423,
+    "builderCostUsd": 0.27
+  },
+  "hashes": {
+    "evaluatorZipSha256": "c958dc97aa36f813d96531b8007700a3a474ba83a10a642f6c41504ad26d6c9c (matched)",
+    "specExtension": "101e5d6b4658c4dde9fff0a5db34b76f8a5ea9452f3554e1497ac97c3b77e958",
+    "instructions": "f74e726995eb8517bfba2c022b59ad43471d5a6abed7303121166c6b13d19e55",
+    "baseSpecV2": "aa8389a6bbb69006c01b5f753e15c3a12d14156f198ad4b3b8f7f06e3fc8cb19",
+    "builderPacket": "31b2b502850a40a8965655971a974b26f295ca04822f2d943aae061a0a4c91e2",
+    "candidate": "4a09cd848b75e94494062012bbe860c71b47c1b650cf26a5ad9255d2ce9b130e",
+    "rawPatch": "7f6a3b3fbc122f4254c2db444c11a52ea65ace1bfbdd9293d2f15946197f3047",
+    "localFreezeCommit": "3e2a3752c0c6f8b473630314ff709853d839c655 (not pushed)"
+  },
+  "limitations": [
+    "Only the launcher path was changed, in temporary evaluator copies of check-browser.py and check-overlap.py; Chromium and Node versions differ from those recorded",
+    "The overlap probe covers one schedule with two successful reads; settlement-order handling of rejected reads was inferred from upstream code and not observed",
+    "Claude Code system context makes the builder profile exploratory",
+    "Whole-blob hashes were not recomputed because the excerpts blank unused lines; this relies on the operator's recorded verification",
+    "Structural audit and receipt verifier skipped for the ~8 min budget",
+    "No live API writes, no pushes, no global installs"
+  ],
+  "artifacts": {
+    "path": "research/external/harbour-queue-overlap/retry/",
+    "files": 12,
+    "status": "12 files staged in disposable checkout and exported as patch chunks; evaluator excerpts not persisted in Git",
+    "patchEncoding": "gzip, base64url padded, 5000-char chunks",
+    "patchChunks": 3
+  }
+}

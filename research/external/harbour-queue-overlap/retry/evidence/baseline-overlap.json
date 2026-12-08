@@ -1,0 +1,7 @@
+{
+  "upstream": {
+    "newerShownFirst": true,
+    "olderOverwroteNewer": true,
+    "finalShowsNewer": false
+  }
+}

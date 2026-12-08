@@ -1,0 +1,16 @@
+{
+  "title": "Overlapping queue refresh compatibility",
+  "extends": "https://github.com/JKershaw/canon-research/blob/afade9199e6d723864e2a0033452f8e83716c3f4/research/external/harbour-queue/v2/spec.json",
+  "status": "compatibility capture of observed upstream behaviour; not a product decision",
+  "nodes": [
+    {
+      "id": "refresh-overlap",
+      "rule": "A refresh may start while earlier refreshes are still reading. Each refresh call starts its own read immediately; do not cancel, skip, queue, merge or debounce reads. Apply each read's outcome to the display when that read settles, in settlement order rather than request order, using the existing refresh and list rules. The display therefore shows the outcome of the read that settled last, even when that read was requested before a read that settled earlier.",
+      "refines": "refresh",
+      "requires": [
+        "refresh",
+        "list"
+      ]
+    }
+  ]
+}
