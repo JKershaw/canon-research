@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "trial": "packet-only exploratory Canon trial on WordPress wpautop, round 2 (revision of autop.empty only; no claim of verified independence)",
+  "frozenAt": "987e21b97e94f2be01dfb00433f1aa175d8430ca",
+  "inputs": {
+    "definition/spec.json": "d5d164d8d5dae3a7948b791443676008733aff0d6037e408860b401c5b30cf81",
+    "definition/interface.md": "dd606c356b66e33f454d0ff35332293bbdb86b8e4e809dfad0788443e29fab10",
+    "candidate/framing.txt": "1abff3fa01bb51f1d4f9277f87e119f2df2ece313813610f4d33d324252789f3",
+    "definition/spec.diff": "03b30a126f0f35dce0e17cd348bcf3d7385d1f709887c0f892f761fa73789c7e",
+    "userText": "c20f001b54d41cf4ad3a4387b4b54a92c21d4a43f75816f06d4449d580b5ede8",
+    "userTextComposition": "framing.txt + interface.md + '\\n## spec.json\\n\\n```json\\n' + spec.json + '```\\n' (the same composition as round 1; applied to the round-1 files it reproduces the round-1 userText 2d6b5c53…1f73)"
+  },
+  "isolation": {
+    "cwd": "fresh empty mktemp directory (still empty after the request)",
+    "tools": "none (--tools \"\")",
+    "mcp": "none (--strict-mcp-config)",
+    "settingSources": "none (--setting-sources \"\")",
+    "slashCommands": "disabled",
+    "sessionPersistence": "off",
+    "systemPrompt": "You are a software engineer.",
+    "excluded": [
+      "upstream PHP source and WordPress name/version",
+      "round-1 candidate, response, diagnostic copy, classification and results",
+      "oracle outputs and corpus",
+      "evaluator",
+      "outer-control port",
+      "maps and Canon engine",
+      "task history"
+    ],
+    "leaked": [
+      "the response's assumptions say br.cleanup step 2 'follows WordPress's wpautop behaviour': the model named the upstream function, so recall cannot be excluded (more explicit than round 1, which said 'wpautop-style')",
+      "the round-2 rule text was written after seeing the round-1 divergences and states the fix directly"
+    ],
+    "notVerified": [
+      "whether the CLI injected any user-level memory or account context despite --setting-sources '' and a replaced system prompt; the raw API request body was not captured"
+    ]
+  },
+  "request": {
+    "client": "Claude Code 2.1.336 print mode",
+    "command": "claude -p --tools \"\" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources \"\" --model claude-opus-5-5 --system-prompt \"You are a software engineer.\" --output-format json < user.txt",
+    "startedUtc": "2026-12-08T22:03:18Z",
+    "turns": 1,
+    "attempts": 1,
+    "rawApiBodyCaptured": false,
+    "cliJsonOutput": "evidence/child-cli-output.json"
+  },
+  "response": {
+    "model": "claude-opus-5-5",
+    "isError": false,
+    "durationMs": 63957,
+    "usage": {
+      "inputTokens": 2,
+      "cacheCreationInputTokens": 6138,
+      "outputTokens": 7950,
+      "thinkingTokens": 4762
+    },
+    "listCostUsd": 0.20811200000000002,
+    "resultTextSha256": "a47781df2f39fbc3d7548e1b029f47b4ab7af9190a822824b5a5d7392c128741",
+    "resultTextFile": "candidate/response.md"
+  },
+  "candidate": {
+    "file": "candidate/autop.mjs",
+    "extraction": "verbatim fenced js block, response.md lines 2-163, no edits",
+    "sha256": "46998df0fd4f4ac91974b2d8bb15a3362b06850798245c887a9c41113a76c7c5",
+    "bytes": 5149,
+    "dependencies": "none",
+    "repairs": "none"
+  },
+  "evaluation": {
+    "node": "v25.9.0",
+    "os": "darwin",
+    "evaluator": "../evaluate.mjs (unchanged from round 1)",
+    "results": "evidence/results.json",
+    "resultsSha256": "7f0a324b3753ea6e4cdf2aede3c0255c3eaf7851df97026db4a3a359684baad6",
+    "paired": "evidence/paired.json"
+  }
+}

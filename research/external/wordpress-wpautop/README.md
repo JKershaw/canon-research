@@ -2,6 +2,8 @@
 
 This trial tests whether a frozen Canon definition carries the observable behaviour of WordPress `wpautop()`, the legacy formatter that turns blank-line-separated text into `<p>` paragraphs and single newlines into `<br />`. The oracle is the original PHP, unmodified. The candidate is JavaScript on Node, built in one tool-free request from the definition and interface alone. This is **packet-only exploratory** evidence. It makes no claim of verified independence and does not show equivalence beyond the finite corpus.
 
+**Round 2:** a fresh child built from a revised `autop.empty` (guard-only trim) and agreed on 1712/1712 (+134, 0 regressions) on the same corpus. That is regression evidence only. See [round-2/README.md](round-2/README.md).
+
 ## Provenance
 
 - WordPress 7.2, GPL-2.0-or-later. The official release zip's sha1 matches the published `.sha1`.
@@ -113,7 +115,7 @@ No upstream map was made, because the engine parses JavaScript only.
 - The fixtures and both profile generators were written by the outer operator, who had read upstream. The held-out set is a different seed range and profile mix, not an independent corpus.
 - The evaluation ran on Node 25.9.0 on macOS, not on Node 24.
 - PHP is byte-oriented while JS works on UTF-16. Agreement on non-ASCII holds only for the BMP characters in the corpus.
-- No repair round was run, so revision transfer was not tested.
+- Round 1 itself ran no repair. See [round 2](round-2/README.md) for the revision.
 
 ## Replay
 

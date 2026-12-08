@@ -1,0 +1,70 @@
+{
+ "candidate": "round-2/candidate/autop.mjs",
+ "node": "v25.9.0",
+ "oraclePhp": "8.4.23",
+ "total": 1712,
+ "agree": 1712,
+ "groups": {
+  "fixed": {
+   "total": 112,
+   "agree": 112,
+   "br": [
+    56,
+    56
+   ],
+   "nobr": [
+    56,
+    56
+   ]
+  },
+  "heldout-prose": {
+   "total": 400,
+   "agree": 400,
+   "br": [
+    200,
+    200
+   ],
+   "nobr": [
+    200,
+    200
+   ]
+  },
+  "heldout-blocks": {
+   "total": 400,
+   "agree": 400,
+   "br": [
+    200,
+    200
+   ],
+   "nobr": [
+    200,
+    200
+   ]
+  },
+  "heldout-preraw": {
+   "total": 400,
+   "agree": 400,
+   "br": [
+    200,
+    200
+   ],
+   "nobr": [
+    200,
+    200
+   ]
+  },
+  "heldout-edge": {
+   "total": 400,
+   "agree": 400,
+   "br": [
+    200,
+    200
+   ],
+   "nobr": [
+    200,
+    200
+   ]
+  }
+ },
+ "divergences": []
+}
