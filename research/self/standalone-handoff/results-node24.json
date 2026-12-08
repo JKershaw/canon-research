@@ -1,0 +1,396 @@
+{
+  "node": "v24.22.3",
+  "checks": 53,
+  "passed": 53,
+  "failed": [],
+  "firstCounterexample": null,
+  "crossAuditStats": {
+    "ref": {
+      "nodes": 14,
+      "anchors": 24,
+      "tokens": 4842,
+      "covered": 4842,
+      "shared": 205,
+      "tests": 9,
+      "passed": 9
+    },
+    "cand": {
+      "nodes": 14,
+      "anchors": 24,
+      "tokens": 4842,
+      "covered": 4842,
+      "shared": 205,
+      "tests": 9,
+      "passed": 9
+    }
+  },
+  "diagnostics": {
+    "sample": {
+      "ref": {
+        "errors": [
+          "anchor 0 of initial-stock fingerprint mismatch in stock.cjs lines 1-1",
+          "no anchor in dependency closure of stock",
+          "no anchor in dependency closure of initial-stock",
+          "uncovered tokens in stock.cjs at lines 1",
+          "test failed: starts at four: Expected values to be strictly equal:\n\n5 !== 4\n"
+        ],
+        "repinned": [
+          "test failed: starts at four: Expected values to be strictly equal:\n\n5 !== 4\n"
+        ]
+      },
+      "cand": {
+        "errors": [
+          "map.json: anchor 0 of \"initial-stock\": stale or missing fingerprint for stock.cjs:1-1",
+          "definition \"stock\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"initial-stock\" has no accepted anchor of its own or in its dependency closure",
+          "coverage: \"stock.cjs\" has uncovered tokens starting on lines 1",
+          "evidence failed: \"starts at four\" [initial-stock]: Expected values to be strictly equal:\n\n5 !== 4\n"
+        ],
+        "repinned": [
+          "evidence failed: \"starts at four\" [initial-stock]: Expected values to be strictly equal:\n\n5 !== 4\n"
+        ]
+      }
+    },
+    "limitedPromises": {
+      "ref": {
+        "errors": [],
+        "warnings": [
+          "leaf factory has no passing directly linked evidence",
+          "leaf capacity has no passing directly linked evidence",
+          "leaf admission has no passing directly linked evidence",
+          "leaf settlement has no passing directly linked evidence",
+          "leaf counts has no passing directly linked evidence",
+          "leaf discard has no passing directly linked evidence",
+          "leaf context has no passing directly linked evidence",
+          "leaf wrapper has no passing directly linked evidence"
+        ]
+      },
+      "cand": {
+        "errors": [],
+        "warnings": [
+          "leaf \"factory\" has no passing test linked directly to it",
+          "leaf \"capacity\" has no passing test linked directly to it",
+          "leaf \"admission\" has no passing test linked directly to it",
+          "leaf \"settlement\" has no passing test linked directly to it",
+          "leaf \"counts\" has no passing test linked directly to it",
+          "leaf \"discard\" has no passing test linked directly to it",
+          "leaf \"context\" has no passing test linked directly to it",
+          "leaf \"wrapper\" has no passing test linked directly to it"
+        ]
+      }
+    },
+    "negatives": {
+      "stale": {
+        "ref": [
+          "anchor 0 of factory fingerprint mismatch in reference/p-limit/index.js lines 1-8",
+          "uncovered tokens in reference/p-limit/index.js at lines 1, 3"
+        ],
+        "cand": [
+          "map.json: anchor 0 of \"factory\": stale or missing fingerprint for reference/p-limit/index.js:1-8",
+          "coverage: \"reference/p-limit/index.js\" has uncovered tokens starting on lines 1, 3"
+        ]
+      },
+      "rename": {
+        "ref": [
+          "cannot read scoped file reference/p-limit/index.js: ENOENT: no such file or directory, open '$TMP/rename-ref/reference/p-limit/index.js'",
+          "undeclared JavaScript file: reference/p-limit/limit.js",
+          "anchor 0 of factory references unreadable file: reference/p-limit/index.js",
+          "anchor 1 of factory references unreadable file: reference/p-limit/index.js",
+          "anchor 2 of factory references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of capacity references unreadable file: reference/p-limit/index.js",
+          "anchor 1 of capacity references unreadable file: reference/p-limit/index.js",
+          "anchor 2 of capacity references unreadable file: reference/p-limit/index.js",
+          "anchor 3 of capacity references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of admission references unreadable file: reference/p-limit/index.js",
+          "anchor 1 of admission references unreadable file: reference/p-limit/index.js",
+          "anchor 2 of admission references unreadable file: reference/p-limit/index.js",
+          "anchor 3 of admission references unreadable file: reference/p-limit/index.js",
+          "anchor 4 of admission references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of settlement references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of counts references unreadable file: reference/p-limit/index.js",
+          "anchor 1 of counts references unreadable file: reference/p-limit/index.js",
+          "anchor 2 of counts references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of discard references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of context references unreadable file: reference/p-limit/index.js",
+          "anchor 0 of wrapper references unreadable file: reference/p-limit/index.js",
+          "no anchor in dependency closure of limit",
+          "no anchor in dependency closure of factory",
+          "no anchor in dependency closure of capacity",
+          "no anchor in dependency closure of admission",
+          "no anchor in dependency closure of settlement",
+          "no anchor in dependency closure of counts",
+          "no anchor in dependency closure of discard",
+          "no anchor in dependency closure of context",
+          "no anchor in dependency closure of wrapper"
+        ],
+        "cand": [
+          "scope: cannot read scoped file \"reference/p-limit/index.js\" (ENOENT)",
+          "scope: undeclared JavaScript file \"reference/p-limit/limit.js\"",
+          "map.json: anchor 0 of \"factory\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 1 of \"factory\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 2 of \"factory\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"capacity\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 1 of \"capacity\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 2 of \"capacity\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 3 of \"capacity\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"admission\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 1 of \"admission\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 2 of \"admission\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 3 of \"admission\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 4 of \"admission\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"settlement\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"counts\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 1 of \"counts\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 2 of \"counts\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"discard\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"context\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "map.json: anchor 0 of \"wrapper\": \"reference/p-limit/index.js\" is not a readable scoped file",
+          "definition \"limit\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"factory\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"capacity\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"admission\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"settlement\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"counts\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"discard\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"context\" has no accepted anchor of its own or in its dependency closure",
+          "definition \"wrapper\" has no accepted anchor of its own or in its dependency closure"
+        ]
+      },
+      "eof": {
+        "ref": [],
+        "cand": [],
+        "queryErrors": {
+          "ref": [
+            "line 106 exceeds line count of reference/p-limit/index.js"
+          ],
+          "cand": [
+            "why: invalid line \"106\" for \"reference/p-limit/index.js\" (105 lines)"
+          ]
+        }
+      },
+      "script-mode": {
+        "ref": [
+          "syntax error in reference/p-limit/index.js: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"
+        ],
+        "cand": [
+          "reference/p-limit/index.js: syntax error in script mode: 'import' and 'export' may appear only with 'sourceType: module' (1:0)"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "sample: pin status/stdout",
+      "pass": true
+    },
+    {
+      "name": "sample: pinned map.json bytes",
+      "pass": true
+    },
+    {
+      "name": "sample: audit semantic report",
+      "pass": true
+    },
+    {
+      "name": "sample: audit status + JSON format",
+      "pass": true
+    },
+    {
+      "name": "sample: documented figures (2 nodes, 1 anchor, 6/6 tokens, 0 shared, 1/1 tests, no diagnostics)",
+      "pass": true
+    },
+    {
+      "name": "sample: CLI audit omits file source",
+      "pass": true
+    },
+    {
+      "name": "sample: where stock",
+      "pass": true
+    },
+    {
+      "name": "sample: why stock.cjs 1",
+      "pass": true
+    },
+    {
+      "name": "sample: CommonJS audit(dir) default runs evidence",
+      "pass": true
+    },
+    {
+      "name": "sample: CommonJS audit(dir,{runTests:false}) skips evidence",
+      "pass": true
+    },
+    {
+      "name": "sample edit to 5: stale-anchor semantic report",
+      "pass": true
+    },
+    {
+      "name": "sample edit to 5: candidate reports stale anchor for initial-stock, exit 1",
+      "pass": true
+    },
+    {
+      "name": "sample edit to 5 + repin: evidence fails, structure passes",
+      "pass": true
+    },
+    {
+      "name": "lp: audit status",
+      "pass": true
+    },
+    {
+      "name": "lp: scope",
+      "pass": true
+    },
+    {
+      "name": "lp: node IDs",
+      "pass": true
+    },
+    {
+      "name": "lp: closure membership",
+      "pass": true
+    },
+    {
+      "name": "lp: accepted anchors (fingerprints + ownership)",
+      "pass": true
+    },
+    {
+      "name": "lp: stats",
+      "pass": true
+    },
+    {
+      "name": "lp: per-file coverage",
+      "pass": true
+    },
+    {
+      "name": "lp: errors count",
+      "pass": true
+    },
+    {
+      "name": "lp: leaf warnings mention same IDs (evidence on, empty cases)",
+      "pass": true
+    },
+    {
+      "name": "lp: CommonJS runTests:false semantic report",
+      "pass": true
+    },
+    {
+      "name": "lp: runTests:false gives no warnings",
+      "pass": true
+    },
+    {
+      "name": "lp: where limit",
+      "pass": true
+    },
+    {
+      "name": "lp: where factory",
+      "pass": true
+    },
+    {
+      "name": "lp: where capacity",
+      "pass": true
+    },
+    {
+      "name": "lp: where admission",
+      "pass": true
+    },
+    {
+      "name": "lp: where settlement",
+      "pass": true
+    },
+    {
+      "name": "lp: where counts",
+      "pass": true
+    },
+    {
+      "name": "lp: where discard",
+      "pass": true
+    },
+    {
+      "name": "lp: where context",
+      "pass": true
+    },
+    {
+      "name": "lp: where wrapper",
+      "pass": true
+    },
+    {
+      "name": "lp: where unknown ID -> status 1, stderr, no stdout",
+      "pass": true
+    },
+    {
+      "name": "lp: why on every line 1..105",
+      "pass": true
+    },
+    {
+      "name": "lp: why line 0 (out of bounds)",
+      "pass": true
+    },
+    {
+      "name": "lp: why line 106 (out of bounds)",
+      "pass": true
+    },
+    {
+      "name": "lp: why absolute == relative (line 20)",
+      "pass": true,
+      "ref": true
+    },
+    {
+      "name": "lp: why absolute path agrees with reference",
+      "pass": true
+    },
+    {
+      "name": "lp: why with omitted DIR (cwd)",
+      "pass": true
+    },
+    {
+      "name": "neg stale: semantic report",
+      "pass": true
+    },
+    {
+      "name": "neg stale: candidate exit 1 and an error names factory / line 1-8",
+      "pass": true
+    },
+    {
+      "name": "neg stale: error count",
+      "pass": true
+    },
+    {
+      "name": "neg rename: status",
+      "pass": true
+    },
+    {
+      "name": "neg rename: diagnostics mention old (unreadable) and new (undeclared) paths",
+      "pass": true
+    },
+    {
+      "name": "neg rename: semantic report",
+      "pass": true
+    },
+    {
+      "name": "neg why past EOF: status, empty matches, one query error",
+      "pass": true
+    },
+    {
+      "name": "neg sourceTypes removed: status + error count",
+      "pass": true
+    },
+    {
+      "name": "evidence importing the engine mid-audit",
+      "pass": true
+    },
+    {
+      "name": "cross-audit of reference engine subject (with its 9 evidence cases)",
+      "pass": true
+    },
+    {
+      "name": "invalid invocation []",
+      "pass": true
+    },
+    {
+      "name": "invalid invocation [\"bogus\"]",
+      "pass": true
+    },
+    {
+      "name": "invalid invocation [\"why\",\"sample-ref\"]",
+      "pass": true
+    }
+  ]
+}

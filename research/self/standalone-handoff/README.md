@@ -67,3 +67,5 @@ cand=$(mktemp -d); cp research/self/standalone-handoff/candidate/{lab.cjs,packag
 (cd "$cand" && npm install --ignore-scripts)        # acorn 8.15.0, local only
 node research/self/standalone-handoff/compare.cjs "$REF_CHECKOUT/canon/engine/lab.cjs" "$cand/lab.cjs" . out.json
 ```
+
+A separate replay in the cloud checkout passed 53/53 on Linux with Node v24.22.3 and the same Acorn 8.15.0 bytes. The sandboxed child processes produced empty output on the first attempt. The exact replay passed with the child-process permissions it requires. [Node 24 replay](results-node24.json)
