@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "trial": "packet-only exploratory Canon trial on WordPress wpautop (no claim of verified independence)",
+  "frozenAt": "4f1559277574d131a474e710011840b80d670f4b",
+  "inputs": {
+    "definition/spec.json": "6d1109c51c102e2466f110c81b4a0588221dc681fbd377cf424c41b518874a5c",
+    "definition/interface.md": "dd606c356b66e33f454d0ff35332293bbdb86b8e4e809dfad0788443e29fab10",
+    "candidate/framing.txt": "1abff3fa01bb51f1d4f9277f87e119f2df2ece313813610f4d33d324252789f3",
+    "userText": "2d6b5c536e6d5e9ef24ea2e3ada731037e427e094e7f7176d5d8beddd06f1f73",
+    "userTextComposition": "framing.txt + interface.md + '\\n## spec.json\\n\\n```json\\n' + spec.json + '```\\n'"
+  },
+  "isolation": {
+    "cwd": "fresh empty mktemp directory (still empty after the request)",
+    "tools": "none (--tools \"\")",
+    "mcp": "none (--strict-mcp-config)",
+    "settingSources": "none (--setting-sources \"\")",
+    "slashCommands": "disabled",
+    "sessionPersistence": "off",
+    "systemPrompt": "You are a software engineer.",
+    "excluded": [
+      "upstream PHP source and WordPress name/version",
+      "oracle outputs and corpus",
+      "evaluator",
+      "outer-control port",
+      "maps and Canon engine",
+      "task history"
+    ],
+    "leaked": [
+      "the candidate first line reads 'wpautop-style': the model recognised the domain from the rule shapes (block-name list, placeholders), so recall of the upstream function cannot be excluded",
+      "rule shapes are close to the upstream algorithm (ordered regex-like stages)"
+    ],
+    "notVerified": [
+      "whether the CLI injected any user-level memory or account context despite --setting-sources '' and a replaced system prompt; raw API request body was not captured"
+    ]
+  },
+  "request": {
+    "client": "Claude Code 2.1.336 print mode",
+    "command": "claude -p --tools \"\" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources \"\" --model claude-opus-5-5 --system-prompt \"You are a software engineer.\" --output-format json < user.txt",
+    "turns": 1,
+    "attempts": 1,
+    "rawApiBodyCaptured": false,
+    "cliJsonOutput": "evidence/child-cli-output.json"
+  },
+  "response": {
+    "model": "claude-opus-5-5",
+    "isError": false,
+    "durationMs": 52148,
+    "usage": {
+      "inputTokens": 2,
+      "cacheCreationInputTokens": 6065,
+      "outputTokens": 6646,
+      "thinkingTokens": 2983
+    },
+    "listCostUsd": 0.18144800000000003,
+    "resultTextSha256": "60b0430e3beba49830ef0537818f9a915c025e6ef344916d5b3ebfd2c4dadc26",
+    "resultTextFile": "candidate/response.md"
+  },
+  "candidate": {
+    "file": "candidate/autop.mjs",
+    "extraction": "verbatim fenced js block, response.md lines 2-196, no edits",
+    "sha256": "dc2c936867a88353b69a4726cec17414e895551ef5473c40e558107a897140a0",
+    "bytes": 6035,
+    "dependencies": "none",
+    "repairs": "none (first round)"
+  },
+  "evaluation": {
+    "node": "v25.9.0",
+    "os": "darwin",
+    "results": "evidence/results.json",
+    "resultsSha256": "aed561fb7b54ebbdb248c2f1adf7057e7033abea24a12b96956c8dba61ff931b"
+  }
+}
