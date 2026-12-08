@@ -1,0 +1,58 @@
+{
+  "verdict": "pass",
+  "finding": "One fresh tool-free Opus 5.5 build from the frozen definition passed all 71 synthetic DOM checks and matched an independent count on a private live snapshot, which also showed that the dispatch list is a 20-of-36 first page with truncated=false, so partiality is detectable only from total.",
+  "checks": {
+    "synthetic": "71/71 (Chromium 143, widths 320/390/1440, 0 network requests, 0 page errors)",
+    "mutant": "14-min quiet threshold mutant failed 4/71",
+    "static": "no innerHTML/eval/fetch/links/storage/URLs in source"
+  },
+  "counts": {
+    "definitionBytes": 6724,
+    "sourceBytes": 17444,
+    "builderOutputTokens": 10089,
+    "builderCostUsd": 0.243,
+    "builderSecs": 76
+  },
+  "live": {
+    "status": "ok via local broker GET dispatch+heartbeats, private, not committed",
+    "capturedAt": "2026-12-08T09:59:05Z",
+    "listed": 20,
+    "total": 36,
+    "waiting": 0,
+    "active": 1,
+    "quiet": 0,
+    "activityUnknown": 0,
+    "blocked": 0,
+    "recentCompleted24h": 4,
+    "olderCompleted": 15,
+    "completionUnknown": 0,
+    "other": 0,
+    "partialWarning": true,
+    "latestHeartbeat": "present, not stale",
+    "dashboardMatchedIndependentCount": true,
+    "observation": "GET /api/proxy/dispatch returns only the first 20 of 36 items with truncated=false; the dashboard warns from total, but unlisted waiting or blocked work is invisible."
+  },
+  "tools": {
+    "claudeCode": "2.1.336",
+    "model": "claude-opus-5-5",
+    "node": "25.9.0",
+    "playwrightCore": "1.57.0",
+    "chromium": "143.0.7499.4",
+    "python": "3 (independent count)",
+    "jq": "system"
+  },
+  "hashes": {
+    "definitionSha256": "a764643ae2b06b62995e0ea698fc93c6c86f06c274b5a927cdf42c21ec1cb798",
+    "sourceSha256": "f8a0696d3622474edfca5b04d48b437b94b56d8242a7c40f1cdb38b9c6009c50",
+    "frozenCommit": "c52dbf1 (local only)",
+    "patchSha256": "cc6f5e7c7d78fdc307ce52e7a8a8bfc3bffa8f3bee804de613f10b2e23bc2d09"
+  },
+  "limitations": [
+    "same operator wrote definition and evaluator and saw live response shape; not an independent reconstruction",
+    "default Claude Code framing present: exploratory build",
+    "counts cover only listed page of dispatch",
+    "status vocabulary beyond done/taken not observed live",
+    "snapshot age uses viewer clock"
+  ],
+  "artifacts": "committed locally in disposable checkout; not pushed; patch returned as CANON-PATCH rows; live snapshot kept private in scratchpad"
+}

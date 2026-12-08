@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Harbour snapshot dashboard</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f5;
+    --fg: #1c1d1f;
+    --muted: #5b6068;
+    --card: #ffffff;
+    --border: #d6d8dc;
+    --accent: #1f5fa8;
+    --warn-bg: #fff4d6;
+    --warn-fg: #5c4200;
+    --warn-border: #e0b84a;
+    --err-bg: #fde5e5;
+    --err-fg: #7a1212;
+    --err-border: #d97373;
+    --blocked: #b3261e;
+    --quiet: #8a5a00;
+    --unknown: #5b6068;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517;
+      --fg: #e6e7e9;
+      --muted: #a2a7af;
+      --card: #1d1f22;
+      --border: #3a3d42;
+      --accent: #7fb2ee;
+      --warn-bg: #3a2e0c;
+      --warn-fg: #f5dc96;
+      --warn-border: #8c6d1c;
+      --err-bg: #3d1616;
+      --err-fg: #ffc4c4;
+      --err-border: #9a3b3b;
+      --blocked: #ff8a80;
+      --quiet: #f0c060;
+      --unknown: #b0b5bc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.35rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+  p { margin: .4rem 0; }
+  .muted { color: var(--muted); }
+  .picker {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem;
+  }
+  .picker label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  .picker input[type=file] { max-width: 100%; font: inherit; }
+  #error {
+    margin-top: 1rem;
+    padding: .6rem .75rem;
+    border: 1px solid var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-fg);
+    border-radius: 6px;
+  }
+  #error:empty, #error[hidden] { display: none; }
+  #partial-warning {
+    margin: 1rem 0 0;
+    padding: .6rem .75rem;
+    border: 1px solid var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border-radius: 6px;
+  }
+  .snapshot-age { font-size: 1rem; margin-top: 1rem; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .5rem .6rem;
+    margin: 0;
+  }
+  .metric dt { font-size: .82rem; color: var(--muted); }
+  .metric dd { margin: .1rem 0 0; font-size: 1.4rem; font-weight: 650; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+  ul.rows { list-style: none; margin: 0; padding: 0; }
+  ul.rows li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .45rem .6rem;
+    margin-bottom: .35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem .75rem;
+    justify-content: space-between;
+  }
+  ul.rows li.none { color: var(--muted); display: block; }
+  .title { font-weight: 600; min-width: 0; }
+  .detail { color: var(--muted); }
+  .reason { font-weight: 600; margin-right: .4rem; }
+  li[data-group=blocked] .reason { color: var(--blocked); }
+  li[data-group=quiet] .reason { color: var(--quiet); }
+  li[data-group=activity-unknown] .reason { color: var(--unknown); }
+  li[data-group=blocked] { border-left: 4px solid var(--blocked); }
+  li[data-group=quiet] { border-left: 4px solid var(--quiet); }
+  li[data-group=activity-unknown] { border-left: 4px dashed var(--unknown); }
+  #heartbeat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .5rem .6rem;
+  }
+  .stale { color: var(--blocked); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Harbour snapshot dashboard</h1>
+  <div class="picker">
+    <label for="snapshot-file">Snapshot file</label>
+    <input type="file" id="snapshot-file" accept=".json,application/json">
+    <p id="intro" class="muted">Choose a saved <code>harbour-dashboard-snapshot/1</code> JSON file (built from the dispatch and heartbeats proxy responses). The file is read only inside this page; nothing is uploaded, stored or sent anywhere.</p>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="results" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var FORMAT = 'harbour-dashboard-snapshot/1';
+  var MIN = 60000, HOUR = 3600000, DAY = 86400000;
+  var QUIET_MS = 15 * MIN;
+
+  var input = document.getElementById('snapshot-file');
+  var errorEl = document.getElementById('error');
+  var resultsEl = document.getElementById('results');
+  var introEl = document.getElementById('intro');
+
+  var loadToken = 0;
+  var ageTimer = null;
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+      }
+    }
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+
+  function clearResults() {
+    if (ageTimer !== null) { clearInterval(ageTimer); ageTimer = null; }
+    while (resultsEl.firstChild) resultsEl.removeChild(resultsEl.firstChild);
+  }
+
+  function showError(msg) {
+    clearResults();
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+
+  function clearError() {
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+  }
+
+  function isObject(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  // Returns ms since epoch or null when missing/unparseable.
+  function parseTime(v) {
+    if (typeof v !== 'string' || v.trim() === '') return null;
+    var t = Date.parse(v);
+    return isNaN(t) ? null : t;
+  }
+
+  function lower(v) {
+    return typeof v === 'string' ? v.trim().toLowerCase() : '';
+  }
+
+  // Human-readable duration for a non-negative number of ms.
+  function duration(ms) {
+    ms = Math.abs(ms);
+    if (ms < MIN) return Math.floor(ms / 1000) + ' s';
+    if (ms < HOUR) return Math.floor(ms / MIN) + ' min';
+    if (ms < DAY) {
+      var h = Math.floor(ms / HOUR);
+      var m = Math.floor((ms % HOUR) / MIN);
+      return h + ' h' + (m ? ' ' + m + ' min' : '');
+    }
+    var d = Math.floor(ms / DAY);
+    var hh = Math.floor((ms % DAY) / HOUR);
+    return d + ' d' + (hh ? ' ' + hh + ' h' : '');
+  }
+
+  // Phrase for a time relative to capture (diff = captured - t).
+  function beforeCapture(diff) {
+    if (diff < 0) return duration(-diff) + ' after capture';
+    return duration(diff) + ' before capture';
+  }
+
+  function formatUtc(ms) {
+    var iso = new Date(ms).toISOString();
+    var secs = iso.slice(17, 19);
+    var base = iso.slice(0, 10) + ' ' + iso.slice(11, 16);
+    if (secs !== '00') base += ':' + secs;
+    return base + ' UTC';
+  }
+
+  function titleOf(item) {
+    return (typeof item.promptName === 'string' && item.promptName.trim() !== '') ? item.promptName : item.id;
+  }
+
+  function validate(text) {
+    var obj;
+    try { obj = JSON.parse(text); }
+    catch (e) { return { error: 'The file is not valid JSON.' }; }
+    if (!isObject(obj)) return { error: 'The top level of the file is not a JSON object.' };
+    if (obj.format !== FORMAT) return { error: 'The "format" field is not "' + FORMAT + '".' };
+    var captured = parseTime(obj.capturedAt);
+    if (captured === null) return { error: 'The "capturedAt" field is missing or is not a valid timestamp.' };
+    if (!isObject(obj.dispatch) || !Array.isArray(obj.dispatch.items)) {
+      return { error: 'The "dispatch.items" field is missing or is not an array.' };
+    }
+    var items = obj.dispatch.items;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!isObject(it)) return { error: 'Dispatch item ' + (i + 1) + ' is not an object.' };
+      if (typeof it.id !== 'string') return { error: 'Dispatch item ' + (i + 1) + ' has no string "id".' };
+      if (typeof it.status !== 'string') return { error: 'Dispatch item ' + (i + 1) + ' has no string "status".' };
+    }
+    var hbList = [];
+    if (isObject(obj.heartbeats) && obj.heartbeats.heartbeats !== undefined) {
+      if (!Array.isArray(obj.heartbeats.heartbeats)) {
+        return { error: 'The "heartbeats.heartbeats" field is present but is not an array.' };
+      }
+      hbList = obj.heartbeats.heartbeats;
+    }
+    return { snapshot: { captured: captured, dispatch: obj.dispatch, items: items, heartbeats: hbList } };
+  }
+
+  function classify(snap) {
+    var c = snap.captured;
+    var g = {
+      blocked: [], waiting: [], active: [], quiet: [], unknown: [],
+      recent: [], older: [], completionUnknown: [], other: []
+    };
+    snap.items.forEach(function (it) {
+      var s = lower(it.status);
+      if (s === 'blocked' || lower(it.stepState) === 'blocked' || lower(it.runState) === 'blocked') {
+        g.blocked.push({ item: it, activity: parseTime(it.stepLastActivityAt) });
+      } else if (s === 'done' || s === 'completed' || s === 'closed') {
+        var ct = parseTime(it.completedAt);
+        if (ct === null) g.completionUnknown.push({ item: it });
+        else if (c - ct <= DAY) g.recent.push({ item: it, completed: ct });
+        else g.older.push({ item: it, completed: ct });
+      } else if (s === 'pending' || s === 'queued') {
+        g.waiting.push({ item: it, dispatched: parseTime(it.dispatchedAt) });
+      } else if (s === 'taken' || s === 'working' || s === 'running') {
+        var at = parseTime(it.stepLastActivityAt);
+        var entry = { item: it, activity: at };
+        g.active.push(entry);
+        if (at === null) g.unknown.push(entry);
+        else if (c - at > QUIET_MS) g.quiet.push(entry);
+      } else {
+        g.other.push({ item: it });
+      }
+    });
+    g.recent.sort(function (a, b) { return b.completed - a.completed; });
+    return g;
+  }
+
+  function latestHeartbeat(list) {
+    var best = null, bestT = null;
+    list.forEach(function (h) {
+      if (!isObject(h)) return;
+      var t = parseTime(h.receivedAt);
+      if (t === null) return;
+      if (bestT === null || t > bestT) { best = h; bestT = t; }
+    });
+    return best ? { hb: best, t: bestT } : null;
+  }
+
+  function section(title) {
+    var s = el('section');
+    s.appendChild(el('h2', null, title));
+    resultsEl.appendChild(s);
+    return s;
+  }
+
+  function rowList(parent, rows) {
+    var ul = el('ul', { 'class': 'rows' });
+    if (rows.length === 0) {
+      ul.appendChild(el('li', { 'class': 'none' }, 'None'));
+    } else {
+      rows.forEach(function (r) {
+        var li = el('li', { 'data-item-id': r.id, 'data-group': r.group });
+        li.appendChild(el('span', { 'class': 'title' }, r.title));
+        var d = el('span', { 'class': 'detail' });
+        if (r.reason) d.appendChild(el('span', { 'class': 'reason' }, r.reason));
+        if (r.detail) d.appendChild(document.createTextNode(r.detail));
+        li.appendChild(d);
+        ul.appendChild(li);
+      });
+    }
+    parent.appendChild(ul);
+  }
+
+  function updateSnapshotAge(node, captured) {
+    var diff = Date.now() - captured;
+    var text = 'Captured ' + formatUtc(captured) + ', ';
+    if (diff < 0) text += duration(-diff) + ' in the future (snapshot time is ahead of this device\u2019s clock)';
+    else text += duration(diff) + ' ago';
+    node.textContent = text;
+  }
+
+  function render(snap) {
+    clearResults();
+    var c = snap.captured;
+    var g = classify(snap);
+    var dispatch = snap.dispatch;
+    var listed = snap.items.length;
+    var totalIsNum = typeof dispatch.total === 'number' && isFinite(dispatch.total);
+
+    // 1. Snapshot age
+    var ageP = el('p', { 'class': 'snapshot-age', id: 'snapshot-age' });
+    updateSnapshotAge(ageP, c);
+    resultsEl.appendChild(ageP);
+    ageTimer = setInterval(function () { updateSnapshotAge(ageP, c); }, 15000);
+
+    // 2. Summary counts
+    var sum = section('Summary');
+    var dl = el('dl', { 'class': 'metrics' });
+    var metrics = [
+      ['waiting', 'Waiting', g.waiting.length],
+      ['active', 'Active', g.active.length],
+      ['quiet', 'Quiet (>15 min)', g.quiet.length],
+      ['activity-unknown', 'Activity unknown', g.unknown.length],
+      ['blocked', 'Blocked', g.blocked.length],
+      ['recent-completed', 'Completed, last 24 h', g.recent.length],
+      ['older-completed', 'Completed, older', g.older.length],
+      ['completion-unknown', 'Completion time unknown', g.completionUnknown.length],
+      ['other', 'Other status', g.other.length],
+      ['listed', 'Items supplied', listed],
+      ['total', 'Envelope total', totalIsNum ? dispatch.total : '']
+    ];
+    metrics.forEach(function (m) {
+      var box = el('div', { 'class': 'metric' });
+      box.appendChild(el('dt', null, m[1]));
+      box.appendChild(el('dd', { 'data-metric': m[0] }, String(m[2])));
+      dl.appendChild(box);
+    });
+    sum.appendChild(dl);
+
+    if (g.other.length) {
+      var counts = {}, order = [];
+      g.other.forEach(function (o) {
+        var s = o.item.status;
+        if (!Object.prototype.hasOwnProperty.call(counts, s)) { counts[s] = 0; order.push(s); }
+        counts[s]++;
+      });
+      var parts = order.map(function (s) { return '\u201c' + s + '\u201d \u00d7 ' + counts[s]; });
+      sum.appendChild(el('p', { 'class': 'muted' }, 'Other status values: ' + parts.join(', ')));
+    }
+
+    // 3. Partial warning
+    var partial = (totalIsNum && dispatch.total > listed) || dispatch.truncated === true;
+    if (partial) {
+      var msg = 'Partial list: counts cover only the supplied ' + listed + ' item' + (listed === 1 ? '' : 's') +
+        (totalIsNum ? ' of ' + dispatch.total + '.' : ' of an unknown total.');
+      sum.appendChild(el('p', { id: 'partial-warning', role: 'status' }, msg));
+    }
+
+    // 4. Needs attention
+    var att = section('Needs attention');
+    var attRows = [];
+    g.blocked.forEach(function (e) {
+      attRows.push({
+        id: e.item.id, group: 'blocked', title: titleOf(e.item), reason: 'Blocked',
+        detail: e.activity !== null ? 'last activity ' + beforeCapture(c - e.activity) : ''
+      });
+    });
+    g.quiet.forEach(function (e) {
+      attRows.push({
+        id: e.item.id, group: 'quiet', title: titleOf(e.item),
+        reason: 'Quiet for ' + Math.floor((c - e.activity) / MIN) + ' min',
+        detail: 'last activity ' + beforeCapture(c - e.activity)
+      });
+    });
+    g.unknown.forEach(function (e) {
+      attRows.push({ id: e.item.id, group: 'activity-unknown', title: titleOf(e.item), reason: 'Activity unknown', detail: '' });
+    });
+    rowList(att, attRows);
+
+    // 5. Waiting
+    var wait = section('Waiting');
+    rowList(wait, g.waiting.map(function (e) {
+      return {
+        id: e.item.id, group: 'waiting', title: titleOf(e.item),
+        detail: e.dispatched === null ? 'dispatch time unknown'
+          : (c - e.dispatched >= 0 ? 'waiting ' + duration(c - e.dispatched)
+             : 'dispatched ' + duration(e.dispatched - c) + ' after capture')
+      };
+    }));
+
+    // 6. Active
+    var act = section('Active');
+    rowList(act, g.active.map(function (e) {
+      return {
+        id: e.item.id, group: 'active', title: titleOf(e.item),
+        detail: e.activity === null ? 'activity unknown' : 'last activity ' + beforeCapture(c - e.activity)
+      };
+    }));
+
+    // 7. Recently completed
+    var rec = section('Recently completed (24 h)');
+    rowList(rec, g.recent.map(function (e) {
+      return {
+        id: e.item.id, group: 'recent-completed', title: titleOf(e.item),
+        detail: 'completed ' + beforeCapture(c - e.completed)
+      };
+    }));
+
+    // 8. Latest heartbeat
+    var hbSec = section('Latest heartbeat');
+    var hbEl = el('div', { id: 'heartbeat' });
+    var latest = latestHeartbeat(snap.heartbeats);
+    if (!latest) {
+      hbEl.textContent = 'No heartbeat recorded';
+    } else {
+      var kind = (typeof latest.hb.consumerKind === 'string' && latest.hb.consumerKind !== '') ? latest.hb.consumerKind : 'unknown consumer';
+      hbEl.appendChild(el('span', { 'class': 'title' }, kind));
+      hbEl.appendChild(document.createTextNode(' \u2014 received ' + beforeCapture(c - latest.t)));
+      if (latest.hb.stale === true) {
+        hbEl.appendChild(document.createTextNode(' '));
+        hbEl.appendChild(el('span', { 'class': 'stale' }, '(stale)'));
+      }
+    }
+    hbSec.appendChild(hbEl);
+  }
+
+  function handleText(text, token) {
+    if (token !== loadToken) return;
+    var res = validate(text);
+    if (res.error) { showError('Invalid snapshot: ' + res.error); return; }
+    clearError();
+    introEl.hidden = true;
+    render(res.snapshot);
+  }
+
+  input.addEventListener('change', function () {
+    var token = ++loadToken;
+    var file = input.files && input.files[0];
+    clearResults();
+    clearError();
+    if (!file) { introEl.hidden = false; return; }
+    var reader = new FileReader();
+    reader.onload = function () { handleText(String(reader.result), token); };
+    reader.onerror = function () {
+      if (token !== loadToken) return;
+      showError('Invalid snapshot: the file could not be read.');
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
+</body>
+</html>

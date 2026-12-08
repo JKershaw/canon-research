@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "builder": "1 tool-free claude -p call in an empty temporary dir (claude --tools \"\" --no-session-persistence --model claude-opus-5-5 --output-format json < definition.md)",
+  "claudeCode": "2.1.336",
+  "model": "claude-opus-5-5",
+  "inputs": {
+    "definition.md": "a764643ae2b06b62995e0ea698fc93c6c86f06c274b5a927cdf42c21ec1cb798"
+  },
+  "frozenAt": "c52dbf1",
+  "response": {
+    "numTurns": 1,
+    "durationMs": 76354,
+    "costUsd": 0.24315780000000004,
+    "usage": {
+      "input": 2,
+      "cacheCreation": 5155,
+      "cacheRead": 649,
+      "output": 10089,
+      "thinking": 2379
+    }
+  },
+  "source": {
+    "sha256": "f8a0696d3622474edfca5b04d48b437b94b56d8242a7c40f1cdb38b9c6009c50",
+    "rawResultSha256": "f8a0696d3622474edfca5b04d48b437b94b56d8242a7c40f1cdb38b9c6009c50",
+    "bytes": 17444,
+    "modified": false
+  },
+  "notes": "Default Claude Code system framing was present, so the run is exploratory. Same operator drafted the definition and evaluator; not an independent reconstruction."
+}
