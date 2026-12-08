@@ -1,0 +1,51 @@
+{
+  "package": "p-queue",
+  "version": "8.1.0",
+  "license": "MIT",
+  "licenseFile": "upstream/license",
+  "copyright": "Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)",
+  "repository": "https://github.com/sindresorhus/p-queue",
+  "gitHead": "70dd11f35ae1853f002e017f3ed06a2497715d99",
+  "tarball": "https://registry.npmjs.org/p-queue/-/p-queue-8.1.0.tgz",
+  "registryIntegrity": "sha512-mxLDbbGIBEXTJL0zEx8JIylaj3xQ7Z/7eEVjcF9fJX4DBiH9oqe+oahYnlKKxm0Ci9TlWTyhSHgygxMxjIB2jw==",
+  "registryShasum": "d71929249868b10b16f885d8a82beeaf35d32279",
+  "integrityVerified": "sha512 of downloaded tarball equals registry dist.integrity; sha1 equals dist.shasum",
+  "scope": [
+    "package/dist/priority-queue.js",
+    "package/dist/lower-bound.js"
+  ],
+  "preserved": {
+    "upstream/dist/priority-queue.js": {
+      "tarballPath": "package/dist/priority-queue.js",
+      "sha256": "7b4b1f9e52c33d6a9e46c9d93fa73787e96d80934938b2ed1dfbab2efa46ffef"
+    },
+    "upstream/dist/lower-bound.js": {
+      "tarballPath": "package/dist/lower-bound.js",
+      "sha256": "6b552f056ebe56cc51da022c7fefca08ac0fd82b99ae3e9961f4601721021742"
+    },
+    "upstream/license": {
+      "tarballPath": "package/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    "upstream/package.json": {
+      "tarballPath": "package/package.json",
+      "sha256": "776a943c1014b65abe293f19c4f7118f1edd8324aca3ccde23d633fb89c8ded8",
+      "note": "metadata only, outside mapped scope"
+    }
+  },
+  "outerEvaluatorReads": [
+    "package/dist/index.js (caller: queueClass default, setPriority, sizeBy)",
+    "package/dist/queue.d.ts",
+    "package/dist/priority-queue.d.ts",
+    "package/readme.md (sizeBy, setPriority, queueClass sections)"
+  ],
+  "canonEngine": {
+    "path": "research/self/standalone-handoff/candidate/lab.cjs",
+    "sha256": "a17c98553d3fdc8054d1f6b2d820609140ea1df311219162993c7f5df7871bc7",
+    "acorn": {
+      "version": "8.15.0",
+      "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==",
+      "distAcornJsSha256": "fdb08546776ec6228b03e8d02b40d4ab3255bae5f401adba7ff5dad927ac5c9c"
+    }
+  }
+}

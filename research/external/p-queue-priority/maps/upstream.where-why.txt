@@ -1,0 +1,134 @@
+$ canon where . pq.insert
+[
+  {
+    "id": "pq.insert",
+    "rule": "The insertion position for a new entry is the first index whose existing entry has strictly lower priority, or the end of the queue when there is none.",
+    "anchors": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          1,
+          1
+        ],
+        "sha256": "3a2dcfc54e715200971be66730852fca3dc3cb4d872432b19c24053baf5e5f8e"
+      },
+      {
+        "file": "upstream/dist/lower-bound.js",
+        "lines": [
+          3,
+          18
+        ],
+        "sha256": "b6642b48d1dc6897eff54f0842397f6472ffd1542c40490583f7731eb59d4a19"
+      }
+    ]
+  }
+]
+$ canon where . pq.reprioritise
+[
+  {
+    "id": "pq.order",
+    "rule": "Entries are kept in release order: strictly higher priority first; among equal priorities, the entry that entered its priority position earlier comes first. A newly enqueued entry goes after every entry whose priority is greater than or equal to its own and before every entry with lower priority.",
+    "anchors": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          14,
+          19
+        ],
+        "sha256": "312cb772e3e5cbc41a13c356d097399c47de0eb4e4b3b1b048dbbc8c24f819d3"
+      }
+    ]
+  },
+  {
+    "id": "pq.insert",
+    "rule": "The insertion position for a new entry is the first index whose existing entry has strictly lower priority, or the end of the queue when there is none.",
+    "anchors": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          1,
+          1
+        ],
+        "sha256": "3a2dcfc54e715200971be66730852fca3dc3cb4d872432b19c24053baf5e5f8e"
+      },
+      {
+        "file": "upstream/dist/lower-bound.js",
+        "lines": [
+          3,
+          18
+        ],
+        "sha256": "b6642b48d1dc6897eff54f0842397f6472ffd1542c40490583f7731eb59d4a19"
+      }
+    ]
+  },
+  {
+    "id": "pq.reprioritise",
+    "rule": "setPriority(id, priority) selects the first entry in release order whose id is strictly equal to id, removes it, and enqueues it again with the same run and id and the new priority, so it lands after all entries of greater or equal priority. This applies even when the new priority equals the old one, which moves the entry behind its former equal-priority peers. Other entries sharing the same id are untouched. It returns undefined.",
+    "anchors": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "76dd86da3b15f29584b9ab25f9c9dd43ee932556bd25831b5ee924370d167ec8"
+      },
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          26,
+          28
+        ],
+        "sha256": "2246d2008d9a8e1f254faa949c4e869f1abcd63ceae7d6c91868dd956b272f6d"
+      }
+    ]
+  }
+]
+$ canon why . upstream/dist/lower-bound.js 9
+{
+  "direct": [
+    [
+      "pq.insert",
+      "The insertion position for a new entry is the first index whose existing entry has strictly lower priority, or the end of the queue when there is none."
+    ]
+  ],
+  "dependent": [
+    [
+      "pq",
+      "A default-exported class holds opaque run entries and releases them highest priority first, first-in first-out within a priority, with lookup by id, reprioritisation and priority-filtered views."
+    ],
+    [
+      "pq.order",
+      "Entries are kept in release order: strictly higher priority first; among equal priorities, the entry that entered its priority position earlier comes first. A newly enqueued entry goes after every entry whose priority is greater than or equal to its own and before every entry with lower priority."
+    ],
+    [
+      "pq.insert",
+      "The insertion position for a new entry is the first index whose existing entry has strictly lower priority, or the end of the queue when there is none."
+    ],
+    [
+      "pq.reprioritise",
+      "setPriority(id, priority) selects the first entry in release order whose id is strictly equal to id, removes it, and enqueues it again with the same run and id and the new priority, so it lands after all entries of greater or equal priority. This applies even when the new priority equals the old one, which moves the entry behind its former equal-priority peers. Other entries sharing the same id are untouched. It returns undefined."
+    ]
+  ],
+  "errors": []
+}
+$ canon why . upstream/dist/priority-queue.js 27
+{
+  "direct": [
+    [
+      "pq.reprioritise",
+      "setPriority(id, priority) selects the first entry in release order whose id is strictly equal to id, removes it, and enqueues it again with the same run and id and the new priority, so it lands after all entries of greater or equal priority. This applies even when the new priority equals the old one, which moves the entry behind its former equal-priority peers. Other entries sharing the same id are untouched. It returns undefined."
+    ]
+  ],
+  "dependent": [
+    [
+      "pq",
+      "A default-exported class holds opaque run entries and releases them highest priority first, first-in first-out within a priority, with lookup by id, reprioritisation and priority-filtered views."
+    ],
+    [
+      "pq.reprioritise",
+      "setPriority(id, priority) selects the first entry in release order whose id is strictly equal to id, removes it, and enqueues it again with the same run and id and the new priority, so it lands after all entries of greater or equal priority. This applies even when the new priority equals the old one, which moves the entry behind its former equal-priority peers. Other entries sharing the same id are untouched. It returns undefined."
+    ]
+  ],
+  "errors": []
+}

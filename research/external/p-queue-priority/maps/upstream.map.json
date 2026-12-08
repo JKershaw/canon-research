@@ -1,0 +1,144 @@
+{
+  "scope": [
+    "upstream/dist/priority-queue.js",
+    "upstream/dist/lower-bound.js"
+  ],
+  "sourceTypes": {
+    "upstream/dist/priority-queue.js": "module",
+    "upstream/dist/lower-bound.js": "module"
+  },
+  "links": {
+    "pq": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          2,
+          2
+        ],
+        "sha256": "6075ff8997438a607e91822210a7777bacb66d5ba3f589b287ce9862a0a1757d"
+      },
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          39,
+          39
+        ],
+        "sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2"
+      }
+    ],
+    "pq.create": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "6ef00378abe6b8d8afb920cbe7d29869df179b5245dde6f9832e430976c205db"
+      }
+    ],
+    "pq.enqueue": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          4,
+          13
+        ],
+        "sha256": "0f3d0aa4e426820911d4df6d5c4c3854b3ecddd573147a66e6805cb7e0ef9eee"
+      },
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "28d86778615f6af47bb1bc4f40face756749768e5111f114cfa234a5060c25af"
+      }
+    ],
+    "pq.order": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          14,
+          19
+        ],
+        "sha256": "312cb772e3e5cbc41a13c356d097399c47de0eb4e4b3b1b048dbbc8c24f819d3"
+      }
+    ],
+    "pq.insert": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          1,
+          1
+        ],
+        "sha256": "3a2dcfc54e715200971be66730852fca3dc3cb4d872432b19c24053baf5e5f8e"
+      },
+      {
+        "file": "upstream/dist/lower-bound.js",
+        "lines": [
+          3,
+          18
+        ],
+        "sha256": "b6642b48d1dc6897eff54f0842397f6472ffd1542c40490583f7731eb59d4a19"
+      }
+    ],
+    "pq.reprioritise": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "76dd86da3b15f29584b9ab25f9c9dd43ee932556bd25831b5ee924370d167ec8"
+      },
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          26,
+          28
+        ],
+        "sha256": "2246d2008d9a8e1f254faa949c4e869f1abcd63ceae7d6c91868dd956b272f6d"
+      }
+    ],
+    "pq.missing": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          23,
+          25
+        ],
+        "sha256": "71e2c96b4ccdbcc4e6ce0ff93e521674faa0965806beca38e38c370b25111bd6"
+      }
+    ],
+    "pq.dequeue": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          29,
+          32
+        ],
+        "sha256": "47537cb441a500952323dc6a569417e5fa472eb912ad82cf1634b416cf16d154"
+      }
+    ],
+    "pq.filter": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          33,
+          35
+        ],
+        "sha256": "b5243ee891e4db58673facd1ec018237ab71412dd5dd5bc88f49c28dd20d1b6a"
+      }
+    ],
+    "pq.size": [
+      {
+        "file": "upstream/dist/priority-queue.js",
+        "lines": [
+          36,
+          38
+        ],
+        "sha256": "3691052015a51509e0b66f8e9852a7ff685f676367cecc69f87c60e3f123a41e"
+      }
+    ]
+  }
+}

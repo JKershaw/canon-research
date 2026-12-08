@@ -1,0 +1,56 @@
+{
+  "title": "Priority-ordered queue of opaque run entries",
+  "root": "pq",
+  "nodes": [
+    {
+      "id": "pq",
+      "rule": "A default-exported class holds opaque run entries and releases them highest priority first, first-in first-out within a priority, with lookup by id, reprioritisation and priority-filtered views.",
+      "requires": ["pq.create", "pq.enqueue", "pq.order", "pq.dequeue", "pq.size", "pq.filter", "pq.reprioritise", "pq.missing"]
+    },
+    {
+      "id": "pq.create",
+      "rule": "new Queue() takes no arguments and starts empty. Each instance keeps its own entries; operations on one instance never affect another.",
+      "requires": []
+    },
+    {
+      "id": "pq.enqueue",
+      "rule": "enqueue(run, options) stores run unchanged and never calls it, and returns undefined. options may be omitted. The entry's priority is options.priority when that key is present, otherwise 0. The entry's id is options.id when given, otherwise it has none. Other option keys are ignored.",
+      "requires": []
+    },
+    {
+      "id": "pq.order",
+      "rule": "Entries are kept in release order: strictly higher priority first; among equal priorities, the entry that entered its priority position earlier comes first. A newly enqueued entry goes after every entry whose priority is greater than or equal to its own and before every entry with lower priority.",
+      "requires": ["pq.insert"]
+    },
+    {
+      "id": "pq.insert",
+      "rule": "The insertion position for a new entry is the first index whose existing entry has strictly lower priority, or the end of the queue when there is none.",
+      "requires": []
+    },
+    {
+      "id": "pq.dequeue",
+      "rule": "dequeue() removes and returns the run of the first entry in release order. On an empty queue it returns undefined and changes nothing.",
+      "requires": []
+    },
+    {
+      "id": "pq.size",
+      "rule": "size is a getter for the number of entries currently held.",
+      "requires": []
+    },
+    {
+      "id": "pq.filter",
+      "rule": "filter(options) returns a new array of the runs whose stored priority is strictly equal (===) to options.priority, in release order, without removing anything. When options.priority is absent no entry matches, so the result is an empty array, including for entries that took the default priority 0.",
+      "requires": []
+    },
+    {
+      "id": "pq.reprioritise",
+      "rule": "setPriority(id, priority) selects the first entry in release order whose id is strictly equal to id, removes it, and enqueues it again with the same run and id and the new priority, so it lands after all entries of greater or equal priority. This applies even when the new priority equals the old one, which moves the entry behind its former equal-priority peers. Other entries sharing the same id are untouched. It returns undefined.",
+      "requires": ["pq.order"]
+    },
+    {
+      "id": "pq.missing",
+      "rule": "When no entry has the id, setPriority throws a ReferenceError whose message is exactly: No promise function with the id \"<id>\" exists in the queue. where <id> is String(id). The queue is left unchanged.",
+      "requires": []
+    }
+  ]
+}
