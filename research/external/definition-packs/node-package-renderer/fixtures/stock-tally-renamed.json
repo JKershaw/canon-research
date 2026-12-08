@@ -1,0 +1,8 @@
+{
+  "name": "canon-stock-tally-cli",
+  "private": true,
+  "main": "stock-tally.cjs",
+  "node": 24,
+  "start": "node stock-tally.cjs",
+  "test": "node --test smoke.test.cjs"
+}

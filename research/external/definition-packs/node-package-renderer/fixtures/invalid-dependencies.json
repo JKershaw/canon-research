@@ -1,0 +1,9 @@
+{
+  "name": "canon-stock-service",
+  "private": true,
+  "main": "service.cjs",
+  "node": 24,
+  "start": "node service.cjs",
+  "test": "python3 check.py",
+  "dependencies": {"express": "^5.0.0"}
+}
