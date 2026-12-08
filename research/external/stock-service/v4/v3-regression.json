@@ -1,0 +1,13 @@
+{
+  "apiRequests": 18,
+  "browserScenarios": 1,
+  "passed": [
+    "v2 keyed state opens under v3",
+    "exact case-insensitive filter",
+    "unseen code returns []",
+    "invalid, empty and repeated filters 400",
+    "unfiltered view unchanged",
+    "UI filter, refresh, empty and reset at 320px",
+    "filtered totals survive restart"
+  ]
+}

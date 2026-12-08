@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "inputs": {
+    "definition.md": "c03ce01ad248d659d7836d4747a3f695dacb1a6fe4700677cac91441bdf3c975",
+    "adoption.md": "0bf6af1feb4e9b7c1fd56112ef43eb92266137c69e6a426b87c405346687e3ec",
+    "prior-retry.md": "01e258e759f91f3ed384a5f7488c1af0f3cd221d43d6e663adef9311bdf8fed8",
+    "prior-filter.md": "773943159ccb539878950fc30f3e687044aac503cea9af5a133206bb44255dfb",
+    "durable-state.md": "921799a129542210a116e84ea78e3d826097fccb9b31a39c42e6f6526ffe629f",
+    "runtime.md": "b3fc991c5e65743c9b867e20c4b6a60103a34146570ce64e2d52598c94250be0",
+    "base-service.md": "fe14257eb48b9ec9d2f1816fc0200976b9df0ffe31722457032e9a8989c2b0aa",
+    "editorial.md": "3bc3ff77b9d5b1efc612729cf6eef452cff935e40ed753fa4504a3012a6466a4",
+    "inventory.md": "e466736eda403489b2edecfcb10e14a367b235d2193f3ea5602b5d3275b6efa7",
+    "node-pack.md": "017ce56814afc65797b1883c7dc69681365b9540e0779a093d14a57f2426122b"
+  },
+  "request": {
+    "capture": "messages-request-response",
+    "bodySha256": "75e122823e1c85e8ed8ae84aa3d4a2e2cee7b7a55b7edf4ccafe09549a71534e",
+    "userTextSha256": "42880c59834eaaf79dcd6ea9defcd5a9a961691b43c5206b4608efde2404daee",
+    "framingSha256": "174e2ac9606dd4349bd07438c45a877f1cadd741d7658df6c5961ecce5c758ef",
+    "roles": [
+      "user",
+      "system"
+    ],
+    "toolCount": 0,
+    "previousMessageCount": 0,
+    "context": [
+      {
+        "location": "user",
+        "sha256": "0647d0372d94ab35e919e528f1d616f02a146325ee2ace311a71c770eaded572"
+      },
+      {
+        "location": "system-prompt",
+        "sha256": "3c7bb6488ad719ab2417b71d58ec401e9a879027d08afcf4ba6c7f24c88cdf3d"
+      },
+      {
+        "location": "system-prompt",
+        "sha256": "e2ef99071b6f79c0ce60992a3ad887de02fc4dfbe22f18ff0c85427fea138719"
+      },
+      {
+        "location": "system-message",
+        "sha256": "85e576f7c912bd9cfca1646ee9dc67a4d58bafe9903f5a1c7998cb23305424fc"
+      }
+    ],
+    "transportFields": [
+      "betas",
+      "context_management",
+      "data_flow",
+      "diagnostics",
+      "metadata",
+      "thread"
+    ]
+  },
+  "response": {
+    "bodySha256": "3702f40b015ed9b389f1f7d2c1deda149b587bf39cf3850b3a141ab415401ca6",
+    "model": "claude-opus-5-5",
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 21024,
+      "cache_creation_input_tokens": 5066,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "source": {
+    "sha256": "96c282e88749459258dd1facbfc2aa5fbbe65d0f53e1557b1b511838ad522b54",
+    "bytes": 24661
+  }
+}
