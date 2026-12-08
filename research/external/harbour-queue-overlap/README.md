@@ -26,3 +26,7 @@ These notes apply to the next attempt. The host had Node.js v25.9.0 rather than 
 The trial can resume once the pinned blobs can be fetched publicly again, or once the owner states the licence and scope for credentialed replay. Use these blob hashes, which are unchanged from the earlier experiment: `common.js` `676ed1b5…`, `dispatch.js` `3898a4c1…` and `consumer-poll-warning.js` `94e5fb7c…`.
 
 Harbour dispatch `8c10a114-668d-40dc-ac7d-20a30ec96820` returned the [operator report](handoff.json).
+
+## Reference recovery
+
+A separate unauthenticated fetch from the cloud evaluator returned all three original files. Each file's Git blob hash matched the earlier record. The runner's HTTP 404 did not reproduce on this access path. The retry will use only the byte-verified excerpts needed by the evaluator, passed temporarily to the outer Harbour operator. The builder's input remains the frozen definition and contract.
