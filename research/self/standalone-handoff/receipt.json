@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "trial": "exploratory standalone self-rebuild (not the formal packet-only release gate)",
+  "checkout": "a5a84a6881f2d77bd44eaf968865007cc4e23c7c",
+  "inputs": {
+    "CANON.md": "d6eb0718e721f2ca73f6c3013df801ef4e7c38d212c8fa12493c759d31d77f17",
+    "framing.txt": "4641dc74573c7d561022640b32110cff438b6f95ad103571ae8ff006c390b4b2",
+    "userText": "49d5fe1f3e0640da1b46406ef4ff1ceff8b39967243b3df3a8be6916c4bf2f3c",
+    "userTextComposition": "framing.txt followed by CANON.md, byte concatenation"
+  },
+  "isolation": {
+    "cwd": "fresh empty mktemp directory (still empty after the request)",
+    "tools": "none (--tools \"\")",
+    "mcp": "none (--strict-mcp-config)",
+    "settingSources": "none",
+    "slashCommands": "disabled",
+    "autoMemory": "disabled",
+    "userClaudeMd": "absent",
+    "excluded": [
+      "repository",
+      "prior engine source",
+      "maps",
+      "evaluator",
+      "reference outputs"
+    ]
+  },
+  "request": {
+    "client": "Claude Code 2.1.336 print mode",
+    "command": "claude -p --tools \"\" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources \"\" --model claude-opus-5-5 --system-prompt \"You are a software engineer.\" --output-format json < user.txt",
+    "systemPromptSha256": "f965801f9f9096f3ceced0094df1022e27c10dcfbe8e6ddebe83ef5d8c7c9e62",
+    "turns": 1,
+    "attempts": "1 (an earlier --bare invocation failed locally with no_credential before any model request)"
+  },
+  "response": {
+    "model": "claude-opus-5-5",
+    "isError": false,
+    "durationMs": 177573,
+    "usage": {
+      "inputTokens": 2,
+      "cacheCreationInputTokens": 5389,
+      "outputTokens": 21975,
+      "thinkingTokens": 10686
+    },
+    "listCostUsd": 0.48262,
+    "resultTextSha256": "8df67a7b3f385b23bf09f3a20c5a5c96338439fd94f1d968959eeb15a3206be6",
+    "resultTextFile": "candidate/response.md"
+  },
+  "candidate": {
+    "extraction": "verbatim fenced blocks from response.md: lab.cjs = lines 23-713, package.json = lines 8-17; no edits",
+    "lab.cjs": {
+      "sha256": "a17c98553d3fdc8054d1f6b2d820609140ea1df311219162993c7f5df7871bc7",
+      "bytes": 23469
+    },
+    "package.json": {
+      "sha256": "7f0899a2cbfc480063ea21ae464c1420fc243ba6a47cf164c12f39f0236b6443"
+    },
+    "interface": "CLI (node lab.cjs audit|pin|why|where) plus CommonJS exports {audit, pin, why, where}",
+    "language": "Node.js CommonJS",
+    "dependencies": {
+      "acorn": {
+        "version": "8.15.0",
+        "resolved": "https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz",
+        "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+      }
+    },
+    "builderAssumptions": [
+      "Token lines from Acorn (CR, U+2028/9 count as breaks) may disagree with LF-only anchor lines for lone CR or U+2028/9; CRLF agrees",
+      "On parse failure only the syntax error is reported",
+      "Duplicate/invalid-ID nodes appear in report.nodes with empty anchors/closure; non-object nodes are omitted",
+      "Unknown root skips the unreachable-node check",
+      "Tuples must have exactly 3 elements; a promise-returning case fails",
+      "Clears subject require cache (not the engine) before loading cases",
+      "Symlinked directories not followed; containment checked on normalized strings",
+      "Relative why FILE resolves against the subject dir; absolute FILE compared after realpath",
+      "pin refreshes readable anchors even outside scope"
+    ],
+    "builderSelfReport": "states it did not run the code"
+  },
+  "evaluation": {
+    "runtime": {
+      "node": "v25.9.0",
+      "npm": "11.12.1",
+      "os": "darwin"
+    },
+    "referenceEngine": "canon/engine/lab.cjs at afade9199e6d723864e2a0033452f8e83716c3f4 with vendored Acorn 8.15.0",
+    "results": "results.json",
+    "resultsSha256": "3347b18af144253f96e04f6930f4f533037df2ccff306e474c01b6291bf71a24"
+  }
+}

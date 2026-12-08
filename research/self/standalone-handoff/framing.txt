@@ -1,0 +1,4 @@
+Implement the following document. Return the complete runnable source, how to invoke it, its dependencies with versions, and brief assumptions. You choose the implementation.
+
+---
+
