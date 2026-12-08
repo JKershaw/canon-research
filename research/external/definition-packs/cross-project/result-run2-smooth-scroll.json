@@ -1,0 +1,252 @@
+{
+  "chromium": "143.0.7499.4",
+  "node": "v25.9.0",
+  "viewport": "390x844",
+  "themeSha256": {
+    "v1": "52acb43f82294e85687ca2c7105a550f27fc6845088c07b6509d4adf9ff521ec",
+    "v2": "0d326d9aa7a7d6eeb5930b609cd0616a823f538d2d6b8632718837c3722e5253"
+  },
+  "passed": 33,
+  "total": 35,
+  "checks": [
+    {
+      "name": "v1: renderer deterministic",
+      "pass": true
+    },
+    {
+      "name": "v1: identical stylesheet bytes in both apps",
+      "pass": true
+    },
+    {
+      "name": "v1 field-guide: served theme.css bytes equal rendered",
+      "pass": true,
+      "detail": {
+        "type": "text/css"
+      }
+    },
+    {
+      "name": "v1 field-guide: action background = accent",
+      "pass": true,
+      "detail": "rgb(139, 47, 34)"
+    },
+    {
+      "name": "v1 field-guide: action text = accentText",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "v1 field-guide: primary action reachable by Tab",
+      "pass": true
+    },
+    {
+      "name": "v1 field-guide: keyboard focus outline = 3px solid focus, offset 3px",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "color": "rgb(139, 47, 34)",
+        "style": "solid",
+        "width": "3px",
+        "offset": "3px"
+      }
+    },
+    {
+      "name": "v1 field-guide: keyboard action jumps to #steps",
+      "pass": false,
+      "detail": {
+        "hash": "#steps",
+        "headingTop": 390,
+        "scrollY": 0,
+        "inView": false
+      }
+    },
+    {
+      "name": "v1 stock-tally: served theme.css bytes equal rendered",
+      "pass": true,
+      "detail": {
+        "type": "text/css"
+      }
+    },
+    {
+      "name": "v1 stock-tally: action background = accent",
+      "pass": true,
+      "detail": "rgb(139, 47, 34)"
+    },
+    {
+      "name": "v1 stock-tally: action text = accentText",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "v1 stock-tally: primary action reachable by Tab",
+      "pass": true
+    },
+    {
+      "name": "v1 stock-tally: keyboard focus outline = 3px solid focus, offset 3px",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "color": "rgb(139, 47, 34)",
+        "style": "solid",
+        "width": "3px",
+        "offset": "3px"
+      }
+    },
+    {
+      "name": "v1 stock-tally: keyboard submit recorded",
+      "pass": true,
+      "detail": {
+        "status": 204,
+        "statusText": "Recorded adjustment for AB12."
+      }
+    },
+    {
+      "name": "v1 stock-tally: write then total",
+      "pass": true,
+      "detail": {
+        "post": 204,
+        "totals": [
+          [
+            "AB12",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "v1 stock-tally: page shows total",
+      "pass": true,
+      "detail": [
+        "AB12",
+        "5"
+      ]
+    },
+    {
+      "name": "v2: renderer deterministic",
+      "pass": true
+    },
+    {
+      "name": "v2: identical stylesheet bytes in both apps",
+      "pass": true
+    },
+    {
+      "name": "v2 field-guide: served theme.css bytes equal rendered",
+      "pass": true,
+      "detail": {
+        "type": "text/css"
+      }
+    },
+    {
+      "name": "v2 field-guide: action background = accent",
+      "pass": true,
+      "detail": "rgb(33, 77, 120)"
+    },
+    {
+      "name": "v2 field-guide: action text = accentText",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "v2 field-guide: primary action reachable by Tab",
+      "pass": true
+    },
+    {
+      "name": "v2 field-guide: keyboard focus outline = 3px solid focus, offset 3px",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "color": "rgb(33, 77, 120)",
+        "style": "solid",
+        "width": "3px",
+        "offset": "3px"
+      }
+    },
+    {
+      "name": "v2 field-guide: keyboard action jumps to #steps",
+      "pass": false,
+      "detail": {
+        "hash": "#steps",
+        "headingTop": 390,
+        "scrollY": 0,
+        "inView": false
+      }
+    },
+    {
+      "name": "v2 stock-tally: served theme.css bytes equal rendered",
+      "pass": true,
+      "detail": {
+        "type": "text/css"
+      }
+    },
+    {
+      "name": "v2 stock-tally: action background = accent",
+      "pass": true,
+      "detail": "rgb(33, 77, 120)"
+    },
+    {
+      "name": "v2 stock-tally: action text = accentText",
+      "pass": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "v2 stock-tally: primary action reachable by Tab",
+      "pass": true
+    },
+    {
+      "name": "v2 stock-tally: keyboard focus outline = 3px solid focus, offset 3px",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "color": "rgb(33, 77, 120)",
+        "style": "solid",
+        "width": "3px",
+        "offset": "3px"
+      }
+    },
+    {
+      "name": "v2 stock-tally: keyboard submit recorded",
+      "pass": true,
+      "detail": {
+        "status": 204,
+        "statusText": "Recorded adjustment for AB12."
+      }
+    },
+    {
+      "name": "v2 stock-tally: write then total",
+      "pass": true,
+      "detail": {
+        "post": 204,
+        "totals": [
+          [
+            "AB12",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "v2 stock-tally: page shows total",
+      "pass": true,
+      "detail": [
+        "AB12",
+        "5"
+      ]
+    },
+    {
+      "name": "palettes render different stylesheets",
+      "pass": true
+    },
+    {
+      "name": "no request left 127.0.0.1",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "subject source unchanged",
+      "pass": true,
+      "detail": {
+        "guide": "7ff195f37d9df5847556d7dd748a7f07c83891eb75f13acdf544a1735cb34c9f",
+        "service": "96c282e88749459258dd1facbfc2aa5fbbe65d0f53e1557b1b511838ad522b54"
+      }
+    }
+  ]
+}

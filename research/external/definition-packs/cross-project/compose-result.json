@@ -1,0 +1,43 @@
+{
+  "seam": [
+    "companion ./theme.css",
+    "link after page styles",
+    "data-primary-action element"
+  ],
+  "projects": {
+    "field-guide": {
+      "outcome": "fulfilled",
+      "delivery": "static companion file beside index.html",
+      "findings": []
+    },
+    "stock-tally-v4": {
+      "outcome": "fulfilled",
+      "delivery": "service route GET /theme.css reading the file beside service.cjs",
+      "findings": []
+    },
+    "harbour-dashboard-v2": {
+      "outcome": "conflict",
+      "delivery": null,
+      "findings": [
+        {
+          "rule": "editorial-style.hooks",
+          "versus": "One file. Inline CSS and JavaScript only. No packages, frameworks, fonts, images or other external resources",
+          "reason": "pack needs a companion stylesheet; project forbids any external resource"
+        },
+        {
+          "rule": "editorial-style.hooks",
+          "reason": "artefact does not load ./theme.css"
+        },
+        {
+          "rule": "editorial-style.hooks",
+          "reason": "no data-primary-action element"
+        },
+        {
+          "rule": "editorial-style.hooks",
+          "reason": "no delivery interface for a companion asset"
+        }
+      ]
+    }
+  },
+  "matchesExpectation": true
+}
