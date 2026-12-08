@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "revises": "v1 (preserved unchanged in ../v1)",
+  "builder": "1 tool-free claude -p call in an empty temporary dir (claude -p --tools \"\" --no-session-persistence --model claude-opus-5-5 --output-format json < definition.md)",
+  "claudeCode": "2.1.336",
+  "model": "claude-opus-5-5",
+  "inputs": { "definition.md": "ac1f0d6c6119b6e92fedbfa9e31c15a9182bc6053dfe581ad38643d8a007aaf9" },
+  "frozen": "definition hashed and copied before the build; not edited after",
+  "response": { "numTurns": 1, "durationMs": 93324, "costUsd": 0.3025, "usage": { "input": 2, "cacheCreation": 6722, "cacheRead": 649, "output": 12429, "thinking": 3254 } },
+  "source": { "sha256": "6675623e46c51527b3c763c46dd022d7682a917cfb32ae0bbc4d67794478191c", "rawResultSha256": "6675623e46c51527b3c763c46dd022d7682a917cfb32ae0bbc4d67794478191c", "bytes": 20766, "modified": false },
+  "check": { "sha256": "3c9c3adabbc9716d8f0b6111d88040fc10115b555285c47bc1a7410c49252962" },
+  "notes": "Default Claude Code system framing was present, so the run is exploratory. Same operator drafted the definition and evaluator and saw the live envelope shape; not an independent rebuild."
+}

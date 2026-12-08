@@ -22,3 +22,5 @@ Job: when the operator opens a saved workspace snapshot, see what is waiting, wh
 tmp=$(mktemp -d) && cp v1/check.mjs "$tmp" && cd "$tmp" && npm init -y >/dev/null && npm i playwright-core@1.57.0
 node check.mjs /path/to/v1/index.html   # needs a cached Playwright Chromium
 ```
+
+The follow-up shows workspace-wide queue counts alongside the paginated recent list. [Dashboard v2](v2/README.md)

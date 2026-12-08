@@ -1,0 +1,44 @@
+{
+  "verdict": "pass",
+  "finding": "Real v1 gap: dispatch list is a 20-of-N page with truncated=false, so unlisted queued/blocked work was invisible. v2 adds optional workspaceTotals (own capturedAt; queued/taken/blocked from ?status=..&limit=1 envelope totals), coverage workspace/partial-totals/list-only, unlisted-work warning, and an all-clear allowed only from 0/0 workspace totals. With totals, the dashboard answers queued/blocked for the whole workspace despite a partial list; without them it answers for listed items only and says so.",
+  "checks": {
+    "candidate": "119/119 (71 v1 replayed unchanged, 41 new synthetic, 7 live), Chromium 143, 320/390/1440, 0 requests, 0 page errors",
+    "labelsRevised": "none",
+    "v1PageNegativeControl": "91/112 synthetic: all 71 v1 pass, 21 workspace checks fail",
+    "static": "no innerHTML/eval/fetch/storage/links/URLs",
+    "evaluatorFix": "fixture filename case collision (badTime vs badtime) fixed before final run; candidate unchanged"
+  },
+  "counts": {
+    "definitionBytes": 10985,
+    "sourceBytes": 20766,
+    "builderOutputTokens": 12429,
+    "builderCostUsd": 0.3025
+  },
+  "live": {
+    "status": "ok via local broker GET only; snapshot private, not committed",
+    "listed": 20,
+    "total": 37,
+    "wsQueued": 0,
+    "wsTaken": 1,
+    "wsBlocked": 0,
+    "coverage": "workspace",
+    "listedWaiting": 0,
+    "listedBlocked": 0,
+    "allClear": true,
+    "unlistedWarning": false,
+    "independentCountMatched": true,
+    "observation": "status filter honoured (done=36, unknown=0); totals and list are separate non-atomic GETs"
+  },
+  "runtime": "634s wall (build 93 s)",
+  "hashes": {
+    "definitionSha256": "ac1f0d6c6119b6e92fedbfa9e31c15a9182bc6053dfe581ad38643d8a007aaf9",
+    "sourceSha256": "6675623e46c51527b3c763c46dd022d7682a917cfb32ae0bbc4d67794478191c",
+    "patchSha256": "198405edeb35b4e826151dc744e162f6c2746747afda3173a0e3fd83db81d1ea"
+  },
+  "artifacts": "v2/ staged in disposable clone (definition, exact index.html, check.mjs, evaluation, receipt, README); v1 unchanged; not pushed; patch in 5 CANON-PATCH rows",
+  "limitations": [
+    "same operator wrote definition, evaluator, command; saw live envelope",
+    "default Claude Code framing; exploratory; not an independent rebuild",
+    "workspace blocked counts status only"
+  ]
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Harbour snapshot dashboard</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f5; --fg: #1b1d21; --muted: #5a606b; --card: #ffffff; --border: #d9dce1;
+    --warn-bg: #fff4d6; --warn-fg: #6b4a00; --warn-border: #e8c766;
+    --err-bg: #fde8e8; --err-fg: #8a1c1c; --err-border: #eba3a3;
+    --ok-bg: #e5f5ea; --ok-fg: #17572d; --ok-border: #9fd3af;
+    --blocked: #b3261e; --quiet: #8a5a00; --unknown: #4b5563; --accent: #1f5fae;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171b; --fg: #e8eaee; --muted: #a3aab5; --card: #1f2228; --border: #353a43;
+      --warn-bg: #3a2f12; --warn-fg: #f5d98a; --warn-border: #6e5a20;
+      --err-bg: #3d1a1a; --err-fg: #f6b4b4; --err-border: #7a3030;
+      --ok-bg: #16331f; --ok-fg: #a8e2b9; --ok-border: #2f6a40;
+      --blocked: #ff8a80; --quiet: #f0c060; --unknown: #b8c0cc; --accent: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0.75rem; }
+  h1 { font-size: 1.3rem; margin: 0.25rem 0 0.5rem; }
+  h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+  p { margin: 0.35rem 0; }
+  .muted { color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.75rem; margin: 0.75rem 0;
+  }
+  label.picker { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  input[type=file] { max-width: 100%; font: inherit; }
+  .notice { border-radius: 8px; padding: 0.6rem 0.75rem; margin: 0.75rem 0; border: 1px solid; }
+  .warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
+  .err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-border); font-weight: 600; }
+  .ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none;
+  }
+  .metric {
+    border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.5rem;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .metric .label { font-size: 0.8rem; color: var(--muted); }
+  .metric .value { font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; min-height: 1.6rem; }
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  ul.items li {
+    padding: 0.45rem 0; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 0.15rem 0.75rem; justify-content: space-between;
+  }
+  ul.items li:first-child { border-top: 0; }
+  .title { font-weight: 600; min-width: 0; flex: 1 1 12rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; flex: 0 1 auto; }
+  .reason { font-weight: 600; margin-right: 0.4rem; }
+  .r-blocked { color: var(--blocked); }
+  .r-quiet { color: var(--quiet); }
+  .r-activity-unknown { color: var(--unknown); }
+  .none { color: var(--muted); font-style: italic; }
+  .stale { color: var(--blocked); font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Harbour snapshot dashboard</h1>
+  <div class="card">
+    <label class="picker" for="snapshot-file">Snapshot file</label>
+    <input type="file" id="snapshot-file" accept=".json,application/json">
+    <p id="intro" class="muted">Choose a saved <code>harbour-dashboard-snapshot/1</code> JSON file to see what is waiting, what needs attention and what finished recently. The file is read only inside this browser: nothing is uploaded, sent or stored.</p>
+  </div>
+  <div id="error" class="notice err" role="alert" hidden></div>
+  <main id="output" aria-live="polite"></main>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var FORMAT = 'harbour-dashboard-snapshot/1';
+  var MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  var QUIET_MS = 15 * MIN;
+
+  var input = document.getElementById('snapshot-file');
+  var errorEl = document.getElementById('error');
+  var output = document.getElementById('output');
+  var intro = document.getElementById('intro');
+  var readToken = 0;
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k) && attrs[k] !== undefined && attrs[k] !== null) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function lc(v) { return typeof v === 'string' ? v.trim().toLowerCase() : ''; }
+  function parseTs(v) {
+    if (typeof v !== 'string' || !v.trim()) return null;
+    var t = Date.parse(v);
+    return isNaN(t) ? null : t;
+  }
+  function isCount(v) { return typeof v === 'number' && isFinite(v) && Number.isInteger(v) && v >= 0; }
+
+  function fmtDur(ms) {
+    var s = Math.floor(Math.max(0, ms) / 1000);
+    if (s < 60) return s + ' s';
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + ' min';
+    var h = Math.floor(m / 60);
+    if (h < 24) { var rm = m % 60; return rm ? h + ' h ' + rm + ' min' : h + ' h'; }
+    var d = Math.floor(h / 24), rh = h % 24;
+    return rh ? d + ' d ' + rh + ' h' : d + ' d';
+  }
+  function fmtUtc(t) {
+    var iso = new Date(t).toISOString();
+    return iso.slice(0, 10) + ' ' + iso.slice(11, 16) + ' UTC';
+  }
+
+  function showError(msg) {
+    clear(output);
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+  function clearError() {
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+  }
+
+  input.addEventListener('change', function () {
+    var token = ++readToken;
+    clear(output);
+    clearError();
+    var file = input.files && input.files[0];
+    if (!file) { intro.hidden = false; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      if (token !== readToken) return;
+      handleText(typeof reader.result === 'string' ? reader.result : '');
+    };
+    reader.onerror = function () {
+      if (token !== readToken) return;
+      showError('Could not read the selected file.');
+    };
+    reader.readAsText(file);
+  });
+
+  function validate(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { return { error: 'The file is not valid JSON.' }; }
+    if (!isObj(data)) return { error: 'The top level of the file is not a JSON object.' };
+    if (data.format !== FORMAT) return { error: 'Unsupported format: expected "' + FORMAT + '".' };
+    var cap = parseTs(data.capturedAt);
+    if (cap === null) return { error: 'capturedAt is missing or is not a valid timestamp.' };
+    if (!isObj(data.dispatch) || !Array.isArray(data.dispatch.items)) {
+      return { error: 'dispatch.items is missing or is not an array.' };
+    }
+    var items = data.dispatch.items;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!isObj(it)) return { error: 'Dispatch item ' + (i + 1) + ' is not an object.' };
+      if (typeof it.id !== 'string') return { error: 'Dispatch item ' + (i + 1) + ' has no string id.' };
+      if (typeof it.status !== 'string') return { error: 'Dispatch item ' + (i + 1) + ' has no string status.' };
+    }
+    var hbList = [];
+    if (isObj(data.heartbeats) && has(data.heartbeats, 'heartbeats')) {
+      if (!Array.isArray(data.heartbeats.heartbeats)) {
+        return { error: 'heartbeats.heartbeats is present but is not an array.' };
+      }
+      hbList = data.heartbeats.heartbeats;
+    }
+    return { data: data, cap: cap, items: items, hbList: hbList };
+  }
+
+  function handleText(text) {
+    var v = validate(text);
+    if (v.error) { showError(v.error); return; }
+    clearError();
+    intro.hidden = true;
+    render(v);
+  }
+
+  function titleOf(it) {
+    return (typeof it.promptName === 'string' && it.promptName.trim()) ? it.promptName : it.id;
+  }
+
+  function classify(items, cap) {
+    var g = {
+      blocked: [], quiet: [], unknown: [], active: [], waiting: [],
+      recent: [], older: [], compUnknown: [], other: []
+    };
+    items.forEach(function (it) {
+      var st = lc(it.status);
+      var rec = {
+        item: it, title: titleOf(it),
+        activity: parseTs(it.stepLastActivityAt),
+        dispatched: parseTs(it.dispatchedAt),
+        completed: parseTs(it.completedAt)
+      };
+      if (st === 'blocked' || lc(it.stepState) === 'blocked' || lc(it.runState) === 'blocked') {
+        g.blocked.push(rec);
+      } else if (st === 'done' || st === 'completed' || st === 'closed') {
+        if (rec.completed === null) g.compUnknown.push(rec);
+        else if (cap - rec.completed > DAY) g.older.push(rec);
+        else g.recent.push(rec);
+      } else if (st === 'pending' || st === 'queued') {
+        g.waiting.push(rec);
+      } else if (st === 'taken' || st === 'working' || st === 'running') {
+        g.active.push(rec);
+        if (rec.activity === null) g.unknown.push(rec);
+        else if (cap - rec.activity > QUIET_MS) g.quiet.push(rec);
+      } else {
+        g.other.push(rec);
+      }
+    });
+    return g;
+  }
+
+  function ageAtCapture(cap, t) {
+    if (t === null) return null;
+    var diff = cap - t;
+    if (diff < 0) return fmtDur(-diff) + ' after capture';
+    return fmtDur(diff) + ' ago';
+  }
+
+  function section(title, id) {
+    var s = el('section', id ? { 'class': 'card', id: id } : { 'class': 'card' });
+    s.appendChild(el('h2', null, title));
+    return s;
+  }
+
+  function metric(list, key, label, value) {
+    var li = el('li', { 'class': 'metric' });
+    li.appendChild(el('span', { 'class': 'label' }, label));
+    li.appendChild(el('span', { 'class': 'value', 'data-metric': key }, value));
+    list.appendChild(li);
+  }
+
+  function itemList(parent, rows) {
+    if (!rows.length) { parent.appendChild(el('p', { 'class': 'none' }, 'None')); return; }
+    var ul = el('ul', { 'class': 'items' });
+    rows.forEach(function (r) {
+      var li = el('li', { 'data-item-id': r.rec.item.id, 'data-group': r.group });
+      li.appendChild(el('span', { 'class': 'title' }, r.rec.title));
+      var meta = el('span', { 'class': 'meta' });
+      if (r.reason) meta.appendChild(el('span', { 'class': 'reason r-' + r.group }, r.reason));
+      if (r.detail) meta.appendChild(document.createTextNode(r.detail));
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+    parent.appendChild(ul);
+  }
+
+  function render(v) {
+    clear(output);
+    var data = v.data, cap = v.cap, items = v.items;
+    var g = classify(items, cap);
+
+    // 1. Snapshot age
+    var ageSec = section('Snapshot');
+    var now = Date.now();
+    var ageText = 'Captured ' + fmtUtc(cap) + ', ';
+    if (cap > now) ageText += 'which is ' + fmtDur(cap - now) + ' in the future relative to this device\u2019s clock.';
+    else ageText += fmtDur(now - cap) + ' ago.';
+    ageSec.appendChild(el('p', { id: 'snapshot-age' }, ageText));
+    ageSec.appendChild(el('p', { 'class': 'muted' }, 'Item ages below are measured against the capture time, not the current time.'));
+    output.appendChild(ageSec);
+
+    // 2. Listed counts
+    var env = data.dispatch;
+    var totalNum = (typeof env.total === 'number' && isFinite(env.total)) ? env.total : null;
+    var countsSec = section('Listed counts (only the items in this snapshot\u2019s list)', 'listed-counts');
+    countsSec.appendChild(el('p', { 'class': 'muted' },
+      'These numbers cover only the ' + items.length + ' listed item' + (items.length === 1 ? '' : 's') +
+      ' supplied in the snapshot, which may be a page of recent items rather than the whole workspace.'));
+    var ml = el('ul', { 'class': 'metrics' });
+    metric(ml, 'waiting', 'Waiting (listed)', g.waiting.length);
+    metric(ml, 'active', 'Active (listed)', g.active.length);
+    metric(ml, 'quiet', 'Quiet > 15 min (listed)', g.quiet.length);
+    metric(ml, 'activity-unknown', 'Activity unknown (listed)', g.unknown.length);
+    metric(ml, 'blocked', 'Blocked (listed)', g.blocked.length);
+    metric(ml, 'recent-completed', 'Completed, last 24 h (listed)', g.recent.length);
+    metric(ml, 'older-completed', 'Completed, older (listed)', g.older.length);
+    metric(ml, 'completion-unknown', 'Completion time unknown (listed)', g.compUnknown.length);
+    metric(ml, 'other', 'Other status (listed)', g.other.length);
+    metric(ml, 'listed', 'Items listed', items.length);
+    metric(ml, 'total', 'Envelope total', totalNum === null ? '' : totalNum);
+    countsSec.appendChild(ml);
+    if (g.other.length) {
+      var statusCounts = {}, order = [];
+      g.other.forEach(function (r) {
+        var s = r.item.status;
+        if (!has(statusCounts, s)) { statusCounts[s] = 0; order.push(s); }
+        statusCounts[s]++;
+      });
+      var parts = order.map(function (s) { return (s === '' ? '(empty)' : s) + ' (' + statusCounts[s] + ')'; });
+      countsSec.appendChild(el('p', { id: 'other-statuses' }, 'Other statuses: ' + parts.join(', ')));
+    }
+    output.appendChild(countsSec);
+
+    // 3. Partial-list warning
+    var partial = (totalNum !== null && totalNum > items.length) || env.truncated === true;
+    if (partial) {
+      var pw = 'Partial list: the listed counts cover only the supplied ' + items.length + ' item' +
+        (items.length === 1 ? '' : 's') + ' of ' + (totalNum === null ? 'an unknown total' : totalNum) + '.';
+      output.appendChild(el('div', { id: 'partial-warning', 'class': 'notice warn', role: 'status' }, pw));
+    }
+
+    // 4. Workspace totals
+    var wt = data.workspaceTotals;
+    var wsCap = null;
+    var ws = { queued: null, taken: null, blocked: null };
+    if (isObj(wt)) {
+      wsCap = parseTs(wt.capturedAt);
+      if (wsCap !== null) {
+        ['queued', 'taken', 'blocked'].forEach(function (k) { if (isCount(wt[k])) ws[k] = wt[k]; });
+      }
+    }
+    var avail = ['queued', 'taken', 'blocked'].filter(function (k) { return ws[k] !== null; }).length;
+    var coverage = avail === 3 ? 'workspace' : (avail === 0 ? 'list-only' : 'partial-totals');
+
+    var wsSec = el('section', { 'class': 'card', id: 'workspace-totals', 'data-coverage': coverage });
+    wsSec.appendChild(el('h2', null, 'Workspace totals (whole workspace, by exact status)'));
+    if (coverage === 'list-only') {
+      wsSec.appendChild(el('p', null,
+        'No usable whole-workspace totals in this snapshot: only the listed items are counted.'));
+    } else {
+      wsSec.appendChild(el('p', { 'class': 'muted' },
+        'Whole-workspace counts of items whose status is exactly queued, taken or blocked, captured ' +
+        fmtUtc(wsCap) + '. These are separate from the listed counts above and are not regrouped ' +
+        '(queued excludes pending; blocked counts status only, not step or run state).'));
+      if (coverage === 'partial-totals') {
+        wsSec.appendChild(el('p', null, 'Some workspace totals are unavailable.'));
+      }
+    }
+    var wl = el('ul', { 'class': 'metrics' });
+    metric(wl, 'ws-queued', 'Workspace queued', ws.queued === null ? 'unavailable' : ws.queued);
+    metric(wl, 'ws-taken', 'Workspace taken', ws.taken === null ? 'unavailable' : ws.taken);
+    metric(wl, 'ws-blocked', 'Workspace blocked', ws.blocked === null ? 'unavailable' : ws.blocked);
+    wsSec.appendChild(wl);
+    output.appendChild(wsSec);
+
+    // 5. Unlisted-work warning
+    var unlisted = [];
+    ['queued', 'blocked'].forEach(function (k) {
+      if (ws[k] === null) return;
+      var listedN = items.filter(function (it) { return lc(it.status) === k; }).length;
+      if (ws[k] > listedN) unlisted.push(ws[k] + ' ' + k + ' in workspace, ' + listedN + ' listed');
+    });
+    if (unlisted.length) {
+      var uw = el('div', { id: 'unlisted-warning', 'class': 'notice warn', role: 'status' });
+      uw.appendChild(el('p', null, 'Unlisted work: some workspace items are not in the list above.'));
+      unlisted.forEach(function (line) { uw.appendChild(el('p', null, line)); });
+      output.appendChild(uw);
+    }
+
+    // 6. All-clear and coverage note
+    if (ws.queued === 0 && ws.blocked === 0) {
+      output.appendChild(el('div', { id: 'all-clear', 'class': 'notice ok', role: 'status' },
+        'Workspace: nothing with status queued or blocked as of ' + fmtUtc(wsCap) +
+        ' (workspace totals capture). This covers item status only; pending items and blocked step or run states are not included.'));
+    }
+    if (coverage !== 'workspace' && partial) {
+      output.appendChild(el('div', { id: 'coverage-note', 'class': 'notice warn', role: 'status' },
+        'Incomplete coverage: queued or blocked work outside the listed items may exist and is not counted here.'));
+    }
+
+    // 7. Needs attention
+    var attn = section('Needs attention (listed items)', 'needs-attention');
+    var quietSorted = g.quiet.slice().sort(function (a, b) { return a.activity - b.activity; });
+    var rows = [];
+    g.blocked.forEach(function (r) {
+      var a = ageAtCapture(cap, r.activity);
+      rows.push({ rec: r, group: 'blocked', reason: 'Blocked', detail: a ? 'last activity ' + a : '' });
+    });
+    quietSorted.forEach(function (r) {
+      var mins = Math.floor((cap - r.activity) / MIN);
+      rows.push({ rec: r, group: 'quiet', reason: 'Quiet for ' + mins + ' min',
+        detail: 'last activity ' + ageAtCapture(cap, r.activity) });
+    });
+    g.unknown.forEach(function (r) {
+      rows.push({ rec: r, group: 'activity-unknown', reason: 'Activity unknown', detail: '' });
+    });
+    itemList(attn, rows);
+    output.appendChild(attn);
+
+    // 8. Waiting
+    var waitSec = section('Waiting (listed items)', 'waiting');
+    var waitSorted = g.waiting.slice().sort(function (a, b) {
+      if (a.dispatched === null && b.dispatched === null) return 0;
+      if (a.dispatched === null) return 1;
+      if (b.dispatched === null) return -1;
+      return a.dispatched - b.dispatched;
+    });
+    itemList(waitSec, waitSorted.map(function (r) {
+      var a = ageAtCapture(cap, r.dispatched);
+      return { rec: r, group: 'waiting', reason: '', detail: a ? 'dispatched ' + a : 'dispatch time unknown' };
+    }));
+    output.appendChild(waitSec);
+
+    // 9. Active
+    var actSec = section('Active (listed items)', 'active');
+    itemList(actSec, g.active.map(function (r) {
+      var a = ageAtCapture(cap, r.activity);
+      return { rec: r, group: 'active', reason: '', detail: a ? 'last activity ' + a : 'activity unknown' };
+    }));
+    output.appendChild(actSec);
+
+    // 10. Recently completed
+    var recSec = section('Recently completed (24 h, listed items)', 'recent-completed');
+    var recSorted = g.recent.slice().sort(function (a, b) { return b.completed - a.completed; });
+    itemList(recSec, recSorted.map(function (r) {
+      return { rec: r, group: 'recent-completed', reason: '', detail: 'completed ' + ageAtCapture(cap, r.completed) };
+    }));
+    output.appendChild(recSec);
+
+    // 11. Latest heartbeat
+    var hbSec = el('section', { 'class': 'card', id: 'heartbeat' });
+    hbSec.appendChild(el('h2', null, 'Latest heartbeat'));
+    var latest = null, latestT = null;
+    v.hbList.forEach(function (h) {
+      if (!isObj(h)) return;
+      var t = parseTs(h.receivedAt);
+      if (t === null) return;
+      if (latestT === null || t > latestT) { latest = h; latestT = t; }
+    });
+    if (!latest) {
+      hbSec.appendChild(el('p', null, 'No heartbeat recorded'));
+    } else {
+      var p = el('p');
+      var kind = (typeof latest.consumerKind === 'string' && latest.consumerKind.trim()) ? latest.consumerKind : 'unknown consumer';
+      p.appendChild(el('strong', null, kind));
+      p.appendChild(document.createTextNode(' \u2014 received ' + ageAtCapture(cap, latestT) + ' at capture'));
+      if (latest.stale === true) {
+        p.appendChild(document.createTextNode(' '));
+        p.appendChild(el('span', { 'class': 'stale' }, '(stale)'));
+      }
+      hbSec.appendChild(p);
+    }
+    output.appendChild(hbSec);
+  }
+})();
+</script>
+</body>
+</html>
