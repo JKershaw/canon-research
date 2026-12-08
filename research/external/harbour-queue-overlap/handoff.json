@@ -1,0 +1,30 @@
+{
+  "verdict": "blocked",
+  "finding": "Pinned upstream LinearViewer 6d9d708e is no longer publicly reachable (unauthenticated raw and repo endpoints HTTP 404); credentialed fetch would exceed the established public scope, so no upstream source was used",
+  "checks": {
+    "older_warning": "not run",
+    "older_browser": "not run",
+    "new_overlap": "not run",
+    "upstream_overlap_reverification": "not run"
+  },
+  "candidates": 0,
+  "builder_calls": 0,
+  "runtimes": {
+    "node": "v25.9.0 (recorded 22.16.0)",
+    "python": "3.13.5",
+    "playwright": "1.65.3 (disposable venv)",
+    "chromium": "playwright build 1228; /usr/bin/chromium absent"
+  },
+  "hashes": {
+    "canon_base": "4739bef5d9aef3f101444f841cc43127ba933a6d",
+    "prior_research": "afade9199e6d723864e2a0033452f8e83716c3f4",
+    "readme_sha256": "228e0f8eba677bb42f8f191d539da1aad9f73de9497f4e7ebb882d8251f76a99",
+    "patch_sha256": "dd0ab98a5cd4bed3a6b5d11580d69acb3b0932933903793227ef3b14ed0c63bf"
+  },
+  "limitations": [
+    "Overlap behaviour evidenced only by prior baseline-overlap.json at afade91",
+    "No definition extension frozen; no builder call",
+    "Skipped suites: upstream reference unavailable within public boundary"
+  ],
+  "artifacts": "research/external/harbour-queue-overlap/README.md (blocker note), staged in disposable checkout, not committed or pushed"
+}
