@@ -1,0 +1,11 @@
+--- round-1/definition/spec.json
++++ round-2/definition/spec.json
+@@ -20,7 +20,7 @@
+     },
+     {
+       "id": "autop.empty",
+-      "rule": "Strip from both ends of the text every character in the set {space, \\t, \\n, \\r, NUL (U+0000), VT (U+000B)} (note: FF is not in this set). If nothing remains, return the empty string \"\" immediately.",
++      "rule": "Compute a trimmed copy of the text by removing from both ends every character in the set {space, \\t, \\n, \\r, NUL (U+0000), VT (U+000B)} (note: FF is not in this set). The trimmed copy is used only for this emptiness test and is then discarded: if it is empty, return the empty string \"\" immediately. Otherwise pass the exact original text, unchanged, to the next stage; its leading and trailing whitespace are both retained.",
+       "requires": []
+     },
+     {
