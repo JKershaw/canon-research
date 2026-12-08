@@ -1,0 +1,1009 @@
+{
+ "candidate": "candidate/autop.mjs",
+ "node": "v25.9.0",
+ "oraclePhp": "8.4.23",
+ "total": 1712,
+ "agree": 1578,
+ "groups": {
+  "fixed": {
+   "total": 112,
+   "agree": 110,
+   "br": [
+    55,
+    56
+   ],
+   "nobr": [
+    55,
+    56
+   ]
+  },
+  "heldout-prose": {
+   "total": 400,
+   "agree": 356,
+   "br": [
+    178,
+    200
+   ],
+   "nobr": [
+    178,
+    200
+   ]
+  },
+  "heldout-blocks": {
+   "total": 400,
+   "agree": 364,
+   "br": [
+    182,
+    200
+   ],
+   "nobr": [
+    182,
+    200
+   ]
+  },
+  "heldout-preraw": {
+   "total": 400,
+   "agree": 400,
+   "br": [
+    200,
+    200
+   ],
+   "nobr": [
+    200,
+    200
+   ]
+  },
+  "heldout-edge": {
+   "total": 400,
+   "agree": 348,
+   "br": [
+    174,
+    200
+   ],
+   "nobr": [
+    174,
+    200
+   ]
+  }
+ },
+ "divergences": [
+  {
+   "id": "fixed/leading-ws/br",
+   "text": "\n\n  indented start\nnext",
+   "br": true,
+   "expected": "<p>  indented start<br />\nnext</p>\n",
+   "got": "<p>indented start<br />\nnext</p>\n"
+  },
+  {
+   "id": "fixed/leading-ws/nobr",
+   "text": "\n\n  indented start\nnext",
+   "br": false,
+   "expected": "<p>  indented start\nnext</p>\n",
+   "got": "<p>indented start\nnext</p>\n"
+  },
+  {
+   "id": "heldout-prose/1003/br",
+   "text": "ipsum naïve a&amp;b<br>\na&amp;bcafé \"q\" alpha\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span>\n\tLorem café beta gamma delta done.\n \ngamma \n",
+   "br": true,
+   "expected": "<p>ipsum naïve a&amp;b<br />\na&amp;bcafé \"q\" alpha<br />\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span><br />\n\tLorem café beta gamma delta done.</p>\n<p>gamma </p>\n",
+   "got": "<p>ipsum naïve a&amp;b<br />\na&amp;bcafé \"q\" alpha<br />\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span><br />\n\tLorem café beta gamma delta done.</p>\n<p>gamma</p>\n"
+  },
+  {
+   "id": "heldout-prose/1003/nobr",
+   "text": "ipsum naïve a&amp;b<br>\na&amp;bcafé \"q\" alpha\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span>\n\tLorem café beta gamma delta done.\n \ngamma \n",
+   "br": false,
+   "expected": "<p>ipsum naïve a&amp;b<br>\na&amp;bcafé \"q\" alpha\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span>\n\tLorem café beta gamma delta done.</p>\n<p>gamma </p>\n",
+   "got": "<p>ipsum naïve a&amp;b<br>\na&amp;bcafé \"q\" alpha\n\t<img src=\"i.png\" alt=\"i\"> <span class=\"s\">x</span>\n\tLorem café beta gamma delta done.</p>\n<p>gamma</p>\n"
+  },
+  {
+   "id": "heldout-prose/1007/br",
+   "text": "\n— Lorem alpha\r\n\r\nx\n\tgamma one it's x\nx a&amp;b — 42 gamma naïve one42 one \n",
+   "br": true,
+   "expected": "<p>— Lorem alpha</p>\n<p>x<br />\n\tgamma one it's x<br />\nx a&amp;b — 42 gamma naïve one42 one </p>\n",
+   "got": "<p>— Lorem alpha</p>\n<p>x<br />\n\tgamma one it's x<br />\nx a&amp;b — 42 gamma naïve one42 one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1007/nobr",
+   "text": "\n— Lorem alpha\r\n\r\nx\n\tgamma one it's x\nx a&amp;b — 42 gamma naïve one42 one \n",
+   "br": false,
+   "expected": "<p>— Lorem alpha</p>\n<p>x\n\tgamma one it's x\nx a&amp;b — 42 gamma naïve one42 one </p>\n",
+   "got": "<p>— Lorem alpha</p>\n<p>x\n\tgamma one it's x\nx a&amp;b — 42 gamma naïve one42 one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1008/br",
+   "text": " <span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha\n\"q\" a&amp;b ipsum alpha gamma it's\na&amp;b delta a&amp;b café gamma",
+   "br": true,
+   "expected": "<p> <span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha<br />\n\"q\" a&amp;b ipsum alpha gamma it's<br />\na&amp;b delta a&amp;b café gamma</p>\n",
+   "got": "<p><span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha<br />\n\"q\" a&amp;b ipsum alpha gamma it's<br />\na&amp;b delta a&amp;b café gamma</p>\n"
+  },
+  {
+   "id": "heldout-prose/1008/nobr",
+   "text": " <span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha\n\"q\" a&amp;b ipsum alpha gamma it's\na&amp;b delta a&amp;b café gamma",
+   "br": false,
+   "expected": "<p> <span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha\n\"q\" a&amp;b ipsum alpha gamma it's\na&amp;b delta a&amp;b café gamma</p>\n",
+   "got": "<p><span class=\"s\">42</span><br />\n\t<strong>ipsum alpha</strong>one beta two alpha\n\"q\" a&amp;b ipsum alpha gamma it's\na&amp;b delta a&amp;b café gamma</p>\n"
+  },
+  {
+   "id": "heldout-prose/1018/br",
+   "text": " Lorem\n \n<b>café two</b>\n\n\n<img src=\"i.png\" alt=\"i\">\r\nx one <span class=\"s\">gamma</span>\n\tdelta it's done.",
+   "br": true,
+   "expected": "<p> Lorem</p>\n<p><b>café two</b></p>\n<p><img src=\"i.png\" alt=\"i\"><br />\nx one <span class=\"s\">gamma</span><br />\n\tdelta it's done.</p>\n",
+   "got": "<p>Lorem</p>\n<p><b>café two</b></p>\n<p><img src=\"i.png\" alt=\"i\"><br />\nx one <span class=\"s\">gamma</span><br />\n\tdelta it's done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1018/nobr",
+   "text": " Lorem\n \n<b>café two</b>\n\n\n<img src=\"i.png\" alt=\"i\">\r\nx one <span class=\"s\">gamma</span>\n\tdelta it's done.",
+   "br": false,
+   "expected": "<p> Lorem</p>\n<p><b>café two</b></p>\n<p><img src=\"i.png\" alt=\"i\">\nx one <span class=\"s\">gamma</span>\n\tdelta it's done.</p>\n",
+   "got": "<p>Lorem</p>\n<p><b>café two</b></p>\n<p><img src=\"i.png\" alt=\"i\">\nx one <span class=\"s\">gamma</span>\n\tdelta it's done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1021/br",
+   "text": "<strong>\"q\"</strong>\n<br/> —beta\n\t<br>— <br/>\t\n\n",
+   "br": true,
+   "expected": "<p><strong>\"q\"</strong><br />\n<br /> —beta<br />\n\t<br />— \t</p>\n",
+   "got": "<p><strong>\"q\"</strong><br />\n<br /> —beta<br />\n\t<br />— </p>\n"
+  },
+  {
+   "id": "heldout-prose/1021/nobr",
+   "text": "<strong>\"q\"</strong>\n<br/> —beta\n\t<br>— <br/>\t\n\n",
+   "br": false,
+   "expected": "<p><strong>\"q\"</strong>\n<br/> —beta\n\t<br>— <br/>\t</p>\n",
+   "got": "<p><strong>\"q\"</strong>\n<br/> —beta\n\t<br>— <br/></p>\n"
+  },
+  {
+   "id": "heldout-prose/1025/br",
+   "text": " <strong>gamma</strong>\n\ntwo gamma one done. <br /> alpha\ndelta\n\n\n<em>ipsum 42</em><code>café x</code>\n \n<a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"\nLorem a&amp;b — done.\n\nnaïve gamma Lorem \"q\"42 a&amp;b",
+   "br": true,
+   "expected": "<p> <strong>gamma</strong></p>\n<p>two gamma one done. <br /> alpha<br />\ndelta</p>\n<p><em>ipsum 42</em><code>café x</code></p>\n<p><a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"<br />\nLorem a&amp;b — done.</p>\n<p>naïve gamma Lorem \"q\"42 a&amp;b</p>\n",
+   "got": "<p><strong>gamma</strong></p>\n<p>two gamma one done. <br /> alpha<br />\ndelta</p>\n<p><em>ipsum 42</em><code>café x</code></p>\n<p><a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"<br />\nLorem a&amp;b — done.</p>\n<p>naïve gamma Lorem \"q\"42 a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-prose/1025/nobr",
+   "text": " <strong>gamma</strong>\n\ntwo gamma one done. <br /> alpha\ndelta\n\n\n<em>ipsum 42</em><code>café x</code>\n \n<a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"\nLorem a&amp;b — done.\n\nnaïve gamma Lorem \"q\"42 a&amp;b",
+   "br": false,
+   "expected": "<p> <strong>gamma</strong></p>\n<p>two gamma one done. <br /> alpha\ndelta</p>\n<p><em>ipsum 42</em><code>café x</code></p>\n<p><a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"\nLorem a&amp;b — done.</p>\n<p>naïve gamma Lorem \"q\"42 a&amp;b</p>\n",
+   "got": "<p><strong>gamma</strong></p>\n<p>two gamma one done. <br /> alpha\ndelta</p>\n<p><em>ipsum 42</em><code>café x</code></p>\n<p><a href=\"https://example.test/\">a&amp;b —</a> alpha alpha delta two alpha gamma \"q\"\nLorem a&amp;b — done.</p>\n<p>naïve gamma Lorem \"q\"42 a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-prose/1031/br",
+   "text": "a&amp;b <em>Lorem done.</em>\n\n\nnaïve Lorem<br> done. x Lorem — \n",
+   "br": true,
+   "expected": "<p>a&amp;b <em>Lorem done.</em></p>\n<p>naïve Lorem<br /> done. x Lorem — </p>\n",
+   "got": "<p>a&amp;b <em>Lorem done.</em></p>\n<p>naïve Lorem<br /> done. x Lorem —</p>\n"
+  },
+  {
+   "id": "heldout-prose/1031/nobr",
+   "text": "a&amp;b <em>Lorem done.</em>\n\n\nnaïve Lorem<br> done. x Lorem — \n",
+   "br": false,
+   "expected": "<p>a&amp;b <em>Lorem done.</em></p>\n<p>naïve Lorem<br> done. x Lorem — </p>\n",
+   "got": "<p>a&amp;b <em>Lorem done.</em></p>\n<p>naïve Lorem<br> done. x Lorem —</p>\n"
+  },
+  {
+   "id": "heldout-prose/1036/br",
+   "text": " beta <br /> one café Lorem gamma\n\n\n<br/> alpha alpha one alpha gamma\r\nbeta it's\r\n\r\na&amp;b \"q\" one",
+   "br": true,
+   "expected": "<p> beta <br /> one café Lorem gamma</p>\n<p> alpha alpha one alpha gamma<br />\nbeta it's</p>\n<p>a&amp;b \"q\" one</p>\n",
+   "got": "<p>beta <br /> one café Lorem gamma</p>\n<p> alpha alpha one alpha gamma<br />\nbeta it's</p>\n<p>a&amp;b \"q\" one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1036/nobr",
+   "text": " beta <br /> one café Lorem gamma\n\n\n<br/> alpha alpha one alpha gamma\r\nbeta it's\r\n\r\na&amp;b \"q\" one",
+   "br": false,
+   "expected": "<p> beta <br /> one café Lorem gamma</p>\n<p><br/> alpha alpha one alpha gamma\nbeta it's</p>\n<p>a&amp;b \"q\" one</p>\n",
+   "got": "<p>beta <br /> one café Lorem gamma</p>\n<p><br/> alpha alpha one alpha gamma\nbeta it's</p>\n<p>a&amp;b \"q\" one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1042/br",
+   "text": "done. 42 delta it's gamma café\nipsum it's Lorem deltaLorem beta\t\n\n",
+   "br": true,
+   "expected": "<p>done. 42 delta it's gamma café<br />\nipsum it's Lorem deltaLorem beta\t</p>\n",
+   "got": "<p>done. 42 delta it's gamma café<br />\nipsum it's Lorem deltaLorem beta</p>\n"
+  },
+  {
+   "id": "heldout-prose/1042/nobr",
+   "text": "done. 42 delta it's gamma café\nipsum it's Lorem deltaLorem beta\t\n\n",
+   "br": false,
+   "expected": "<p>done. 42 delta it's gamma café\nipsum it's Lorem deltaLorem beta\t</p>\n",
+   "got": "<p>done. 42 delta it's gamma café\nipsum it's Lorem deltaLorem beta</p>\n"
+  },
+  {
+   "id": "heldout-prose/1049/br",
+   "text": " two ipsum Lorem it's\n\nLorem ipsumcafé delta ipsum\r\n\"q\" 42",
+   "br": true,
+   "expected": "<p> two ipsum Lorem it's</p>\n<p>Lorem ipsumcafé delta ipsum<br />\n\"q\" 42</p>\n",
+   "got": "<p>two ipsum Lorem it's</p>\n<p>Lorem ipsumcafé delta ipsum<br />\n\"q\" 42</p>\n"
+  },
+  {
+   "id": "heldout-prose/1049/nobr",
+   "text": " two ipsum Lorem it's\n\nLorem ipsumcafé delta ipsum\r\n\"q\" 42",
+   "br": false,
+   "expected": "<p> two ipsum Lorem it's</p>\n<p>Lorem ipsumcafé delta ipsum\n\"q\" 42</p>\n",
+   "got": "<p>two ipsum Lorem it's</p>\n<p>Lorem ipsumcafé delta ipsum\n\"q\" 42</p>\n"
+  },
+  {
+   "id": "heldout-prose/1079/br",
+   "text": "<img src=\"i.png\" alt=\"i\"> café\r\n<code>beta</code> \nipsum done. alpha<code>café one</code> \nx it's beta beta naïve café\n\n<img src=\"i.png\" alt=\"i\"> alpha\t\n\nbeta beta —done.\t\n\n",
+   "br": true,
+   "expected": "<p><img src=\"i.png\" alt=\"i\"> café<br />\n<code>beta</code><br />\nipsum done. alpha<code>café one</code><br />\nx it's beta beta naïve café</p>\n<p><img src=\"i.png\" alt=\"i\"> alpha\t</p>\n<p>beta beta —done.\t</p>\n",
+   "got": "<p><img src=\"i.png\" alt=\"i\"> café<br />\n<code>beta</code><br />\nipsum done. alpha<code>café one</code><br />\nx it's beta beta naïve café</p>\n<p><img src=\"i.png\" alt=\"i\"> alpha\t</p>\n<p>beta beta —done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1079/nobr",
+   "text": "<img src=\"i.png\" alt=\"i\"> café\r\n<code>beta</code> \nipsum done. alpha<code>café one</code> \nx it's beta beta naïve café\n\n<img src=\"i.png\" alt=\"i\"> alpha\t\n\nbeta beta —done.\t\n\n",
+   "br": false,
+   "expected": "<p><img src=\"i.png\" alt=\"i\"> café\n<code>beta</code> \nipsum done. alpha<code>café one</code> \nx it's beta beta naïve café</p>\n<p><img src=\"i.png\" alt=\"i\"> alpha\t</p>\n<p>beta beta —done.\t</p>\n",
+   "got": "<p><img src=\"i.png\" alt=\"i\"> café\n<code>beta</code> \nipsum done. alpha<code>café one</code> \nx it's beta beta naïve café</p>\n<p><img src=\"i.png\" alt=\"i\"> alpha\t</p>\n<p>beta beta —done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1083/br",
+   "text": "<strong>—</strong>\t\n\ngamma one<br> \n<strong>—</strong><strong>naïve café</strong>\n\n\none a&amp;b \"q\" 42 beta \n<br> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t\n\n42 one alpha \"q\" <span class=\"s\">one</span> \n",
+   "br": true,
+   "expected": "<p><strong>—</strong>\t</p>\n<p>gamma one<br /> <br />\n<strong>—</strong><strong>naïve café</strong></p>\n<p>one a&amp;b \"q\" 42 beta<br />\n<br /> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t</p>\n<p>42 one alpha \"q\" <span class=\"s\">one</span> </p>\n",
+   "got": "<p><strong>—</strong>\t</p>\n<p>gamma one<br /> <br />\n<strong>—</strong><strong>naïve café</strong></p>\n<p>one a&amp;b \"q\" 42 beta<br />\n<br /> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t</p>\n<p>42 one alpha \"q\" <span class=\"s\">one</span></p>\n"
+  },
+  {
+   "id": "heldout-prose/1083/nobr",
+   "text": "<strong>—</strong>\t\n\ngamma one<br> \n<strong>—</strong><strong>naïve café</strong>\n\n\none a&amp;b \"q\" 42 beta \n<br> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t\n\n42 one alpha \"q\" <span class=\"s\">one</span> \n",
+   "br": false,
+   "expected": "<p><strong>—</strong>\t</p>\n<p>gamma one<br> \n<strong>—</strong><strong>naïve café</strong></p>\n<p>one a&amp;b \"q\" 42 beta \n<br> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t</p>\n<p>42 one alpha \"q\" <span class=\"s\">one</span> </p>\n",
+   "got": "<p><strong>—</strong>\t</p>\n<p>gamma one<br> \n<strong>—</strong><strong>naïve café</strong></p>\n<p>one a&amp;b \"q\" 42 beta \n<br> <span class=\"s\">x 42</span> <img src=\"i.png\" alt=\"i\">\t</p>\n<p>42 one alpha \"q\" <span class=\"s\">one</span></p>\n"
+  },
+  {
+   "id": "heldout-prose/1084/br",
+   "text": "alpha alpha 42 a&amp;b \"q\"alpha naïve\t\n\n<br>\n \n<br /> — <br/>\n\n<strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one\t\n\n",
+   "br": true,
+   "expected": "<p>alpha alpha 42 a&amp;b \"q\"alpha naïve\t</p>\n<p> — </p>\n<p><strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one\t</p>\n",
+   "got": "<p>alpha alpha 42 a&amp;b \"q\"alpha naïve\t</p>\n<p> — </p>\n<p><strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1084/nobr",
+   "text": "alpha alpha 42 a&amp;b \"q\"alpha naïve\t\n\n<br>\n \n<br /> — <br/>\n\n<strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one\t\n\n",
+   "br": false,
+   "expected": "<p>alpha alpha 42 a&amp;b \"q\"alpha naïve\t</p>\n<p> — <br/></p>\n<p><strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one\t</p>\n",
+   "got": "<p>alpha alpha 42 a&amp;b \"q\"alpha naïve\t</p>\n<p> — <br/></p>\n<p><strong>it's</strong> <em>x</em> <br />\n\t<code>two</code> alpha one</p>\n"
+  },
+  {
+   "id": "heldout-prose/1099/br",
+   "text": "<br/><strong>— Lorem</strong>\r\n\r\nipsum it's onedelta one<img src=\"i.png\" alt=\"i\">\ngamma <span class=\"s\">it's</span> <br/>\n<b>naïve</b>\n\t42\n \none beta delta naïve\n\n42 Lorem beta naïve naïve gamma done. naïve ipsum\t\n\n",
+   "br": true,
+   "expected": "<p><strong>— Lorem</strong></p>\n<p>ipsum it's onedelta one<img src=\"i.png\" alt=\"i\"><br />\ngamma <span class=\"s\">it's</span> <br />\n<b>naïve</b><br />\n\t42</p>\n<p>one beta delta naïve</p>\n<p>42 Lorem beta naïve naïve gamma done. naïve ipsum\t</p>\n",
+   "got": "<p><strong>— Lorem</strong></p>\n<p>ipsum it's onedelta one<img src=\"i.png\" alt=\"i\"><br />\ngamma <span class=\"s\">it's</span> <br />\n<b>naïve</b><br />\n\t42</p>\n<p>one beta delta naïve</p>\n<p>42 Lorem beta naïve naïve gamma done. naïve ipsum</p>\n"
+  },
+  {
+   "id": "heldout-prose/1099/nobr",
+   "text": "<br/><strong>— Lorem</strong>\r\n\r\nipsum it's onedelta one<img src=\"i.png\" alt=\"i\">\ngamma <span class=\"s\">it's</span> <br/>\n<b>naïve</b>\n\t42\n \none beta delta naïve\n\n42 Lorem beta naïve naïve gamma done. naïve ipsum\t\n\n",
+   "br": false,
+   "expected": "<p><br/><strong>— Lorem</strong></p>\n<p>ipsum it's onedelta one<img src=\"i.png\" alt=\"i\">\ngamma <span class=\"s\">it's</span> <br/>\n<b>naïve</b>\n\t42</p>\n<p>one beta delta naïve</p>\n<p>42 Lorem beta naïve naïve gamma done. naïve ipsum\t</p>\n",
+   "got": "<p><br/><strong>— Lorem</strong></p>\n<p>ipsum it's onedelta one<img src=\"i.png\" alt=\"i\">\ngamma <span class=\"s\">it's</span> <br/>\n<b>naïve</b>\n\t42</p>\n<p>one beta delta naïve</p>\n<p>42 Lorem beta naïve naïve gamma done. naïve ipsum</p>\n"
+  },
+  {
+   "id": "heldout-prose/1134/br",
+   "text": "<code>\"q\" one</code> <code>it's one</code>\ndelta it's a&amp;b alpha two delta 42 <em>42</em>\ndelta two x gamma\n\n\"q\" one ipsum a&amp;b done. gamma done. x delta alpha\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b>\n\t<em>it's one</em> delta two gammanaïve one ipsum \n",
+   "br": true,
+   "expected": "<p><code>\"q\" one</code> <code>it's one</code><br />\ndelta it's a&amp;b alpha two delta 42 <em>42</em><br />\ndelta two x gamma</p>\n<p>\"q\" one ipsum a&amp;b done. gamma done. x delta alpha<br />\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b><br />\n\t<em>it's one</em> delta two gammanaïve one ipsum </p>\n",
+   "got": "<p><code>\"q\" one</code> <code>it's one</code><br />\ndelta it's a&amp;b alpha two delta 42 <em>42</em><br />\ndelta two x gamma</p>\n<p>\"q\" one ipsum a&amp;b done. gamma done. x delta alpha<br />\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b><br />\n\t<em>it's one</em> delta two gammanaïve one ipsum</p>\n"
+  },
+  {
+   "id": "heldout-prose/1134/nobr",
+   "text": "<code>\"q\" one</code> <code>it's one</code>\ndelta it's a&amp;b alpha two delta 42 <em>42</em>\ndelta two x gamma\n\n\"q\" one ipsum a&amp;b done. gamma done. x delta alpha\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b>\n\t<em>it's one</em> delta two gammanaïve one ipsum \n",
+   "br": false,
+   "expected": "<p><code>\"q\" one</code> <code>it's one</code>\ndelta it's a&amp;b alpha two delta 42 <em>42</em>\ndelta two x gamma</p>\n<p>\"q\" one ipsum a&amp;b done. gamma done. x delta alpha\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b>\n\t<em>it's one</em> delta two gammanaïve one ipsum </p>\n",
+   "got": "<p><code>\"q\" one</code> <code>it's one</code>\ndelta it's a&amp;b alpha two delta 42 <em>42</em>\ndelta two x gamma</p>\n<p>\"q\" one ipsum a&amp;b done. gamma done. x delta alpha\n\t<b>naïve a&amp;b</b>Lorem <br />\nnaïve done.— x <b>ipsum</b>\n\t<em>it's one</em> delta two gammanaïve one ipsum</p>\n"
+  },
+  {
+   "id": "heldout-prose/1160/br",
+   "text": " Lorem x\r\n\r\ntwo <strong>delta café</strong>\r\nnaïve delta two it's alpha42 — x Lorem\t\n\n<em>42</em>\n\n\nipsum \"q\" x\n\n\n<br /> alpha — alpha two Lorem two naïve",
+   "br": true,
+   "expected": "<p> Lorem x</p>\n<p>two <strong>delta café</strong><br />\nnaïve delta two it's alpha42 — x Lorem\t</p>\n<p><em>42</em></p>\n<p>ipsum \"q\" x</p>\n<p> alpha — alpha two Lorem two naïve</p>\n",
+   "got": "<p>Lorem x</p>\n<p>two <strong>delta café</strong><br />\nnaïve delta two it's alpha42 — x Lorem\t</p>\n<p><em>42</em></p>\n<p>ipsum \"q\" x</p>\n<p> alpha — alpha two Lorem two naïve</p>\n"
+  },
+  {
+   "id": "heldout-prose/1160/nobr",
+   "text": " Lorem x\r\n\r\ntwo <strong>delta café</strong>\r\nnaïve delta two it's alpha42 — x Lorem\t\n\n<em>42</em>\n\n\nipsum \"q\" x\n\n\n<br /> alpha — alpha two Lorem two naïve",
+   "br": false,
+   "expected": "<p> Lorem x</p>\n<p>two <strong>delta café</strong>\nnaïve delta two it's alpha42 — x Lorem\t</p>\n<p><em>42</em></p>\n<p>ipsum \"q\" x</p>\n<p> alpha — alpha two Lorem two naïve</p>\n",
+   "got": "<p>Lorem x</p>\n<p>two <strong>delta café</strong>\nnaïve delta two it's alpha42 — x Lorem\t</p>\n<p><em>42</em></p>\n<p>ipsum \"q\" x</p>\n<p> alpha — alpha two Lorem two naïve</p>\n"
+  },
+  {
+   "id": "heldout-prose/1166/br",
+   "text": "x — beta alpha 42 beta ipsum <br/>\r\n\r\nnaïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong>\r\nit's 42 ipsum —\r\nbeta — onealpha one beta \"q\"\t\n\n<b>gamma</b> naïve beta\r\n\r\nbeta done.\t\n\n",
+   "br": true,
+   "expected": "<p>x — beta alpha 42 beta ipsum </p>\n<p>naïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong><br />\nit's 42 ipsum —<br />\nbeta — onealpha one beta \"q\"\t</p>\n<p><b>gamma</b> naïve beta</p>\n<p>beta done.\t</p>\n",
+   "got": "<p>x — beta alpha 42 beta ipsum </p>\n<p>naïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong><br />\nit's 42 ipsum —<br />\nbeta — onealpha one beta \"q\"\t</p>\n<p><b>gamma</b> naïve beta</p>\n<p>beta done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1166/nobr",
+   "text": "x — beta alpha 42 beta ipsum <br/>\r\n\r\nnaïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong>\r\nit's 42 ipsum —\r\nbeta — onealpha one beta \"q\"\t\n\n<b>gamma</b> naïve beta\r\n\r\nbeta done.\t\n\n",
+   "br": false,
+   "expected": "<p>x — beta alpha 42 beta ipsum <br/></p>\n<p>naïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong>\nit's 42 ipsum —\nbeta — onealpha one beta \"q\"\t</p>\n<p><b>gamma</b> naïve beta</p>\n<p>beta done.\t</p>\n",
+   "got": "<p>x — beta alpha 42 beta ipsum <br/></p>\n<p>naïve done. ipsum beta <strong>delta</strong> <strong>alpha x</strong>\nit's 42 ipsum —\nbeta — onealpha one beta \"q\"\t</p>\n<p><b>gamma</b> naïve beta</p>\n<p>beta done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1167/br",
+   "text": "alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"\n \ndelta <em>—</em>café — gamma \"q\"\t\n\n",
+   "br": true,
+   "expected": "<p>alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"</p>\n<p>delta <em>—</em>café — gamma \"q\"\t</p>\n",
+   "got": "<p>alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"</p>\n<p>delta <em>—</em>café — gamma \"q\"</p>\n"
+  },
+  {
+   "id": "heldout-prose/1167/nobr",
+   "text": "alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"\n \ndelta <em>—</em>café — gamma \"q\"\t\n\n",
+   "br": false,
+   "expected": "<p>alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"</p>\n<p>delta <em>—</em>café — gamma \"q\"\t</p>\n",
+   "got": "<p>alpha ipsum café delta <img src=\"i.png\" alt=\"i\"> \"q\"</p>\n<p>delta <em>—</em>café — gamma \"q\"</p>\n"
+  },
+  {
+   "id": "heldout-prose/1180/br",
+   "text": "naïve gamma alpha x x Lorem naïve two\nit's\t\n\n<a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b \n",
+   "br": true,
+   "expected": "<p>naïve gamma alpha x x Lorem naïve two<br />\nit's\t</p>\n<p><a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b </p>\n",
+   "got": "<p>naïve gamma alpha x x Lorem naïve two<br />\nit's\t</p>\n<p><a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-prose/1180/nobr",
+   "text": "naïve gamma alpha x x Lorem naïve two\nit's\t\n\n<a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b \n",
+   "br": false,
+   "expected": "<p>naïve gamma alpha x x Lorem naïve two\nit's\t</p>\n<p><a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b </p>\n",
+   "got": "<p>naïve gamma alpha x x Lorem naïve two\nit's\t</p>\n<p><a href=\"https://example.test/\">ipsum</a> 42 gamma a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-prose/1184/br",
+   "text": "<br>\n<img src=\"i.png\" alt=\"i\">café 42\t\n\n",
+   "br": true,
+   "expected": "<p>\n<img src=\"i.png\" alt=\"i\">café 42\t</p>\n",
+   "got": "<p>\n<img src=\"i.png\" alt=\"i\">café 42</p>\n"
+  },
+  {
+   "id": "heldout-prose/1184/nobr",
+   "text": "<br>\n<img src=\"i.png\" alt=\"i\">café 42\t\n\n",
+   "br": false,
+   "expected": "<p><br>\n<img src=\"i.png\" alt=\"i\">café 42\t</p>\n",
+   "got": "<p><br>\n<img src=\"i.png\" alt=\"i\">café 42</p>\n"
+  },
+  {
+   "id": "heldout-prose/1190/br",
+   "text": " one x alpha one\n\"q\" beta\n\n\n— naïve done.\n",
+   "br": true,
+   "expected": "<p> one x alpha one<br />\n\"q\" beta</p>\n<p>— naïve done.</p>\n",
+   "got": "<p>one x alpha one<br />\n\"q\" beta</p>\n<p>— naïve done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1190/nobr",
+   "text": " one x alpha one\n\"q\" beta\n\n\n— naïve done.\n",
+   "br": false,
+   "expected": "<p> one x alpha one\n\"q\" beta</p>\n<p>— naïve done.</p>\n",
+   "got": "<p>one x alpha one\n\"q\" beta</p>\n<p>— naïve done.</p>\n"
+  },
+  {
+   "id": "heldout-prose/1199/br",
+   "text": " <code>it's naïve</code>alpha delta ipsum\n\n\n42 — gamma café\n\nit's naïve 42gamma one x two",
+   "br": true,
+   "expected": "<p> <code>it's naïve</code>alpha delta ipsum</p>\n<p>42 — gamma café</p>\n<p>it's naïve 42gamma one x two</p>\n",
+   "got": "<p><code>it's naïve</code>alpha delta ipsum</p>\n<p>42 — gamma café</p>\n<p>it's naïve 42gamma one x two</p>\n"
+  },
+  {
+   "id": "heldout-prose/1199/nobr",
+   "text": " <code>it's naïve</code>alpha delta ipsum\n\n\n42 — gamma café\n\nit's naïve 42gamma one x two",
+   "br": false,
+   "expected": "<p> <code>it's naïve</code>alpha delta ipsum</p>\n<p>42 — gamma café</p>\n<p>it's naïve 42gamma one x two</p>\n",
+   "got": "<p><code>it's naïve</code>alpha delta ipsum</p>\n<p>42 — gamma café</p>\n<p>it's naïve 42gamma one x two</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1006/br",
+   "text": "naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem <dl><dt><em>—</em>\n<br /></dt><dd><em>—</em>\n<br /></dd></dl>\nLorem a&amp;b it's<dl><dt>beta</dt><dd>beta</dd></dl>\n\ncafé — ",
+   "br": true,
+   "expected": "<p>naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem </p>\n<dl>\n<dt><em>—</em><br />\n</dt>\n<dd><em>—</em><br />\n</dd>\n</dl>\n<p>Lorem a&amp;b it's</p>\n<dl>\n<dt>beta</dt>\n<dd>beta</dd>\n</dl>\n<p>café — </p>\n",
+   "got": "<p>naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem </p>\n<dl>\n<dt><em>—</em><br />\n</dt>\n<dd><em>—</em><br />\n</dd>\n</dl>\n<p>Lorem a&amp;b it's</p>\n<dl>\n<dt>beta</dt>\n<dd>beta</dd>\n</dl>\n<p>café —</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1006/nobr",
+   "text": "naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem <dl><dt><em>—</em>\n<br /></dt><dd><em>—</em>\n<br /></dd></dl>\nLorem a&amp;b it's<dl><dt>beta</dt><dd>beta</dd></dl>\n\ncafé — ",
+   "br": false,
+   "expected": "<p>naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem </p>\n<dl>\n<dt><em>—</em>\n</dt>\n<dd><em>—</em>\n</dd>\n</dl>\n<p>Lorem a&amp;b it's</p>\n<dl>\n<dt>beta</dt>\n<dd>beta</dd>\n</dl>\n<p>café — </p>\n",
+   "got": "<p>naïve it's<a href=\"https://example.test/\">it's</a> delta x beta Lorem </p>\n<dl>\n<dt><em>—</em>\n</dt>\n<dd><em>—</em>\n</dd>\n</dl>\n<p>Lorem a&amp;b it's</p>\n<dl>\n<dt>beta</dt>\n<dd>beta</dd>\n</dl>\n<p>café —</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1020/br",
+   "text": "<div>done. café beta <code>42</code> <em>alpha delta</em>\nalpha alpha</div> <table><tr><td>naïve done. x done. naïve Lorem done. alpha</td></tr></table>\n<ol><li>naïvedone. — one one delta a&amp;b done. done.</li></ol> two two — Lorem <br/>\r\nLorem alpha \"q\" beta ",
+   "br": true,
+   "expected": "<div>done. café beta <code>42</code> <em>alpha delta</em><br />\nalpha alpha</div>\n<table>\n<tr>\n<td>naïve done. x done. naïve Lorem done. alpha</td>\n</tr>\n</table>\n<ol>\n<li>naïvedone. — one one delta a&amp;b done. done.</li>\n</ol>\n<p> two two — Lorem <br />\nLorem alpha \"q\" beta </p>\n",
+   "got": "<div>done. café beta <code>42</code> <em>alpha delta</em><br />\nalpha alpha</div>\n<table>\n<tr>\n<td>naïve done. x done. naïve Lorem done. alpha</td>\n</tr>\n</table>\n<ol>\n<li>naïvedone. — one one delta a&amp;b done. done.</li>\n</ol>\n<p> two two — Lorem <br />\nLorem alpha \"q\" beta</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1020/nobr",
+   "text": "<div>done. café beta <code>42</code> <em>alpha delta</em>\nalpha alpha</div> <table><tr><td>naïve done. x done. naïve Lorem done. alpha</td></tr></table>\n<ol><li>naïvedone. — one one delta a&amp;b done. done.</li></ol> two two — Lorem <br/>\r\nLorem alpha \"q\" beta ",
+   "br": false,
+   "expected": "<div>done. café beta <code>42</code> <em>alpha delta</em>\nalpha alpha</div>\n<table>\n<tr>\n<td>naïve done. x done. naïve Lorem done. alpha</td>\n</tr>\n</table>\n<ol>\n<li>naïvedone. — one one delta a&amp;b done. done.</li>\n</ol>\n<p> two two — Lorem <br/>\nLorem alpha \"q\" beta </p>\n",
+   "got": "<div>done. café beta <code>42</code> <em>alpha delta</em>\nalpha alpha</div>\n<table>\n<tr>\n<td>naïve done. x done. naïve Lorem done. alpha</td>\n</tr>\n</table>\n<ol>\n<li>naïvedone. — one one delta a&amp;b done. done.</li>\n</ol>\n<p> two two — Lorem <br/>\nLorem alpha \"q\" beta</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1022/br",
+   "text": "beta 42 Lorem café\n<br />\r\n<div>ipsum one two</div>\r\n<a href=\"https://example.test/\">42</a> ",
+   "br": true,
+   "expected": "<p>beta 42 Lorem café<br />\n</p>\n<div>ipsum one two</div>\n<p><a href=\"https://example.test/\">42</a> </p>\n",
+   "got": "<p>beta 42 Lorem café<br />\n</p>\n<div>ipsum one two</div>\n<p><a href=\"https://example.test/\">42</a></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1022/nobr",
+   "text": "beta 42 Lorem café\n<br />\r\n<div>ipsum one two</div>\r\n<a href=\"https://example.test/\">42</a> ",
+   "br": false,
+   "expected": "<p>beta 42 Lorem café\n</p>\n<div>ipsum one two</div>\n<p><a href=\"https://example.test/\">42</a> </p>\n",
+   "got": "<p>beta 42 Lorem café\n</p>\n<div>ipsum one two</div>\n<p><a href=\"https://example.test/\">42</a></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1025/br",
+   "text": "<div><a href=\"https://example.test/\">—</a> <br> done. café \"q\"\ndone. <br /></div>\n\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure><h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —\ngamma delta it's</h2><dl><dt><code>\"q\"</code></dt><dd><code>\"q\"</code></dd></dl>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b ",
+   "br": true,
+   "expected": "<div><a href=\"https://example.test/\">—</a> <br /> done. café \"q\"<br />\ndone. </div>\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure>\n<h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —<br />\ngamma delta it's</h2>\n<dl>\n<dt><code>\"q\"</code></dt>\n<dd><code>\"q\"</code></dd>\n</dl>\n<p>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b </p>\n",
+   "got": "<div><a href=\"https://example.test/\">—</a> <br /> done. café \"q\"<br />\ndone. </div>\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure>\n<h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —<br />\ngamma delta it's</h2>\n<dl>\n<dt><code>\"q\"</code></dt>\n<dd><code>\"q\"</code></dd>\n</dl>\n<p>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1025/nobr",
+   "text": "<div><a href=\"https://example.test/\">—</a> <br> done. café \"q\"\ndone. <br /></div>\n\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure><h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —\ngamma delta it's</h2><dl><dt><code>\"q\"</code></dt><dd><code>\"q\"</code></dd></dl>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b ",
+   "br": false,
+   "expected": "<div><a href=\"https://example.test/\">—</a> <br> done. café \"q\"\ndone. </div>\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure>\n<h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —\ngamma delta it's</h2>\n<dl>\n<dt><code>\"q\"</code></dt>\n<dd><code>\"q\"</code></dd>\n</dl>\n<p>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b </p>\n",
+   "got": "<div><a href=\"https://example.test/\">—</a> <br> done. café \"q\"\ndone. </div>\n<figure>a&amp;b<figcaption>a&amp;b</figcaption></figure>\n<h2><a href=\"https://example.test/\">—</a> done. a&amp;b delta —\ngamma delta it's</h2>\n<dl>\n<dt><code>\"q\"</code></dt>\n<dd><code>\"q\"</code></dd>\n</dl>\n<p>gamma \"q\" <strong>alpha</strong> a&amp;b a&amp;b</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1040/br",
+   "text": "<form action=\"/f\"><b>x</b></form>\r\nbeta naïve <br/> <code>one a&amp;b</code>\r\n<br/> 42 \"q\" 42 one— ",
+   "br": true,
+   "expected": "<form action=\"/f\"><b>x</b></form>\n<p>beta naïve <br /> <code>one a&amp;b</code><br />\n<br /> 42 \"q\" 42 one— </p>\n",
+   "got": "<form action=\"/f\"><b>x</b></form>\n<p>beta naïve <br /> <code>one a&amp;b</code><br />\n<br /> 42 \"q\" 42 one—</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1040/nobr",
+   "text": "<form action=\"/f\"><b>x</b></form>\r\nbeta naïve <br/> <code>one a&amp;b</code>\r\n<br/> 42 \"q\" 42 one— ",
+   "br": false,
+   "expected": "<form action=\"/f\"><b>x</b></form>\n<p>beta naïve <br/> <code>one a&amp;b</code>\n<br/> 42 \"q\" 42 one— </p>\n",
+   "got": "<form action=\"/f\"><b>x</b></form>\n<p>beta naïve <br/> <code>one a&amp;b</code>\n<br/> 42 \"q\" 42 one—</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1061/br",
+   "text": "beta beta Lorem Lorem — café\n\n<dl><dt>two gamma — <code>ipsum naïve</code></dt><dd>two gamma — <code>ipsum naïve</code></dd></dl>\r\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n\ndelta done. naïve one \"q\" ",
+   "br": true,
+   "expected": "<p>beta beta Lorem Lorem — café</p>\n<dl>\n<dt>two gamma — <code>ipsum naïve</code></dt>\n<dd>two gamma — <code>ipsum naïve</code></dd>\n</dl>\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n<p>delta done. naïve one \"q\" </p>\n",
+   "got": "<p>beta beta Lorem Lorem — café</p>\n<dl>\n<dt>two gamma — <code>ipsum naïve</code></dt>\n<dd>two gamma — <code>ipsum naïve</code></dd>\n</dl>\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n<p>delta done. naïve one \"q\"</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1061/nobr",
+   "text": "beta beta Lorem Lorem — café\n\n<dl><dt>two gamma — <code>ipsum naïve</code></dt><dd>two gamma — <code>ipsum naïve</code></dd></dl>\r\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n\ndelta done. naïve one \"q\" ",
+   "br": false,
+   "expected": "<p>beta beta Lorem Lorem — café</p>\n<dl>\n<dt>two gamma — <code>ipsum naïve</code></dt>\n<dd>two gamma — <code>ipsum naïve</code></dd>\n</dl>\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n<p>delta done. naïve one \"q\" </p>\n",
+   "got": "<p>beta beta Lorem Lorem — café</p>\n<dl>\n<dt>two gamma — <code>ipsum naïve</code></dt>\n<dd>two gamma — <code>ipsum naïve</code></dd>\n</dl>\n<form action=\"/f\"><span class=\"s\">gamma</span>gamma x beta x two</form>\n<p>delta done. naïve one \"q\"</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1070/br",
+   "text": "<dl><dt><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dt><dd><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dd></dl>\n\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's\n</section>two naïve\nx it's one it'sgamma naïve ",
+   "br": true,
+   "expected": "<dl>\n<dt><img src=\"i.png\" alt=\"i\"> café 42 x<br />\ngamma</dt>\n<dd><img src=\"i.png\" alt=\"i\"> café 42 x<br />\ngamma</dd>\n</dl>\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's<br />\n</section>\n<p>two naïve<br />\nx it's one it'sgamma naïve </p>\n",
+   "got": "<dl>\n<dt><img src=\"i.png\" alt=\"i\"> café 42 x<br />\ngamma</dt>\n<dd><img src=\"i.png\" alt=\"i\"> café 42 x<br />\ngamma</dd>\n</dl>\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's<br />\n</section>\n<p>two naïve<br />\nx it's one it'sgamma naïve</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1070/nobr",
+   "text": "<dl><dt><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dt><dd><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dd></dl>\n\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's\n</section>two naïve\nx it's one it'sgamma naïve ",
+   "br": false,
+   "expected": "<dl>\n<dt><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dt>\n<dd><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dd>\n</dl>\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's\n</section>\n<p>two naïve\nx it's one it'sgamma naïve </p>\n",
+   "got": "<dl>\n<dt><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dt>\n<dd><img src=\"i.png\" alt=\"i\"> café 42 x<br>\ngamma</dd>\n</dl>\n<section class=\"c\">\n<b>delta</b><strong>Lorem gamma</strong>beta gamma it's\n</section>\n<p>two naïve\nx it's one it'sgamma naïve</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1085/br",
+   "text": "<blockquote>delta x café gamma 42 Lorem x</blockquote> delta <code>gamma</code>\n\n<p>café \"q\" 42 it's — two done. it's\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\r\n<blockquote>— beta —one delta Lorem</blockquote>\n— one café two a&amp;b — 42 ",
+   "br": true,
+   "expected": "<blockquote><p>delta x café gamma 42 Lorem x</p></blockquote>\n<p> delta <code>gamma</code></p>\n<p>café \"q\" 42 it's — two done. it's<br />\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\n<blockquote><p>— beta —one delta Lorem</p></blockquote>\n<p>— one café two a&amp;b — 42 </p>\n",
+   "got": "<blockquote><p>delta x café gamma 42 Lorem x</p></blockquote>\n<p> delta <code>gamma</code></p>\n<p>café \"q\" 42 it's — two done. it's<br />\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\n<blockquote><p>— beta —one delta Lorem</p></blockquote>\n<p>— one café two a&amp;b — 42</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1085/nobr",
+   "text": "<blockquote>delta x café gamma 42 Lorem x</blockquote> delta <code>gamma</code>\n\n<p>café \"q\" 42 it's — two done. it's\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\r\n<blockquote>— beta —one delta Lorem</blockquote>\n— one café two a&amp;b — 42 ",
+   "br": false,
+   "expected": "<blockquote><p>delta x café gamma 42 Lorem x</p></blockquote>\n<p> delta <code>gamma</code></p>\n<p>café \"q\" 42 it's — two done. it's\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\n<blockquote><p>— beta —one delta Lorem</p></blockquote>\n<p>— one café two a&amp;b — 42 </p>\n",
+   "got": "<blockquote><p>delta x café gamma 42 Lorem x</p></blockquote>\n<p> delta <code>gamma</code></p>\n<p>café \"q\" 42 it's — two done. it's\n<a href=\"https://example.test/\">it's alpha</a> <em>two</em></p>\n<blockquote><p>— beta —one delta Lorem</p></blockquote>\n<p>— one café two a&amp;b — 42</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1091/br",
+   "text": "<code>Lorem</code>café\r\none beta ipsumdone. it's alpha done. ",
+   "br": true,
+   "expected": "<p><code>Lorem</code>café<br />\none beta ipsumdone. it's alpha done. </p>\n",
+   "got": "<p><code>Lorem</code>café<br />\none beta ipsumdone. it's alpha done.</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1091/nobr",
+   "text": "<code>Lorem</code>café\r\none beta ipsumdone. it's alpha done. ",
+   "br": false,
+   "expected": "<p><code>Lorem</code>café\none beta ipsumdone. it's alpha done. </p>\n",
+   "got": "<p><code>Lorem</code>café\none beta ipsumdone. it's alpha done.</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1150/br",
+   "text": "two\n<section class=\"c\">\nit's Lorem\n</section>— ",
+   "br": true,
+   "expected": "<p>two</p>\n<section class=\"c\">\nit's Lorem<br />\n</section>\n<p>— </p>\n",
+   "got": "<p>two</p>\n<section class=\"c\">\nit's Lorem<br />\n</section>\n<p>—</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1150/nobr",
+   "text": "two\n<section class=\"c\">\nit's Lorem\n</section>— ",
+   "br": false,
+   "expected": "<p>two</p>\n<section class=\"c\">\nit's Lorem\n</section>\n<p>— </p>\n",
+   "got": "<p>two</p>\n<section class=\"c\">\nit's Lorem\n</section>\n<p>—</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1162/br",
+   "text": "<b>a&amp;b</b><h2>42 done. naïve\n<br/> gamma Lorem</h2><figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n\n<strong>alpha</strong> ",
+   "br": true,
+   "expected": "<p><b>a&amp;b</b></p>\n<h2>42 done. naïve<br />\n<br /> gamma Lorem</h2>\n<figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n<p><strong>alpha</strong> </p>\n",
+   "got": "<p><b>a&amp;b</b></p>\n<h2>42 done. naïve<br />\n<br /> gamma Lorem</h2>\n<figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n<p><strong>alpha</strong></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1162/nobr",
+   "text": "<b>a&amp;b</b><h2>42 done. naïve\n<br/> gamma Lorem</h2><figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n\n<strong>alpha</strong> ",
+   "br": false,
+   "expected": "<p><b>a&amp;b</b></p>\n<h2>42 done. naïve\n<br/> gamma Lorem</h2>\n<figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n<p><strong>alpha</strong> </p>\n",
+   "got": "<p><b>a&amp;b</b></p>\n<h2>42 done. naïve\n<br/> gamma Lorem</h2>\n<figure>x one a&amp;b alpha one delta<figcaption>x one a&amp;b alpha one delta</figcaption></figure>\n<p><strong>alpha</strong></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1164/br",
+   "text": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul> betaLorem\nbeta x delta done. café <ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul> <ul>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul> ipsum<a href=\"https://example.test/\">gamma one</a> ",
+   "br": true,
+   "expected": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul>\n<p> betaLorem<br />\nbeta x delta done. café </p>\n<ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul>\n<ul>\n<li><strong>alpha naïve</strong><br />\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong><br />\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul>\n<p> ipsum<a href=\"https://example.test/\">gamma one</a> </p>\n",
+   "got": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul>\n<p> betaLorem<br />\nbeta x delta done. café </p>\n<ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul>\n<ul>\n<li><strong>alpha naïve</strong><br />\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong><br />\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul>\n<p> ipsum<a href=\"https://example.test/\">gamma one</a></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1164/nobr",
+   "text": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul> betaLorem\nbeta x delta done. café <ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul> <ul>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul> ipsum<a href=\"https://example.test/\">gamma one</a> ",
+   "br": false,
+   "expected": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul>\n<p> betaLorem\nbeta x delta done. café </p>\n<ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul>\n<ul>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul>\n<p> ipsum<a href=\"https://example.test/\">gamma one</a> </p>\n",
+   "got": "<ul>\n<li>café alpha 42<em>x</em></li>\n<li>café alpha 42<em>x</em></li>\n</ul>\n<p> betaLorem\nbeta x delta done. café </p>\n<ul>\n<li><b>one Lorem</b>beta it's x x</li>\n<li><b>one Lorem</b>beta it's x x</li>\n</ul>\n<ul>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n<li><strong>alpha naïve</strong>\ndone. two it's a&amp;b\"q\" naïve — —</li>\n</ul>\n<p> ipsum<a href=\"https://example.test/\">gamma one</a></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1169/br",
+   "text": "<blockquote>done. one café — done.</blockquote>gammatwo — one\r\n<b>it's naïve</b> <strong>done.</strong> it's ",
+   "br": true,
+   "expected": "<blockquote><p>done. one café — done.</p></blockquote>\n<p>gammatwo — one<br />\n<b>it's naïve</b> <strong>done.</strong> it's </p>\n",
+   "got": "<blockquote><p>done. one café — done.</p></blockquote>\n<p>gammatwo — one<br />\n<b>it's naïve</b> <strong>done.</strong> it's</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1169/nobr",
+   "text": "<blockquote>done. one café — done.</blockquote>gammatwo — one\r\n<b>it's naïve</b> <strong>done.</strong> it's ",
+   "br": false,
+   "expected": "<blockquote><p>done. one café — done.</p></blockquote>\n<p>gammatwo — one\n<b>it's naïve</b> <strong>done.</strong> it's </p>\n",
+   "got": "<blockquote><p>done. one café — done.</p></blockquote>\n<p>gammatwo — one\n<b>it's naïve</b> <strong>done.</strong> it's</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1175/br",
+   "text": "betatwo it's naïve gammait's delta alpha a&amp;b\n\n<b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"> ",
+   "br": true,
+   "expected": "<p>betatwo it's naïve gammait's delta alpha a&amp;b</p>\n<p><b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"> </p>\n",
+   "got": "<p>betatwo it's naïve gammait's delta alpha a&amp;b</p>\n<p><b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1175/nobr",
+   "text": "betatwo it's naïve gammait's delta alpha a&amp;b\n\n<b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"> ",
+   "br": false,
+   "expected": "<p>betatwo it's naïve gammait's delta alpha a&amp;b</p>\n<p><b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"> </p>\n",
+   "got": "<p>betatwo it's naïve gammait's delta alpha a&amp;b</p>\n<p><b>x</b>beta \"q\" \"q\" naïve <img src=\"i.png\" alt=\"i\"></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1178/br",
+   "text": "<form action=\"/f\">café 42</form>\n\n<section class=\"c\">\ndelta —\n</section>\r\na&amp;b x \"q\"<br /> \"q\" naïve it's café\n\n<em>x done.</em> ",
+   "br": true,
+   "expected": "<form action=\"/f\">café 42</form>\n<section class=\"c\">\ndelta —<br />\n</section>\n<p>a&amp;b x \"q\"<br /> \"q\" naïve it's café</p>\n<p><em>x done.</em> </p>\n",
+   "got": "<form action=\"/f\">café 42</form>\n<section class=\"c\">\ndelta —<br />\n</section>\n<p>a&amp;b x \"q\"<br /> \"q\" naïve it's café</p>\n<p><em>x done.</em></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1178/nobr",
+   "text": "<form action=\"/f\">café 42</form>\n\n<section class=\"c\">\ndelta —\n</section>\r\na&amp;b x \"q\"<br /> \"q\" naïve it's café\n\n<em>x done.</em> ",
+   "br": false,
+   "expected": "<form action=\"/f\">café 42</form>\n<section class=\"c\">\ndelta —\n</section>\n<p>a&amp;b x \"q\"<br /> \"q\" naïve it's café</p>\n<p><em>x done.</em> </p>\n",
+   "got": "<form action=\"/f\">café 42</form>\n<section class=\"c\">\ndelta —\n</section>\n<p>a&amp;b x \"q\"<br /> \"q\" naïve it's café</p>\n<p><em>x done.</em></p>\n"
+  },
+  {
+   "id": "heldout-blocks/1179/br",
+   "text": "<h2>x</h2>\n<blockquote>done. a&amp;b a&amp;b two\n42 it's done. two</blockquote> beta a&amp;b one delta\ncafé— delta ",
+   "br": true,
+   "expected": "<h2>x</h2>\n<blockquote><p>done. a&amp;b a&amp;b two<br />\n42 it's done. two</p></blockquote>\n<p> beta a&amp;b one delta<br />\ncafé— delta </p>\n",
+   "got": "<h2>x</h2>\n<blockquote><p>done. a&amp;b a&amp;b two<br />\n42 it's done. two</p></blockquote>\n<p> beta a&amp;b one delta<br />\ncafé— delta</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1179/nobr",
+   "text": "<h2>x</h2>\n<blockquote>done. a&amp;b a&amp;b two\n42 it's done. two</blockquote> beta a&amp;b one delta\ncafé— delta ",
+   "br": false,
+   "expected": "<h2>x</h2>\n<blockquote><p>done. a&amp;b a&amp;b two\n42 it's done. two</p></blockquote>\n<p> beta a&amp;b one delta\ncafé— delta </p>\n",
+   "got": "<h2>x</h2>\n<blockquote><p>done. a&amp;b a&amp;b two\n42 it's done. two</p></blockquote>\n<p> beta a&amp;b one delta\ncafé— delta</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1186/br",
+   "text": "<br/> <br />done. one\n\n<p>it's gamma 42 — two delta</p><dl><dt><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dt><dd><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dd></dl>\na&amp;b 42a&amp;b café ",
+   "br": true,
+   "expected": "<p>done. one</p>\n<p>it's gamma 42 — two delta</p>\n<dl>\n<dt><img src=\"i.png\" alt=\"i\">\"q\" —<br />\n<strong>gamma</strong> <b>x it's</b></dt>\n<dd><img src=\"i.png\" alt=\"i\">\"q\" —<br />\n<strong>gamma</strong> <b>x it's</b></dd>\n</dl>\n<p>a&amp;b 42a&amp;b café </p>\n",
+   "got": "<p>done. one</p>\n<p>it's gamma 42 — two delta</p>\n<dl>\n<dt><img src=\"i.png\" alt=\"i\">\"q\" —<br />\n<strong>gamma</strong> <b>x it's</b></dt>\n<dd><img src=\"i.png\" alt=\"i\">\"q\" —<br />\n<strong>gamma</strong> <b>x it's</b></dd>\n</dl>\n<p>a&amp;b 42a&amp;b café</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1186/nobr",
+   "text": "<br/> <br />done. one\n\n<p>it's gamma 42 — two delta</p><dl><dt><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dt><dd><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dd></dl>\na&amp;b 42a&amp;b café ",
+   "br": false,
+   "expected": "<p>done. one</p>\n<p>it's gamma 42 — two delta</p>\n<dl>\n<dt><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dt>\n<dd><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dd>\n</dl>\n<p>a&amp;b 42a&amp;b café </p>\n",
+   "got": "<p>done. one</p>\n<p>it's gamma 42 — two delta</p>\n<dl>\n<dt><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dt>\n<dd><img src=\"i.png\" alt=\"i\">\"q\" —\n<strong>gamma</strong> <b>x it's</b></dd>\n</dl>\n<p>a&amp;b 42a&amp;b café</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1198/br",
+   "text": "<details><summary>Lorem two two\n<br/></summary>Lorem two two\n<br/></details> ipsum naïve café x ",
+   "br": true,
+   "expected": "<details>\n<summary>Lorem two two<br />\n<br /></summary>\n<p>Lorem two two<br />\n<br /></details>\n<p> ipsum naïve café x </p>\n",
+   "got": "<details>\n<summary>Lorem two two<br />\n<br /></summary>\n<p>Lorem two two<br />\n<br /></details>\n<p> ipsum naïve café x</p>\n"
+  },
+  {
+   "id": "heldout-blocks/1198/nobr",
+   "text": "<details><summary>Lorem two two\n<br/></summary>Lorem two two\n<br/></details> ipsum naïve café x ",
+   "br": false,
+   "expected": "<details>\n<summary>Lorem two two\n<br/></summary>\n<p>Lorem two two\n<br/></details>\n<p> ipsum naïve café x </p>\n",
+   "got": "<details>\n<summary>Lorem two two\n<br/></summary>\n<p>Lorem two two\n<br/></details>\n<p> ipsum naïve café x</p>\n"
+  },
+  {
+   "id": "heldout-edge/1009/br",
+   "text": "<p>\nLorem\n<form action=\"/f\">Lorem</form>\n\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul><br /> \nafter\nnb sp \n  ",
+   "br": true,
+   "expected": "<p>\nLorem</p>\n<form action=\"/f\">Lorem</form>\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul>\n<p> <br />\nafter<br />\nnb sp <br />\n  </p>\n",
+   "got": "<p>\nLorem</p>\n<form action=\"/f\">Lorem</form>\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul>\n<p> <br />\nafter<br />\nnb sp <br />\n </p>\n"
+  },
+  {
+   "id": "heldout-edge/1009/nobr",
+   "text": "<p>\nLorem\n<form action=\"/f\">Lorem</form>\n\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul><br /> \nafter\nnb sp \n  ",
+   "br": false,
+   "expected": "<p>\nLorem</p>\n<form action=\"/f\">Lorem</form>\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul>\n<p> \nafter\nnb sp \n  </p>\n",
+   "got": "<p>\nLorem</p>\n<form action=\"/f\">Lorem</form>\n<ul>\n<li>café x one x one</li>\n<li>café x one x one</li>\n</ul>\n<p> \nafter\nnb sp \n </p>\n"
+  },
+  {
+   "id": "heldout-edge/1035/br",
+   "text": "<details><summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>Lorem — one ipsum naïve \"q\" x naïve two</details>\n \n<![CDATA[a\nb]]>x\t\n\ty ",
+   "br": true,
+   "expected": "<details>\n<summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>\n<p>Lorem — one ipsum naïve \"q\" x naïve two</details>\n<p><![CDATA[a\nb]]>x<br />\n\ty </p>\n",
+   "got": "<details>\n<summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>\n<p>Lorem — one ipsum naïve \"q\" x naïve two</details>\n<p><![CDATA[a\nb]]>x<br />\n\ty</p>\n"
+  },
+  {
+   "id": "heldout-edge/1035/nobr",
+   "text": "<details><summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>Lorem — one ipsum naïve \"q\" x naïve two</details>\n \n<![CDATA[a\nb]]>x\t\n\ty ",
+   "br": false,
+   "expected": "<details>\n<summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>\n<p>Lorem — one ipsum naïve \"q\" x naïve two</details>\n<p><![CDATA[a\nb]]>x\t\n\ty </p>\n",
+   "got": "<details>\n<summary>Lorem — one ipsum naïve \"q\" x naïve two</summary>\n<p>Lorem — one ipsum naïve \"q\" x naïve two</details>\n<p><![CDATA[a\nb]]>x\t\n\ty</p>\n"
+  },
+  {
+   "id": "heldout-edge/1041/br",
+   "text": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure> </pre>\n<select>\n<option>a</option>\n<option>b</option>\n</select>\n\n<form action=\"/f\"><br> ipsum</form>\n \n<!-->\n\n<br/> ",
+   "br": true,
+   "expected": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure>\n</pre>\n<p><select><option>a</option><option>b</option></select></p>\n<form action=\"/f\"> ipsum</form>\n<p><!--></p>\n<p> </p>\n",
+   "got": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure>\n</pre>\n<p><select><option>a</option><option>b</option></select></p>\n<form action=\"/f\"> ipsum</form>\n<p><!--></p>\n<p></p>\n"
+  },
+  {
+   "id": "heldout-edge/1041/nobr",
+   "text": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure> </pre>\n<select>\n<option>a</option>\n<option>b</option>\n</select>\n\n<form action=\"/f\"><br> ipsum</form>\n \n<!-->\n\n<br/> ",
+   "br": false,
+   "expected": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure>\n</pre>\n<p><select><option>a</option><option>b</option></select></p>\n<form action=\"/f\"><br> ipsum</form>\n<p><!--></p>\n<p><br/> </p>\n",
+   "got": "<figure>delta Lorem — one one onebeta gamma<figcaption>delta Lorem — one one onebeta gamma</figcaption></figure>\n</pre>\n<p><select><option>a</option><option>b</option></select></p>\n<form action=\"/f\"><br> ipsum</form>\n<p><!--></p>\n<p><br/></p>\n"
+  },
+  {
+   "id": "heldout-edge/1047/br",
+   "text": "<a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object> ",
+   "br": true,
+   "expected": "<p><a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> </p>\n",
+   "got": "<p><a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n"
+  },
+  {
+   "id": "heldout-edge/1047/nobr",
+   "text": "<a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object> ",
+   "br": false,
+   "expected": "<p><a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> </p>\n",
+   "got": "<p><a href=\"https://example.test/\">ipsum a&amp;b</a><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n"
+  },
+  {
+   "id": "heldout-edge/1056/br",
+   "text": "[audio src=\"a.mp3\"]\n<source src=\"a.ogg\">\n[/audio] <video controls>\n<source src=\"v.mp4\">\n<track src=\"t.vtt\">\n</video>\n\n[audio src=\"a.mp3\"]\n<source src=\"a.ogg\">\n[/audio]\n\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure> <object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object>\nLorem two done. Lorem ipsum done. it's ",
+   "br": true,
+   "expected": "<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio] <video controls><source src=\"v.mp4\"><track src=\"t.vtt\"></video></p>\n<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio]</p>\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure>\n<p> <object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object><br />\nLorem two done. Lorem ipsum done. it's </p>\n",
+   "got": "<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio] <video controls><source src=\"v.mp4\"><track src=\"t.vtt\"></video></p>\n<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio]</p>\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure>\n<p> <object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object><br />\nLorem two done. Lorem ipsum done. it's</p>\n"
+  },
+  {
+   "id": "heldout-edge/1056/nobr",
+   "text": "[audio src=\"a.mp3\"]\n<source src=\"a.ogg\">\n[/audio] <video controls>\n<source src=\"v.mp4\">\n<track src=\"t.vtt\">\n</video>\n\n[audio src=\"a.mp3\"]\n<source src=\"a.ogg\">\n[/audio]\n\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure> <object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object>\nLorem two done. Lorem ipsum done. it's ",
+   "br": false,
+   "expected": "<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio] <video controls><source src=\"v.mp4\"><track src=\"t.vtt\"></video></p>\n<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio]</p>\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure>\n<p> <object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object>\nLorem two done. Lorem ipsum done. it's </p>\n",
+   "got": "<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio] <video controls><source src=\"v.mp4\"><track src=\"t.vtt\"></video></p>\n<p>[audio src=\"a.mp3\"]<source src=\"a.ogg\">[/audio]</p>\n<figure>café x Lorem 42<figcaption>café x Lorem 42</figcaption></figure>\n<p> <object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object>\nLorem two done. Lorem ipsum done. it's</p>\n"
+  },
+  {
+   "id": "heldout-edge/1063/br",
+   "text": "<p class=\"a\nb\">attr</p>\n\nx\t\n\ty\n\ntail <\n \n",
+   "br": true,
+   "expected": "<p class=\"a\nb\">attr</p>\n<p>x<br />\n\ty</p>\n<p>tail <\n \n\n</p>\n",
+   "got": "<p class=\"a\nb\">attr</p>\n<p>x<br />\n\ty</p>\n<p>tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1063/nobr",
+   "text": "<p class=\"a\nb\">attr</p>\n\nx\t\n\ty\n\ntail <\n \n",
+   "br": false,
+   "expected": "<p class=\"a\nb\">attr</p>\n<p>x\t\n\ty</p>\n<p>tail <\n \n\n</p>\n",
+   "got": "<p class=\"a\nb\">attr</p>\n<p>x\t\n\ty</p>\n<p>tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1082/br",
+   "text": "a&amp;b — beta x café 42 done.\n<figure><img src=\"f\">\n<figcaption>cap</figcaption>\n</figure>\n \n<li>loose\nitem</li>\n<b>unclosed ",
+   "br": true,
+   "expected": "<p>a&amp;b — beta x café 42 done.</p>\n<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<li>loose<br />\nitem</li>\n<p><b>unclosed </p>\n",
+   "got": "<p>a&amp;b — beta x café 42 done.</p>\n<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<li>loose<br />\nitem</li>\n<p><b>unclosed</p>\n"
+  },
+  {
+   "id": "heldout-edge/1082/nobr",
+   "text": "a&amp;b — beta x café 42 done.\n<figure><img src=\"f\">\n<figcaption>cap</figcaption>\n</figure>\n \n<li>loose\nitem</li>\n<b>unclosed ",
+   "br": false,
+   "expected": "<p>a&amp;b — beta x café 42 done.</p>\n<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<li>loose\nitem</li>\n<p><b>unclosed </p>\n",
+   "got": "<p>a&amp;b — beta x café 42 done.</p>\n<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<li>loose\nitem</li>\n<p><b>unclosed</p>\n"
+  },
+  {
+   "id": "heldout-edge/1083/br",
+   "text": "<span class=\"s\">gamma it's</span>\n\n<link rel=\"x\">\n\n<pre>z\n \ntwo one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum ",
+   "br": true,
+   "expected": "<p><span class=\"s\">gamma it's</span></p>\n<link rel=\"x\">\n<pre>z</p>\n<p>two one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum </p>\n",
+   "got": "<p><span class=\"s\">gamma it's</span></p>\n<link rel=\"x\">\n<pre>z</p>\n<p>two one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum</p>\n"
+  },
+  {
+   "id": "heldout-edge/1083/nobr",
+   "text": "<span class=\"s\">gamma it's</span>\n\n<link rel=\"x\">\n\n<pre>z\n \ntwo one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum ",
+   "br": false,
+   "expected": "<p><span class=\"s\">gamma it's</span></p>\n<link rel=\"x\">\n<pre>z</p>\n<p>two one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum </p>\n",
+   "got": "<p><span class=\"s\">gamma it's</span></p>\n<link rel=\"x\">\n<pre>z</p>\n<p>two one delta it's <img src=\"i.png\" alt=\"i\"> alpha alpha ipsum</p>\n"
+  },
+  {
+   "id": "heldout-edge/1088/br",
+   "text": "tail <\n\ndone. done. alpha x café alpha ",
+   "br": true,
+   "expected": "<p>tail <\n\ndone. done. alpha x café alpha \n</p>\n",
+   "got": "<p>tail <\n\ndone. done. alpha x café alpha\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1088/nobr",
+   "text": "tail <\n\ndone. done. alpha x café alpha ",
+   "br": false,
+   "expected": "<p>tail <\n\ndone. done. alpha x café alpha \n</p>\n",
+   "got": "<p>tail <\n\ndone. done. alpha x café alpha\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1089/br",
+   "text": "<details><summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n\n<blockquote><b>done.</b></blockquote>\n<svg>\n<path d=\"M0\"/>\n</svg><br /> \nafter ",
+   "br": true,
+   "expected": "<details>\n<summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary>\n<p><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n<blockquote><p><b>done.</b></p></blockquote>\n<p><svg>\n<path d=\"M0\"/>\n</svg><br /> <br />\nafter </p>\n",
+   "got": "<details>\n<summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary>\n<p><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n<blockquote><p><b>done.</b></p></blockquote>\n<p><svg>\n<path d=\"M0\"/>\n</svg><br /> <br />\nafter</p>\n"
+  },
+  {
+   "id": "heldout-edge/1089/nobr",
+   "text": "<details><summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n\n<blockquote><b>done.</b></blockquote>\n<svg>\n<path d=\"M0\"/>\n</svg><br /> \nafter ",
+   "br": false,
+   "expected": "<details>\n<summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary>\n<p><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n<blockquote><p><b>done.</b></p></blockquote>\n<p><svg>\n<path d=\"M0\"/>\n</svg><br /> \nafter </p>\n",
+   "got": "<details>\n<summary><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</summary>\n<p><span class=\"s\">two alpha</span>—— 42 done. a&amp;b</details>\n<blockquote><p><b>done.</b></p></blockquote>\n<p><svg>\n<path d=\"M0\"/>\n</svg><br /> \nafter</p>\n"
+  },
+  {
+   "id": "heldout-edge/1090/br",
+   "text": "done. done. two<script>var a=1;\nvar b=2;</script> ",
+   "br": true,
+   "expected": "<p>done. done. two<script>var a=1;\nvar b=2;</script> </p>\n",
+   "got": "<p>done. done. two<script>var a=1;\nvar b=2;</script></p>\n"
+  },
+  {
+   "id": "heldout-edge/1090/nobr",
+   "text": "done. done. two<script>var a=1;\nvar b=2;</script> ",
+   "br": false,
+   "expected": "<p>done. done. two<script>var a=1;\nvar b=2;</script> </p>\n",
+   "got": "<p>done. done. two<script>var a=1;\nvar b=2;</script></p>\n"
+  },
+  {
+   "id": "heldout-edge/1097/br",
+   "text": "<br /> one delta a&amp;b beta\n\n</pre><br>\n<br> <code>beta one</code> it'sone ipsum ",
+   "br": true,
+   "expected": "<p> one delta a&amp;b beta</p>\n</pre>\n<p> <code>beta one</code> it'sone ipsum </p>\n",
+   "got": "<p> one delta a&amp;b beta</p>\n</pre>\n<p> <code>beta one</code> it'sone ipsum</p>\n"
+  },
+  {
+   "id": "heldout-edge/1097/nobr",
+   "text": "<br /> one delta a&amp;b beta\n\n</pre><br>\n<br> <code>beta one</code> it'sone ipsum ",
+   "br": false,
+   "expected": "<p> one delta a&amp;b beta</p>\n</pre>\n<p> <code>beta one</code> it'sone ipsum </p>\n",
+   "got": "<p> one delta a&amp;b beta</p>\n</pre>\n<p> <code>beta one</code> it'sone ipsum</p>\n"
+  },
+  {
+   "id": "heldout-edge/1114/br",
+   "text": "<style>p{}\na{}</style> <hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n \n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<svg>\n<path d=\"M0\"/>\n</svg> ",
+   "br": true,
+   "expected": "<style>p{}\na{}</style>\n<hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<p><svg>\n<path d=\"M0\"/>\n</svg> </p>\n",
+   "got": "<style>p{}\na{}</style>\n<hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n"
+  },
+  {
+   "id": "heldout-edge/1114/nobr",
+   "text": "<style>p{}\na{}</style> <hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n \n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<svg>\n<path d=\"M0\"/>\n</svg> ",
+   "br": false,
+   "expected": "<style>p{}\na{}</style>\n<hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<p><svg>\n<path d=\"M0\"/>\n</svg> </p>\n",
+   "got": "<style>p{}\na{}</style>\n<hr class=\"h\">\n<address>one x<strong>—</strong> a&amp;b</address>\n<style>p{}\na{}</style>\n<figure>one it's <a href=\"https://example.test/\">— delta</a><figcaption>one it's <a href=\"https://example.test/\">— delta</a></figcaption></figure>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n"
+  },
+  {
+   "id": "heldout-edge/1128/br",
+   "text": "<strong>beta</strong><object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object> gammax gammaalpha —\n \n<li>loose\nitem</li>\nipsum café done. \"q\" <b>\"q\" done.</b> ",
+   "br": true,
+   "expected": "<p><strong>beta</strong><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> gammax gammaalpha —</p>\n<li>loose<br />\nitem</li>\n<p>ipsum café done. \"q\" <b>\"q\" done.</b> </p>\n",
+   "got": "<p><strong>beta</strong><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> gammax gammaalpha —</p>\n<li>loose<br />\nitem</li>\n<p>ipsum café done. \"q\" <b>\"q\" done.</b></p>\n"
+  },
+  {
+   "id": "heldout-edge/1128/nobr",
+   "text": "<strong>beta</strong><object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object> gammax gammaalpha —\n \n<li>loose\nitem</li>\nipsum café done. \"q\" <b>\"q\" done.</b> ",
+   "br": false,
+   "expected": "<p><strong>beta</strong><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> gammax gammaalpha —</p>\n<li>loose\nitem</li>\n<p>ipsum café done. \"q\" <b>\"q\" done.</b> </p>\n",
+   "got": "<p><strong>beta</strong><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object> gammax gammaalpha —</p>\n<li>loose\nitem</li>\n<p>ipsum café done. \"q\" <b>\"q\" done.</b></p>\n"
+  },
+  {
+   "id": "heldout-edge/1130/br",
+   "text": "<select>\n<option>a</option>\n<option>b</option>\n</select>\n<dl><dt><em>two</em> alpha Lorem x alpha</dt><dd><em>two</em> alpha Lorem x alpha</dd></dl>\n<svg>\n<path d=\"M0\"/>\n</svg>\n \n— beta two two\n \ntail <\n",
+   "br": true,
+   "expected": "<p><select><option>a</option><option>b</option></select></p>\n<dl>\n<dt><em>two</em> alpha Lorem x alpha</dt>\n<dd><em>two</em> alpha Lorem x alpha</dd>\n</dl>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n<p>— beta two two</p>\n<p>tail <\n\n</p>\n",
+   "got": "<p><select><option>a</option><option>b</option></select></p>\n<dl>\n<dt><em>two</em> alpha Lorem x alpha</dt>\n<dd><em>two</em> alpha Lorem x alpha</dd>\n</dl>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n<p>— beta two two</p>\n<p>tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1130/nobr",
+   "text": "<select>\n<option>a</option>\n<option>b</option>\n</select>\n<dl><dt><em>two</em> alpha Lorem x alpha</dt><dd><em>two</em> alpha Lorem x alpha</dd></dl>\n<svg>\n<path d=\"M0\"/>\n</svg>\n \n— beta two two\n \ntail <\n",
+   "br": false,
+   "expected": "<p><select><option>a</option><option>b</option></select></p>\n<dl>\n<dt><em>two</em> alpha Lorem x alpha</dt>\n<dd><em>two</em> alpha Lorem x alpha</dd>\n</dl>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n<p>— beta two two</p>\n<p>tail <\n\n</p>\n",
+   "got": "<p><select><option>a</option><option>b</option></select></p>\n<dl>\n<dt><em>two</em> alpha Lorem x alpha</dt>\n<dd><em>two</em> alpha Lorem x alpha</dd>\n</dl>\n<p><svg>\n<path d=\"M0\"/>\n</svg></p>\n<p>— beta two two</p>\n<p>tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1144/br",
+   "text": "<a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha\n \n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n\n<!--> ",
+   "br": true,
+   "expected": "<p><a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha</p>\n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n<p><!--> </p>\n",
+   "got": "<p><a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha</p>\n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n<p><!--></p>\n"
+  },
+  {
+   "id": "heldout-edge/1144/nobr",
+   "text": "<a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha\n \n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n\n<!--> ",
+   "br": false,
+   "expected": "<p><a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha</p>\n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n<p><!--> </p>\n",
+   "got": "<p><a\nhref=\"m\">multi</a> one 42 alpha naïve done. done.delta a&amp;b alpha</p>\n<h2><strong>gamma alpha</strong> <b>\"q\" done.</b><strong>42 it's</strong></h2>\n<p><!--></p>\n"
+  },
+  {
+   "id": "heldout-edge/1146/br",
+   "text": "<hr /> <br /> x ipsum delta delta\n<br /> \nafterx\t\n\ty\n \ncafé naïve gamma gamma it's done. beta two ",
+   "br": true,
+   "expected": "<hr />\n<p> x ipsum delta delta<br />\n<br /> <br />\nafterx<br />\n\ty</p>\n<p>café naïve gamma gamma it's done. beta two </p>\n",
+   "got": "<hr />\n<p> x ipsum delta delta<br />\n<br /> <br />\nafterx<br />\n\ty</p>\n<p>café naïve gamma gamma it's done. beta two</p>\n"
+  },
+  {
+   "id": "heldout-edge/1146/nobr",
+   "text": "<hr /> <br /> x ipsum delta delta\n<br /> \nafterx\t\n\ty\n \ncafé naïve gamma gamma it's done. beta two ",
+   "br": false,
+   "expected": "<hr />\n<p> x ipsum delta delta\n<br /> \nafterx\t\n\ty</p>\n<p>café naïve gamma gamma it's done. beta two </p>\n",
+   "got": "<hr />\n<p> x ipsum delta delta\n<br /> \nafterx\t\n\ty</p>\n<p>café naïve gamma gamma it's done. beta two</p>\n"
+  },
+  {
+   "id": "heldout-edge/1149/br",
+   "text": "<![CDATA[a\nb]]>\n \ntail < tail <\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul> tail <\n\n",
+   "br": true,
+   "expected": "<p><![CDATA[a\nb]]></p>\n<p>tail < tail <\n\n\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul>\n<p> tail <\n\n\n</p>\n",
+   "got": "<p><![CDATA[a\nb]]></p>\n<p>tail < tail <\n\n\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul>\n<p> tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1149/nobr",
+   "text": "<![CDATA[a\nb]]>\n \ntail < tail <\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul> tail <\n\n",
+   "br": false,
+   "expected": "<p><![CDATA[a\nb]]></p>\n<p>tail < tail <\n\n\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul>\n<p> tail <\n\n\n</p>\n",
+   "got": "<p><![CDATA[a\nb]]></p>\n<p>tail < tail <\n\n\n\n<ul>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n<li><img src=\"i.png\" alt=\"i\"><em>ipsum it's</em></li>\n</ul>\n<p> tail <\n</p>\n"
+  },
+  {
+   "id": "heldout-edge/1157/br",
+   "text": "<figure><img src=\"f\">\n<figcaption>cap</figcaption>\n</figure>\nnaïve naïve <param name=\"a\"><hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one ",
+   "br": true,
+   "expected": "<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<p>naïve naïve <param name=\"a\">\n<hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one </p>\n",
+   "got": "<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<p>naïve naïve <param name=\"a\">\n<hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one</p>\n"
+  },
+  {
+   "id": "heldout-edge/1157/nobr",
+   "text": "<figure><img src=\"f\">\n<figcaption>cap</figcaption>\n</figure>\nnaïve naïve <param name=\"a\"><hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one ",
+   "br": false,
+   "expected": "<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<p>naïve naïve <param name=\"a\">\n<hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one </p>\n",
+   "got": "<figure><img src=\"f\"><figcaption>cap</figcaption></figure>\n<p>naïve naïve <param name=\"a\">\n<hr class=\"h\">it's <strong>\"q\"</strong> café — naïve one</p>\n"
+  },
+  {
+   "id": "heldout-edge/1167/br",
+   "text": "<details><summary><a href=\"https://example.test/\">alpha</a></summary><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta<dl><dt>— one <strong>done.</strong></dt><dd>— one <strong>done.</strong></dd></dl>\n<a href=\"https://example.test/\">delta</a> ",
+   "br": true,
+   "expected": "<details>\n<summary><a href=\"https://example.test/\">alpha</a></summary>\n<p><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p>\n<p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta</p>\n<dl>\n<dt>— one <strong>done.</strong></dt>\n<dd>— one <strong>done.</strong></dd>\n</dl>\n<p><a href=\"https://example.test/\">delta</a> </p>\n",
+   "got": "<details>\n<summary><a href=\"https://example.test/\">alpha</a></summary>\n<p><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p>\n<p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta</p>\n<dl>\n<dt>— one <strong>done.</strong></dt>\n<dd>— one <strong>done.</strong></dd>\n</dl>\n<p><a href=\"https://example.test/\">delta</a></p>\n"
+  },
+  {
+   "id": "heldout-edge/1167/nobr",
+   "text": "<details><summary><a href=\"https://example.test/\">alpha</a></summary><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta<dl><dt>— one <strong>done.</strong></dt><dd>— one <strong>done.</strong></dd></dl>\n<a href=\"https://example.test/\">delta</a> ",
+   "br": false,
+   "expected": "<details>\n<summary><a href=\"https://example.test/\">alpha</a></summary>\n<p><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p>\n<p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta</p>\n<dl>\n<dt>— one <strong>done.</strong></dt>\n<dd>— one <strong>done.</strong></dd>\n</dl>\n<p><a href=\"https://example.test/\">delta</a> </p>\n",
+   "got": "<details>\n<summary><a href=\"https://example.test/\">alpha</a></summary>\n<p><a href=\"https://example.test/\">alpha</a></details>\n<p>done. x x alpha two it's</p>\n<p> <a href=\"https://example.test/\">one</a> delta a&amp;b one delta</p>\n<dl>\n<dt>— one <strong>done.</strong></dt>\n<dd>— one <strong>done.</strong></dd>\n</dl>\n<p><a href=\"https://example.test/\">delta</a></p>\n"
+  },
+  {
+   "id": "heldout-edge/1174/br",
+   "text": "<hr>\n<a\nhref=\"m\">multi</a>\n\n— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up\ncase</P> ",
+   "br": true,
+   "expected": "<hr>\n<p><a\nhref=\"m\">multi</a></p>\n<p>— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up<br />\ncase</P> </p>\n",
+   "got": "<hr>\n<p><a\nhref=\"m\">multi</a></p>\n<p>— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up<br />\ncase</P></p>\n"
+  },
+  {
+   "id": "heldout-edge/1174/nobr",
+   "text": "<hr>\n<a\nhref=\"m\">multi</a>\n\n— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up\ncase</P> ",
+   "br": false,
+   "expected": "<hr>\n<p><a\nhref=\"m\">multi</a></p>\n<p>— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up\ncase</P> </p>\n",
+   "got": "<hr>\n<p><a\nhref=\"m\">multi</a></p>\n<p>— naïve delta Lorem<em>done.</em>delta x a&amp;bcafé two <P>up\ncase</P></p>\n"
+  },
+  {
+   "id": "heldout-edge/1175/br",
+   "text": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n \nx\t\n\ty\n<hr />\n\n<br /> \nafter<DIV>x</DIV>\n\n<a href=\"https://example.test/\">gamma</a> ",
+   "br": true,
+   "expected": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n<p>x<br />\n\ty</p>\n<hr />\n<p> <br />\nafter<DIV>x</DIV></p>\n<p><a href=\"https://example.test/\">gamma</a> </p>\n",
+   "got": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n<p>x<br />\n\ty</p>\n<hr />\n<p> <br />\nafter<DIV>x</DIV></p>\n<p><a href=\"https://example.test/\">gamma</a></p>\n"
+  },
+  {
+   "id": "heldout-edge/1175/nobr",
+   "text": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n \nx\t\n\ty\n<hr />\n\n<br /> \nafter<DIV>x</DIV>\n\n<a href=\"https://example.test/\">gamma</a> ",
+   "br": false,
+   "expected": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n<p>x\t\n\ty</p>\n<hr />\n<p> \nafter<DIV>x</DIV></p>\n<p><a href=\"https://example.test/\">gamma</a> </p>\n",
+   "got": "<ul>\n<li>delta \"q\" ipsum Lorem</li>\n<li>delta \"q\" ipsum Lorem</li>\n</ul>\n<p>x\t\n\ty</p>\n<hr />\n<p> \nafter<DIV>x</DIV></p>\n<p><a href=\"https://example.test/\">gamma</a></p>\n"
+  },
+  {
+   "id": "heldout-edge/1180/br",
+   "text": "<a\nhref=\"m\">multi</a>\n \n<br>\n \n<object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object><p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p>\n<track src=\"t\">\n<code>it's done.</code> <br/> <span class=\"s\">gamma beta</span> ",
+   "br": true,
+   "expected": "<p><a\nhref=\"m\">multi</a></p>\n<p></p>\n<p><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n<p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p><track src=\"t\"><code>it's done.</code> <br /> <span class=\"s\">gamma beta</span> </p>\n",
+   "got": "<p><a\nhref=\"m\">multi</a></p>\n<p></p>\n<p><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n<p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p><track src=\"t\"><code>it's done.</code> <br /> <span class=\"s\">gamma beta</span></p>\n"
+  },
+  {
+   "id": "heldout-edge/1180/nobr",
+   "text": "<a\nhref=\"m\">multi</a>\n \n<br>\n \n<object data=\"o\">\n<param name=\"p\" value=\"v\">\n<embed src=\"e\">\n</object><p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p>\n<track src=\"t\">\n<code>it's done.</code> <br/> <span class=\"s\">gamma beta</span> ",
+   "br": false,
+   "expected": "<p><a\nhref=\"m\">multi</a></p>\n<p><br></p>\n<p><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n<p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p><track src=\"t\"><code>it's done.</code> <br/> <span class=\"s\">gamma beta</span> </p>\n",
+   "got": "<p><a\nhref=\"m\">multi</a></p>\n<p><br></p>\n<p><object data=\"o\"><param name=\"p\" value=\"v\"><embed src=\"e\"></object></p>\n<p>gamma x \"q\" <img src=\"i.png\" alt=\"i\"> 42</p><track src=\"t\"><code>it's done.</code> <br/> <span class=\"s\">gamma beta</span></p>\n"
+  },
+  {
+   "id": "heldout-edge/1190/br",
+   "text": "<li>loose\nitem</li> <!-- note\nmore --> </pre><math>\n<mi>x</mi>\n</math>\n\n<script>var a=1;\nvar b=2;</script> ",
+   "br": true,
+   "expected": "<li>loose<br />\nitem</li>\n<p> <!-- note\nmore --> </pre>\n<p><math>\n<mi>x</mi>\n</math></p>\n<p><script>var a=1;\nvar b=2;</script> </p>\n",
+   "got": "<li>loose<br />\nitem</li>\n<p> <!-- note\nmore --> </pre>\n<p><math>\n<mi>x</mi>\n</math></p>\n<p><script>var a=1;\nvar b=2;</script></p>\n"
+  },
+  {
+   "id": "heldout-edge/1190/nobr",
+   "text": "<li>loose\nitem</li> <!-- note\nmore --> </pre><math>\n<mi>x</mi>\n</math>\n\n<script>var a=1;\nvar b=2;</script> ",
+   "br": false,
+   "expected": "<li>loose\nitem</li>\n<p> <!-- note\nmore --> </pre>\n<p><math>\n<mi>x</mi>\n</math></p>\n<p><script>var a=1;\nvar b=2;</script> </p>\n",
+   "got": "<li>loose\nitem</li>\n<p> <!-- note\nmore --> </pre>\n<p><math>\n<mi>x</mi>\n</math></p>\n<p><script>var a=1;\nvar b=2;</script></p>\n"
+  },
+  {
+   "id": "heldout-edge/1191/br",
+   "text": "done. Lorem\n\n<details><summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z ",
+   "br": true,
+   "expected": "<p>done. Lorem</p>\n<details>\n<summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>\n<p>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z </p>\n",
+   "got": "<p>done. Lorem</p>\n<details>\n<summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>\n<p>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z</p>\n"
+  },
+  {
+   "id": "heldout-edge/1191/nobr",
+   "text": "done. Lorem\n\n<details><summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z ",
+   "br": false,
+   "expected": "<p>done. Lorem</p>\n<details>\n<summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>\n<p>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z </p>\n",
+   "got": "<p>done. Lorem</p>\n<details>\n<summary>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></summary>\n<p>it's delta a&amp;b two done.<img src=\"i.png\" alt=\"i\"></details>\n<pre>z</p>\n"
+  },
+  {
+   "id": "heldout-edge/1196/br",
+   "text": "<span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\">\n \n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<![CDATA[a\nb]]> ",
+   "br": true,
+   "expected": "<p><span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\"></p>\n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<p><![CDATA[a\nb]]> </p>\n",
+   "got": "<p><span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\"></p>\n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<p><![CDATA[a\nb]]></p>\n"
+  },
+  {
+   "id": "heldout-edge/1196/nobr",
+   "text": "<span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\">\n \n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<![CDATA[a\nb]]> ",
+   "br": false,
+   "expected": "<p><span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\"></p>\n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<p><![CDATA[a\nb]]> </p>\n",
+   "got": "<p><span class=\"s\">it's done.</span><a href=\"https://example.test/\">it's alpha</a><img src=\"i.png\" alt=\"i\"></p>\n<p>alpha xalpha café — a&amp;b <span class=\"s\">Lorem café</span></p>\n<p><![CDATA[a\nb]]></p>\n"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+## full
+{"stats":{"nodes":18,"anchors":31,"tokens":1515,"covered":1515,"shared":0,"tests":0,"passed":0},"errors":[],"warnings":[]}
+## nc1 drop autop.empty links
+{"stats":{"nodes":18,"anchors":29,"tokens":1515,"covered":1404,"shared":0,"tests":0,"passed":0},"errors":["definition \"autop.empty\" has no accepted anchor of its own or in its dependency closure","coverage: \"candidate/autop.mjs\" has uncovered tokens starting on lines 50, 51, 52, 53, 54, 55, 56, 57, 89, 90"],"warnings":[]}
+## nc2 apply the diagnostic one-line fix in place
+{"stats":{"nodes":18,"anchors":30,"tokens":1511,"covered":1499,"shared":0,"tests":0,"passed":0},"errors":["map.json: anchor 1 of \"autop.empty\": stale or missing fingerprint for candidate/autop.mjs:88-90","coverage: \"candidate/autop.mjs\" has uncovered tokens starting on lines 89"],"warnings":[]}

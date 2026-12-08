@@ -1,0 +1,294 @@
+{
+  "scope": [
+    "candidate/autop.mjs"
+  ],
+  "sourceTypes": {
+    "candidate/autop.mjs": "module"
+  },
+  "links": {
+    "autop": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "c61908bdf18da1ad9ee0604590bad2bc1989faa49d240aa3c3ad579a15ae4ac5"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          87,
+          87
+        ],
+        "sha256": "d4ac8de12604374b4ddc027336386dde68c3adaf5a9124460760b1fe544fe7de"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          194,
+          195
+        ],
+        "sha256": "3500b3e3d5e2f0b516df5e8c3ee8df16ba8a29b567e7f19f5e74909792ee323f"
+      }
+    ],
+    "autop.ws": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          3,
+          3
+        ],
+        "sha256": "738ffa436bc60b03e27dc5cb13fbb2da2ba51119144cf4c325fa144cc0fc95e6"
+      }
+    ],
+    "autop.blocks": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          5,
+          8
+        ],
+        "sha256": "dba89b604d10d19558cbf35fb91a455b4a00e29c054eccd7f6955a50b5dc56a8"
+      }
+    ],
+    "autop.empty": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          50,
+          57
+        ],
+        "sha256": "804004f72aa282c0a1c61b0c8721293933afef905386b5e17b5c679ccb05f5b5"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          88,
+          90
+        ],
+        "sha256": "3fa8f3f2e43a6517faea7eb4859ff075ec69b7c177f1e8da1ebbcbb24c3fa885"
+      }
+    ],
+    "autop.pad": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          92,
+          93
+        ],
+        "sha256": "f03466efbb08269a06d73a33367ae18978b3411347d6f970f77c1d76dcea2da8"
+      }
+    ],
+    "autop.pre.extract": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          95,
+          111
+        ],
+        "sha256": "b0f37501c2846dd74e0ca1d61bfed915a21527c4e3007c92dc88254abc92758f"
+      }
+    ],
+    "autop.br.pairs": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "23a5a167ae114df81d53f1b6aad6758efa11a973fcea4d0cfda56c9ab139a194"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          113,
+          114
+        ],
+        "sha256": "be508c83708e11b8bfd99ce29acfd8d3b037eab8744688a71d1c5075c607efab"
+      }
+    ],
+    "autop.block.space": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          14,
+          16
+        ],
+        "sha256": "b1810c4b09cd1025fcc4803d70894a08aba08d259abf17625951d2400c25a5f0"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          116,
+          119
+        ],
+        "sha256": "7346fd4cff66f1b1a9ccf797fcc0ac5207a5f13252232c6573a8cc90aa73e4b9"
+      }
+    ],
+    "autop.newline.normalise": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          121,
+          122
+        ],
+        "sha256": "d78ceb006cd86686609ac46e97d5a7fbc6620f1a873c521a63a3af135b579e27"
+      }
+    ],
+    "autop.tag.split": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          59,
+          79
+        ],
+        "sha256": "ce3d615f6122e28d035b906b5bd11fb0175321c2ade15fdcccda9c1963345f64"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          81,
+          85
+        ],
+        "sha256": "eaf36071e7ccf7d5bf3b072d249a14575799e62c4746db6df329076e17dffba2"
+      }
+    ],
+    "autop.tag.newlines": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "609999c2ed8c9f70d257c6007f8302d35fe54ebc224bdf552a83fade46587283"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          80,
+          80
+        ],
+        "sha256": "28d86778615f6af47bb1bc4f40face756749768e5111f114cfa234a5060c25af"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          124,
+          125
+        ],
+        "sha256": "1ab3f370d3a69d35c2d785fc95f3c831e384342764064ef4b62b1df5b9462ddb"
+      }
+    ],
+    "autop.collapse": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          18,
+          27
+        ],
+        "sha256": "c344ad5fa1c07f946a74ade4308d95a7de7a85f21e53d39138391b9bae891e96"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          127,
+          145
+        ],
+        "sha256": "a9c075f04e86dc8d36a49cf03960eadc3c611401a08e1e3ab0aa834f4bca3d60"
+      }
+    ],
+    "autop.paragraphs": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          29,
+          30
+        ],
+        "sha256": "250f6b3e1c46f960bf9ec797fdf87cdeac3761cd546631c6a76c09f6598f892f"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          147,
+          159
+        ],
+        "sha256": "3d8464a0d8605ea1ce417c1a3ab14866e68cb6d5b41b029e0fdd80797ee802d5"
+      }
+    ],
+    "autop.p.repair": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          32,
+          38
+        ],
+        "sha256": "0ab3f79a21f60c256a7cefc0dac06a7213f6d965cd56ceee9251ba75ca7b9caa"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          161,
+          169
+        ],
+        "sha256": "5c5e37fabd2c616bfc10f053d581106d3252050b92a3f7d3f3678c7c88896053"
+      }
+    ],
+    "autop.linebreaks": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          40,
+          42
+        ],
+        "sha256": "d160e85d9587ca1678cd146b4ae70c807752d8ccd6aa9641b860fa22d77891f5"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          171,
+          177
+        ],
+        "sha256": "cfee8c13b685a8c424a5edb4e34de14ce747d26ef159e0a8f6324e86545ac46e"
+      }
+    ],
+    "autop.br.cleanup": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          44,
+          46
+        ],
+        "sha256": "787e5d8cee54cce2e579296c30aacba3275833278b6bc564fce53d9fee88e0f2"
+      },
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          179,
+          182
+        ],
+        "sha256": "8b7bbce762fed9713f227f30433d4fbac9bf0a40a113710d3eeb67ef05454298"
+      }
+    ],
+    "autop.pre.restore": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          184,
+          187
+        ],
+        "sha256": "fbd8f9fd81c44232f9f0a48ec240fc680fa04ff5c35f36f26f0cb38d4f6694e4"
+      }
+    ],
+    "autop.tag.restore": [
+      {
+        "file": "candidate/autop.mjs",
+        "lines": [
+          189,
+          192
+        ],
+        "sha256": "09f895dfb49b92ade784965115e417fd9c53e9afad8fe4f069661c9c9fd987e3"
+      }
+    ]
+  }
+}

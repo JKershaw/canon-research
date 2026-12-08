@@ -1,0 +1,684 @@
+{
+ "total": 1712,
+ "divergent": 134,
+ "byClass": {
+  "specification-ambiguity:autop.empty": 134
+ },
+ "casesWithEdgeWhitespace": 1092,
+ "casesWithNonNewlineEdgeWhitespace": 490,
+ "divergentWithNonNewlineEdgeWhitespace": 130,
+ "candidateDivergence": 0,
+ "oracleOrSetupIssue": 0,
+ "items": [
+  {
+   "id": "fixed/leading-ws/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "fixed/leading-ws/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1003/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1003/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1007/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1007/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1008/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1008/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1018/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1018/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1021/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1021/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1025/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1025/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1031/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1031/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1036/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1036/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1042/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1042/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1049/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1049/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1079/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1079/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1083/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1083/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1084/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1084/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1099/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1099/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1134/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1134/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1160/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1160/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1166/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1166/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1167/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1167/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1180/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1180/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1184/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1184/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1190/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1190/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1199/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-prose/1199/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1006/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1006/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1020/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1020/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1022/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1022/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1025/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1025/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1040/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1040/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1061/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1061/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1070/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1070/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1085/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1085/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1091/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1091/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1150/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1150/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1162/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1162/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1164/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1164/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1169/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1169/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1175/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1175/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1178/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1178/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1179/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1179/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1186/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1186/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1198/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-blocks/1198/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1009/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1009/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1035/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1035/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1041/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1041/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1047/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1047/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1056/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1056/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1063/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1063/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1082/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1082/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1083/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1083/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1088/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1088/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1089/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1089/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1090/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1090/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1097/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1097/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1114/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1114/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1128/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1128/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1130/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": false
+  },
+  {
+   "id": "heldout-edge/1130/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": false
+  },
+  {
+   "id": "heldout-edge/1144/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1144/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1146/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1146/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1149/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": false
+  },
+  {
+   "id": "heldout-edge/1149/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": false
+  },
+  {
+   "id": "heldout-edge/1157/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1157/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1167/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1167/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1174/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1174/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1175/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1175/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1180/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1180/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1190/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1190/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1191/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1191/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1196/br",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  },
+  {
+   "id": "heldout-edge/1196/nobr",
+   "class": "specification-ambiguity:autop.empty",
+   "nonNewlineEdgeWhitespace": true
+  }
+ ]
+}
