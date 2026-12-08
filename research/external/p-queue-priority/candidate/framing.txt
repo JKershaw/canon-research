@@ -1,0 +1,4 @@
+Implement the following interface and definition. Return the complete runnable source as one fenced code block, then brief assumptions. You choose the implementation.
+
+---
+

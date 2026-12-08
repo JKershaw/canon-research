@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "trial": "exploratory real-project Canon trial (not packet-only independence evidence)",
+  "frozenAt": "a7686cea25e50eab9ffee4faf5033007a3368ebf",
+  "inputs": {
+    "definition/spec.json": "597280c8f294ee43641b426ade8aef75c4e6c3de2ece5a8866ea3f66ed201f45",
+    "definition/interface.md": "12baac68b0c013ef323ae03371b4f5a7066fe2664366bee14bd63e73560ae7d8",
+    "candidate/framing.txt": "1abff3fa01bb51f1d4f9277f87e119f2df2ece313813610f4d33d324252789f3",
+    "userText": "d8c147c7fd370f55e4ae37419af9c1e1a2a4662284804a4e25fcd94aa1a812e1",
+    "userTextComposition": "framing.txt + interface.md + '\\n## spec.json\\n\\n```json\\n' + spec.json + '```\\n'"
+  },
+  "isolation": {
+    "cwd": "fresh empty mktemp directory (still empty after the request)",
+    "tools": "none (--tools \"\")",
+    "mcp": "none (--strict-mcp-config)",
+    "settingSources": "none",
+    "slashCommands": "disabled",
+    "excluded": [
+      "upstream source",
+      "package name and version",
+      "maps",
+      "evaluator",
+      "Canon engine",
+      "reference outputs"
+    ],
+    "leaked": "the required error message text contains the phrase 'promise function', which hints at the upstream domain"
+  },
+  "request": {
+    "client": "Claude Code 2.1.336 print mode",
+    "command": "claude -p --tools \"\" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources \"\" --model claude-opus-5-5 --system-prompt \"You are a software engineer.\" --output-format json < user.txt",
+    "turns": 1,
+    "attempts": 1,
+    "rawApiBodyCaptured": false
+  },
+  "response": {
+    "model": "claude-opus-5-5",
+    "isError": false,
+    "durationMs": 10971,
+    "usage": {
+      "inputTokens": 2,
+      "cacheCreationInputTokens": 2197,
+      "outputTokens": 1250,
+      "thinkingTokens": 263
+    },
+    "listCostUsd": 0.042584000000000004,
+    "resultTextSha256": "377006c7e06b5f5353137106f16606d4a619a3e292188c42dfa4f38ea24260d0",
+    "resultTextFile": "candidate/response.md"
+  },
+  "candidate": {
+    "file": "candidate/queue.mjs",
+    "extraction": "verbatim fenced js block, response.md lines 2-68, no edits",
+    "sha256": "fc7f00ce80e484ef7fd06eb855daa98d36d8f697f87da53dce3a371bf9175668",
+    "bytes": 1812,
+    "dependencies": "none"
+  },
+  "evaluation": {
+    "node": "v25.9.0",
+    "os": "darwin",
+    "results": "results.json",
+    "resultsSha256": "0c2e8231eabc6fb3440666608b98e2f284c7eeb07d92d71056a080a52f78c6d7"
+  }
+}

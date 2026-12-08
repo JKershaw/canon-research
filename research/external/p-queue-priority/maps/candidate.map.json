@@ -1,0 +1,134 @@
+{
+  "scope": [
+    "candidate/queue.mjs"
+  ],
+  "sourceTypes": {
+    "candidate/queue.mjs": "module"
+  },
+  "links": {
+    "pq": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "aff8c982830a2866216675be5ca2f228a1a7d9eb08623e2bdbdf3345bb134cc3"
+      },
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          67,
+          67
+        ],
+        "sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2"
+      }
+    ],
+    "pq.create": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          6,
+          8
+        ],
+        "sha256": "dd4461a36687a3f0d8b8a4cbfe4cbcf0ef96313241f73d3d5f9bce68125fea72"
+      }
+    ],
+    "pq.size": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          10,
+          12
+        ],
+        "sha256": "be7fc609ea2e89b04fe83357a897c687bc76fd5d5adfdf9024535d23919b048e"
+      }
+    ],
+    "pq.enqueue": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          14,
+          17
+        ],
+        "sha256": "c7e5c63fb43a037ae3cc7e51b3c2be2c4cc477001a4593ca2dd75aa626be054b"
+      },
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          19,
+          20
+        ],
+        "sha256": "e7616b18a72fa78c2aa61a0bf7b3b1a0be1a8bae467c58fc13c1702d2853bd13"
+      }
+    ],
+    "pq.order": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "a97a4c5d76c361f2acb58a8fb9935c34bb4a229c0dd13d284cd3a1b71699ea3e"
+      }
+    ],
+    "pq.insert": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          53,
+          66
+        ],
+        "sha256": "fd610a193efdb901785c775c3797e5de0abc18e13fefe51595194f35e6298f9e"
+      }
+    ],
+    "pq.dequeue": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          22,
+          25
+        ],
+        "sha256": "d120fa0b87872fce1d583691b34107e9f47b1b8b48e3ad1b041d507c14f11412"
+      }
+    ],
+    "pq.reprioritise": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          27,
+          28
+        ],
+        "sha256": "eaae385d21d77db3089c24c7225ecf005e4e29c75919a517559ea576c5ba4c69"
+      },
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          34,
+          37
+        ],
+        "sha256": "c6fe9d73bc1605fa6c0d8227b661390fa8e0d2ffe0dfd54ad85ffd2e9f779af4"
+      }
+    ],
+    "pq.missing": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          29,
+          33
+        ],
+        "sha256": "7e78f95fe0b32d49a742fbfaaed810160a2a9f741cf74f16daef2be564b4bff1"
+      }
+    ],
+    "pq.filter": [
+      {
+        "file": "candidate/queue.mjs",
+        "lines": [
+          39,
+          48
+        ],
+        "sha256": "61f6c766d773d8afd8d06ad0d4640dcd3b9efea9ce2a7dacaa11da65e16c3679"
+      }
+    ]
+  }
+}

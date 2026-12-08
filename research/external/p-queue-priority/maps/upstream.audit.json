@@ -1,0 +1,17 @@
+{
+  "engine": "research/self/standalone-handoff/candidate/lab.cjs sha256 a17c9855…1bc7, acorn 8.15.0",
+  "options": {
+    "runTests": false
+  },
+  "stats": {
+    "nodes": 10,
+    "anchors": 14,
+    "tokens": 374,
+    "covered": 374,
+    "shared": 0,
+    "tests": 0,
+    "passed": 0
+  },
+  "errors": [],
+  "warnings": []
+}

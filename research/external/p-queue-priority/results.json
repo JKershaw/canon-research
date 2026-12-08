@@ -1,0 +1,84 @@
+{
+  "node": "v25.9.0",
+  "cases": 611,
+  "referenceSelf": {
+    "accepted": [
+      11,
+      11
+    ],
+    "dev": [
+      300,
+      300
+    ],
+    "held": [
+      300,
+      300
+    ],
+    "side": true
+  },
+  "mutants": {
+    "fast-path-strict": {
+      "killed": false,
+      "expectEquivalent": true,
+      "firstCase": null
+    },
+    "fast-path-inverted": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "readme-raise"
+    },
+    "lower-bound-strict": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "readme-raise"
+    },
+    "dequeue-pop": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "readme-raise"
+    },
+    "last-duplicate": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "duplicate-id-first-only"
+    },
+    "error-type": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "missing-id"
+    },
+    "filter-default-zero": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "filter-absent-priority"
+    },
+    "same-priority-stays": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "same-priority-moves-back"
+    },
+    "default-priority-one": {
+      "killed": true,
+      "expectEquivalent": false,
+      "firstCase": "filter-absent-priority"
+    }
+  },
+  "candidate": {
+    "file": "candidate/queue.mjs",
+    "accepted": [
+      11,
+      11
+    ],
+    "dev": [
+      300,
+      300
+    ],
+    "held": [
+      300,
+      300
+    ],
+    "side": true,
+    "firstCounterexample": null
+  },
+  "pass": true
+}
