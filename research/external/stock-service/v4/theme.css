@@ -1,0 +1,9 @@
+[data-primary-action] {
+  background-color: #8b2f22;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid #8b2f22;
+  outline-offset: 3px;
+}

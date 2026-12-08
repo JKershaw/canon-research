@@ -80,7 +80,7 @@ def main():
         check_state(imported)
 
         invalid = temp / 'unrecognised.json'
-        for data in (b'unknown\n', json.dumps(dict(SNAPSHOT, version=2)).encode(),
+        for data in (b'unknown', b'unknown\n', json.dumps(dict(SNAPSHOT, version=2)).encode(),
                      raw + b'["INVALID"]\n'):
             invalid.write_bytes(data)
             result = run_service(invalid)
