@@ -1,0 +1,22 @@
+{
+ "infinite-equal": {
+  "upstream": "c,a,b,z",
+  "candidate": "a,b,c,z",
+  "agree": false
+ },
+ "priority-undefined": {
+  "upstream": "b,a",
+  "candidate": "a,b",
+  "agree": false
+ },
+ "inherited-priority": {
+  "upstream": "a,b",
+  "candidate": "a,b",
+  "agree": true
+ },
+ "setPriority-undefined-id": {
+  "upstream": "b,a",
+  "candidate": "b,a",
+  "agree": true
+ }
+}

@@ -81,3 +81,5 @@ node probe-out-of-domain.mjs           # exploratory, out of accepted domain
 ```
 
 To replay the Canon audit, install the engine first: `cp ../../self/standalone-handoff/candidate/{lab.cjs,package.json} "$eng" && (cd "$eng" && npm install --ignore-scripts)`. Then stage `definition/spec.json` and `maps/upstream.map.json` (as `map.json`) beside `upstream/dist/*.js`. Run `node -e 'const r=require(process.argv[1]).audit(process.argv[2],{runTests:false});console.log(r.stats,r.errors)' "$eng/lab.cjs" "$stage"`. Do the same for the candidate with `candidate/queue.mjs`.
+
+A separate Linux replay on Node 24.22.3 matched all 611 accepted cases, reproduced the reference-only controls, and found the same two divergences in the four out-of-domain probes. [Node 24 results](results-node24.json) · [Boundary probes](out-of-domain-node24.json)
