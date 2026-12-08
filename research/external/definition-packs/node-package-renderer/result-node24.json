@@ -1,0 +1,67 @@
+{
+  "tooling": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "renderSha256": "3e3bd6a9eb55f8e94e426c65b570bcd91231db15c1489e55e9b17affa5156a5b",
+  "contractSha256": "80b1386520619ca78fff2cd8df13163213fd2bc561e7fd3b0846eac15233db69",
+  "projects": {
+    "stock-tally": {
+      "inputSha256": "41358b3d3d934dbee16648a86fb8c1b96fa1a5a8723add0a09b9c1aedc05e545",
+      "outputSha256": "c3f5f6db765702f943c898a86058a1ea6f700f0af9866b29f19b0ad85a352991",
+      "acceptedSha256": "c3f5f6db765702f943c898a86058a1ea6f700f0af9866b29f19b0ad85a352991",
+      "semanticMatch": true,
+      "byteMatch": true,
+      "accepted": "research/external/stock-tally/runtimes/node/package.json"
+    },
+    "stock-service": {
+      "inputSha256": "e301c2804cb096b7993eff24edc64a8bd7fdd668d86a822d3940ef97421797ff",
+      "outputSha256": "1da34b0f5fcf49cba3da2f50e44dec6ab1d0303b90be45ed6afba5682580268a",
+      "acceptedSha256": "6e953f5f0ebe16ab6d1060821d0e4947c3cb1666e85241539573a3bc6129b454",
+      "semanticMatch": true,
+      "byteMatch": false,
+      "accepted": "research/external/stock-service/v4/package.json"
+    }
+  },
+  "checks": [
+    "two separate renders per project gave identical bytes",
+    "each rendered manifest semantically equals its accepted package.json",
+    "compact, reordered copies of both inputs rendered the same bytes",
+    "the rename input changed only the name member, deterministically",
+    "12 invalid inputs refused with exit 2 and no output",
+    "Stock Tally: npm test passed; npm start grouped stdin, matched direct CSV output and failed on bad input",
+    "Stock Tally: npm test passed with the renamed manifest",
+    "Stock Service: v4 npm test passed; npm start served loopback totals and kept them across a restart"
+  ],
+  "repeatedRender": {
+    "processes": 4,
+    "wallSeconds": 0.164,
+    "modelCalls": 0
+  },
+  "change": {
+    "member": "name",
+    "from": "canon-stock-tally",
+    "to": "canon-stock-tally-cli",
+    "outputSha256": "9b5d82e94bcd2cfa58dd8338bfa324975b3196bbe2a233a7af2471df3000b2c2",
+    "differingMembers": [
+      "name"
+    ]
+  },
+  "invalid": {
+    "dependencies member": "out-of-scope member(s): dependencies",
+    "devDependencies member": "out-of-scope member(s): devDependencies",
+    "private false": "private must be true",
+    "missing test": "missing member(s): test",
+    "node as string": "node must be one of 22, 24, 26",
+    "node as boolean": "node must be one of 22, 24, 26",
+    "unsupported node major": "node must be one of 22, 24, 26",
+    "scoped name": "name must be an unscoped lowercase npm package name",
+    "parent main path": "main must be a relative .cjs, .js or .mjs path",
+    "multi-line start": "start must be 1-200 printable ASCII characters without edge spaces",
+    "duplicate name": "duplicate member 'name'",
+    "non-object": "input must be a JSON object"
+  },
+  "stockServiceTestStdout": "Passed v2 adoption, restart and keyed retries, filtered totals, snapshot export/import, and state rejection."
+}
