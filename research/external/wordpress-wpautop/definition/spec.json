@@ -1,0 +1,97 @@
+{
+  "title": "Paragraph and line-break formatter for hand-written HTML text",
+  "root": "autop",
+  "conventions": "All matching is exact and case-sensitive unless a rule says otherwise. 'Replace every match' means a single left-to-right scan for non-overlapping matches, each match taken at the leftmost position where one exists, resuming immediately after the previous match; replacements are not rescanned within the same step. Each numbered stage operates on the whole text produced by the previous stage. Quoted strings such as \"<p>\" are literal characters; \\n is LF (U+000A), \\r is CR (U+000D), \\t is TAB (U+0009).",
+  "nodes": [
+    {
+      "id": "autop",
+      "rule": "autop(text, br) returns a new string. The stages run strictly in this order: autop.empty, autop.pad, autop.pre.extract, autop.br.pairs, autop.block.space, autop.newline.normalise, autop.tag.newlines, autop.collapse, autop.paragraphs, autop.p.repair, autop.linebreaks (only when br is true), autop.br.cleanup, autop.pre.restore, autop.tag.restore. If autop.empty returns early, no later stage runs.",
+      "requires": ["autop.empty", "autop.pad", "autop.pre.extract", "autop.br.pairs", "autop.block.space", "autop.newline.normalise", "autop.tag.newlines", "autop.collapse", "autop.paragraphs", "autop.p.repair", "autop.linebreaks", "autop.br.cleanup", "autop.pre.restore", "autop.tag.restore"]
+    },
+    {
+      "id": "autop.ws",
+      "rule": "'Whitespace' (WS) means exactly the six characters space, \\t, \\n, VT (U+000B), FF (U+000C) and \\r. No other character is whitespace; in particular U+00A0 and other Unicode spaces are ordinary text. 'WS*' means a possibly empty run of whitespace and 'WS+' a non-empty one. Unless a rule says otherwise a WS* run is greedy: it takes as much whitespace as possible, giving back characters only when the rest of the pattern would otherwise fail.",
+      "requires": []
+    },
+    {
+      "id": "autop.blocks",
+      "rule": "The block names are, in this set: table, thead, tfoot, caption, col, colgroup, tbody, tr, td, th, div, dl, dd, dt, ul, ol, li, pre, form, map, area, blockquote, address, style, p, h1, h2, h3, h4, h5, h6, hr, fieldset, legend, section, article, aside, hgroup, header, footer, nav, figure, figcaption, details, menu, summary. Lower case only. Three tag shapes are used. (a) A STRICT OPENING tag is \"<\", then a block name, then one character that is whitespace, \"/\" or \">\"; that delimiter character is part of the match. (b) A CLOSING tag is \"</\", a block name and \">\" with nothing between. (c) A LOOSE block tag is \"<\", an optional \"/\", then a block name used only as a PREFIX (the following characters need not end the name, so \"<param>\", \"<preview>\", \"<track>\", \"<link>\" and \"<dlx>\" are loose block tags because they begin with p, pre, tr, li and dl), then any run of characters other than \">\" (including newlines), then \">\". A loose tag ends at the first \">\" after its name.",
+      "requires": []
+    },
+    {
+      "id": "autop.empty",
+      "rule": "Strip from both ends of the text every character in the set {space, \\t, \\n, \\r, NUL (U+0000), VT (U+000B)} (note: FF is not in this set). If nothing remains, return the empty string \"\" immediately.",
+      "requires": []
+    },
+    {
+      "id": "autop.pad",
+      "rule": "Append one \\n to the end of the text.",
+      "requires": []
+    },
+    {
+      "id": "autop.pre.extract",
+      "rule": "Runs only if the text contains the substring \"<pre\" anywhere. Split the text at every occurrence of the exact substring \"</pre>\" into parts (the separators are removed). The final part (everything after the last \"</pre>\") is set aside unchanged. Keep a counter n starting at 0. Rebuild the text from the other parts in order: if a part does not contain \"<pre\", append it unchanged (its following \"</pre>\" is thus lost). Otherwise let s be the position of the first \"<pre\" in the part; append the part's characters before s, then the placeholder \"<pre slot-N></pre>\" where N is n written in decimal, and remember, for that placeholder, the saved string consisting of the part from s to its end followed by \"</pre>\"; then add 1 to n. Finally append the set-aside final part. \"<pre\" is matched as a plain substring, so \"<preview\" also starts a preserved span. Saved strings are not processed by any later stage.",
+      "requires": ["autop.pre.restore"]
+    },
+    {
+      "id": "autop.br.pairs",
+      "rule": "Replace every match of: \"<br\", WS*, an optional \"/\", \">\", WS*, \"<br\", WS*, an optional \"/\", \">\" with \"\\n\\n\". Lower case only; \"<br\" must be followed directly (after optional whitespace) by an optional \"/\" and then \">\", so \"<br class=x>\" never matches.",
+      "requires": ["autop.ws"]
+    },
+    {
+      "id": "autop.block.space",
+      "rule": "Three replacements in order. (1) Insert \"\\n\\n\" immediately before every STRICT OPENING block tag (the tag and its delimiter character are kept). (2) Insert \"\\n\\n\" immediately after every CLOSING block tag. (3) Insert \"\\n\\n\" immediately after every match of \"<hr\", WS*, an optional \"/\", \">\" (for example \"<hr>\", \"<hr/>\", \"<hr />\", but not \"<hr class=x>\").",
+      "requires": ["autop.blocks", "autop.ws"]
+    },
+    {
+      "id": "autop.newline.normalise",
+      "rule": "Replace every \"\\r\\n\" with \"\\n\", then replace every remaining \"\\r\" with \"\\n\".",
+      "requires": []
+    },
+    {
+      "id": "autop.tag.split",
+      "rule": "Tokenise the text by one left-to-right scan into text runs and ELEMENTS. An element starts at a \"<\". If the \"<\" is followed by \"!--\", the element is a comment that runs to the end of the first \"-->\" found at or after the character immediately following \"<!\" (so \"<!-->\" is a complete comment); if there is no such \"-->\", it runs to the end of the text. Otherwise, if the \"<\" is followed by \"![CDATA[\", the element runs to the end of the first \"]]>\" after that prefix, or to the end of the text if there is none. Otherwise the element is \"<\" plus every following character up to and including the next \">\", or to the end of the text if there is no later \">\". Characters outside elements are text.",
+      "requires": []
+    },
+    {
+      "id": "autop.tag.newlines",
+      "rule": "Using autop.tag.split, replace every \\n inside an element (including comments and CDATA) with the 15-character placeholder \" <!-- nl --> \" (space, \"<!-- nl -->\", space). Newlines in text runs are unchanged. The placeholder stays in the text through all later stages until autop.tag.restore; later stages treat its characters like any others (for example, the \">\" inside it ends a LOOSE block tag).",
+      "requires": ["autop.tag.split", "autop.tag.restore"]
+    },
+    {
+      "id": "autop.collapse",
+      "rule": "Four optional groups, in this order, each running only if its trigger substring occurs in the text at the moment the group starts. (1) Trigger \"<option\": replace every WS* \"<option\" with \"<option\" (removing whitespace before it); then replace every \"</option>\" WS* with \"</option>\". (2) Trigger \"</object>\": replace every \"<object\" + run of non-\">\" characters + \">\" + WS* with the same text minus the trailing whitespace; replace every WS* \"</object>\" with \"</object>\"; then replace every WS* + T + WS* with T, where T is \"<\", an optional \"/\", \"param\" or \"embed\", any run of non-\">\" characters, \">\". (3) Trigger \"<source\" or \"<track\": replace every O + WS* with O, where O is a \"<\" or \"[\", then \"audio\" or \"video\", then any run of characters that are neither \">\" nor \"]\", then a \">\" or \"]\"; replace every WS* + C with C, where C is \"<\" or \"[\", then \"/\", then \"audio\" or \"video\", then \">\" or \"]\"; then replace every WS* + S + WS* with S, where S is \"<source\" or \"<track\" followed by any run of non-\">\" characters and \">\". (4) Trigger \"<figcaption\": replace every WS* + \"<figcaption\" + non-\">\" run + \">\" with the tag alone; then replace every \"</figcaption>\" WS* with \"</figcaption>\".",
+      "requires": ["autop.ws"]
+    },
+    {
+      "id": "autop.paragraphs",
+      "rule": "(1) Replace every run of two or more consecutive \\n with exactly \"\\n\\n\". (2) Split the text into pieces at separators. A separator starts at a \\n and consists of a \\n, then WS*, then a \\n; because the WS* run is greedy, a separator starting at a \\n extends to the last \\n of the whitespace run that follows it. Separators are found left to right. Discard empty pieces. (3) Build a new text by concatenating, for each piece in order, \"<p>\" + the piece with every leading and trailing \\n removed (other whitespace is kept) + \"</p>\\n\".",
+      "requires": ["autop.ws"]
+    },
+    {
+      "id": "autop.p.repair",
+      "rule": "Replacements in this order, each over the whole text. (1) Remove every \"<p>\" WS* \"</p>\". (2) Replace every \"<p>\" + R + \"</\" + X + \">\" with \"<p>\" + R + \"</p></\" + X + \">\", where R is a non-empty run of characters other than \"<\" and X is \"div\", \"address\" or \"form\". (3) Replace every \"<p>\" WS* L WS* \"</p>\" with L, where L is a LOOSE block tag. (4) Replace every \"<p>\" + \"<li\" + R + \"</p>\" with \"<li\" + R, where R is the shortest non-empty run of characters containing no \\n that is followed by \"</p>\". (5) Matching letters case-insensitively (so \"<P><BlockQuote\" also matches), replace every \"<p><blockquote\" + A + \">\" with the lower-case literal \"<blockquote\" + A + \"><p>\" (A copied unchanged), where A is a run of zero or more items, each either a single character other than \">\", '\"' and \"'\", or a '\"'-quoted string with no '\"' inside, or a \"'\"-quoted string with no \"'\" inside; then replace every exact \"</blockquote></p>\" with \"</p></blockquote>\". (6) Replace every \"<p>\" WS* L with L (L a LOOSE block tag). (7) Replace every L WS* \"</p>\" with L.",
+      "requires": ["autop.blocks", "autop.ws"]
+    },
+    {
+      "id": "autop.linebreaks",
+      "rule": "Only when br is true. (1) Protect newlines in raw elements: find every match of \"<\" + K + any characters including newlines, as few as possible + \"</\" + K + \">\", where K is one of script, style, svg, math (lower case; the same K at both ends; \"<\" + K is a prefix match, so \"<scripts>\" also starts one), and inside each match replace every \\n with the placeholder \"<KEEP-NL />\". (2) Replace every \"<br>\" and every \"<br/>\" with \"<br />\". (3) Scan left to right. At a position p, a match exists if the text before p does not end with \"<br />\" and the whitespace run starting at p contains at least one \\n; the match is the part of that whitespace run from p up to and including its last \\n. Replace each match with \"<br />\\n\" and continue scanning after it. If p is preceded by \"<br />\" or no \\n follows within the whitespace run, try p+1; so in \"<br /> \\n\" the scan fails at the space but matches the lone \\n after it, giving \"<br /> <br />\\n\". (4) Replace every \"<KEEP-NL />\" with \\n.",
+      "requires": ["autop.ws"]
+    },
+    {
+      "id": "autop.br.cleanup",
+      "rule": "Runs whether br is true or false, in this order. (1) Replace every L WS* \"<br />\" with L (L a LOOSE block tag). (2) Remove \"<br />\" wherever it is followed by WS* then \"<\", an optional \"/\", one of the prefixes p, li, div, dl, dd, dt, th, pre, td, ul, ol, a run of non-\">\" characters and \">\" (prefix matching as for LOOSE tags; only the \"<br />\" is removed). (3) If the text ends with \"\\n</p>\", or ends with \"\\n</p>\\n\", replace that \"\\n</p>\" with \"</p>\" (a final \\n after it is kept).",
+      "requires": ["autop.blocks", "autop.ws"]
+    },
+    {
+      "id": "autop.pre.restore",
+      "rule": "If any placeholders were made by autop.pre.extract, then for N = 0, 1, 2, ... in order replace every occurrence of \"<pre slot-N></pre>\" with its saved string.",
+      "requires": []
+    },
+    {
+      "id": "autop.tag.restore",
+      "rule": "If the text contains \"<!-- nl -->\", replace every \" <!-- nl --> \" (with both spaces) with \\n, then replace every remaining \"<!-- nl -->\" with \\n.",
+      "requires": []
+    }
+  ]
+}
