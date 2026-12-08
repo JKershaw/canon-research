@@ -1,0 +1,52 @@
+{
+  "trial": "canon-v1-trial-4",
+  "verdict": "completed",
+  "finding": "Accepted v4 wrote a fresh mixed file (keyed old-ack/old-2, zero B-4, negative Z9); v4 export adopted by one fresh tool-free Opus 5.5 Python 3.12 stdlib build (service.py, builder-chosen snapshot-file live format). HTTP+UI: zero balances, old-key retry 204/conflict 409, exact filter, new changes, restart persistence; replacement export adopted by v4 across restart. Drill: version 2 refused (exit 1, stderr) bytes intact; held v4 file unchanged, old totals and retry/conflict verified. Exploratory build, not an independent rebuild.",
+  "checks": {
+    "trial": "11/11",
+    "v1Suite": "4/4",
+    "v2Suite": "6/6",
+    "v3Suite": "7/7 (18 API requests, 1 browser scenario)",
+    "v4Suite": "pass",
+    "refusals": "4/4 (version, schema, format, malformed) bytes intact"
+  },
+  "runtime": {
+    "builderSeconds": 322,
+    "builderOutputTokens": 39400,
+    "builderThinkingTokens": 25940,
+    "builderCostUsd": 0.85,
+    "trialCheckSeconds": 4.2,
+    "python": "3.12.5",
+    "node": "v25.9.0 (pinned 24.x)",
+    "chromium": "149.0.7827.55 Playwright build 1228",
+    "pythonPlaywright": "1.65.3 disposable venv",
+    "claudeCode": "2.1.336"
+  },
+  "hashes": {
+    "handoffDefinition": "e9ed73d83332c2c480b7dde533ae9c63fe081eebdf6dfa162c08d14388c936d9",
+    "runtimeContract": "8e60ee592ae6a97908a8bd4b546142904ac21ec0842d4bcc6aa6c03af7d1838c",
+    "builderPacket": "8b0257bf87d5a253856057a41d022ec51797f45813c416503fc62fdc7ea8a1e9",
+    "themeCss": "52acb43f82294e85687ca2c7105a550f27fc6845088c07b6509d4adf9ff521ec",
+    "candidate": "d583169f25974080ae1734102737eedcdd93bf3cbf6a8242384e99fae937d0b5",
+    "v4Service": "96c282e88749459258dd1facbfc2aa5fbbe65d0f53e1557b1b511838ad522b54",
+    "v4LiveFile": "7ff520beb71356fd2f6394e9cd6967e66bc3a6cf45ecd725e3652c40b939a19b",
+    "v4Export": "2fc63de7683cc55405b7be80e560d1a24aa081396de349b10fb035f987e31d58",
+    "replacementExport": "fa1bc99f35fe3c80e9eb45b576f7fa3206948bff7b36adbba9c6567b326cac7b",
+    "rawPatch": "f934e343423d4d6ced04bb16214979f37079d0a7c88b58d09e80f8f120c9246c",
+    "localFreezeCommit": "7476630133b5c2e5c545152635ac69c5d33b1123 (not pushed)"
+  },
+  "limitations": [
+    "Node v25.9.0 not 24.x; v1 report runtime field prints Node though candidate ran on Python",
+    "Older suites run from temp copies with launch path (python3/service.py) and Chromium path changed only",
+    "Local macOS forced-kill restarts only; no power loss, concurrent owners or large state; candidate rewrites whole snapshot per write",
+    "Finite scenarios, not equivalence; builder's stricter readings (extra snapshot fields, lowercase v2 codes) not compared with v4",
+    "Claude Code system context makes builder exploratory; --strict-mcp-config added vs trial 3",
+    "Disposable data only; no pushes or global installs"
+  ],
+  "patch": {
+    "base": "0da91df2f833c0b35da33225201445ba85106b94",
+    "path": "research/external/stock-service/handoff",
+    "bytes": 121579,
+    "chunks": 10
+  }
+}

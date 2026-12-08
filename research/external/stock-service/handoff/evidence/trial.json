@@ -1,0 +1,25 @@
+{
+  "v4LiveSha256": "7ff520beb71356fd2f6394e9cd6967e66bc3a6cf45ecd725e3652c40b939a19b",
+  "v4LiveHeader": "{\"format\":\"stock-tally-v4\",\"magic\":\"5b0d2f7e91c4a836\"}",
+  "v4ExportSha256": "2fc63de7683cc55405b7be80e560d1a24aa081396de349b10fb035f987e31d58",
+  "replacementExportSha256": "fa1bc99f35fe3c80e9eb45b576f7fa3206948bff7b36adbba9c6567b326cac7b",
+  "drillExit": 1,
+  "drillStderr": "stock-tally: refusing to start: unsupported stock-tally snapshot version 2",
+  "drillSha256": "491dfb23be330f78a1626bdc00be9901f4018fd1304446890a4bac6632253301",
+  "checks": [
+    "accepted v4 wrote mixed keyed/unkeyed state with a zero balance",
+    "v4 export is the v4 snapshot contract and leaves the live file unchanged",
+    "replacement adopted the v4 export with zero and negative totals",
+    "replacement exact filter over HTTP (case, percent-decoding, unseen, invalid, repeated)",
+    "replacement honours old v4 idempotency keys: matching retry 204, conflict 409",
+    "UI at 320px: filter, old-key retry/conflict, new keyed change, invalid/empty filter, show all",
+    "old and new totals and keys survive a forced restart of the replacement",
+    "replacement export matches the v4 snapshot contract and leaves its file unchanged",
+    "accepted v4 adopts the replacement export, keeps old and new keys, across restart",
+    "replacement visibly refuses unsupported version, schema, format and malformed state; bytes intact",
+    "switch-back: held v4 file unchanged, old totals and retry/conflict behaviour intact"
+  ],
+  "candidateSha256": "d583169f25974080ae1734102737eedcdd93bf3cbf6a8242384e99fae937d0b5",
+  "python": "Python 3.12.5",
+  "node": "v25.9.0"
+}

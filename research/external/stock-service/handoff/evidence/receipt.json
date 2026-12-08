@@ -1,0 +1,27 @@
+{
+  "trial": "canon-v1-trial-4",
+  "freezeCommit": "7476630133b5c2e5c545152635ac69c5d33b1123",
+  "freezeCommitNote": "local disposable commit, not pushed; parent 0da91df2f833c0b35da33225201445ba85106b94",
+  "builder": {
+    "command": "claude -p --model claude-opus-5-5 --tools \"\" --strict-mcp-config --no-session-persistence --output-format json < packet.md",
+    "cwd": "empty disposable directory",
+    "claudeCode": "2.1.336",
+    "numTurns": 1,
+    "durationMs": 321629,
+    "costUsd": 0.8473137999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 7397,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 39400
+    },
+    "thinkingTokens": 25940,
+    "webRequests": 0,
+    "profile": "exploratory: Claude Code adds its own system context; no tools were enabled and no earlier messages were supplied"
+  },
+  "packetSha256": "8b0257bf87d5a253856057a41d022ec51797f45813c416503fc62fdc7ea8a1e9",
+  "responseTextSha256": "d2ae7f8dfd816db2ca81a886f1db697ebe8e9bc4f0a3d08419e61d4511a7105a",
+  "extraction": "the single ```python block, unchanged, plus one trailing LF",
+  "candidateSha256": "d583169f25974080ae1734102737eedcdd93bf3cbf6a8242384e99fae937d0b5",
+  "candidateBytes": 33251
+}

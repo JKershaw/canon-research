@@ -1,0 +1,7 @@
+# Stock Tally Python runtime
+
+This contract replaces the Node.js runtime contract and the Node app draft for Stock Tally v4. Use CPython 3.12 or later and only its standard library in one file, `service.py`. Start the service with `python3 service.py`. Wherever the v4 definition names `node service.cjs export`, use `python3 service.py export` with the same inputs, output and exit behaviour. There is no package manifest, lockfile or install step. The evaluator is supplied separately.
+
+`STOCK_FILE` is the absolute path to the state file in an existing writable directory. The process environment may contain only `PATH`, `PORT` and `STOCK_FILE`. Listen on IPv4 loopback at the port in `PORT`, allowing `0` to request an available port. Once listening, write `LISTENING <port>` with one trailing LF to stdout and flush it immediately. Serve concurrent HTTP/1.1 clients, and give every response a correct `Content-Length`. The service uses no external network connections and no third-party packages. The caller provides valid configuration. One runtime process owns the file at a time. The process may be stopped with SIGKILL at any moment after a response.
+
+Embed the HTML and its client script in `service.py`. The selected editorial palette is rendered separately by the operator. Use the provided `theme.css` adjacent to `service.py` and serve its bytes unchanged. GET / and GET /theme.css are additions to the route list. The live file format is the builder's choice and need not match the Node service's native file.

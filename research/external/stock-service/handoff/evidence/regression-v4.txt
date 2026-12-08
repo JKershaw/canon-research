@@ -1,0 +1,1 @@
+Passed v2 adoption, restart and keyed retries, filtered totals, snapshot export/import, and state rejection.

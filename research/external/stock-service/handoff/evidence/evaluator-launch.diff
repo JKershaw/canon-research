@@ -1,0 +1,73 @@
+--- a/check.py
++++ b/check.py
+@@ -19,7 +19,7 @@
+ @contextmanager
+ def server(state_file):
+     config = {'PATH': os.environ['PATH'], 'PORT': '0', 'STOCK_FILE': str(state_file)}
+-    child = subprocess.Popen(['node', str(SOURCE)], cwd=state_file.parent, env=config, stdout=subprocess.PIPE)
++    child = subprocess.Popen((['python3'] if SOURCE.suffix == '.py' else ['node']) + [str(SOURCE)], cwd=state_file.parent, env=config, stdout=subprocess.PIPE)
+     try:
+         assert select.select([child.stdout], [], [], 5)[0], 'Service did not start'
+         ready = re.fullmatch(rb'LISTENING ([0-9]+)\n', child.stdout.readline())
+--- a/v2/check.py
++++ b/v2/check.py
+@@ -25,7 +25,7 @@
+ 
+ 
+ def browser_check(port):
+-    with sync_playwright() as playwright, playwright.chromium.launch(executable_path="/usr/bin/chromium") as browser:
++    with sync_playwright() as playwright, playwright.chromium.launch(executable_path=__import__("os").environ["CHROMIUM"]) as browser:
+         page = browser.new_page(viewport={"width": 320, "height": 844})
+         url = f"http://127.0.0.1:{port}"
+         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url + "/") else route.abort())
+@@ -67,7 +67,7 @@
+         with base.server(state) as port:
+             base.post(port, ["a", "2"])
+             base.post(port, ["B-4", "-1"])
+-        base.SOURCE = HERE / "service.cjs"
++        base.SOURCE = HERE / "service.py"
+         with base.server(state) as port:
+             base.read_totals(port, [["A", 2], ["B-4", -1]])
+             assert submit(port, ["A", "2"], "bad key")[0] == 400
+--- a/v3/check.py
++++ b/v3/check.py
+@@ -93,7 +93,7 @@
+             base.post(port, ["B-4", "2"])
+             base.post(port, ["b-4", "-2"])
+             base.post(port, ["z9", "-3"])
+-        base.SOURCE = HERE / "service.cjs"
++        base.SOURCE = HERE / "service.py"
+         with base.server(state) as port:
+             api = api_checks(port)
+             assert v2.submit(port, ["A", "5"], "k-1") == (204, b"")
+--- a/v4/check.py
++++ b/v4/check.py
+@@ -30,7 +30,7 @@
+ 
+ 
+ def run_service(state, *args):
+-    return subprocess.run(['node', str(HERE / 'service.cjs'), *args], cwd=state.parent,
++    return subprocess.run(['python3', str(HERE / 'service.py'), *args], cwd=state.parent,
+                           env={'PATH': os.environ['PATH'], 'PORT': '0', 'STOCK_FILE': str(state)},
+                           capture_output=True, timeout=5)
+ 
+@@ -67,7 +67,7 @@
+             print('Verified the v2-written fixture and keyed record against the adoption contract.')
+             return
+ 
+-        base.SOURCE = HERE / 'service.cjs'
++        base.SOURCE = HERE / 'service.py'
+         check_state(state)
+         saved = state.read_bytes()
+         exported = run_service(state, 'export')
+--- a/v4/replay-regression.py
++++ b/v4/replay-regression.py
+@@ -15,7 +15,7 @@
+ sys.path.insert(0, str(root))
+ spec.loader.exec_module(evaluator)
+ if args.version == 'v1':
+-    evaluator.SOURCE = here / 'service.cjs'
++    evaluator.SOURCE = here / 'service.py'
+ else:
+     evaluator.HERE = here
+ evaluator.main()
