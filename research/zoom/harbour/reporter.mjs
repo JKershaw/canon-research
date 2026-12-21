@@ -1,0 +1,2 @@
+// One JSON line per finished leaf test.
+export default async function* (source) { for await (const { type, data } of source) if ((type === 'test:pass' || type === 'test:fail') && data.details?.type !== 'suite') yield JSON.stringify({ ok: type === 'test:pass' && data.skip === undefined && data.todo === undefined, skip: data.skip !== undefined || data.todo !== undefined, name: data.name, at: `${data.line}:${data.column}`, error: type === 'test:fail' ? String(data.details?.error?.cause?.message ?? data.details?.error?.message ?? '').slice(0, 600) : undefined }) + '\n'; }

@@ -1,0 +1,16 @@
+// Pick modules of Harbour at random and find which of its own tests judge behaviour rather than text.
+// Usage: HARBOUR=dir WORK=dir NODE24=node TERSER=path node sample.mjs   → sample.json
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import * as acorn from '../../../lab/vendor/acorn.cjs';
+import { HARBOUR, copy, run, pool, here } from './lib.mjs'; const { minify } = createRequire(import.meta.url)(process.env.TERSER), tokenizer = acorn.tokenizer ?? acorn.default.tokenizer;
+const ls = (d) => fs.readdirSync(path.join(HARBOUR, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? ls(path.join(d, e.name)) : [path.join(d, e.name)])), read = (f) => fs.readFileSync(path.join(HARBOUR, f), 'utf8');
+const mods = ls('lib').filter((f) => f.endsWith('.js')).sort(), tests = ls('tests/unit').filter((f) => f.endsWith('.test.js')).sort();
+const imports = (f) => new Set([...read(f).matchAll(/(?:from\s*|import\s*\(?\s*)['"](\.[^'"]+)['"]/g)].map((m) => path.normalize(path.join(path.dirname(f), m[1])))), by = {}; for (const t of tests) for (const i of imports(t)) (by[i] ??= []).push(t);
+export const tokens = (s) => { let n = 0; for (const _ of tokenizer(s, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true })) n++; return n; };
+let seed = 20261221; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const all = mods.filter((f) => by[f]).map((f) => ({ file: f, tokens: tokens(read(f)), tests: by[f], uses: [...imports(f)].filter((x) => mods.includes(x)) })), BANDS = [[150, 500], [500, 1200], [1200, 3000], [3000, 7000]], PER = 6, picked = [], rejected = [];
+for (const [lo, hi] of BANDS) { const c = all.filter((m) => m.tokens >= lo && m.tokens < hi); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  let got = 0; for (let i = 0; i < c.length && got < PER; i += 4) { const batch = await pool(c.slice(i, i + 4), 4, async (m) => { const { code } = await minify(read(m.file), { module: true, compress: true, mangle: true }), n = 'sample-' + path.basename(m.file);
+      const [a, b] = [await run(copy(n + 'a', {}), m.tests, 1), await run(copy(n + 'b', { [m.file]: code }), m.tests, 1)], ok = new Set(b.filter((t) => t.ok).map((t) => t.key)), passed = a.filter((t) => t.ok); return { ...m, behaviour: passed.filter((t) => ok.has(t.key)).map((t) => t.key), textOnly: passed.filter((t) => !ok.has(t.key)).length }; });
+    for (const m of batch) if (got < PER && m.behaviour.length >= 5) { picked.push({ band: `${lo}-${hi}`, ...m }); got++; } else if (got < PER) rejected.push({ file: m.file, behaviour: m.behaviour.length }); } }
+fs.writeFileSync(path.join(here, 'sample.json'), JSON.stringify({ harbour: '872b16d (v0.2.1)', seed: 20261221, population: all.length, rule: 'lib files imported by a unit test, six per size band, at least five tests that pass on the original and on a minified copy', rejected, modules: picked }, null, 1) + '\n');
+for (const m of picked) console.log(m.file.padEnd(44), String(m.tokens).padStart(5), 'uses', m.uses.length, 'tests', m.behaviour.length, 'text-only', m.textOnly); console.log('rejected', rejected.length);

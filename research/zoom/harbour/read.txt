@@ -1,0 +1,18 @@
+You are writing the definition of one module, so that it can be rebuilt from words by a good engineer who will never see the source.
+
+Write Markdown with exactly these two sections.
+
+## Surface
+
+What anyone using this module may rely on. Give one or two sentences saying what it is for, then every export: its signature, the shape of what it takes and returns, and one line on what it does. Include anything the module reads from or writes to outside itself, such as files, collections, environment variables or requests. For anything it imports from elsewhere in the project, give the import path exactly as written, the names it uses and how it uses them, because the builder cannot see those files either.
+
+## Rules
+
+The builder is as good an engineer as you are. Leave out everything they would do anyway. Write a rule only where a sensible builder would otherwise choose differently and someone would notice: exact strings, codes and numbers, limits, ordering, precedence, what happens to odd input, deliberate exceptions, and decisions that look wrong but are intended. State behaviour, never how the code achieves it. Give exact text and data verbatim where it matters. One bullet for each rule, in plain sentences.
+
+Do not include source code or mention this task. Everything you leave out will be decided by the builder.
+
+The module is `FILE`.
+
+---
+

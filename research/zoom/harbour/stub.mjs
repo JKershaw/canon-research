@@ -1,0 +1,6 @@
+// Second control: gut each module (same exports, nothing behind them) and keep only the tests that notice.
+import fs from 'node:fs'; import path from 'node:path'; import { copy, run, pool, here, HARBOUR } from './lib.mjs';
+const f = path.join(here, 'sample.json'), s = JSON.parse(fs.readFileSync(f)); const { TEST_CREDENTIAL_KEY, CREDENTIAL_KEY_ENV } = await import(path.join(HARBOUR, 'lib/credential-envelope.js')); process.env[CREDENTIAL_KEY_ENV] = TEST_CREDENTIAL_KEY; process.env.NODE_ENV = 'development';
+await pool(s.modules, 2, async (m) => { const names = Object.keys(await import(path.join(HARBOUR, m.file))), gut = names.map((n) => (n === 'default' ? 'export default function () {}' : `export function ${n}() {}`)).join('\n') + '\n', ok = new Set((await run(copy('stub-' + path.basename(m.file), { [m.file]: gut }), m.tests, 2)).filter((t) => t.ok).map((t) => t.key)); m.inFile = m.behaviour.length; m.exports = names.length; m.behaviour = m.behaviour.filter((k) => !ok.has(k)); });
+s.rule += ', and fail when the module is gutted'; fs.writeFileSync(f, JSON.stringify(s, null, 1) + '\n'); for (const m of s.modules) console.log(m.file.padEnd(46), m.tokens, 'exports', m.exports, 'tests that notice', m.behaviour.length, 'of', m.inFile); console.log(s.modules.reduce((a, m) => a + m.behaviour.length, 0));
+process.exit();

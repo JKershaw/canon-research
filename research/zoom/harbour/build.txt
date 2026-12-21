@@ -1,0 +1,4 @@
+Write the JavaScript module described below, in full. It is an ES module for Node 24 in an existing project, and it replaces the file at the path given. Return the complete file in a single fenced code block. Import other project files only where the definition names them. Where the definition leaves something open, choose what you think a good version would do.
+
+---
+
