@@ -1,0 +1,10 @@
+{
+  "name": "canon",
+  "version": "10.0.0",
+  "private": true,
+  "description": "Canon v10 research engine",
+  "main": "lab.cjs",
+  "bin": { "canon": "lab.cjs" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "acorn": "8.15.0" }
+}

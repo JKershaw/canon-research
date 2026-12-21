@@ -1,0 +1,17 @@
+{
+  "node": "v22.24.0",
+  "checks": 37,
+  "passed": 35,
+  "failed": [
+    {
+      "name": "joined IDs, order, rules and requires",
+      "pass": false,
+      "error": " got [\"leaf \\\"hours\\\" has no passing test linked to it\",\"leaf \\\"stock/count/twice\\\" has no passing test linked to it\",\"leaf \\\"till/sum\\\" has no passing test linked to it\"] want []"
+    },
+    {
+      "name": "evidence may name joined IDs",
+      "pass": false,
+      "error": "Cannot read properties of undefined (reading 'length')"
+    }
+  ]
+}
