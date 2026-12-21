@@ -21,7 +21,7 @@ $ops = [
   'erase' => function ($id) { $was = item($id); return wp_delete_post($id, true) ? $was : null; },
   'list' => function ($o) { wp_set_current_user(0); $a = ['fields' => 'ids', 'paged' => $o['page'] ?? 1]; if (isset($o['search'])) $a['s'] = $o['search']; if (isset($o['tag'])) $a['tag'] = $o['tag']; global $wp_query, $wp_the_query; $wp_the_query = $wp_query = new WP_Query(); $r = $wp_query->query(array_diff_key($a, ['fields' => 1])); return array_map(fn($p) => $p->ID, $r); },
   'can' => fn($u, $act, $i) => user_can($u ?: 0, $act . '_post', $i),
-  'comment' => function ($o) { wp_set_current_user($o['user'] ?? 0); $r = wp_handle_comment_submission(wp_slash(['comment_post_ID' => $o['item'], 'author' => $o['name'] ?? '', 'email' => $o['email'] ?? '', 'comment' => $o['text'], 'comment_parent' => $o['parent'] ?? 0])); return is_wp_error($r) ? null : note($r->comment_ID); },
+  'comment' => function ($o) { wp_set_current_user($o['user'] ?? 0); $r = wp_handle_comment_submission((['comment_post_ID' => $o['item'], 'author' => $o['name'] ?? '', 'email' => $o['email'] ?? '', 'comment' => $o['text'], 'comment_parent' => $o['parent'] ?? 0])); return is_wp_error($r) ? null : note($r->comment_ID); },
   'moderate' => fn($id, $s) => wp_set_comment_status($id, ['approved' => 'approve', 'held' => 'hold', 'spam' => 'spam', 'trashed' => 'trash'][$s]) ? note($id) : null, 'getComment' => fn($id) => note($id),
   'tag' => function ($n) { $t = get_term_by('name', $n, 'post_tag'); return $t ? ['name' => $t->name, 'slug' => $t->slug, 'count' => (int) $t->count] : null; },
   'history' => fn($id) => array_values(array_map(fn($r) => ['title' => $r->post_title, 'content' => $r->post_content], wp_get_post_revisions($id, ['order' => 'ASC', 'orderby' => 'ID']))),

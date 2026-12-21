@@ -1,0 +1,604 @@
+{
+ "node": "v22.24.0",
+ "form": "a+b",
+ "questions": 45,
+ "builds": 5,
+ "matches": 223,
+ "of": 225,
+ "everyBuildRight": 44,
+ "noBuildRight": 0,
+ "per": {
+  "builds/named-2/1": 45,
+  "builds/named-2/2": 45,
+  "builds/named-2/3": 44,
+  "builds/named-2/4": 45,
+  "builds/named-2/5": 44
+ },
+ "rows": [
+  {
+   "id": "slug-dashes",
+   "form": "fresh",
+   "want": "[\"red-and-blue\"]",
+   "got": [
+    "[\"red-and-blue\"]",
+    "[\"red-and-blue\"]",
+    "[\"red-and-blue\"]",
+    "[\"red-and-blue\"]",
+    "[\"red-and-blue\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-tags",
+   "form": "fresh",
+   "want": "[\"the-big-one\"]",
+   "got": [
+    "[\"the-big-one\"]",
+    "[\"the-big-one\"]",
+    "[\"the-big-one\"]",
+    "[\"the-big-one\"]",
+    "[\"the-big-one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-long",
+   "form": "fresh",
+   "want": "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]",
+   "got": [
+    "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]",
+    "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]",
+    "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]",
+    "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]",
+    "[\"long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-long-words-lo\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-spaces",
+   "form": "fresh",
+   "want": "[\"wide-open\"]",
+   "got": [
+    "[\"wide-open\"]",
+    "[\"wide-open\"]",
+    "[\"wide-open\"]",
+    "[\"wide-open\"]",
+    "[\"wide-open\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-percent",
+   "form": "fresh",
+   "want": "[\"100-wool\"]",
+   "got": [
+    "[\"100-wool\"]",
+    "[\"100-wool\"]",
+    "[\"100-wool\"]",
+    "[\"100-wool\"]",
+    "[\"100-wool\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-underscore",
+   "form": "fresh",
+   "want": "[\"snake_case-name\"]",
+   "got": [
+    "[\"snake_case-name\"]",
+    "[\"snake_case-name\"]",
+    "[\"snake_case-name\"]",
+    "[\"snake_case-name\"]",
+    "[\"snake_case-name\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-suffix-exists",
+   "form": "fresh",
+   "want": "[\"one-3\"]",
+   "got": [
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-changed-to-taken",
+   "form": "fresh",
+   "want": "[\"one-2\"]",
+   "got": [
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-on-publishing",
+   "form": "fresh",
+   "want": "[\"final\"]",
+   "got": [
+    "[\"final\"]",
+    "[\"final\"]",
+    "[\"final\"]",
+    "[\"final\"]",
+    "[\"final\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-private",
+   "form": "fresh",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-scheduled",
+   "form": "fresh",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-back-to-draft",
+   "form": "fresh",
+   "want": "[\"one\",\"draft\"]",
+   "got": [
+    "[\"one\",\"draft\"]",
+    "[\"one\",\"draft\"]",
+    "[\"one\",\"draft\"]",
+    "[\"one\",\"draft\"]",
+    "[\"one\",\"draft\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "save-unknown",
+   "form": "fresh",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "erase-status",
+   "form": "fresh",
+   "want": "[\"published\",\"refused\"]",
+   "got": [
+    "[\"published\",\"refused\"]",
+    "[\"published\",\"refused\"]",
+    "[\"published\",\"refused\"]",
+    "[\"published\",\"refused\"]",
+    "[\"published\",\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "erase-comments",
+   "form": "fresh",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "become-page",
+   "form": "fresh",
+   "want": "[\"page\",\"one\"]",
+   "got": [
+    "[\"page\",\"one\"]",
+    "[\"page\",\"one\"]",
+    "[\"page\",\"one\"]",
+    "[\"page\",\"one\"]",
+    "[\"page\",\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-by-tag",
+   "form": "fresh",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-past-end",
+   "form": "fresh",
+   "want": "[[]]",
+   "got": [
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-sticky-later",
+   "form": "fresh",
+   "want": "[[\"#11\",\"#12\"]]",
+   "got": [
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-sticky-extra",
+   "form": "fresh",
+   "want": "[11]",
+   "got": [
+    "[11]",
+    "[11]",
+    "[11]",
+    "[11]",
+    "[11]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-sticky-tag",
+   "form": "fresh",
+   "want": "[[\"#2\",\"#1\"]]",
+   "got": [
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-excerpt",
+   "form": "fresh",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-phrase",
+   "form": "fresh",
+   "want": "[[\"#2\"]]",
+   "got": [
+    "[[\"#2\"]]",
+    "[[\"#2\"]]",
+    "[[\"#2\"]]",
+    "[[\"#2\"]]",
+    "[[\"#2\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-part",
+   "form": "fresh",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-nothing",
+   "form": "fresh",
+   "want": "[[]]",
+   "got": [
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-own-page",
+   "form": "fresh",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "editor-page",
+   "form": "fresh",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "admin-private",
+   "form": "fresh",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-scheduled",
+   "form": "fresh",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-scheduled",
+   "form": "fresh",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "subscriber-published",
+   "form": "fresh",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "subscriber-edit",
+   "form": "fresh",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "visitor-edit",
+   "form": "fresh",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-protected",
+   "form": "fresh",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-scheduled",
+   "form": "fresh",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-reply",
+   "form": "fresh",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-single-link-text",
+   "form": "fresh",
+   "want": "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]",
+   "got": [
+    "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]",
+    "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]",
+    "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]",
+    "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]",
+    "[\"See <a href=\\\"http://a.test\\\" rel=\\\"nofollow ugc\\\">a</a>\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-padding",
+   "form": "fresh",
+   "want": "[\"spaced out\"]",
+   "got": [
+    "[\"spaced out\"]",
+    "[\"spaced out\"]",
+    "[\"spaced out\"]",
+    "[\"spaced out\"]",
+    "[\"spaced out\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-spam-count",
+   "form": "fresh",
+   "want": "[\"trashed\",0]",
+   "got": [
+    "[\"trashed\",0]",
+    "[\"trashed\",0]",
+    "[\"trashed\",0]",
+    "[\"trashed\",0]",
+    "[\"trashed\",0]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-order",
+   "form": "fresh",
+   "want": "[[\"a\",\"b\",\"c\"]]",
+   "got": [
+    "[[\"a\",\"b\",\"c\"]]",
+    "[[\"a\",\"b\",\"c\"]]",
+    "[[\"b\",\"c\",\"a\"]]",
+    "[[\"a\",\"b\",\"c\"]]",
+    "[[\"b\",\"c\",\"a\"]]"
+   ],
+   "right": 3
+  },
+  {
+   "id": "tag-tidy",
+   "form": "fresh",
+   "want": "[[\"a\"]]",
+   "got": [
+    "[[\"a\"]]",
+    "[[\"a\"]]",
+    "[[\"a\"]]",
+    "[[\"a\"]]",
+    "[[\"a\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-unknown",
+   "form": "fresh",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-unused",
+   "form": "fresh",
+   "want": "[0]",
+   "got": [
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "summary-exact",
+   "form": "fresh",
+   "want": "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]",
+   "got": [
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "history-trash",
+   "form": "fresh",
+   "want": "[[\"Two\"]]",
+   "got": [
+    "[[\"Two\"]]",
+    "[[\"Two\"]]",
+    "[[\"Two\"]]",
+    "[[\"Two\"]]",
+    "[[\"Two\"]]"
+   ],
+   "right": 5
+  }
+ ]
+}
