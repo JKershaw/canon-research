@@ -1,0 +1,23 @@
+[
+ {
+  "name": "jira",
+  "files": 3,
+  "tokens": 11977,
+  "together": 4565,
+  "oneByOne": 6285
+ },
+ {
+  "name": "cost-read",
+  "files": 3,
+  "tokens": 4671,
+  "together": 2596,
+  "oneByOne": 3833
+ },
+ {
+  "name": "openrouter",
+  "files": 7,
+  "tokens": 12603,
+  "together": 4323,
+  "oneByOne": 8231
+ }
+]

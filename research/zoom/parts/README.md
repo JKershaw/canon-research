@@ -35,7 +35,7 @@ At this size one request is cheaper and just as good, as [predicted](PLAN.md). P
 ## Limits
 
 - The checks catch 55 of 84 small faults planted at random, or 65% ([sensitivity](sensitivity.json)). Passing them all is strong evidence of fit, not proof that every part is right.
-- Seven parts, about 1,000 lines, one model vendor. The surfaces were written with care by someone who could see the whole.
+- Seven parts, about 1,500 lines, one model vendor. The surfaces were written with care by someone who could see the whole.
 - Both changes were small. A change that moves a boundary has not been tried.
 - One old check forbade any web address on the page. It was relaxed to forbid only loading things, since the second change asks for links.
 

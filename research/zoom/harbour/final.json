@@ -1,0 +1,251 @@
+{
+ "arm": "final",
+ "modules": 24,
+ "perfect": 24,
+ "passed": 2785,
+ "of": 2785,
+ "words": 35342,
+ "tokens": 43528,
+ "rows": [
+  {
+   "file": "lib/async-errors.js",
+   "band": "150-500",
+   "tokens": 151,
+   "words": 437,
+   "passed": 3,
+   "of": 3,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/post-only-routes.js",
+   "band": "150-500",
+   "tokens": 317,
+   "words": 698,
+   "passed": 20,
+   "of": 20,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/oauth-state.js",
+   "band": "150-500",
+   "tokens": 439,
+   "words": 896,
+   "passed": 150,
+   "of": 150,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/run-live-wait.js",
+   "band": "150-500",
+   "tokens": 318,
+   "words": 785,
+   "passed": 35,
+   "of": 35,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/components/button.js",
+   "band": "150-500",
+   "tokens": 324,
+   "words": 612,
+   "passed": 10,
+   "of": 10,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/dispatch-refusal.js",
+   "band": "150-500",
+   "tokens": 393,
+   "words": 546,
+   "passed": 23,
+   "of": 23,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/prompts/roadmap-orientation-template.js",
+   "band": "500-1200",
+   "tokens": 539,
+   "words": 1173,
+   "passed": 28,
+   "of": 28,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/components/settings-key-row.js",
+   "band": "500-1200",
+   "tokens": 852,
+   "words": 1091,
+   "passed": 1,
+   "of": 1,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/mask-secrets.js",
+   "band": "500-1200",
+   "tokens": 584,
+   "words": 628,
+   "passed": 100,
+   "of": 100,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/prompts/agent-onboarding.js",
+   "band": "500-1200",
+   "tokens": 566,
+   "words": 876,
+   "passed": 22,
+   "of": 22,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/openrouter-key-resolver.js",
+   "band": "500-1200",
+   "tokens": 716,
+   "words": 972,
+   "passed": 39,
+   "of": 39,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/render-task-chat.js",
+   "band": "500-1200",
+   "tokens": 589,
+   "words": 1249,
+   "passed": 19,
+   "of": 19,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/follow-on-ratio.js",
+   "band": "1200-3000",
+   "tokens": 2280,
+   "words": 1506,
+   "passed": 54,
+   "of": 54,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/task-board-view.js",
+   "band": "1200-3000",
+   "tokens": 1710,
+   "words": 1269,
+   "passed": 70,
+   "of": 70,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/question-answers.js",
+   "band": "1200-3000",
+   "tokens": 2425,
+   "words": 1796,
+   "passed": 63,
+   "of": 63,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/task-stack.js",
+   "band": "1200-3000",
+   "tokens": 1448,
+   "words": 1091,
+   "passed": 17,
+   "of": 17,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/agent-turn.js",
+   "band": "1200-3000",
+   "tokens": 2087,
+   "words": 2009,
+   "passed": 123,
+   "of": 123,
+   "failed": [],
+   "arm": "revised"
+  },
+  {
+   "file": "lib/render-kpis.js",
+   "band": "1200-3000",
+   "tokens": 1821,
+   "words": 2101,
+   "passed": 44,
+   "of": 44,
+   "failed": [],
+   "arm": "revised"
+  },
+  {
+   "file": "lib/providers/jira/adf.js",
+   "band": "3000-7000",
+   "tokens": 3863,
+   "words": 2241,
+   "passed": 293,
+   "of": 293,
+   "failed": [],
+   "arm": "revised-2"
+  },
+  {
+   "file": "lib/pipeline-loops.js",
+   "band": "3000-7000",
+   "tokens": 6731,
+   "words": 2903,
+   "passed": 665,
+   "of": 665,
+   "failed": [],
+   "arm": "rules"
+  },
+  {
+   "file": "lib/pipeline-churn.js",
+   "band": "3000-7000",
+   "tokens": 4565,
+   "words": 2486,
+   "passed": 240,
+   "of": 240,
+   "failed": [],
+   "arm": "revised"
+  },
+  {
+   "file": "lib/ship-biscuit.js",
+   "band": "3000-7000",
+   "tokens": 3502,
+   "words": 2010,
+   "passed": 75,
+   "of": 75,
+   "failed": [],
+   "arm": "revised"
+  },
+  {
+   "file": "lib/components/frame.js",
+   "band": "3000-7000",
+   "tokens": 3015,
+   "words": 2760,
+   "passed": 271,
+   "of": 271,
+   "failed": [],
+   "arm": "revised"
+  },
+  {
+   "file": "lib/dispatch-factory.js",
+   "band": "3000-7000",
+   "tokens": 4293,
+   "words": 3207,
+   "passed": 420,
+   "of": 420,
+   "failed": [],
+   "arm": "revised-2"
+  }
+ ]
+}

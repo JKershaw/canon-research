@@ -1,0 +1,71 @@
+[
+ {
+  "name": "jira",
+  "files": 3,
+  "tokens": 11977,
+  "words": 4565,
+  "passed": 237,
+  "of": 243,
+  "failed": [
+   {
+    "test": "tests/unit/lin-1887-jira-oauth.test.js 336:3 routes an OAuth scope to the OAuth client shape",
+    "error": "provider._clientFor is not a function"
+   },
+   {
+    "test": "tests/unit/lin-1887-jira-oauth.test.js 341:3 routes a Basic scope to the unchanged Basic shape",
+    "error": "provider._clientFor is not a function"
+   },
+   {
+    "test": "tests/unit/lin-1887-jira-oauth.test.js 346:3 an OAuth scope missing its cloudId throws rather than falling back to a boot client",
+    "error": "The input did not match the regular expression /missing accessToken\\/cloudId/. Input:\n\n'TypeError: provider._clientFor is not a function'\n"
+   },
+   {
+    "test": "tests/unit/lin-1887-jira-oauth.test.js 450:3 Jira: the refusal fails CLOSED and loudly at _clientFor",
+    "error": "The input did not match the regular expression /refusing to guess which site/. Input:\n\n'TypeError: provider._clientFor is not a function'\n"
+   },
+   {
+    "test": "tests/unit/lin-4535-review-witnesses.test.js 176:3 Jira: a listed comment and a created comment carry the author's account id",
+    "error": "JiraProvider: client not configured (call configure({ client }) at boot)"
+   },
+   {
+    "test": "tests/unit/lin-4667-jira-context-parity.test.js 320:3 more than COUSIN_CAP epic-mates: COUSIN_CAP shown, sorted by state then identifier, the true total kept",
+    "error": "then to-do by identifier\n+ actual - expected\n\n+ 'ENG-52'\n- 'ENG-200'\n       ^\n"
+   }
+  ]
+ },
+ {
+  "name": "cost-read",
+  "files": 3,
+  "tokens": 4671,
+  "words": 2596,
+  "passed": 178,
+  "of": 178,
+  "failed": []
+ },
+ {
+  "name": "openrouter",
+  "files": 7,
+  "tokens": 12603,
+  "words": 4323,
+  "passed": 384,
+  "of": 388,
+  "failed": [
+   {
+    "test": "tests/unit/lin-4639-openrouter-data-policy.test.js 155:3 getRecommendation (the non-stream recommend call)",
+    "error": "The expression evaluated to a falsy value:\n\n  assert.ok(!('stream' in t.bodies[0]))\n"
+   },
+   {
+    "test": "tests/unit/lin-4639-openrouter-data-policy.test.js 178:3 streamChat, proxy (non-streaming) branch",
+    "error": "The expression evaluated to a falsy value:\n\n  assert.ok(!('stream' in t.bodies[0]))\n"
+   },
+   {
+    "test": "tests/unit/recommend-stage-assembly.test.js 229:3 composeRoutedRecommendation passes a defer through untouched",
+    "error": "Values have same structure but are not reference-equal:\n\n{\n  deferTo: 'LIN-2',\n  prompt: null,\n  reasoning: 'r',\n  recommendedAction: 'defer'\n}\n"
+   },
+   {
+    "test": "tests/unit/stream-chat-tools.test.js 247:3 applies a per-tool budget ONLY to the named tool; others keep the global budget (LIN-1065)",
+    "error": "Cannot read properties of undefined (reading 'length')"
+   }
+  ]
+ }
+]

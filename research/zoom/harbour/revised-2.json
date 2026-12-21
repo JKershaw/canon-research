@@ -1,0 +1,29 @@
+{
+ "arm": "revised-2",
+ "modules": 2,
+ "perfect": 2,
+ "passed": 713,
+ "of": 713,
+ "words": 5448,
+ "tokens": 8156,
+ "rows": [
+  {
+   "file": "lib/providers/jira/adf.js",
+   "band": "3000-7000",
+   "tokens": 3863,
+   "words": 2241,
+   "passed": 293,
+   "of": 293,
+   "failed": []
+  },
+  {
+   "file": "lib/dispatch-factory.js",
+   "band": "3000-7000",
+   "tokens": 4293,
+   "words": 3207,
+   "passed": 420,
+   "of": 420,
+   "failed": []
+  }
+ ]
+}

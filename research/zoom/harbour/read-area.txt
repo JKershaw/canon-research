@@ -1,0 +1,16 @@
+You are writing the definition of one area of a project, so that it can be rebuilt from words by a good engineer who will never see the source. The area is several files with one front door. The rest of the project only ever uses the front door, `FILE`.
+
+Write Markdown with exactly these two sections.
+
+## Surface
+
+What the rest of the project may rely on. Give one or two sentences saying what the area is for, then every export of the front door: its signature, the shape of what it takes and returns, and one line on what it does. Include anything the area reads from or writes to outside itself, such as files, collections, environment variables or requests. For anything it imports from elsewhere in the project, give the import path as written from the front door, the names it uses and how it uses them, because the builder cannot see those files either.
+
+## Rules
+
+The builder is as good an engineer as you are. Leave out everything they would do anyway. Write a rule only where a sensible builder would otherwise choose differently and someone outside the area would notice: exact strings, codes and numbers, limits, ordering, precedence, what happens to odd input, deliberate exceptions, and decisions that look wrong but are intended. State behaviour, never how the code achieves it. Give exact text and data verbatim where it matters. One bullet for each rule, in plain sentences.
+
+How the inside is divided into files and functions is the builder's business, so say nothing about it. Do not include source code or mention this task. Everything you leave out will be decided by the builder.
+
+---
+

@@ -1,0 +1,369 @@
+{
+ "arm": "again",
+ "modules": 24,
+ "perfect": 18,
+ "passed": 2751,
+ "of": 2785,
+ "words": 33725,
+ "tokens": 43528,
+ "rows": [
+  {
+   "file": "lib/async-errors.js",
+   "band": "150-500",
+   "tokens": 151,
+   "words": 437,
+   "passed": 3,
+   "of": 3,
+   "failed": []
+  },
+  {
+   "file": "lib/post-only-routes.js",
+   "band": "150-500",
+   "tokens": 317,
+   "words": 698,
+   "passed": 20,
+   "of": 20,
+   "failed": []
+  },
+  {
+   "file": "lib/oauth-state.js",
+   "band": "150-500",
+   "tokens": 439,
+   "words": 896,
+   "passed": 150,
+   "of": 150,
+   "failed": []
+  },
+  {
+   "file": "lib/run-live-wait.js",
+   "band": "150-500",
+   "tokens": 318,
+   "words": 785,
+   "passed": 35,
+   "of": 35,
+   "failed": []
+  },
+  {
+   "file": "lib/components/button.js",
+   "band": "150-500",
+   "tokens": 324,
+   "words": 612,
+   "passed": 10,
+   "of": 10,
+   "failed": []
+  },
+  {
+   "file": "lib/dispatch-refusal.js",
+   "band": "150-500",
+   "tokens": 393,
+   "words": 546,
+   "passed": 23,
+   "of": 23,
+   "failed": []
+  },
+  {
+   "file": "lib/prompts/roadmap-orientation-template.js",
+   "band": "500-1200",
+   "tokens": 539,
+   "words": 1173,
+   "passed": 28,
+   "of": 28,
+   "failed": []
+  },
+  {
+   "file": "lib/components/settings-key-row.js",
+   "band": "500-1200",
+   "tokens": 852,
+   "words": 1091,
+   "passed": 1,
+   "of": 1,
+   "failed": []
+  },
+  {
+   "file": "lib/mask-secrets.js",
+   "band": "500-1200",
+   "tokens": 584,
+   "words": 628,
+   "passed": 100,
+   "of": 100,
+   "failed": []
+  },
+  {
+   "file": "lib/prompts/agent-onboarding.js",
+   "band": "500-1200",
+   "tokens": 566,
+   "words": 876,
+   "passed": 22,
+   "of": 22,
+   "failed": []
+  },
+  {
+   "file": "lib/openrouter-key-resolver.js",
+   "band": "500-1200",
+   "tokens": 716,
+   "words": 972,
+   "passed": 39,
+   "of": 39,
+   "failed": []
+  },
+  {
+   "file": "lib/render-task-chat.js",
+   "band": "500-1200",
+   "tokens": 589,
+   "words": 1249,
+   "passed": 19,
+   "of": 19,
+   "failed": []
+  },
+  {
+   "file": "lib/follow-on-ratio.js",
+   "band": "1200-3000",
+   "tokens": 2280,
+   "words": 1506,
+   "passed": 54,
+   "of": 54,
+   "failed": []
+  },
+  {
+   "file": "lib/task-board-view.js",
+   "band": "1200-3000",
+   "tokens": 1710,
+   "words": 1269,
+   "passed": 70,
+   "of": 70,
+   "failed": []
+  },
+  {
+   "file": "lib/question-answers.js",
+   "band": "1200-3000",
+   "tokens": 2425,
+   "words": 1796,
+   "passed": 63,
+   "of": 63,
+   "failed": []
+  },
+  {
+   "file": "lib/task-stack.js",
+   "band": "1200-3000",
+   "tokens": 1448,
+   "words": 1091,
+   "passed": 17,
+   "of": 17,
+   "failed": []
+  },
+  {
+   "file": "lib/agent-turn.js",
+   "band": "1200-3000",
+   "tokens": 2087,
+   "words": 1748,
+   "passed": 119,
+   "of": 123,
+   "failed": [
+    {
+     "test": "tests/unit/agent-turn-core.test.js 301:3 a tool-using turn reports the WHOLE turn's usage, not just its final call",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   completion_tokens: 3,\n+   prompt_tokens: 7\n-   completion_tokens: 33,\n-   prompt_tokens: 147\n  }\n"
+    },
+    {
+     "test": "tests/unit/agent-turn-core.test.js 353:3 an intermediate tool frame keeps its own usage; only the final done carries the running total",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   completion_tokens: 3,\n+   prompt_tokens: 7\n-   completion_tokens: 23,\n-   prompt_tokens: 107\n  }\n"
+    },
+    {
+     "test": "tests/unit/flight-companion-turn-route.test.js 522:3 advance() === null (backend error) aborts with reason: \"advance-error\" and logs once, parity with sibling observer callers",
+     "error": "The input did not match the regular expression /advance\\(\\) backend error/. Input:\n\n'[agent-turn] reservation write failed for companion:v1:acme'\n"
+    },
+    {
+     "test": "tests/unit/flight-companion-turn-route.test.js 1719:3 (consequence) a failed commit is benign — the report still reaches the user, and the still-uncommitted delta re-surfaces later (worst case, after the full lease), never lost",
+     "error": "a failed commit must be logged via the existing console.error convention"
+    }
+   ]
+  },
+  {
+   "file": "lib/render-kpis.js",
+   "band": "1200-3000",
+   "tokens": 1821,
+   "words": 1864,
+   "passed": 39,
+   "of": 44,
+   "failed": [
+    {
+     "test": "tests/unit/render-kpis.test.js 164:3 a below-floor step is a server-side text row: \"fewer than N\" from the constant, with data hooks",
+     "error": "The input did not match the regular expression /<p class=\"kpi-chart-empty\" data-testid=\"kpis-hidden\" data-hidden=\"below-floor\" data-milestone-step=\"connected\">connected: fewer than 5<\\/p>/. Input:\n\n'<!DOCTYPE html>\\n' +\n  '<html lang=\"en\" data-theme-system>\\n' +\n  '<head>\\n' +\n  '  <meta charset=\"UTF-8\">\\n' +\n  \"  <script>(function(){try{var h=document.documentElement;var m=/(?:^|;\\\\s*)theme=(dark|light)/.exec(document.cookie);var dark=m?m[1]==='dark':(h.hasAttribute('data-theme-system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark){h.classList.add('theme-dark');}}catch("
+    },
+    {
+     "test": "tests/unit/render-kpis.test.js 262:3 every new or changed box has a closed \"Show the numbers\" disclosure with notes and a table mount",
+     "error": "outcome-trend"
+    },
+    {
+     "test": "tests/unit/render-kpis.test.js 273:3 outside the disclosure a box shows its title and at most one line of text",
+     "error": "done-daily has no paragraph outside the disclosure"
+    },
+    {
+     "test": "tests/unit/render-kpis.test.js 403:3 the since line gives the oldest rolled-up day as D Mon YYYY (UTC) and the total",
+     "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Tasks finished since 7 Jun 2026: 5.'\n- 'Tasks finished since 7 Jun 2026: 5'\n                                     ^\n"
+    },
+    {
+     "test": "tests/unit/render-kpis.test.js 408:3 a four-digit total is grouped and a single-digit day has no zero pad",
+     "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Tasks finished since 3 Mar 2026: 1,412.'\n- 'Tasks finished since 3 Mar 2026: 1,412'\n"
+    }
+   ]
+  },
+  {
+   "file": "lib/providers/jira/adf.js",
+   "band": "3000-7000",
+   "tokens": 3863,
+   "words": 2072,
+   "passed": 289,
+   "of": 293,
+   "failed": [
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 1226:5 code with strong shows both",
+     "error": "'`**x**`' == '**`x`**'"
+    },
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 1226:5 code with em shows both",
+     "error": "'`_x_`' == '_`x`_'"
+    },
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 1226:5 code with strike shows both",
+     "error": "'`~~x~~`' == '~~`x`~~'"
+    },
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 1226:5 code with a link shows both",
+     "error": "'`[x](http://a.b)`' == '[`x`](http://a.b)'"
+    }
+   ]
+  },
+  {
+   "file": "lib/pipeline-loops.js",
+   "band": "3000-7000",
+   "tokens": 6731,
+   "words": 2903,
+   "passed": 665,
+   "of": 665,
+   "failed": []
+  },
+  {
+   "file": "lib/pipeline-churn.js",
+   "band": "3000-7000",
+   "tokens": 4565,
+   "words": 2375,
+   "passed": 240,
+   "of": 240,
+   "failed": []
+  },
+  {
+   "file": "lib/ship-biscuit.js",
+   "band": "3000-7000",
+   "tokens": 3502,
+   "words": 1919,
+   "passed": 74,
+   "of": 75,
+   "failed": [
+    {
+     "test": "tests/unit/ship-biscuit.test.js 309:3 a source with an unparseable timestamp sorts as epoch 0: after every dated source",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'run:s-junk',\n    'run:s-new',\n    'run:s-old',\n-   'run:s-junk'\n  ]\n"
+    }
+   ]
+  },
+  {
+   "file": "lib/components/frame.js",
+   "band": "3000-7000",
+   "tokens": 3015,
+   "words": 2350,
+   "passed": 255,
+   "of": 271,
+   "failed": [
+    {
+     "test": "tests/unit/frame.test.js 112:3 the workspace menu switches and adds, and never removes",
+     "error": "Cannot read properties of null (reading '0')"
+    },
+    {
+     "test": "tests/unit/frame.test.js 124:3 the search field and ☰ have names; search goes to the search page",
+     "error": "The input did not match the regular expression /<form class=\"frame-search\" role=\"search\" action=\"\\/workspace\\/acme\\/search\" method=\"get\"/. Input:\n\n'<!DOCTYPE html>\\n' +\n  '<html lang=\"en\">\\n' +\n  '<head>\\n' +\n  '  <meta charset=\"UTF-8\">\\n' +\n  \"  <script>(function(){try{var h=document.documentElement;var m=/(?:^|;\\\\s*)theme=(dark|light)/.exec(document.cookie);var dark=m?m[1]==='dark':(h.hasAttribute('data-theme-system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark){h.classList.add('theme-dark');}}catch(e){}})();</script>\\n\" +\n  '  <meta name=\"viewport\" content=\"width=dev"
+    },
+    {
+     "test": "tests/unit/frame.test.js 143:3 for the owner: \"N questions\" beside Home and in the band, linking to the questions on Home; \"N queued\" on Dispatch",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'band',\n-   'rail'\n- ]\n"
+    },
+    {
+     "test": "tests/unit/frame.test.js 209:3 LIN-4672: signed in (a workspace, or the account home only) the band carries Sign out to /logout; signed out it carries none",
+     "error": "The input did not match the regular expression /<form method=\"post\" action=\"\\/logout\" class=\"post-only-form\"><button type=\"submit\" class=\"post-only-button frame-public__action frame-public__button\" title=\"Ends this browser&#039;s session\\. It does not revoke keys or copied prompts; revoke them in Agent access\\.\" data-testid=\"frame-sign-out\">Sign out<\\/button><\\/form>/. Input:\n\n'<!DOCTYPE html>\\n' +\n  '<html lang=\"en\">\\n' +\n  '<head>\\n' +\n  '  <meta charset=\"UTF-8\">\\n' +\n  \"  <script>(function(){try{var h=document.documentElement;var m=/(?:^|;\\\\s*)theme=(dark|light)/.exec(document.cookie);var d"
+    },
+    {
+     "test": "tests/unit/frame.test.js 297:3 LIN-4672: renderErrorPage, renderSourceErrorPage and renderUpstreamAwareErrorPage each show Sign out in a signed-in request",
+     "error": "renderErrorPage (signed in)"
+    },
+    {
+     "test": "tests/unit/lin-2389-workspace-lookup.test.js 87:3 duplicate urlKeys mark exactly one option active (first match)",
+     "error": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    },
+    {
+     "test": "tests/unit/lin-4552-quiet-home.test.js 158:3 the badge and the count line word a number the same way, on the server and in the browser",
+     "error": "The input did not match the regular expression /data-testid=\"rail-questions\" href=\"\\/workspace\\/lin-4552-ws\\/#waiting-on-you\"/. Input:\n\n'<nav id=\"frame-rail\" class=\"frame-rail\" data-testid=\"frame-rail\" aria-label=\"Places\">\\n' +\n  '<div class=\"frame-rail__top\">\\n' +\n  '<a href=\"/workspace/lin-4552-ws/\" class=\"wordmark wordmark-rail\" data-testid=\"rail-brand\" aria-label=\"Harbour home\">harbour<span class=\"wordmark-accent\" aria-hidden=\"true\">.cat</span></a>\\n' +\n  '<div class=\"frame-workspace\">\\n' +\n  '<button type=\"button\" id=\"frame-workspace-toggle\" class=\"frame-workspace__toggle\" data-testid=\"ra"
+    },
+    {
+     "test": "tests/unit/lin-4650-home-filter.test.js 254:3 Home draws the line empty and hidden, and the band's hidden field beside the band's Search link",
+     "error": "The input did not match the regular expression /<form class=\"frame-band__find\" role=\"search\" action=\"\\/workspace\\/acme\\/search\" method=\"get\" hidden data-testid=\"frame-band-find\">/. Input:\n\n'<!DOCTYPE html>\\n' +\n  '<!-- AI agents: see /llms.txt for navigation guidance -->\\n' +\n  '<html lang=\"en\">\\n' +\n  '<head>\\n' +\n  '  <meta charset=\"UTF-8\">\\n' +\n  \"  <script>(function(){try{var h=document.documentElement;var m=/(?:^|;\\\\s*)theme=(dark|light)/.exec(document.cookie);var dark=m?m[1]==='dark':(h.hasAttribute('data-theme-system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark)"
+    },
+    {
+     "test": "tests/unit/lin-4697-rail-setup.test.js 44:3 a keyless owner sees Set up, with Taking work and Agent access, after the places and above Settings",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   {\n-     area: 'taking-work',\n-     href: '/workspace/acme/settings/taking-work',\n-     label: 'Taking work'\n-   },\n-   {\n-     area: 'agent-access',\n-     href: '/workspace/acme/settings/agent-access',\n-     label: 'Agent access'\n-   }\n- ]\n"
+    },
+    {
+     "test": "tests/unit/lin-4697-rail-setup.test.js 64:3 the links are Settings areas, named by the areas’ own labels (a rename breaks this test, not the rail)",
+     "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'Taking work',\n-   'Agent access'\n- ]\n"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 76:3 the rail is byte-identical across every key state (requestFeatureFlags, a framed page)",
+     "error": "the page has a rail"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 95:3 that one rail has every owner place, in order, the Set up group, and one lit item",
+     "error": "the page has a rail"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 106:3 the post-401 Home re-render draws the same rail in every key state",
+     "error": "the page has a rail"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 114:3 the ticket’s four examples, each by name",
+     "error": "the page has a rail"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 159:3 in every key state: Home, Backlog, Swipe, Swim, Settings; no Set up group, no questions or queue count",
+     "error": "the page has a rail"
+    },
+    {
+     "test": "tests/unit/lin-4735-one-rail.test.js 179:3 the questions count beside Home (rail and band) and the queue count on Dispatch, for a keyless owner",
+     "error": "the page has a rail"
+    }
+   ]
+  },
+  {
+   "file": "lib/dispatch-factory.js",
+   "band": "3000-7000",
+   "tokens": 4293,
+   "words": 2869,
+   "passed": 416,
+   "of": 420,
+   "failed": [
+    {
+     "test": "tests/unit/lin-3134-factory-grant-declaration.test.js 80:3 an injected fields record loses to the finalize record, which is the LAST key of the addItem argument",
+     "error": "the record is re-added after every spread (Decision 11)\n+ actual - expected\n\n+ 'consumerLastSeenAt'\n- 'grantDeclaration'\n"
+    },
+    {
+     "test": "tests/unit/lin-3966-crossed-pair-lanes.test.js 181:3 crossed table, job row stating a blank harness: harness stays blank, model null, token equals the uncrossed press",
+     "error": "Expected values to be strictly equal:\n\nnull !== ''\n"
+    },
+    {
+     "test": "tests/unit/model-routing-witness.test.js 231:3 agent sessions: every job and non-job kind, explicit fields, presets, anchors, default harness on and off",
+     "error": "agent/review/empty strings everywhere/[{},false,null,false]\n+ actual - expected\n\n  {\n+   effort: null,\n+   harness: null,\n-   effort: '',\n-   harness: '',\n    model: 'r-m'\n  }\n"
+    },
+    {
+     "test": "tests/unit/model-routing-witness.test.js 385:3 the LIN-3966 rule matched exactly the nine cells the fix changes",
+     "error": "Expected values to be strictly equal:\n\n0 !== 8\n"
+    }
+   ]
+  }
+ ]
+}

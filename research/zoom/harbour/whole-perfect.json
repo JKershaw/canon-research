@@ -1,0 +1,61 @@
+{
+ "node": "v24.24.0",
+ "replaced": 17,
+ "tokens": 20382,
+ "modules": [
+  "lib/async-errors.js",
+  "lib/post-only-routes.js",
+  "lib/oauth-state.js",
+  "lib/run-live-wait.js",
+  "lib/components/button.js",
+  "lib/dispatch-refusal.js",
+  "lib/prompts/roadmap-orientation-template.js",
+  "lib/components/settings-key-row.js",
+  "lib/mask-secrets.js",
+  "lib/prompts/agent-onboarding.js",
+  "lib/openrouter-key-resolver.js",
+  "lib/render-task-chat.js",
+  "lib/follow-on-ratio.js",
+  "lib/task-board-view.js",
+  "lib/question-answers.js",
+  "lib/task-stack.js",
+  "lib/pipeline-loops.js"
+ ],
+ "tests": 28327,
+ "pass": 28317,
+ "fail": 5,
+ "skipped": 5,
+ "failing": [
+  {
+   "file": "tests/unit/key-state-census.test.js",
+   "test": "every in-memory container in lib/, routes/ and server.js is classified, and nothing listed is stale",
+   "error": "AssertionError [ERR_ASSERTION]: unlisted (shape a) container lib/pipeline-loops.js::warnedMalformed at lib/pipeline-loops.js:59: classify it in tests/fixtures/key-state-census.json (registered, global-only, delegated, database-backed or not-state)",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "the live tree matches the table",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "moving a reader call from a route into lib/dispatch-entrance.js keeps the census clean (E is one unit)",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "the press route in routes/workspace-api.js, or moved to routes/workspace-api-x.js, keeps the census clean",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-4613-harbour-bin.test.js",
+   "test": "every docs/*.md a lib/ module reads at run time is on the pack smoke's REQUIRED_FILES",
+   "error": "AssertionError [ERR_ASSERTION]: the scan sees the known reads (found docs/north-star.md, docs/autopilot-operating-manual.md, docs/runner-prompt.md, docs/worker-lane-prompt.md)",
+   "failsWhenMinified": true
+  }
+ ],
+ "behavioural": 0
+}

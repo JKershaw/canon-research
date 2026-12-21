@@ -1,0 +1,92 @@
+{
+ "arm": "revised",
+ "modules": 7,
+ "perfect": 5,
+ "passed": 1462,
+ "of": 1466,
+ "words": 16554,
+ "tokens": 23146,
+ "rows": [
+  {
+   "file": "lib/agent-turn.js",
+   "band": "1200-3000",
+   "tokens": 2087,
+   "words": 2009,
+   "passed": 123,
+   "of": 123,
+   "failed": []
+  },
+  {
+   "file": "lib/render-kpis.js",
+   "band": "1200-3000",
+   "tokens": 1821,
+   "words": 2101,
+   "passed": 44,
+   "of": 44,
+   "failed": []
+  },
+  {
+   "file": "lib/providers/jira/adf.js",
+   "band": "3000-7000",
+   "tokens": 3863,
+   "words": 2124,
+   "passed": 291,
+   "of": 293,
+   "failed": [
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 648:3 empty paragraph alone: still refused",
+     "error": "a description that is a single empty paragraph must still refuse"
+    },
+    {
+     "test": "tests/unit/jira-provider-adf-codec.test.js 965:5 every adversarial payload holds the invariant in: paragraph",
+     "error": "INVARIANT BROKEN: paragraph / \"\"\nmarkdown was: \"\""
+    }
+   ]
+  },
+  {
+   "file": "lib/pipeline-churn.js",
+   "band": "3000-7000",
+   "tokens": 4565,
+   "words": 2486,
+   "passed": 240,
+   "of": 240,
+   "failed": []
+  },
+  {
+   "file": "lib/ship-biscuit.js",
+   "band": "3000-7000",
+   "tokens": 3502,
+   "words": 2010,
+   "passed": 75,
+   "of": 75,
+   "failed": []
+  },
+  {
+   "file": "lib/components/frame.js",
+   "band": "3000-7000",
+   "tokens": 3015,
+   "words": 2760,
+   "passed": 271,
+   "of": 271,
+   "failed": []
+  },
+  {
+   "file": "lib/dispatch-factory.js",
+   "band": "3000-7000",
+   "tokens": 4293,
+   "words": 3064,
+   "passed": 418,
+   "of": 420,
+   "failed": [
+    {
+     "test": "tests/unit/lin-3966-crossed-pair-lanes.test.js 150:3 proxy lane, job row stating a whitespace harness over the opencode group: claude-code and no model",
+     "error": "Expected values to be strictly equal:\n\n' ' !== 'claude-code'\n"
+    },
+    {
+     "test": "tests/unit/lin-3966-crossed-pair-lanes.test.js 271:3 the surface settle with a whitespace job row over a claude-code group: the runnable model is kept (LIN-3966 choice)",
+     "error": "Expected values to be strictly equal:\n\n' ' !== 'claude-code'\n"
+    }
+   ]
+  }
+ ]
+}
