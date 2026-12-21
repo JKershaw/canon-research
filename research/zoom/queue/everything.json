@@ -1,0 +1,515 @@
+{
+ "node": "v22.24.0",
+ "builds": 5,
+ "decisions": 33,
+ "settledUnprompted": 33,
+ "matches": "165/165",
+ "needsWords": [],
+ "builderDisagreements": [],
+ "rows": [
+  {
+   "id": "order",
+   "matters": true,
+   "want": "oldest",
+   "answers": [
+    "oldest",
+    "oldest",
+    "oldest",
+    "oldest",
+    "oldest"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "poll-all",
+   "matters": true,
+   "want": "3",
+   "answers": [
+    "3",
+    "3",
+    "3",
+    "3",
+    "3"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "poll-pure",
+   "matters": true,
+   "want": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "poll-waiting-only",
+   "matters": true,
+   "want": "no",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "one-taker",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "retake",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "expiry-exists",
+   "matters": true,
+   "want": "no",
+   "answers": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "no"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "expiry-not-early",
+   "matters": true,
+   "want": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "expired-kept",
+   "matters": true,
+   "want": "expired",
+   "answers": [
+    "expired",
+    "expired",
+    "expired",
+    "expired",
+    "expired"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "expired-take",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "never-twice",
+   "matters": true,
+   "want": "no/taken",
+   "answers": [
+    "no/taken",
+    "no/taken",
+    "no/taken",
+    "no/taken",
+    "no/taken"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "owner-only",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "report-untaken",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "messages-kept",
+   "matters": true,
+   "want": "a,b",
+   "answers": [
+    "a,b",
+    "a,b",
+    "a,b",
+    "a,b",
+    "a,b"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "message-time",
+   "matters": true,
+   "want": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "outcome-status",
+   "matters": true,
+   "want": "done/failed",
+   "answers": [
+    "done/failed",
+    "done/failed",
+    "done/failed",
+    "done/failed",
+    "done/failed"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "key-once",
+   "matters": true,
+   "want": "1",
+   "answers": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "key-repeat-ok",
+   "matters": true,
+   "want": "ok",
+   "answers": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "key-after-done",
+   "matters": true,
+   "want": "ok/1",
+   "answers": [
+    "ok/1",
+    "ok/1",
+    "ok/1",
+    "ok/1",
+    "ok/1"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "key-per-item",
+   "matters": true,
+   "want": "1",
+   "answers": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "late-message",
+   "matters": true,
+   "want": "ok/2",
+   "answers": [
+    "ok/2",
+    "ok/2",
+    "ok/2",
+    "ok/2",
+    "ok/2"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "first-outcome",
+   "matters": true,
+   "want": "done",
+   "answers": [
+    "done",
+    "done",
+    "done",
+    "done",
+    "done"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "mask-secrets",
+   "matters": true,
+   "want": "masked",
+   "answers": [
+    "masked",
+    "masked",
+    "masked",
+    "masked",
+    "masked"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "cancel-waiting",
+   "matters": true,
+   "want": "no/cancelled",
+   "answers": [
+    "no/cancelled",
+    "no/cancelled",
+    "no/cancelled",
+    "no/cancelled",
+    "no/cancelled"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "cancel-taken",
+   "matters": true,
+   "want": "refused/taken",
+   "answers": [
+    "refused/taken",
+    "refused/taken",
+    "refused/taken",
+    "refused/taken",
+    "refused/taken"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "one-live",
+   "matters": true,
+   "want": "refused/refused",
+   "answers": [
+    "refused/refused",
+    "refused/refused",
+    "refused/refused",
+    "refused/refused",
+    "refused/refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "readd-after-end",
+   "matters": true,
+   "want": "yes",
+   "answers": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "blank-prompt",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "pause-poll",
+   "matters": true,
+   "want": "0",
+   "answers": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "pause-take",
+   "matters": true,
+   "want": "refused",
+   "answers": [
+    "refused",
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "pause-report",
+   "matters": true,
+   "want": "ok",
+   "answers": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "pause-add",
+   "matters": true,
+   "want": "ok",
+   "answers": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "copies",
+   "matters": true,
+   "want": "safe",
+   "answers": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "pause-clock",
+   "matters": false,
+   "want": "expired",
+   "answers": [
+    "expired",
+    "expired",
+    "expired",
+    "expired",
+    "expired"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "untrimmed-task",
+   "matters": false,
+   "want": "allowed",
+   "answers": [
+    "allowed",
+    "allowed",
+    "allowed",
+    "allowed",
+    "allowed"
+   ],
+   "agree": true,
+   "right": 5
+  },
+  {
+   "id": "empty-message",
+   "matters": false,
+   "want": "refused",
+   "answers": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "agree": true,
+   "right": 0
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+v8 {"from":"cc15469","to":"872b16d","changedFiles":12,"links":412,"validBefore":412,"staleAfterChange":305,"followedToSameCode":0,"acceptedOnDifferentCode":240,"leftForReview":65,"ofWhichTextUnchanged":60,"pinMs":4}
+v9 {"from":"cc15469","to":"872b16d","changedFiles":12,"links":412,"validBefore":412,"staleAfterChange":305,"followedToSameCode":291,"acceptedOnDifferentCode":0,"leftForReview":14,"ofWhichTextUnchanged":0,"pinMs":467}
