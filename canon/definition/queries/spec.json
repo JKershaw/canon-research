@@ -1,0 +1,30 @@
+{
+  "title": "Moving around",
+  "root": "queries",
+  "nodes": [
+    {
+      "id": "queries",
+      "rule": "A reader can start from a line of code and find its rules, start from a rule and find its code, or read any part of the definition as one page.",
+      "requires": [
+        "why",
+        "where",
+        "zoom"
+      ]
+    },
+    {
+      "id": "why",
+      "rule": "Takes a file and a one-based line number. Run an audit with evidence disabled. Return `{direct, dependent, errors}`. Both match arrays contain `[id, rule]` pairs in definition declaration order. `direct` contains definitions with a valid anchor spanning the line. `dependent` contains every definition whose closure includes a direct match, including the direct matches themselves. Accept an absolute path and a relative path that resolve to the same readable scoped file and give both the same result. With an unreadable or out-of-scope file or an invalid or out-of-bounds line, return empty match arrays and add the query error. Keep the other audit errors in `errors`.",
+      "requires": []
+    },
+    {
+      "id": "where",
+      "rule": "Takes a definition ID. Run an audit with evidence disabled and return the definitions in that node’s closure, in specification declaration order, as an array of `{id, rule, anchors}`. An unknown ID is a command error. To inspect the subject’s other audit findings, run `audit`.",
+      "requires": []
+    },
+    {
+      "id": "zoom",
+      "rule": "Takes an optional ID and prints one page of the definition as Markdown. Without an ID the page shows the subject’s own `spec.json`. With the joined ID of a node that opens a definition, it shows that definition. The page gives a builder what it needs to build that one part, and nothing about the inside of any other part. It reads only definition files, so it works before any code or map exists.\n\nThe page has these parts, separated by single blank lines, and ends with one LF.\n\n1. `# ` and the title of the shown definition.\n2. Its surface.\n3. If the page shows an opened definition, the heading `## Part of`, then for each enclosing definition from the outermost inwards, `### ` and its title, then its surface.\n4. The heading `## Rules`, then every other node of the shown definition in file order. Each is `### ` and the ID in backticks, then its rule or surface. If it requires anything or opens a definition, a final line follows. That line is `Requires ` with the IDs in backticks joined by `, ` and a full stop, or `Opens into N rules.` where N counts every node inside it at any depth (`Opens into 1 rule.` for one), or both separated by a space. For a node that opens a definition, `Requires` lists only what the opening node itself requires. IDs on the page are relative to the shown definition. Omit this part when there are no other nodes.\n5. If the page shows an opened definition whose opening node requires others, the heading `## Relies on`, then for each required node in order, `### ` and its ID in backticks as written in the enclosing file, then its rule or surface.\n\nWith `--all`, part 4 also shows the inside of every node that opens, directly after that node and in the same form, at every depth, and leaves out the `Opens into` sentences.",
+      "requires": []
+    }
+  ]
+}

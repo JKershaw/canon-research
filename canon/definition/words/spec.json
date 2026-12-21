@@ -1,0 +1,34 @@
+{
+  "title": "The words",
+  "root": "words",
+  "nodes": [
+    {
+      "id": "words",
+      "rule": "A definition is a graph of rules. Each rule has one stable ID and may require others, meaning that satisfying it needs them too. A rule can open into a definition of its own, so the same system can be read at any zoom. After joining, every other part of Canon sees one graph with one set of IDs.",
+      "requires": [
+        "opens",
+        "rules",
+        "closure"
+      ]
+    },
+    {
+      "id": "opens",
+      "rule": "A node may have `opens` in place of `rule`. Its value is the path of another definition file, relative to the file that contains the node and written with `/`. The path may leave the subject directory, which is how projects share a definition. The opened file has the same shape as `spec.json`: `title`, `root` and `nodes`, and its nodes may open further files.\n\nThe rule of the opened file’s root node is the **surface**. It is what the opening node says to everything around it, so it should hold whatever others may rely on. The other nodes are the inside.\n\nJoin all the files into one graph before any other check. The opened root takes the opening node’s ID and place, and its `requires` are followed by those of the opening node. Every other node of the opened file gets the ID `OPENER/ID`, where `OPENER` is the joined ID of the opening node, and follows its opener directly, in the order of its own file. A `requires` entry names an ID in the same file only. Anything else is an unknown dependency, so no definition can depend on the inside of another.\n\nReport an error for a node with both `rule` and `opens`, for an `opens` that is not a nonempty relative path, for a file that cannot be read or is malformed, and for a file that opens itself directly or through others. Keep the opening node in the graph with nothing inside it, and continue.",
+      "requires": []
+    },
+    {
+      "id": "rules",
+      "rule": "Indexes nodes by their exact IDs. Reject duplicate IDs and IDs that are empty or whitespace-only. Check that each rule is a string and each dependency list is an array of strings. A node that opens another definition has no `rule` of its own to check. To detect duplicate rule text, trim it, collapse consecutive whitespace to one space, and lowercase it. Reject empty rules and duplicate normalized text. Opening the same definition file in two places is reuse, so the same node of the same file never duplicates itself. Keep the first validly identified node for graph and query lookup. Detecting paraphrases or judging the meaning of a rule requires review.",
+      "requires": [
+        "opens"
+      ]
+    },
+    {
+      "id": "closure",
+      "rule": "Computes each known node’s reflexive transitive dependency closure. Every node belongs to its own closure. Report an unknown root, unknown dependency IDs, cycles and known nodes unreachable from the root as errors. A cycle still has a closure: include every known node reachable from the starting node once and stop following a node after visiting it. The order of closure members and the sequence of graph diagnostics are flexible. A two-node cycle `A → B → A` therefore produces a cycle error and both closures contain `A` and `B`.",
+      "requires": [
+        "opens"
+      ]
+    }
+  ]
+}

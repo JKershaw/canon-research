@@ -1,0 +1,49 @@
+{
+  "title": "The map",
+  "root": "map",
+  "nodes": [
+    {
+      "id": "map",
+      "rule": "The map links joined rule IDs to line ranges in the scoped source, each with a digest of the text it was reviewed against. An accepted anchor makes its rule an owner of every token in the range. A complete map leaves no scoped token without an owner and no rule without code.",
+      "requires": [
+        "scope",
+        "fingerprint",
+        "anchors",
+        "coverage",
+        "pin"
+      ]
+    },
+    {
+      "id": "scope",
+      "rule": "Normalizes relative scope entries and anchor paths by replacing backslashes with `/` and applying POSIX path normalization. Reject empty paths, absolute and drive-prefixed paths, the directory itself, and paths whose normalized form escapes the subject. Keep the first occurrence of each normalized scoped path. Read source as UTF-8. Report unreadable scoped files as errors. Discover JavaScript files recursively by `.js`, `.cjs` and `.mjs` extension, ignoring letter case, including hidden directories and `node_modules`. Report every undeclared file as an audit error. The root `cases.cjs` is exempt from this discovery check.\n\nChoose the parser mode independently for each scoped file. The default is `script`. A valid `sourceTypes` entry chooses `script` or `module`, regardless of filename extension or package metadata. Keys must be exact normalized scoped paths. Report an error for a non-object `sourceTypes`, a key outside that set, or an invalid value. Keep applying valid entries and use the default for files without a valid declaration. Parse the complete program and report a syntax error if it fails. Separately tokenize using the same grammar and source type, retaining token start and end lines and excluding EOF. A syntax error still matters when all the tokens are mapped. For example, `export const x = 1;` succeeds in module mode and fails in script mode. A `with` statement fails in module mode.",
+      "requires": []
+    },
+    {
+      "id": "fingerprint",
+      "rule": "Splits source on literal LF and counts lines from 1. Retain carriage returns and the final empty line when a file ends in LF. For a valid inclusive range `[start, end]`, join the selected lines with literal LF and compute SHA-256 over that exact text encoded as UTF-8. Use lowercase hexadecimal for the digest. A range must consist of two integers with `1 ≤ start ≤ end ≤ line count`.",
+      "requires": []
+    },
+    {
+      "id": "anchors",
+      "rule": "Accepts a link only when its definition exists, the normalized path names a readable scoped file, the range is valid, and the stored digest matches. The range must contain at least one complete token. If it intersects a token extending beyond the range, reject it. An invalid anchor produces an audit error and contributes no ownership. Valid anchors are retained in the report with normalized file paths. A token’s owners are the distinct definition IDs whose accepted anchors contain it. Report an error if a rule has no accepted anchor of its own or in its dependency closure. There is one softer case. If the rule is inside an opened definition and a rule enclosing it has an accepted anchor of its own, the code is mapped at a coarser zoom, so warn and name the nearest such rule instead.",
+      "requires": [
+        "scope",
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "coverage",
+      "rule": "Counts all scoped tokens, those with one or more owners, and those with more than one distinct owner. Multiple anchors from one definition still give that token one owner. Report each uncovered token’s start line in the file’s sorted, distinct `missing` list. Any uncovered scoped token is an audit error. Coverage describes the map’s structure. Behavioural evidence and semantic review determine whether a mapped range serves the rule.",
+      "requires": [
+        "anchors"
+      ]
+    },
+    {
+      "id": "pin",
+      "rule": "Keeps the map pointing at the same code while files change around it. It follows code that has moved. It never decides that changed code still serves its rule. Read `map.json` and treat each anchor independently.\n\n- An absent or empty `sha256` means a reviewer has accepted the recorded lines. Compute and store their digest if the file is readable and the range is valid.\n- If the stored digest matches the recorded lines, leave the anchor alone.\n- Otherwise look through the same file for every range with the same number of lines whose fingerprint equals the stored digest. Include ranges that overlap the recorded one, and include files that are now too short for the recorded range. If there is exactly one, set `lines` to it and keep the digest.\n- If there is no such range, or more than one, leave the anchor as it is. The next audit reports it as stale, which is the request for review.\n\nTo accept an edit after reviewing it, correct the anchor’s `lines`, clear its `sha256` and pin again. Leave anchors that cannot be resolved, and all other map fields including `sourceTypes`, intact. Write the updated map as JSON with two-space indentation and a terminal LF. `pin` returns the updated map via the programmatic interface.",
+      "requires": [
+        "fingerprint"
+      ]
+    }
+  ]
+}

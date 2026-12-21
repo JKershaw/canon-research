@@ -1,97 +1,78 @@
 {
-  "title": "Canon core self-description pilot",
+  "title": "Canon",
   "root": "engine",
   "nodes": [
     {
       "id": "engine",
-      "rule": "Expose a command-line and programmatic tool for pinning and auditing a scoped specification and code mapping, and traversing relationships.",
+      "rule": "Canon keeps what software must do in words that open into more detail, and keeps those words attached to the code that carries them out. It reads the words, maps them to source, checks that the map is complete and current, and lets a reader move between any rule and its code.",
       "requires": [
+        "words",
+        "map",
+        "evidence",
         "audit",
-        "pin",
+        "queries",
         "cli"
       ]
     },
     {
-      "id": "audit",
-      "rule": "Load spec.json and map.json, audit their structure and scope, optionally execute evidence, and return a report.",
+      "id": "files",
+      "rule": "Each subject is a directory containing the following files. The definition records what the subject must do. The map belongs to the implementation being audited and may change when its source changes.\n\n| File | Contents |\n| --- | --- |\n| `spec.json` | An object with a string `title`, a string `root` naming the root definition, and a `nodes` array. Each node is an object with a string `id`, a string `rule` or a string `opens`, and a `requires` array of IDs. An empty `requires` array denotes a leaf. |\n| `map.json` | An object with a `scope` array of relative file paths and a `links` object keyed by definition ID. Each `links` value is an array of anchors `{file, lines: [start, end], sha256}`. The optional `sourceTypes` object maps exact normalized scoped paths to `script` or `module`. |\n| `cases.cjs` | A CommonJS module exporting an array of `[ids, name, fn]` tuples for linked evidence. `ids` is an array of definition IDs, `name` is a string, and `fn` is a synchronous function that signals failure by throwing. Audits that enable evidence execute this code with the caller’s privileges. Use trusted subject directories. |",
+      "requires": []
+    },
+    {
+      "id": "words",
+      "opens": "words/spec.json",
       "requires": [
-        "definitions",
-        "scope",
-        "closure",
-        "anchors",
-        "coverage",
+        "files"
+      ]
+    },
+    {
+      "id": "map",
+      "opens": "map/spec.json",
+      "requires": [
+        "files",
+        "words"
+      ]
+    },
+    {
+      "id": "evidence",
+      "rule": "Loads the subject’s CommonJS cases when enabled. Report loading errors, malformed tuples and references to unknown IDs. Run valid synchronous functions in declaration order and record their outcomes. A throw adds an error for the failed test. Warn for every leaf that lacks a passing test directly linked to its ID. With evidence disabled, skip loading, test execution and these warnings.",
+      "requires": [
+        "files",
+        "words"
+      ]
+    },
+    {
+      "id": "audit",
+      "rule": "Reads `spec.json` and every definition it opens, and `map.json`, checks the definition and in-scope source, and produces the report. When evidence is enabled, it also reads and runs `cases.cjs`. Report missing or malformed required inputs as errors and continue checking the usable data. Audit uses read-only access to the subject files. Any effects of executing evidence come from the evidence functions.",
+      "requires": [
+        "words",
+        "map",
         "evidence",
         "report"
       ]
     },
     {
-      "id": "definitions",
-      "rule": "Index nodes by unique ID and reject empty or duplicate rules after trimming, collapsing whitespace and lowercasing.",
-      "requires": []
-    },
-    {
-      "id": "scope",
-      "rule": "Validate JavaScript as script syntax; tokenize with locations excluding EOF; load each unique declared file and report recursively discovered undeclared JavaScript files except root cases.cjs.",
-      "requires": []
-    },
-    {
-      "id": "closure",
-      "rule": "Compute reflexive transitive dependencies, report unknown IDs, cycles and nodes unreachable from root. Include all reachable known definitions in each closure even if a cycle exists; reject cycles and unreachable definitions. The exact diagnostic sequence for invalid graphs is not normative.",
-      "requires": []
-    },
-    {
-      "id": "fingerprint",
-      "rule": "Use SHA-256 of the exact UTF-8 text of an inclusive one-based valid line range joined by newline.",
-      "requires": []
-    },
-    {
-      "id": "anchors",
-      "rule": "Validate each anchor against a known node, scoped file, fingerprint and complete token containment; retain valid anchors and distinct token owners; report any definition with no anchor in its dependency closure.",
-      "requires": [
-        "fingerprint"
-      ]
-    },
-    {
-      "id": "coverage",
-      "rule": "Count total, covered and multiply owned syntax tokens, reporting start lines of uncovered tokens for each file.",
-      "requires": []
-    },
-    {
-      "id": "evidence",
-      "rule": "Unless disabled, load cases.cjs, run synchronous named test tuples, record pass or error, report unknown test IDs and warn on leaves without passing directly linked evidence.",
-      "requires": []
-    },
-    {
       "id": "report",
-      "rule": "Return title, root, enriched nodes, scope, statistics, file details including source, evidence, errors and warnings.",
+      "rule": "Returns a plain object with these fields. Diagnostic strings must identify the problem. The exact wording can vary.\n\n| Field | Shape and meaning |\n| --- | --- |\n| `title`, `root` | Values from the subject definition. |\n| `nodes` | The joined nodes with their original properties plus `anchors` and `closure` arrays. `id` and `requires` hold joined IDs, and a node that opens a definition carries the surface as its `rule`. `anchors` contains accepted `{file, lines, sha256}` records. `closure` contains IDs. |\n| `scope` | Normalized paths in first-occurrence order. |\n| `stats` | Counts with keys `nodes`, `anchors`, `tokens`, `covered`, `shared`, `tests`, `passed`. `nodes` counts distinct indexed IDs. `anchors` counts accepted links. `tests` and `passed` count executed evidence and passing evidence. |\n| `files` | Entries `{name, source, tokens, covered, shared, missing}` for readable scoped files. `source` is the decoded source text. `tokens`, `covered` and `shared` are counts. `missing` contains uncovered start lines. |\n| `evidence` | Entries `{ids, name, pass}` with an additional string `error` for a failure. |\n| `errors`, `warnings` | Arrays of diagnostic strings. Warnings alone leave an audit successful. |",
       "requires": []
     },
     {
-      "id": "pin",
-      "rule": "Update all mapping fingerprints and write formatted JSON with terminal newline; do not assert semantic validity.",
+      "id": "queries",
+      "opens": "queries/spec.json",
       "requires": [
-        "fingerprint"
+        "words",
+        "map"
       ]
     },
     {
       "id": "cli",
-      "rule": "Resolve directory and dispatch pin, audit, why or where; report errors with nonzero status, omit source from audit CLI output and disable tests for queries. Make the public audit and pin API available before CLI execution, including when evidence imports the running engine.",
+      "rule": "Dispatches these commands. `canon` means the runnable command supplied by the builder. A CommonJS executable invoked with `node lab.cjs` can expose the same command arguments.\n\n| Invocation | Output and status |\n| --- | --- |\n| `canon audit [DIR]` | Write the audit report to stdout with `source` removed from the file entries. Use status 1 when the report contains errors. |\n| `canon pin [DIR]` | Update `map.json` in place. Anchors left for review do not make pinning fail. Successful pinning requires no stdout. |\n| `canon why [DIR] FILE LINE` | Write the query object to stdout. Use status 1 when `errors` is nonempty. |\n| `canon zoom DIR [ID] [--all]` | Write the Markdown page to stdout. An ID that is unknown or does not open, or a definition that cannot be read, uses status 1 and a diagnostic on stderr. |\n| `canon where [DIR] ID` | Write the query array to stdout. An unknown ID uses status 1 and a diagnostic on stderr. |\n\nAn omitted directory means the current working directory. JSON output has two-space indentation and a terminal LF. Successful calls exit 0. Invalid invocations and command failures that prevent a normal result use a diagnostic on stderr and status 1. For CommonJS compatibility export `{audit, pin}`. `audit(dir, {runTests: true})` returns a synchronous report and defaults `runTests` to true when omitted. `pin(dir)` updates the map and returns it synchronously. Make these exports available before CLI dispatch so a linked evidence case can import the engine during its own audit. Importing the module leaves CLI execution to the caller.",
       "requires": [
-        "pin",
         "audit",
-        "why",
-        "where"
+        "map",
+        "queries"
       ]
-    },
-    {
-      "id": "why",
-      "rule": "Return direct definitions owning a source line and all definitions whose closure includes them, plus audit errors.",
-      "requires": []
-    },
-    {
-      "id": "where",
-      "rule": "Return definitions and anchors in the specified definition closure, rejecting an unknown ID. Return matching nodes in their specification declaration order, not traversal order.",
-      "requires": []
     }
   ]
 }
