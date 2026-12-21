@@ -1,0 +1,4 @@
+Write the small system described below, all of it. Return each part as its own fenced code block, with a first line that is a comment holding only its file name, such as `// store.mjs`. Use only Node.js built-ins. Where the definition leaves something open, choose what you think a good version would do.
+
+---
+

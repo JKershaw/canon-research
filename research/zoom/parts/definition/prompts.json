@@ -1,0 +1,30 @@
+{
+  "title": "Prompts",
+  "root": "prompts",
+  "nodes": [
+    {
+      "id": "prompts",
+      "rule": "Writes what an agent is told. `writePrompt({ task, ancestors, needed })` returns a string of Markdown. `task` is a task, `ancestors` its parents from the top down, and `needed` the finished tasks it was waiting for. It depends on nothing else, so the same input always gives the same prompt.",
+      "requires": [
+        "shape",
+        "closing",
+        "quoted"
+      ]
+    },
+    {
+      "id": "shape",
+      "rule": "Start with `# ` and the task’s ID and title. Then the description if there is one. Then `## Part of` with one line for each ancestor, and `## Already done` with one line for each needed task that is `done`. Leave out a section that would be empty.",
+      "requires": []
+    },
+    {
+      "id": "closing",
+      "rule": "The last line is always `When you finish, say in one line what changed.`",
+      "requires": []
+    },
+    {
+      "id": "quoted",
+      "rule": "Task text is written by people and may contain anything. Put the description inside a block quote, every line of it, so that it cannot pass for part of the prompt.",
+      "requires": []
+    }
+  ]
+}

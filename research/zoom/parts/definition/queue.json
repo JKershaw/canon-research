@@ -1,0 +1,54 @@
+{
+  "title": "Queue",
+  "root": "queue",
+  "nodes": [
+    {
+      "id": "queue",
+      "rule": "Holds prompts until a worker takes them, and keeps what each worker reported. `createQueue({ store, now })` picks up whatever the store already holds and returns these synchronous methods.\n\n- `add({ task, prompt })` returns `{ ok: true, id }`.\n- `poll()` returns the waiting items, oldest first.\n- `take(id, worker)` returns `{ ok: true, item }`. `worker` is a name.\n- `report(id, worker, { text, outcome, key })` returns `{ ok: true, first }`. `outcome` is absent, `\"done\"` or `\"failed\"`. `key` is an optional string that makes a report safe to repeat, and `first` is `false` when the report was a repeat.\n- `cancel(id)` returns `{ ok: true }`.\n- `all()` returns every item, oldest first.\n\nAn item is `{ id, task, prompt, status, worker, messages, created }`. `status` is `\"waiting\"`, `\"taken\"`, `\"done\"`, `\"failed\"`, `\"cancelled\"` or `\"expired\"`. `messages` is an array of `{ text, at }`. An item can be taken once, ever.",
+      "requires": [
+        "expiry",
+        "silence",
+        "late",
+        "secrets",
+        "cancelling",
+        "single",
+        "repeats"
+      ]
+    },
+    {
+      "id": "expiry",
+      "rule": "A waiting item expires 24 hours after it was added. It is still listed by `all`, as `expired`, and can no longer be taken.",
+      "requires": []
+    },
+    {
+      "id": "silence",
+      "rule": "A taken item is never handed out again, however long its worker stays silent.",
+      "requires": []
+    },
+    {
+      "id": "late",
+      "rule": "A finished item still accepts messages from its own worker. The first outcome stands.",
+      "requires": []
+    },
+    {
+      "id": "secrets",
+      "rule": "Before storing a message, replace anything in it that looks like a credential, such as a GitHub token starting `ghp_`, with `[hidden]`.",
+      "requires": []
+    },
+    {
+      "id": "cancelling",
+      "rule": "Only a waiting item can be cancelled.",
+      "requires": []
+    },
+    {
+      "id": "single",
+      "rule": "Refuse a new item for a task that already has one waiting or taken.",
+      "requires": []
+    },
+    {
+      "id": "repeats",
+      "rule": "A report with a `key` already used on that item changes nothing and succeeds, even when the first one finished the item.",
+      "requires": []
+    }
+  ]
+}

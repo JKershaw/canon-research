@@ -1,0 +1,12 @@
+# Plan and prediction, committed before any build
+
+A small working Harbour, defined as one page that opens into seven parts. Each part goes to a fresh builder who sees only that part's `canon zoom` page. Nobody sees anybody else's code, or the whole.
+
+- Two complete sets, 14 separate builders. Then every mixture of the two sets, 2^7 = 128 assembled systems, each run through 29 checks of real use over HTTP, across restarts and through the worker command. Nothing is edited.
+- Control: two builders who each get the whole definition and write all seven parts in one go.
+
+Predictions:
+
+1. Each pure set passes at least 26 of 29 checks at the first assembly.
+2. Mixing builders adds no failures of its own. Every failure can be traced to one part from one builder, whatever it is mixed with.
+3. The control does as well as the parts at this size. The reason to build in parts is what happens when the whole no longer fits.

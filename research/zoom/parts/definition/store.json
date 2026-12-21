@@ -1,0 +1,30 @@
+{
+  "title": "Store",
+  "root": "store",
+  "nodes": [
+    {
+      "id": "store",
+      "rule": "Keeps named values on disk. `openStore(dir)` returns `{ get(name), set(name, value) }`, and both are synchronous. `value` is anything JSON can hold. `get` returns the last value set under that name, even by an earlier process, or `null`. When `set` returns, the value is on disk. Names are lowercase words.",
+      "requires": [
+        "whole",
+        "damage",
+        "copies"
+      ]
+    },
+    {
+      "id": "whole",
+      "rule": "If the process dies at any moment during `set`, the next `get` returns either the old value or the new one, complete.",
+      "requires": []
+    },
+    {
+      "id": "damage",
+      "rule": "If a stored file cannot be read as JSON, `get` throws an error that names the file, and leaves the file alone. It never treats damage as an empty store.",
+      "requires": []
+    },
+    {
+      "id": "copies",
+      "rule": "Changing a value that was passed in or handed out does not change what is stored.",
+      "requires": []
+    }
+  ]
+}

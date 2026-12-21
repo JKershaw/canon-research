@@ -1,0 +1,4 @@
+Write one part of a small system. The page below is everything you will be told about it. Other people are writing the other parts from their own pages, and you will not see their code or they yours. Return the complete file in a single fenced code block, using only Node.js built-ins and the parts the page says you rely on. Where the page leaves something open, choose what you think a good version would do.
+
+---
+
