@@ -1,6 +1,6 @@
 # Canon
 
-This document defines the Canon v8 research engine as a standalone build handoff. Canon reads behavioural definitions, maps them to source ranges, checks that the map is complete and current, and lets a reader follow the relationships in both directions.
+This document defines the Canon v9 research engine as a standalone build handoff. Canon reads behavioural definitions, maps them to source ranges, checks that the map is complete and current, and lets a reader follow the relationships in both directions.
 
 Build a runnable command that implements this contract. Choose the implementation language, architecture and libraries locally. The subject source is JavaScript. The syntax and location reference is Acorn 8.15.0 with `ecmaVersion: 'latest'`, line locations enabled, and the source type specified below. An equivalent parser and tokenizer are valid choices if the observable results agree. Canon’s commands use local files and can run offline. An ordinary build may use language and dependency documentation.
 
@@ -39,7 +39,7 @@ The definition has root ID `engine`. A dependency means that understanding or sa
 
 ### Engine and audit
 
-**`engine`** provides the commands and programmatic interface for auditing a definition and its map, updating anchor fingerprints, and querying the connections between definitions and source.
+**`engine`** provides the commands and programmatic interface for auditing a definition and its map, keeping anchors attached to code that moves, and querying the connections between definitions and source.
 
 **`audit`** reads `spec.json` and `map.json`, checks the definition and in-scope source, and produces the report below. When evidence is enabled, it also reads and runs `cases.cjs`. Report missing or malformed required inputs as errors and continue checking the usable data. Audit uses read-only access to the subject files. Any effects of executing evidence come from the evidence functions.
 
@@ -77,7 +77,14 @@ Choose the parser mode independently for each scoped file. The default is `scrip
 
 ### Updating and querying
 
-**`pin`** reads `map.json` and refreshes the digest for each anchor whose relative file is readable and whose line range is valid. Leave unresolved anchors and other map fields, including `sourceTypes`, intact. Write the updated map as JSON with two-space indentation and a terminal LF. Pinning updates fingerprints. The audit and human review establish what a link can support. `pin` returns the updated map via the programmatic interface.
+**`pin`** keeps the map pointing at the same code while files change around it. It follows code that has moved. It never decides that changed code still serves its rule. Read `map.json` and treat each anchor independently.
+
+- An absent or empty `sha256` means a reviewer has accepted the recorded lines. Compute and store their digest if the file is readable and the range is valid.
+- If the stored digest matches the recorded lines, leave the anchor alone.
+- Otherwise look through the same file for every range with the same number of lines whose fingerprint equals the stored digest. Include ranges that overlap the recorded one, and include files that are now too short for the recorded range. If there is exactly one, set `lines` to it and keep the digest.
+- If there is no such range, or more than one, leave the anchor as it is. The next audit reports it as stale, which is the request for review.
+
+To accept an edit after reviewing it, correct the anchor’s `lines`, clear its `sha256` and pin again. Leave anchors that cannot be resolved, and all other map fields including `sourceTypes`, intact. Write the updated map as JSON with two-space indentation and a terminal LF. `pin` returns the updated map via the programmatic interface.
 
 **`why`** takes a file and a one-based line number. Run an audit with evidence disabled. Return `{direct, dependent, errors}`. Both match arrays contain `[id, rule]` pairs in definition declaration order. `direct` contains definitions with a valid anchor spanning the line. `dependent` contains every definition whose closure includes a direct match, including the direct matches themselves. Accept an absolute path and a relative path that resolve to the same readable scoped file and give both the same result. With an unreadable or out-of-scope file or an invalid or out-of-bounds line, return empty match arrays and add the query error. Keep the other audit errors in `errors`.
 
@@ -88,7 +95,7 @@ Choose the parser mode independently for each scoped file. The default is `scrip
 | Invocation | Output and status |
 | --- | --- |
 | `canon audit [DIR]` | Write the audit report to stdout with `source` removed from the file entries. Use status 1 when the report contains errors. |
-| `canon pin [DIR]` | Refresh fingerprints in `map.json` in place. Successful pinning requires no stdout. |
+| `canon pin [DIR]` | Update `map.json` in place. Anchors left for review do not make pinning fail. Successful pinning requires no stdout. |
 | `canon why [DIR] FILE LINE` | Write the query object to stdout. Use status 1 when `errors` is nonempty. |
 | `canon where [DIR] ID` | Write the query array to stdout. An unknown ID uses status 1 and a diagnostic on stderr. |
 
@@ -148,4 +155,6 @@ canon why sample stock.cjs 1
 
 After pinning, the audit reports two nodes, one anchor, six scoped tokens, all six covered, zero shared tokens, one test and one pass. There are no errors or warnings. `where stock` returns `stock` then `initial-stock`, with the anchor attached to `initial-stock`. `why stock.cjs 1` returns `initial-stock` directly and `stock`, then `initial-stock`, in `dependent`.
 
-Now change `stock.cjs` to export `5`. The old fingerprint yields a stale anchor error. Pin again and the structure can pass, while the evidence still fails because the definition says four. To make five the intended behaviour, update the reviewed rule and its linked evidence. Once the implementation conforms, audit it again and keep the definition, map and evidence for the next generation.
+Now add a comment line above the export in `stock.cjs`. The audit reports a stale anchor. Pin again and the anchor follows the export to line 2, with the same digest, and the audit is clean.
+
+Then change the export to `5`. The audit reports a stale anchor again, and this time pinning leaves it stale, because the code itself changed. Clear the anchor’s `sha256` to record that you have reviewed the line, and pin. The structure now passes, while the evidence still fails because the definition says four. To make five the intended behaviour, update the reviewed rule and its linked evidence. Once the implementation conforms, audit it again and keep the definition, map and evidence for the next generation.
