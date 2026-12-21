@@ -1,0 +1,104 @@
+[
+ {
+  "name": "jira",
+  "testFiles": [
+   "tests/unit/jira-provider-adf-codec.test.js",
+   "tests/unit/jira-provider.test.js",
+   "tests/unit/lin-4502-description-writes.test.js",
+   "tests/unit/lin-4642-jira-backlog-wont-do.test.js"
+  ],
+  "of": 152,
+  "build": {
+   "passed": 149,
+   "failed": [
+    {
+     "test": "tests/unit/jira-provider.test.js 403:3 _clientFor throws with no boot client and no credential scope",
+     "error": "The input did not match the regular expression /client not configured/. Input:\n\n'TypeError: p._clientFor is not a function'\n"
+    },
+    {
+     "test": "tests/unit/jira-provider.test.js 408:3 _clientFor throws on a credential missing apiToken/site",
+     "error": "The input did not match the regular expression /missing apiToken\\/site/. Input:\n\n'TypeError: p._clientFor is not a function'\n"
+    },
+    {
+     "test": "tests/unit/jira-provider.test.js 1859:3 transition fails after the field PUT succeeds → PartialWriteError{applied:[title], failed:stateId}, preserving upstream status",
+     "error": "The input did not match the regular expression /partial write.*title.*stateId/. Input:\n\n'[jira] update of ENG-10 landed title but its transition failed: Jira API POST .../transitions failed: rate limited'\n"
+    }
+   ]
+  },
+  "build-2": {
+   "passed": 152,
+   "failed": []
+  }
+ },
+ {
+  "name": "cost-read",
+  "testFiles": [
+   "tests/unit/area-map-placement.test.js",
+   "tests/unit/cost-read-census.test.js",
+   "tests/unit/lin-2253-instructions-cost-gate-prose.test.js",
+   "tests/unit/lin-4147-step-membership.test.js",
+   "tests/unit/lin-4263-cost-per-dispatch.test.js",
+   "tests/unit/lin-4454-dispatch-model-from-fold.test.js"
+  ],
+  "of": 35,
+  "build": {
+   "passed": 35,
+   "failed": []
+  }
+ },
+ {
+  "name": "openrouter",
+  "testFiles": [
+   "tests/unit/area-map-placement.test.js",
+   "tests/unit/catalog-model-facts.test.js",
+   "tests/unit/lin-4358-routing-budget.test.js",
+   "tests/unit/lin-4370-look-first-route.test.js",
+   "tests/unit/lin-4437-blind-read.test.js",
+   "tests/unit/lin-4438-blind-read-gate.test.js",
+   "tests/unit/lin-4465-code-routes.test.js",
+   "tests/unit/lin-4521-re-review.test.js",
+   "tests/unit/openrouter.test.js",
+   "tests/unit/prompt-size-budget.test.js",
+   "tests/unit/stream-chat-whole-or-loud.test.js"
+  ],
+  "of": 184,
+  "build": {
+   "passed": 180,
+   "failed": [
+    {
+     "test": "tests/unit/openrouter.test.js 92:3 shows in-progress status for started subtasks",
+     "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.includes('LIN-1 (in progress)'))\n"
+    },
+    {
+     "test": "tests/unit/openrouter.test.js 100:3 groups completed and remaining separately",
+     "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.includes('LIN-3 (in progress)'))\n"
+    },
+    {
+     "test": "tests/unit/openrouter.test.js 1061:3 WITHOUT a reasoning option the wire body is byte-identical to today",
+     "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"model\":\"openai/gpt-5.4-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":3000,\"temperature\":0.3,\"stream\":true,\"usage\":{\"include\":true},\"provider\":{\"zdr\":true,\"data_collection\":\"deny\"}}'\n- '{\"model\":\"openai/gpt-5.4-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"temperature\":0.3,\"max_tokens\":3000,\"stream\":true,\"usage\":{\"include\":true},\"provider\":{\"zdr\":true,\"data_collection\":\"deny\"}}'\n"
+    },
+    {
+     "test": "tests/unit/stream-chat-whole-or-loud.test.js 198:3 the non-streaming transport (HTTPS_PROXY set) is held to the same rule",
+     "error": "The expression evaluated to a falsy value:\n\n  assert.ok(!('stream' in bodies[0]))\n"
+    }
+   ]
+  },
+  "build-2": {
+   "passed": 181,
+   "failed": [
+    {
+     "test": "tests/unit/openrouter.test.js 92:3 shows in-progress status for started subtasks",
+     "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.includes('LIN-1 (in progress)'))\n"
+    },
+    {
+     "test": "tests/unit/openrouter.test.js 100:3 groups completed and remaining separately",
+     "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.includes('LIN-3 (in progress)'))\n"
+    },
+    {
+     "test": "tests/unit/openrouter.test.js 1061:3 WITHOUT a reasoning option the wire body is byte-identical to today",
+     "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"model\":\"openai/gpt-5.4-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":3000,\"temperature\":0.3,\"usage\":{\"include\":true},\"provider\":{\"zdr\":true,\"data_collection\":\"deny\"},\"stream\":true}'\n- '{\"model\":\"openai/gpt-5.4-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"temperature\":0.3,\"max_tokens\":3000,\"stream\":true,\"usage\":{\"include\":true},\"provider\":{\"zdr\":true,\"data_collection\":\"deny\"}}'\n"
+    }
+   ]
+  }
+ }
+]

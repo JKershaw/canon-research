@@ -1,0 +1,25 @@
+[
+ {
+  "name": "jira",
+  "files": 3,
+  "tokens": 11977,
+  "words": 4660,
+  "passed": 243,
+  "of": 243,
+  "failed": []
+ },
+ {
+  "name": "openrouter",
+  "files": 7,
+  "tokens": 12603,
+  "words": 4425,
+  "passed": 387,
+  "of": 388,
+  "failed": [
+   {
+    "test": "tests/unit/lin-4639-openrouter-data-policy.test.js 165:3 streamChat, streaming branch: reasoning and max_tokens pass through untouched",
+    "error": "the policy is written last, over anything else\n+ actual - expected\n\n+ 'stream'\n- 'provider'\n"
+   }
+  ]
+ }
+]

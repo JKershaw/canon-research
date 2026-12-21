@@ -8,6 +8,10 @@ An experimental investigation into software specifications as persistent, canoni
 - Give a builder one file with the rules, interfaces and a worked example for the Canon engine. [Standalone Canon definition](CANON.md)
 - Follow the experiments, counterexamples and instructions for a fresh build or evaluation. [Research record](research/record.md)
 
+## Latest: definitions that zoom
+
+A Canon rule can now open into a definition of its own, so a large system reads as one page at every level and each part can be built from its own page. In trials, [five rules and the name WordPress](research/zoom/wordpress/README.md) matched real WordPress on all 146 main questions. [Thirty-six real Harbour files](research/zoom/harbour/README.md) were replaced by code built only from definitions, and Harbour's full test suite found two small behavioural differences. An exact definition of a whole project that size would still be very long, so [the next work](research/roadmap.md#where-scaling-stands) is finding what can go unsaid.
+
 ## Research question
 
 Can a recursively structured specification capture a system's behaviour sufficiently well that fresh agents can reconstruct its implementation, and can measurable differences between reconstructions and a reference system guide successive improvements?

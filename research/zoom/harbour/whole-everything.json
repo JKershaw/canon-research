@@ -1,0 +1,634 @@
+{
+ "node": "v24.24.0",
+ "replaced": 36,
+ "tokens": 68916,
+ "modules": [
+  "lib/async-errors.js",
+  "lib/post-only-routes.js",
+  "lib/oauth-state.js",
+  "lib/run-live-wait.js",
+  "lib/components/button.js",
+  "lib/dispatch-refusal.js",
+  "lib/prompts/roadmap-orientation-template.js",
+  "lib/components/settings-key-row.js",
+  "lib/mask-secrets.js",
+  "lib/prompts/agent-onboarding.js",
+  "lib/openrouter-key-resolver.js",
+  "lib/render-task-chat.js",
+  "lib/follow-on-ratio.js",
+  "lib/task-board-view.js",
+  "lib/question-answers.js",
+  "lib/task-stack.js",
+  "lib/agent-turn.js",
+  "lib/render-kpis.js",
+  "lib/pipeline-loops.js",
+  "lib/pipeline-churn.js",
+  "lib/ship-biscuit.js",
+  "lib/components/frame.js",
+  "lib/dispatch-factory.js",
+  "lib/providers/jira/index.js",
+  "lib/cost-read.js",
+  "lib/openrouter.js"
+ ],
+ "tests": 28327,
+ "pass": 28223,
+ "fail": 99,
+ "skipped": 5,
+ "failing": [
+  {
+   "file": "tests/unit/agent-turn-core.test.js",
+   "test": "a zero iteration budget means the same thing to the lease and to the model call",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /const usableIterations = Number\\.isInteger\\(budget\\.maxIterations\\) && budget\\.maxIterations > 0/. Input:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/agent-turn-core.test.js",
+   "test": "the lease timeout constant is pinned against openrouter's own source, not just asserted",
+   "error": "AssertionError [ERR_ASSERTION]: expected REQUEST_TIMEOUT_MS in lib/openrouter.js",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/cost-read-census.test.js",
+   "test": "the dispatch order is imported from step-membership.js, and no private sort key is defined here",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /import\\s*\\{[^}]*\\bbyDispatchOrder\\b[^}]*\\}\\s*from\\s*'\\.\\/step-membership\\.js'/. Input:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/cost-read-census.test.js",
+   "test": "dispatchesOf sorts with the imported order, and no comparator is re-forked under another name",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\\.sort\\(byDispatchOrder\\)/. Input:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/flight-companion-gate.test.js",
+   "test": "LIN-2447: RESERVATION_LEASE_MS outlasts (DEFAULT_MAX_TOOL_ITERATIONS + 1) x REQUEST_TIMEOUT_MS, with real headroom",
+   "error": "AssertionError [ERR_ASSERTION]: expected REQUEST_TIMEOUT_MS in lib/openrouter.js — if this fails the constant moved and this pin needs re-anchoring",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/flight-companion-turn-route.test.js",
+   "test": "the propose-mode SSE phase rewrite keys off the executor's OWN return shape ({proposed:true}), not a second turnKind branch",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /raw\\.proposed\\s*===\\s*true/. Input:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/flight-companion-turn-route.test.js",
+   "test": "the turn core renders the seed from a real censusDoc and hands it to the builder",
+   "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /buildFlightCompanionMessages\\(\\{[^}]*censusSeedText:\\s*buildCensusSeedText\\(currentCensusDoc\\)/s. Input:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/free-tier-model-clamp-wiring.test.js",
+   "test": "every billed resolveWorkspaceModel / resolveAiOperationModel call threads forceDefault: isFreeTier",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "begin:not-configured",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "begin:beginAuth-throws",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:not-configured",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:error-access-denied",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:error-other",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:missing-state",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:mismatched-state-install-path",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:mismatched-state-code-path",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:code-completeAuth-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:code-fetchViewer-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:code-listReboundable-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:code-beginInstall-throws",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:code-reboundable-found-renders-picker",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:installationId-missing-setup-request",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:installationId-missing-other",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-completeInstallation-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-listChoices-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-success-renders-picker",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-outer-catch",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-no-code-refused",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-not-on-user-list",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-human-id-mismatch",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "callback:install-access-check-fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:no-pending",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:invalid-slug",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:rebind-slug-not-in-map",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:add-source-no-workspace",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:new-fresh-workspace-limit",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:new-fresh-regenerate-error",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:new-fresh-outer-catch-post-regenerate",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/github-install-flow-golden.test.js",
+   "test": "link:pre-regenerate-outer-catch-missing-expiry",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/jira-provider-adf-codec.test.js",
+   "test": "index.js reaches the codec only through adf.js, never by re-defining it",
+   "error": "AssertionError [ERR_ASSERTION]: lib/providers/jira/index.js must import the codec from ./adf.js — a future re-inlining of the codec would drop this import",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/key-state-census.test.js",
+   "test": "every in-memory container in lib/, routes/ and server.js is classified, and nothing listed is stale",
+   "error": "AssertionError [ERR_ASSERTION]: unlisted (shape a) container lib/openrouter.js::proxyAgents at lib/openrouter.js:332: classify it in tests/fixtures/key-state-census.json (registered, global-only, delegated, database-backed or not-state)",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lifetime-retention-contract-drift.test.js",
+   "test": "ship-biscuit grounds from the pinned snapshot, not a false all-sources lifetime claim",
+   "error": "AssertionError [ERR_ASSERTION]: the pinned snapshot is the grounding guarantee, independent of any later store read",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-2253-instructions-cost-gate-prose.test.js",
+   "test": "the gate in lib/cost-read.js still has exactly the six documented conditions (LIN-4177: incomplete added)",
+   "error": "AssertionError [ERR_ASSERTION]: the gate changed: routes/proxy.js's /cost catalog prose must change with it",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "the live tree matches the table",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "moving a reader call from a route into lib/dispatch-entrance.js keeps the census clean (E is one unit)",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3384-redaction-census.test.js",
+   "test": "the press route in routes/workspace-api.js, or moved to routes/workspace-api-x.js, keeps the census clean",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-3775-source-error-page.test.js",
+   "test": "four-key output is byte-identical to the base render (exact assertion)",
+   "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/lin-4226-read-loads-its-records.test.js",
+   "test": "no production code passes requestRows (identifiers; a string literal in a guard is not one)",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-4613-harbour-bin.test.js",
+   "test": "every docs/*.md a lib/ module reads at run time is on the pack smoke's REQUIRED_FILES",
+   "error": "AssertionError [ERR_ASSERTION]: the scan sees the known reads (found docs/north-star.md, docs/autopilot-operating-manual.md, docs/runner-prompt.md, docs/worker-lane-prompt.md)",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-4615-openrouter-error-class.test.js",
+   "test": "every `new Error(` naming OpenRouter in lib/ and routes/ is a listed untyped lane, not an upstream failure",
+   "error": "AssertionError [ERR_ASSERTION]: build these with openRouterHttpError / openRouterTimeoutError (lib/openrouter-error.js)",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/lin-4639-openrouter-data-policy.test.js",
+   "test": "streamChat, streaming branch: reasoning and max_tokens pass through untouched",
+   "error": "AssertionError [ERR_ASSERTION]: the policy is written last, over anything else",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/lin-4639-openrouter-data-policy.test.js",
+   "test": "OPENROUTER_API_URL is posted to in exactly one place, postChatCompletions, which writes provider last",
+   "error": "AssertionError [ERR_ASSERTION]: the one post is inside postChatCompletions",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-4639-openrouter-data-policy.test.js",
+   "test": "the four call sites post through it",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/lin-4642-jira-backlog-wont-do.test.js",
+   "test": "lib/providers/jira/index.js reads statusCategory only inside jiraStatusToType and the JQL builders",
+   "error": "AssertionError [ERR_ASSERTION]: a new reader of statusCategory would map Jira statuses a second way; route it through jiraStatusToType",
+   "failsWhenMinified": true
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "the real tree is clean",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "a dispatch kind with no job fails, naming the kind",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "an agent job that is no dispatch kind fails, naming the job",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "a call whose callMeta has a feature but no urlKey fails, naming the site",
+   "error": "AssertionError [ERR_ASSERTION]: lib/agent-turn.js:406 streamChatWithTools() takes its options from something other than a CALL_PATHS builder",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "a spread in callMeta does not excuse a missing urlKey outside a marked passthrough wrapper",
+   "error": "AssertionError [ERR_ASSERTION]: lib/agent-turn.js:406 streamChatWithTools() takes its options from something other than a CALL_PATHS builder",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "a call through a named import alias is a site, and its callMeta is checked (LIN-3867)",
+   "error": "AssertionError [ERR_ASSERTION]: lib/agent-turn.js:406 streamChatWithTools() takes its options from something other than a CALL_PATHS builder",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "the unit is counted as a whole: moving its files to other unit names stays clean, an extra model call fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/llm-jobs-census.test.js",
+   "test": "a registered Harbour-call job that nothing uses fails",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/model-routing-harnesses.test.js",
+   "test": "DEFAULT_HARNESS is declared with a literal in one file only",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/openrouter.test.js",
+   "test": "shows in-progress status for started subtasks",
+   "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/openrouter.test.js",
+   "test": "groups completed and remaining separately",
+   "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/openrouter.test.js",
+   "test": "WITHOUT a reasoning option the wire body is byte-identical to today",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: not-found",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: plain-terminal",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: can-reply-terminal",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: anchor-title",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: credential-dead-token",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: waiting-with-question-card",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: question-records-pinned",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: running-no-pr-state",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: pr-state-open",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: pr-state-merged",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: pr-state-unknown",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: pr-state-none",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: pr-line-hostile-ids",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: paragraph-and-evidence-ready",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: evidence-guest-closeout",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-not-ready",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-merged-elsewhere",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-partial",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-closed",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-unknown",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-multiple-prs",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-no-pr",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: closeout-stepped-variant",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: priced-lineage",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-run-golden.test.js",
+   "test": "owner render is byte-identical: stepped-with-proposals",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: running-blocked-repeat",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: waiting",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: done",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: no-sessions",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: lin-3351",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: settling",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: open-ruling-recommended",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  },
+  {
+   "file": "tests/unit/render-task-page-golden.test.js",
+   "test": "byte-parity: open-question-records",
+   "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+   "failsWhenMinified": false
+  }
+ ],
+ "behavioural": 79
+}

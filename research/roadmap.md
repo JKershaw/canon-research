@@ -14,6 +14,15 @@ Follow the results. Advance a project when its current scope is understood, and 
 
 Continue the [Canon v0.1 release work](v0.1.md) alongside these trials. The reviewed engine candidate has exploratory evidence. Its independent rebuild, promotion and verified post-promotion change remain release work. The [baseline manifest](baseline.md) records both reproduced historical rounds, their scopes and replay commands.
 
+## Where scaling stands
+
+The [zoom trials](record.md) worked on stages 3 and 5 from two directions. Reading real code upwards gives exact definitions that rebuild it well, and their length grows with about the square root of the code. Starting from one page downwards gives very short definitions, because builders already supply most ordinary behaviour. The open question is how far the two can meet:
+
+1. **Find the sentences that matter.** Take the exact definition of a Harbour area, remove rules in groups, rebuild, and see which removals change a behaviour anybody wants. Judge with held-back tests.
+2. **Open Harbour from one page.** Write its top page and two levels below it, and reuse the areas already described.
+3. **Let shared packs carry repeated rules.** The exact definitions repeat page markup, error and logging rules that belong in a pack.
+4. **Compare builders.** Every zoom trial used one model vendor. Repeat a small one with another.
+
 ## Work from the definition
 
 For an intended behaviour change, edit and review the relevant definition or pack first. Freeze its inputs, rebuild through Harbour or a deterministic tool, then run the separate checks for new and preserved behaviour. Accept a candidate against the definition and the declared evidence. If a rebuild diverges, classify the mismatch before revising anything. Clarify ambiguous intent in the definition. Correct a builder, renderer or evaluator when its existing contract already settles the matter. Keep each round's inputs and results so the next round starts with evidence.
