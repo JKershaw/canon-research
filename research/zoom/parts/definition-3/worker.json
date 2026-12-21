@@ -1,0 +1,36 @@
+{
+  "title": "Worker",
+  "root": "worker",
+  "nodes": [
+    {
+      "id": "worker",
+      "rule": "Takes prompts and does them. `work({ url, token, name, run, once, pause })` returns a promise. `run(prompt)` returns a promise of `{ ok, text }`. With `once` it handles the items waiting now and returns how many it did. Otherwise it keeps polling every `pause` milliseconds, 5000 by default, until the process ends.\n\nAs a command, `node worker.mjs [--once] URL NAME COMMAND [ARGS...]` reads the token from `HARBOUR_TOKEN`, runs the command for each prompt with the prompt on standard input, and reports what it printed.",
+      "requires": [
+        "one-at-a-time",
+        "outcome",
+        "delivery",
+        "lost-race"
+      ]
+    },
+    {
+      "id": "one-at-a-time",
+      "rule": "Work through items one at a time, oldest first.",
+      "requires": []
+    },
+    {
+      "id": "outcome",
+      "rule": "`ok` is reported as `done`, anything else as `failed`. A command succeeds when it exits with 0. If `run` throws, report `failed` with the error’s message. Report at most the last 2,000 characters.",
+      "requires": []
+    },
+    {
+      "id": "delivery",
+      "rule": "If a report cannot be delivered, or the server answers 5xx, try again up to 5 times, half a second apart, with the same `key`. Never run a prompt twice.",
+      "requires": []
+    },
+    {
+      "id": "lost-race",
+      "rule": "If someone else took the item first, move on without complaint.",
+      "requires": []
+    }
+  ]
+}

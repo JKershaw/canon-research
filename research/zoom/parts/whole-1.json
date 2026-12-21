@@ -1,0 +1,21 @@
+{
+ "node": "v22.24.0",
+ "sets": [
+  "builds/whole-1"
+ ],
+ "parts": [
+  "store",
+  "tasks",
+  "queue",
+  "prompts",
+  "page",
+  "server",
+  "worker"
+ ],
+ "mixes": 1,
+ "perfect": 1,
+ "failures": [],
+ "scores": [
+  "0000000 29/29"
+ ]
+}

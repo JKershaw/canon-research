@@ -1,0 +1,48 @@
+{
+  "title": "Tasks",
+  "root": "tasks",
+  "nodes": [
+    {
+      "id": "tasks",
+      "rule": "Holds the work to be done as a tree. `createTasks({ store, now })` picks up whatever the store already holds and returns these synchronous methods.\n\n- `add({ title, description, parent, needs, priority })` returns `{ ok: true, id }`. Only `title` is required. `parent` is a task ID, `needs` an array of task IDs that must finish first, and `priority` runs from 1, urgent, to 4, low.\n- `update(id, changes)` returns `{ ok: true }`. `changes` may hold any field of `add`, and `status`.\n- `get(id)` returns a task or `null`, and `all()` returns every task, oldest first.\n- `ready()` returns the tasks an agent could start now, best first.\n\nA task is `{ id, title, description, parent, needs, priority, status, created }`. `status` is `\"todo\"`, `\"doing\"`, `\"done\"` or `\"dropped\"`. Absent values are `null` for `parent`, an empty string for `description` and an empty array for `needs`.",
+      "requires": [
+        "ids",
+        "defaults",
+        "startable",
+        "order",
+        "sense",
+        "parents"
+      ]
+    },
+    {
+      "id": "ids",
+      "rule": "IDs are `T-1`, `T-2` and so on, and are never reused.",
+      "requires": []
+    },
+    {
+      "id": "defaults",
+      "rule": "A new task is `todo` with priority 3.",
+      "requires": []
+    },
+    {
+      "id": "startable",
+      "rule": "A task is ready when it is `todo`, everything it needs is `done` or `dropped`, everything its ancestors need is too, and it has no children that are `todo` or `doing`.",
+      "requires": []
+    },
+    {
+      "id": "order",
+      "rule": "Ready tasks come most urgent first. Among equals, the one that the most unfinished tasks need, directly, comes first, and then the oldest.",
+      "requires": []
+    },
+    {
+      "id": "sense",
+      "rule": "Refuse a blank title, a priority outside 1 to 4, an unknown status, a parent or need that does not exist, and any change that would make a task its own ancestor or have it wait on itself, directly or through others. A refused change alters nothing.",
+      "requires": []
+    },
+    {
+      "id": "parents",
+      "rule": "Refuse to finish a task as `done` while any of its children is `todo` or `doing`. Finishing the last child does not finish the parent.",
+      "requires": []
+    }
+  ]
+}

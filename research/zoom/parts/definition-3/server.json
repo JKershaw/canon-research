@@ -1,0 +1,36 @@
+{
+  "title": "Server",
+  "root": "server",
+  "nodes": [
+    {
+      "id": "server",
+      "rule": "Joins the parts and serves them over HTTP on this machine. `start({ dir, port, token, now })` returns a promise of `{ url, close() }`. `url` looks like `http://127.0.0.1:4000`, `dir` is where the store lives, port `0` picks a free one, `now` defaults to the clock, and `close` returns a promise.\n\nEvery request to a path under `/api/` carries `Authorization: Bearer TOKEN`. Bodies and answers are JSON.\n\n| Request | Answer |\n| --- | --- |\n| `GET /` | The page |\n| `GET /api/tasks` | `{ tasks }`, all of them |\n| `POST /api/tasks` | Adds a task. `{ id }` |\n| `PATCH /api/tasks/ID` | Changes a task. `{ ok: true }` |\n| `GET /api/ready` | `{ tasks }`, best first |\n| `POST /api/dispatch` with `{ task }` | Writes the task’s prompt and queues it. Without `task`, picks the best ready one. `{ id, task }` |\n| `GET /api/queue` | `{ items }`, those waiting |\n| `POST /api/queue/ID/take` with `{ worker }` | `{ item }` |\n| `POST /api/queue/ID/report` with `{ worker, text, outcome, key }` | `{ ok: true }` |\n| `POST /api/queue/ID/cancel` | `{ ok: true }` |\n\nSuccess is 200. A refusal is 409 with `{ error }`, an unknown ID or path 404, a missing or wrong token 401, and a body that is not a JSON object 400.",
+      "requires": [
+        "follow",
+        "only-ready",
+        "local",
+        "limits"
+      ]
+    },
+    {
+      "id": "follow",
+      "rule": "The tree follows the work. When an item is taken its task becomes `doing`. When a worker first reports `done` the task becomes `done`, and `failed` puts it back to `todo`. A repeated or later report changes no task.",
+      "requires": []
+    },
+    {
+      "id": "only-ready",
+      "rule": "Dispatching a task that is not ready is refused, and so is dispatching when nothing is ready. A task that already has an item waiting is passed over when picking the best.",
+      "requires": []
+    },
+    {
+      "id": "local",
+      "rule": "Listen on `127.0.0.1` only. The page needs no token, because only this machine can reach it. Refuse any request whose `Host` is not `127.0.0.1` or `localhost`, with 403.",
+      "requires": []
+    },
+    {
+      "id": "limits",
+      "rule": "Refuse a body over 1 MB with 413. An unexpected failure answers 500 without saying what went wrong inside, and the server keeps running.",
+      "requires": []
+    }
+  ]
+}

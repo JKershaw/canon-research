@@ -1,0 +1,218 @@
+{
+ "faults": 84,
+ "caught": 55,
+ "byPart": {
+  "store": "5/12",
+  "tasks": "10/12",
+  "queue": "7/12",
+  "prompts": "10/12",
+  "page": "5/12",
+  "server": "11/12",
+  "worker": "7/12"
+ },
+ "missed": [
+  {
+   "part": "store",
+   "line": 25,
+   "was": "||",
+   "now": "&&",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 89,
+   "was": "||",
+   "now": "&&",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 41,
+   "was": "null",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 48,
+   "was": "true",
+   "now": "false",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 111,
+   "was": "!==",
+   "now": "===",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 111,
+   "was": "!==",
+   "now": "===",
+   "caught": false
+  },
+  {
+   "part": "store",
+   "line": 122,
+   "was": "===",
+   "now": "!==",
+   "caught": false
+  },
+  {
+   "part": "tasks",
+   "line": 33,
+   "was": "refuse('A task needs a title.')",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "tasks",
+   "line": 49,
+   "was": "refuse(problem)",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "queue",
+   "line": 113,
+   "was": "refuse(`This task already has an item that is ${op",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "queue",
+   "line": 168,
+   "was": "refuse('An outcome must be \"done\" or \"failed\".')",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "queue",
+   "line": 138,
+   "was": "refuse('A worker name is needed.')",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "queue",
+   "line": 191,
+   "was": "refuse('There is no item with that ID.')",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "queue",
+   "line": 159,
+   "was": "refuse('Nobody has taken this item.')",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "prompts",
+   "line": 27,
+   "was": ">",
+   "now": "<=",
+   "caught": false
+  },
+  {
+   "part": "prompts",
+   "line": 35,
+   "was": "''",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 138,
+   "was": "''",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 146,
+   "was": "===",
+   "now": "!==",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 80,
+   "was": "<",
+   "now": ">=",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 82,
+   "was": "<",
+   "now": ">=",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 70,
+   "was": "<=",
+   "now": ">",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 76,
+   "was": "''",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "page",
+   "line": 78,
+   "was": "'just now'",
+   "now": "undefined",
+   "caught": false
+  },
+  {
+   "part": "server",
+   "line": 46,
+   "was": "false",
+   "now": "true",
+   "caught": false
+  },
+  {
+   "part": "worker",
+   "line": 145,
+   "was": "&&",
+   "now": "||",
+   "caught": false
+  },
+  {
+   "part": "worker",
+   "line": 142,
+   "was": "||",
+   "now": "&&",
+   "caught": false
+  },
+  {
+   "part": "worker",
+   "line": 169,
+   "was": "===",
+   "now": "!==",
+   "caught": false
+  },
+  {
+   "part": "worker",
+   "line": 145,
+   "was": "===",
+   "now": "!==",
+   "caught": false
+  },
+  {
+   "part": "worker",
+   "line": 97,
+   "was": "&&",
+   "now": "||",
+   "caught": false
+  }
+ ]
+}

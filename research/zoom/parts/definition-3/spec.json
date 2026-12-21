@@ -1,0 +1,85 @@
+{
+  "title": "Harbour on one page",
+  "root": "harbour",
+  "nodes": [
+    {
+      "id": "harbour",
+      "rule": "Harbour keeps a tree of tasks, hands the next one to a coding agent, and shows what came back. It runs on one machine as one process, keeps everything in one folder, and never loses anything it has said yes to.",
+      "requires": [
+        "parts",
+        "store",
+        "tasks",
+        "queue",
+        "prompts",
+        "page",
+        "server",
+        "worker"
+      ]
+    },
+    {
+      "id": "parts",
+      "rule": "Each part is one ES module for Node.js 22 or later, named after the part, such as `store.mjs`. All the parts sit in the same folder. A part imports only Node.js built-ins and the parts it relies on, and uses only what their surfaces promise. IDs are strings and times are in milliseconds. A function that can refuse returns `{ ok: false, reason }`, where `reason` is a short sentence a person can read. Otherwise it returns an object with `ok: true`.",
+      "requires": []
+    },
+    {
+      "id": "store",
+      "opens": "store.json",
+      "requires": [
+        "parts"
+      ]
+    },
+    {
+      "id": "tasks",
+      "opens": "tasks.json",
+      "requires": [
+        "parts",
+        "store"
+      ]
+    },
+    {
+      "id": "queue",
+      "opens": "queue.json",
+      "requires": [
+        "parts",
+        "store"
+      ]
+    },
+    {
+      "id": "prompts",
+      "opens": "prompts.json",
+      "requires": [
+        "parts",
+        "tasks"
+      ]
+    },
+    {
+      "id": "page",
+      "opens": "page.json",
+      "requires": [
+        "parts",
+        "tasks",
+        "queue"
+      ]
+    },
+    {
+      "id": "server",
+      "opens": "server.json",
+      "requires": [
+        "parts",
+        "store",
+        "tasks",
+        "queue",
+        "prompts",
+        "page"
+      ]
+    },
+    {
+      "id": "worker",
+      "opens": "worker.json",
+      "requires": [
+        "parts",
+        "server"
+      ]
+    }
+  ]
+}

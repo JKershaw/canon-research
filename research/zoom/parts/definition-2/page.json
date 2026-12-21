@@ -1,0 +1,42 @@
+{
+  "title": "Page",
+  "root": "page",
+  "nodes": [
+    {
+      "id": "page",
+      "rule": "Shows a person where everything stands. `renderPage({ tasks, items, now })` returns a complete HTML document as a string. `tasks` and `items` are what the task list and queue return from `all()`. The page is plain, quiet and quick, in the spirit of a terminal, and works on a phone.",
+      "requires": [
+        "tree",
+        "marks",
+        "latest",
+        "safe",
+        "still"
+      ]
+    },
+    {
+      "id": "tree",
+      "rule": "Show tasks as a tree with the characters `├─`, `└─` and `│`. Children follow their parent, oldest first.",
+      "requires": []
+    },
+    {
+      "id": "marks",
+      "rule": "Mark each task with its status: `○` todo, `◐` doing, `✓` done, `✕` dropped.",
+      "requires": []
+    },
+    {
+      "id": "latest",
+      "rule": "Beside a task, show the latest message from its most recent item. When that item failed, say so in words.",
+      "requires": []
+    },
+    {
+      "id": "safe",
+      "rule": "Nothing in a task or message can become markup or script.",
+      "requires": []
+    },
+    {
+      "id": "still",
+      "rule": "The page uses no script and loads nothing from anywhere. It refreshes itself every 10 seconds. With no tasks it says how to add one.",
+      "requires": []
+    }
+  ]
+}
