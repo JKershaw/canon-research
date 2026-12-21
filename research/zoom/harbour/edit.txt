@@ -1,0 +1,10 @@
+A module was rebuilt from the definition below by an engineer who saw only the definition. The rebuilt module failed some tests. You can see the original source, the definition and the failures. Improve the definition so that a new engineer, who will also see nothing else, gets it right.
+
+Change as little as possible. Fix rules that are missing, wrong or unclear, and remove any that misled. Keep the two sections, `## Surface` and `## Rules`, and the same plain style. State behaviour, never how the code achieves it, and do not mention tests, failures or this task. Do not include source code.
+
+Return the complete revised definition. After it, add a section `## Causes` with one bullet for each failure or group of failures that share a cause, each starting with one word: `missing` when the definition did not say, `unclear` when it could fairly be read the way the engineer read it, or `slip` when it said so plainly and the engineer got it wrong.
+
+The module is `FILE`.
+
+---
+

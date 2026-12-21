@@ -1,0 +1,13 @@
+{
+  "client": "2.1.354 (Claude Code)",
+  "promptSha256": "b263276ce59f7335f57ea3c5c70f756adc1ffa0a2655582c08a6138f72361f71",
+  "promptBytes": 3169,
+  "isError": false,
+  "durationMs": 48827,
+  "inputTokens": 2268,
+  "outputTokens": 6267,
+  "thinkingTokens": 2726,
+  "listCostUsd": 0.14347600000000002,
+  "responseSha256": "b728f1c5ed04c049388946a4710fe970b73e6ebdf5fa6e382a88a228b91b698e",
+  "isolation": "empty working directory, no tools, MCP servers, settings, memory or repository context"
+}
