@@ -1,0 +1,1917 @@
+{
+ "node": "v22.24.0",
+ "form": "a+b",
+ "questions": 146,
+ "builds": 5,
+ "matches": 561,
+ "of": 730,
+ "everyBuildRight": 103,
+ "noBuildRight": 29,
+ "per": {
+  "builds/round-1/1": 116,
+  "builds/round-1/2": 115,
+  "builds/round-1/3": 106,
+  "builds/round-1/4": 113,
+  "builds/round-1/5": 111
+ },
+ "rows": [
+  {
+   "id": "slug-words",
+   "form": "a",
+   "want": "[\"hello-world\"]",
+   "got": [
+    "[\"hello-world\"]",
+    "[\"hello-world\"]",
+    "[\"hello-world\"]",
+    "[\"hello-world\"]",
+    "[\"hello-world\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-words",
+   "form": "b",
+   "want": "[\"ten-things-a-list\"]",
+   "got": [
+    "[\"ten-things-a-list\"]",
+    "[\"ten-things-a-list\"]",
+    "[\"ten-things-a-list\"]",
+    "[\"ten-things-a-list\"]",
+    "[\"ten-things-a-list\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-accents",
+   "form": "a",
+   "want": "[\"cafe-zurich\"]",
+   "got": [
+    "[\"cafe-zurich\"]",
+    "[\"cafe-zurich\"]",
+    "[\"cafe-zurich\"]",
+    "[\"cafe-zurich\"]",
+    "[\"cafe-zurich\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-accents",
+   "form": "b",
+   "want": "[\"senor-love\"]",
+   "got": [
+    "[\"senor-love\"]",
+    "[\"senor-love\"]",
+    "[\"senor-løve\"]",
+    "[\"senor-love\"]",
+    "[\"senor-love\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "slug-apostrophe",
+   "form": "a",
+   "want": "[\"dont-panic\"]",
+   "got": [
+    "[\"dont-panic\"]",
+    "[\"dont-panic\"]",
+    "[\"dont-panic\"]",
+    "[\"dont-panic\"]",
+    "[\"dont-panic\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-apostrophe",
+   "form": "b",
+   "want": "[\"whats-new\"]",
+   "got": [
+    "[\"whats-new\"]",
+    "[\"whats-new\"]",
+    "[\"whats-new\"]",
+    "[\"whats-new\"]",
+    "[\"whats-new\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-symbols",
+   "form": "a",
+   "want": "[\"salt-pepper-oil\"]",
+   "got": [
+    "[\"salt-pepper-oil\"]",
+    "[\"salt-pepper-oil\"]",
+    "[\"salt-pepper-oil\"]",
+    "[\"salt-pepper-oil\"]",
+    "[\"salt-pepper-oil\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-symbols",
+   "form": "b",
+   "want": "[\"rock_n_roll-live-home\"]",
+   "got": [
+    "[\"rock_n_roll-live-home\"]",
+    "[\"rock_n_roll-live-home\"]",
+    "[\"rock_n_roll-live-home\"]",
+    "[\"rock_n_roll-live-home\"]",
+    "[\"rock_n_roll-live-home\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-dots",
+   "form": "a",
+   "want": "[\"version-2-0-notes\"]",
+   "got": [
+    "[\"version-2-0-notes\"]",
+    "[\"version-2-0-notes\"]",
+    "[\"version-2-0-notes\"]",
+    "[\"version-2-0-notes\"]",
+    "[\"version-2-0-notes\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-dots",
+   "form": "b",
+   "want": "[\"read-me-txt-first\"]",
+   "got": [
+    "[\"read-me-txt-first\"]",
+    "[\"read-me-txt-first\"]",
+    "[\"read-me-txt-first\"]",
+    "[\"read-me-txt-first\"]",
+    "[\"read-me-txt-first\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-given",
+   "form": "a",
+   "want": "[\"my-own-slug\"]",
+   "got": [
+    "[\"my-own-slug\"]",
+    "[\"my-own-slug\"]",
+    "[\"my-own-slug\"]",
+    "[\"my-own-slug\"]",
+    "[\"my-own-slug\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-given",
+   "form": "b",
+   "want": "[\"spring-sale\"]",
+   "got": [
+    "[\"spring-sale\"]",
+    "[\"spring-sale\"]",
+    "[\"spring-sale\"]",
+    "[\"spring-sale\"]",
+    "[\"spring-sale\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-untitled",
+   "form": "a",
+   "want": "[\"#1\"]",
+   "got": [
+    "[\"#1\"]",
+    "[\"#1\"]",
+    "[\"article-2\"]",
+    "[\"#1\"]",
+    "[\"#1\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "slug-untitled",
+   "form": "b",
+   "want": "[\"#1\"]",
+   "got": [
+    "[\"#1\"]",
+    "[\"#1\"]",
+    "[\"article-2\"]",
+    "[\"#1\"]",
+    "[\"#1\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "slug-reserved",
+   "form": "a",
+   "want": "[\"feed-2\"]",
+   "got": [
+    "[\"feed\"]",
+    "[\"feed\"]",
+    "[\"feed\"]",
+    "[\"feed\"]",
+    "[\"feed\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-reserved",
+   "form": "b",
+   "want": "[\"embed-2\"]",
+   "got": [
+    "[\"embed\"]",
+    "[\"embed\"]",
+    "[\"embed\"]",
+    "[\"embed\"]",
+    "[\"embed\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-taken",
+   "form": "a",
+   "want": "[\"one-2\"]",
+   "got": [
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]",
+    "[\"one-2\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-taken",
+   "form": "b",
+   "want": "[\"one-3\"]",
+   "got": [
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]",
+    "[\"one-3\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-of-draft",
+   "form": "a",
+   "want": "[\"\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-of-draft",
+   "form": "b",
+   "want": "[\"\"]",
+   "got": [
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-kept",
+   "form": "a",
+   "want": "[\"one\",\"Two\"]",
+   "got": [
+    "[\"one\",\"Two\"]",
+    "[\"one\",\"Two\"]",
+    "[\"one\",\"Two\"]",
+    "[\"one\",\"Two\"]",
+    "[\"one\",\"Two\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-kept",
+   "form": "b",
+   "want": "[\"one\",\"Three\"]",
+   "got": [
+    "[\"one\",\"Three\"]",
+    "[\"one\",\"Three\"]",
+    "[\"one\",\"Three\"]",
+    "[\"one\",\"Three\"]",
+    "[\"one\",\"Three\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-trashed",
+   "form": "a",
+   "want": "[\"one__trashed\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-trashed",
+   "form": "b",
+   "want": "[\"about-us__trashed\"]",
+   "got": [
+    "[\"about-us\"]",
+    "[\"about-us\"]",
+    "[\"about-us\"]",
+    "[\"about-us\"]",
+    "[\"about-us\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "slug-freed",
+   "form": "a",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-freed",
+   "form": "b",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-restored",
+   "form": "a",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-restored",
+   "form": "b",
+   "want": "[\"two\"]",
+   "got": [
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]",
+    "[\"two\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-across-types",
+   "form": "a",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-across-types",
+   "form": "b",
+   "want": "[\"one\"]",
+   "got": [
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]",
+    "[\"one\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-by-parent",
+   "form": "a",
+   "want": "[\"team\"]",
+   "got": [
+    "[\"team\"]",
+    "[\"team\"]",
+    "[\"team\"]",
+    "[\"team\"]",
+    "[\"team\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "slug-by-parent",
+   "form": "b",
+   "want": "[\"team-2\"]",
+   "got": [
+    "[\"team-2\"]",
+    "[\"team-2\"]",
+    "[\"team-2\"]",
+    "[\"team-2\"]",
+    "[\"team-2\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "status-default",
+   "form": "a",
+   "want": "[\"draft\",\"article\"]",
+   "got": [
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "status-default",
+   "form": "b",
+   "want": "[\"draft\",\"article\"]",
+   "got": [
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]",
+    "[\"draft\",\"article\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "future-publish",
+   "form": "a",
+   "want": "[\"scheduled\"]",
+   "got": [
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "future-publish",
+   "form": "b",
+   "want": "[\"scheduled\"]",
+   "got": [
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]",
+    "[\"scheduled\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "past-schedule",
+   "form": "a",
+   "want": "[\"published\"]",
+   "got": [
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "past-schedule",
+   "form": "b",
+   "want": "[\"published\"]",
+   "got": [
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]",
+    "[\"published\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "empty-item",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "empty-item",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "restore-status",
+   "form": "a",
+   "want": "[\"draft\"]",
+   "got": [
+    "[\"draft\"]",
+    "[\"draft\"]",
+    "[\"published\"]",
+    "[\"draft\"]",
+    "[\"draft\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "restore-status",
+   "form": "b",
+   "want": "[\"draft\"]",
+   "got": [
+    "[\"draft\"]",
+    "[\"draft\"]",
+    "[\"private\"]",
+    "[\"draft\"]",
+    "[\"draft\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "trash-twice",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "trash-twice",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "restore-untrashed",
+   "form": "a",
+   "want": "[\"refused\",\"published\"]",
+   "got": [
+    "[\"refused\",\"published\"]",
+    "[\"refused\",\"published\"]",
+    "[\"refused\",\"published\"]",
+    "[\"refused\",\"published\"]",
+    "[\"refused\",\"published\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "restore-untrashed",
+   "form": "b",
+   "want": "[\"refused\",\"pending\"]",
+   "got": [
+    "[\"refused\",\"pending\"]",
+    "[\"refused\",\"pending\"]",
+    "[\"refused\",\"pending\"]",
+    "[\"refused\",\"pending\"]",
+    "[\"refused\",\"pending\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "orphan-pages",
+   "form": "a",
+   "want": "[\"#1\"]",
+   "got": [
+    "[\"#1\"]",
+    "[\"#1\"]",
+    "[\"#1\"]",
+    "[\"#1\"]",
+    "[\"#1\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "orphan-pages",
+   "form": "b",
+   "want": "[\"#1\",null]",
+   "got": [
+    "[\"#1\",null]",
+    "[\"#1\",null]",
+    "[\"#1\",null]",
+    "[\"#1\",null]",
+    "[\"#1\",null]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "own-parent",
+   "form": "a",
+   "want": "[null]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "own-parent",
+   "form": "b",
+   "want": "[null]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "parent-loop",
+   "form": "a",
+   "want": "[null,\"#1\"]",
+   "got": [
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "parent-loop",
+   "form": "b",
+   "want": "[null,\"#1\"]",
+   "got": [
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]",
+    "[\"refused\",\"#1\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "list-public-only",
+   "form": "a",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-public-only",
+   "form": "b",
+   "want": "[[\"#4\"]]",
+   "got": [
+    "[[\"#4\"]]",
+    "[[\"#4\"]]",
+    "[[\"#4\"]]",
+    "[[\"#4\"]]",
+    "[[\"#4\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-order",
+   "form": "a",
+   "want": "[[\"#1\",\"#3\",\"#2\"]]",
+   "got": [
+    "[[\"#1\",\"#3\",\"#2\"]]",
+    "[[\"#1\",\"#3\",\"#2\"]]",
+    "[[\"#1\",\"#3\",\"#2\"]]",
+    "[[\"#1\",\"#3\",\"#2\"]]",
+    "[[\"#1\",\"#3\",\"#2\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-order",
+   "form": "b",
+   "want": "[[\"#2\",\"#1\"]]",
+   "got": [
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-sticky",
+   "form": "a",
+   "want": "[[\"#1\",\"#2\"]]",
+   "got": [
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-sticky",
+   "form": "b",
+   "want": "[[\"#2\",\"#1\"]]",
+   "got": [
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-length",
+   "form": "a",
+   "want": "[10]",
+   "got": [
+    "[10]",
+    "[10]",
+    "[10]",
+    "[10]",
+    "[10]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-length",
+   "form": "b",
+   "want": "[[\"#11\",\"#12\"]]",
+   "got": [
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]",
+    "[[\"#11\",\"#12\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-protected",
+   "form": "a",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "list-protected",
+   "form": "b",
+   "want": "[[]]",
+   "got": [
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]",
+    "[[]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-words",
+   "form": "a",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-words",
+   "form": "b",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "search-exclude",
+   "form": "a",
+   "want": "[[\"#2\"]]",
+   "got": [
+    "[[\"#2\"]]",
+    "[[\"#2\"]]",
+    "[[]]",
+    "[[\"#2\"]]",
+    "[[\"#2\"]]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "search-exclude",
+   "form": "b",
+   "want": "[[\"#1\"]]",
+   "got": [
+    "[[\"#1\"]]",
+    "[[\"#1\"]]",
+    "[[]]",
+    "[[\"#1\"]]",
+    "[[\"#1\"]]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "search-order",
+   "form": "a",
+   "want": "[[\"#1\",\"#2\"]]",
+   "got": [
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]"
+   ],
+   "right": 2
+  },
+  {
+   "id": "search-order",
+   "form": "b",
+   "want": "[[\"#1\",\"#2\"]]",
+   "got": [
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#1\",\"#2\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]",
+    "[[\"#2\",\"#1\"]]"
+   ],
+   "right": 2
+  },
+  {
+   "id": "author-own-published",
+   "form": "a",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-own-published",
+   "form": "b",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-others",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-others",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-published",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-published",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-draft",
+   "form": "a",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-draft",
+   "form": "b",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-publish",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "contributor-publish",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "editor-others",
+   "form": "a",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "editor-others",
+   "form": "b",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "author-others-publish",
+   "form": "a",
+   "want": "[true]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "author-others-publish",
+   "form": "b",
+   "want": "[true]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "private-reading",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "private-reading",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "private-own",
+   "form": "a",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "private-own",
+   "form": "b",
+   "want": "[true]",
+   "got": [
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]",
+    "[true]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "draft-reading",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "draft-reading",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "visitor-reading",
+   "form": "a",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "visitor-reading",
+   "form": "b",
+   "want": "[false]",
+   "got": [
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]",
+    "[false]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "remove-user",
+   "form": "a",
+   "want": "[\"trashed\"]",
+   "got": [
+    "[\"trashed\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "remove-user",
+   "form": "b",
+   "want": "[\"published\",\"#0\"]",
+   "got": [
+    "[\"published\",\"#0\"]",
+    "[\"published\",\"#0\"]",
+    "[\"published\",\"#0\"]",
+    "[\"published\",\"#0\"]",
+    "[\"published\",\"#0\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "first-comment",
+   "form": "a",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "first-comment",
+   "form": "b",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "known-commenter",
+   "form": "a",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "known-commenter",
+   "form": "b",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "same-email-new-name",
+   "form": "a",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "same-email-new-name",
+   "form": "b",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-links",
+   "form": "a",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-links",
+   "form": "b",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "one-link",
+   "form": "a",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "one-link",
+   "form": "b",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "staff-comment",
+   "form": "a",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "staff-comment",
+   "form": "b",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "member-comment",
+   "form": "a",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "member-comment",
+   "form": "b",
+   "want": "[\"held\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]",
+    "[\"held\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-repeat",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-repeat",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-flood",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-flood",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-anonymous",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-anonymous",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-empty",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-empty",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-hidden-item",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-hidden-item",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]",
+    "[\"refused\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-page",
+   "form": "a",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-page",
+   "form": "b",
+   "want": "[\"refused\"]",
+   "got": [
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]",
+    "[\"ok\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-count",
+   "form": "a",
+   "want": "[0]",
+   "got": [
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-count",
+   "form": "b",
+   "want": "[1,0]",
+   "got": [
+    "[1,0]",
+    "[1,0]",
+    "[1,0]",
+    "[1,0]",
+    "[1,0]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "comment-markup",
+   "form": "a",
+   "want": "[\"Hi <b>there</b> big\"]",
+   "got": [
+    "[\"Hi <b>there</b> <h1>big</h1><script>x</script>\"]",
+    "[\"Hi <b>there</b> <h1>big</h1><script>x</script>\"]",
+    "[\"Hi <b>there</b> <h1>big</h1><script>x</script>\"]",
+    "[\"Hi <b>there</b> <h1>big</h1><script>x</script>\"]",
+    "[\"Hi <b>there</b> <h1>big</h1><script>x</script>\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comment-markup",
+   "form": "b",
+   "want": "[\"<em>So</em>  nice\"]",
+   "got": [
+    "[\"<em>So</em> <img src=\\\"x.png\\\"> <u>nice</u>\"]",
+    "[\"<em>So</em> <img src=\\\"x.png\\\"> <u>nice</u>\"]",
+    "[\"<em>So</em> <img src=\\\"x.png\\\"> <u>nice</u>\"]",
+    "[\"<em>So</em> <img src=\\\"x.png\\\"> <u>nice</u>\"]",
+    "[\"<em>So</em> <img src=\\\"x.png\\\"> <u>nice</u>\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "comments-follow-trash",
+   "form": "a",
+   "want": "[\"trashed\"]",
+   "got": [
+    "[\"held\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]",
+    "[\"trashed\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "comments-follow-trash",
+   "form": "b",
+   "want": "[\"approved\"]",
+   "got": [
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]",
+    "[\"approved\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "content-markup",
+   "form": "a",
+   "want": "[\"<p>Hi</p>\"]",
+   "got": [
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "content-markup",
+   "form": "b",
+   "want": "[\"<p>Hi</p><script>x()</script>\"]",
+   "got": [
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]",
+    "[\"<p>Hi</p><script>x()</script>\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-case",
+   "form": "a",
+   "want": "[[\"News\"],2]",
+   "got": [
+    "[[\"News\"],2]",
+    "[[\"News\"],2]",
+    "[[\"News\"],2]",
+    "[[\"News\"],2]",
+    "[[\"News\"],2]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-case",
+   "form": "b",
+   "want": "[[\"Big Cats\"],\"big-cats\",2]",
+   "got": [
+    "[[\"Big Cats\"],\"big-cats\",2]",
+    "[[\"Big Cats\"],\"big-cats\",2]",
+    "[[\"Big Cats\"],\"big-cats\",2]",
+    "[[\"Big Cats\"],\"big-cats\",2]",
+    "[[\"Big Cats\"],\"big-cats\",2]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-count",
+   "form": "a",
+   "want": "[1]",
+   "got": [
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tag-count",
+   "form": "b",
+   "want": "[0]",
+   "got": [
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]",
+    "[0]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tags-replaced",
+   "form": "a",
+   "want": "[[\"c\"]]",
+   "got": [
+    "[[\"c\"]]",
+    "[[\"c\"]]",
+    "[[\"c\"]]",
+    "[[\"c\"]]",
+    "[[\"c\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "tags-replaced",
+   "form": "b",
+   "want": "[[\"a\",\"b\"]]",
+   "got": [
+    "[[\"a\",\"b\"]]",
+    "[[\"a\",\"b\"]]",
+    "[[\"a\",\"b\"]]",
+    "[[\"a\",\"b\"]]",
+    "[[\"a\",\"b\"]]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "history-first",
+   "form": "a",
+   "want": "[0]",
+   "got": [
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "history-first",
+   "form": "b",
+   "want": "[0]",
+   "got": [
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]",
+    "[1]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "history-edits",
+   "form": "a",
+   "want": "[[\"New\"]]",
+   "got": [
+    "[[\"Body\",\"New\"]]",
+    "[[\"Body\",\"New\"]]",
+    "[[\"Body\",\"New\"]]",
+    "[[\"Body\",\"New\"]]",
+    "[[\"Body\",\"New\"]]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "history-edits",
+   "form": "b",
+   "want": "[[\"New\",\"Newer\"]]",
+   "got": [
+    "[[\"Body\",\"New\",\"Newer\"]]",
+    "[[\"Body\",\"New\",\"Newer\"]]",
+    "[[\"Body\",\"New\",\"Newer\"]]",
+    "[[\"Body\",\"New\",\"Newer\"]]",
+    "[[\"Body\",\"New\",\"Newer\"]]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "history-unchanged",
+   "form": "a",
+   "want": "[1]",
+   "got": [
+    "[2]",
+    "[2]",
+    "[2]",
+    "[2]",
+    "[2]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "history-unchanged",
+   "form": "b",
+   "want": "[1]",
+   "got": [
+    "[2]",
+    "[2]",
+    "[2]",
+    "[2]",
+    "[2]"
+   ],
+   "right": 0
+  },
+  {
+   "id": "summary-length",
+   "form": "a",
+   "want": "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+   "got": [
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55…\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "summary-length",
+   "form": "b",
+   "want": "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+   "got": [
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 […]\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55…\"]"
+   ],
+   "right": 4
+  },
+  {
+   "id": "summary-given",
+   "form": "a",
+   "want": "[\"Short.\"]",
+   "got": [
+    "[\"Short.\"]",
+    "[\"Short.\"]",
+    "[\"Short.\"]",
+    "[\"Short.\"]",
+    "[\"Short.\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "summary-given",
+   "form": "b",
+   "want": "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]",
+   "got": [
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]",
+    "[\"w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "summary-markup",
+   "form": "a",
+   "want": "[\"Hi There you are\"]",
+   "got": [
+    "[\"Hi There you are\"]",
+    "[\"Hi There you are\"]",
+    "[\"Hi There you are\"]",
+    "[\"Hi There you are\"]",
+    "[\"Hi There you are\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "summary-markup",
+   "form": "b",
+   "want": "[\"One Two\"]",
+   "got": [
+    "[\"One Two\"]",
+    "[\"One Two\"]",
+    "[\"One Two\"]",
+    "[\"One Two\"]",
+    "[\"One Two\"]"
+   ],
+   "right": 5
+  },
+  {
+   "id": "summary-protected",
+   "form": "a",
+   "want": "[\"There is no excerpt because this is a protected post.\"]",
+   "got": [
+    "[\"There is no excerpt because this is a protected post.\"]",
+    "[\"There is no summary because this item is protected.\"]",
+    "[\"This content is password protected.\"]",
+    "[\"There is no excerpt because this item is password protected.\"]",
+    "[\"There is no summary because this item is password protected.\"]"
+   ],
+   "right": 1
+  },
+  {
+   "id": "summary-protected",
+   "form": "b",
+   "want": "[\"There is no excerpt because this is a protected post.\"]",
+   "got": [
+    "[\"There is no excerpt because this is a protected post.\"]",
+    "[\"There is no summary because this item is protected.\"]",
+    "[\"This content is password protected.\"]",
+    "[\"There is no excerpt because this item is password protected.\"]",
+    "[\"There is no summary because this item is password protected.\"]"
+   ],
+   "right": 1
+  }
+ ]
+}
