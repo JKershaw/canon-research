@@ -7,6 +7,7 @@ How to write a description and improve it.
 3. If something is wrong or missing, find the line it belongs to and add the detail there. If there is no such line, add one.
 4. Have it built again. Only the pages that changed need building again.
 
+- Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work. This costs very little and finds most of the gaps.
 - When a line has a lot of detail under it, move the detail to a page of its own and link to it.
 - If the builder chose something you like, add it to the description. Otherwise it may be different next time.
 - If the same text turns up in two projects, make it a pack.
