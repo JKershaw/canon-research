@@ -12,7 +12,7 @@ How to write a description and improve it.
 - If the builder chose something you like, add it to the description. Otherwise it may be different next time.
 - If the same text turns up in two projects, make it a pack.
 - Take out any text that makes no difference to the result.
-- Test the firm details. For everything else, trying it yourself is enough. Look at it as well: a build can pass every test and still be unpleasant.
+- Test the firm details. For everything else, trying it yourself is enough. Look at it as well: a build can pass every test and still be unpleasant. And try everything the software itself says it can do.
 - Have an AI use it that has never seen it, and ask where it was confused.
 - After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.
 
