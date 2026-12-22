@@ -1,6 +1,6 @@
 # Canon as a tree of plain pages
 
-Canon's own definition, rewritten from the top as [Markdown pages that open into each other](../../../canon/tree/canon.md): 23 pages, about 2,300 words, including 12 packs. The earlier definition of the tracing tool is unchanged and is one branch under Mechanics.
+Canon's own definition, rewritten from the top as [Markdown pages that open into each other](../../../canon/tree/canon.md): 23 pages, about 2,500 words, including 12 packs. The earlier definition of the tracing tool is unchanged and is one branch under Mechanics.
 
 ## Growing the website
 
