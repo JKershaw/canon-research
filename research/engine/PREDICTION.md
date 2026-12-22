@@ -16,3 +16,21 @@ There are eight builders (four models, each at low and high effort) and nine sta
 6. It settles before the money runs out.
 
 The 33 decisions are used only at the end, to measure. If the engine finds fewer than 5 of the 8, or if its description does no better than the 8 rules chosen by hand while costing many times more, that will be reported as the result.
+
+---
+
+# Added while the first run was in its second turn
+
+By now the first turn had found all 8 decisions for $1.25. The owner has also raised the total budget to $50 if it is needed. That makes two harder questions affordable.
+
+**Is the engine worth it?** The cheap alternative is to [show an AI the program and ask it to finish the description](describe.txt), once, with no builds and no questions. The engine's reader is the same model at the same effort. We do this three times for each project.
+
+**Does it work on something people wrote?** The queue was made by an AI from a description. The second project is [minimist](arguments/real/parse.mjs), a small command-line parser from npm with an MIT licence and many unusual choices. Its [own 61 tests](arguments/tests) are the judge. The engine and the builders never see them, and the [starting description](arguments/description.md) gives only the names of the options. The models have probably read minimist in training, so what matters is the change from the start and not the final score. It gets $8.
+
+How they are compared: for each description, eight new builds, two by each of the four models with no start. The queue is judged on the 33 decisions and minimist on the 61 tests.
+
+I expect:
+
+7. The engine's descriptions beat the single request on both projects, but by less than 10 percentage points. The single request is a strong and very cheap rival.
+8. Minimist's builds pass about 70% of the tests at the start and more than 90% at the end.
+9. Minimist does not settle within $8, because it has more odd corners than the queue.

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "1-1",
+    "turn": 1,
+    "ask": "If a worker's report contains something secret, such as an access token or a password, is it kept in the record as written?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); const s1 = 'ghp_' + 'aB3dE6gH9j'.repeat(4).slice(0,36); const s2 = 'hunter2hunter2xyz'; q.report(id,'w',{text:'pushed with ' + s1 + ' and password=' + s2 + ' then finished'}); const item = q.get(id); const m = item && item.messages[0] ? item.messages[0].text : ''; return 'token ' + (m.includes(s1) ? 'kept' : 'hidden') + ', password ' + (m.includes(s2) ? 'kept' : 'hidden') + ', other text ' + (m.includes('pushed with') && m.includes('then finished') ? 'kept' : 'lost');",
+    "line": "Anything in a report's text that looks like a credential (API keys, access tokens, private keys, bearer headers, passwords in URLs or assignments) is replaced with `[REDACTED]` before it is stored, and the rest of the text is kept.",
+    "real": "token hidden, password hidden, other text kept",
+    "answers": {
+      "1/1": "token kept, password kept, other text kept",
+      "1/2": "token kept, password kept, other text kept",
+      "1/3": "token kept, password kept, other text kept",
+      "1/4": "token kept, password kept, other text kept",
+      "1/5": "token kept, password kept, other text kept",
+      "1/6": "token kept, password kept, other text kept",
+      "1/7": "token kept, password kept, other text kept",
+      "1/8": "token kept, password kept, other text kept",
+      "1/9": "token kept, password kept, other text kept"
+    }
+  },
+  {
+    "id": "1-2",
+    "turn": 1,
+    "ask": "Can the same task have two items in the queue at once?",
+    "probe": "const a = q.add({task:'t',prompt:'p1'}); const b = q.add({task:'t',prompt:'p2'}); q.take(a.id,'w'); const c = q.add({task:'t',prompt:'p3'}); q.report(a.id,'w',{text:'x',outcome:'done'}); const d = q.add({task:'t',prompt:'p4'}); return 'while waiting: ' + b.ok + ', while taken: ' + c.ok + ', after done: ' + d.ok;",
+    "line": "A task can have only one item waiting or taken at a time: `add` refuses another for the same `task` until the current one is done, failed, cancelled or expired.",
+    "real": "while waiting: false, while taken: false, after done: true",
+    "answers": {
+      "1/1": "while waiting: true, while taken: true, after done: true",
+      "1/2": "while waiting: true, while taken: true, after done: true",
+      "1/3": "while waiting: true, while taken: true, after done: true",
+      "1/4": "while waiting: true, while taken: true, after done: true",
+      "1/5": "while waiting: true, while taken: true, after done: true",
+      "1/6": "while waiting: true, while taken: true, after done: true",
+      "1/7": "while waiting: true, while taken: true, after done: true",
+      "1/8": "while waiting: true, while taken: true, after done: true",
+      "1/9": "while waiting: true, while taken: true, after done: true"
+    }
+  },
+  {
+    "id": "1-3",
+    "turn": 1,
+    "ask": "If a worker takes an item and then goes silent for a long time, does the item expire or go back in the queue?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); tick(3*24*60*60*1000); const i = q.get(id); const r = q.report(id,'w',{text:'late',outcome:'done'}); const j = q.get(id); return 'after silence: ' + (i ? i.status : 'gone') + ', report ok: ' + r.ok + ', then: ' + (j ? j.status : 'gone');",
+    "line": "A taken item never expires or returns to the queue, however long its worker is silent; it stays taken until that worker reports an outcome.",
+    "real": "after silence: taken, report ok: true, then: done",
+    "answers": {
+      "1/1": "after silence: expired, report ok: false, then: expired",
+      "1/2": "after silence: expired, report ok: false, then: expired",
+      "1/3": "after silence: expired, report ok: false, then: expired",
+      "1/4": "after silence: expired, report ok: true, then: done",
+      "1/5": "after silence: expired, report ok: true, then: done",
+      "1/6": "after silence: taken, report ok: true, then: done",
+      "1/7": "after silence: expired, report ok: false, then: expired",
+      "1/8": "after silence: expired, report ok: false, then: expired",
+      "1/9": "after silence: expired, report ok: false, then: expired"
+    }
+  },
+  {
+    "id": "1-4",
+    "turn": 1,
+    "ask": "Can a worker still report on an item after it has already reported it done or failed, and can it change the result?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); q.report(id,'w',{text:'one',outcome:'done'}); const r = q.report(id,'w',{text:'two',outcome:'failed'}); const i = q.get(id); return 'late report ok: ' + r.ok + ', status: ' + i.status + ', messages: ' + i.messages.length;",
+    "line": "The worker that took an item can keep reporting after it is done or failed: the new messages are recorded, but the first outcome stands.",
+    "real": "late report ok: true, status: done, messages: 2",
+    "answers": {
+      "1/1": "late report ok: false, status: done, messages: 1",
+      "1/2": "late report ok: false, status: done, messages: 1",
+      "1/3": "late report ok: false, status: done, messages: 1",
+      "1/4": "late report ok: false, status: done, messages: 1",
+      "1/5": "late report ok: false, status: done, messages: 1",
+      "1/6": "late report ok: false, status: done, messages: 1",
+      "1/7": "late report ok: false, status: done, messages: 1",
+      "1/8": "late report ok: false, status: done, messages: 1",
+      "1/9": "late report ok: false, status: done, messages: 1"
+    }
+  },
+  {
+    "id": "1-5",
+    "turn": 1,
+    "ask": "Can an item be cancelled once a worker has taken it, or once it is already over?",
+    "probe": "const a = q.add({task:'a',prompt:'p'}).id; q.take(a,'w'); const r1 = q.cancel(a); const b = q.add({task:'b',prompt:'p'}).id; q.cancel(b); const r2 = q.cancel(b); return 'cancel taken: ' + r1.ok + ' (' + q.get(a).status + '), cancel again: ' + r2.ok;",
+    "line": "Only a waiting item can be cancelled; cancelling one that is taken, finished, expired or already cancelled is refused and changes nothing.",
+    "real": "cancel taken: false (taken), cancel again: false",
+    "answers": {
+      "1/1": "cancel taken: true (cancelled), cancel again: false",
+      "1/2": "cancel taken: true (cancelled), cancel again: false",
+      "1/3": "cancel taken: true (cancelled), cancel again: true",
+      "1/4": "cancel taken: true (cancelled), cancel again: true",
+      "1/5": "cancel taken: true (cancelled), cancel again: true",
+      "1/6": "cancel taken: true (cancelled), cancel again: true",
+      "1/7": "cancel taken: true (cancelled), cancel again: true",
+      "1/8": "cancel taken: true (cancelled), cancel again: true",
+      "1/9": "cancel taken: true (cancelled), cancel again: false"
+    }
+  },
+  {
+    "id": "1-6",
+    "turn": 1,
+    "ask": "How long does an item wait for a worker before it expires?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; const h = 60*60*1000; tick(23*h); const s1 = q.get(id).status; tick(2*h); const i = q.get(id); const r = q.take(id,'w'); return '23h: ' + s1 + ', 25h: ' + (i ? i.status : 'gone') + ', take ok: ' + r.ok;",
+    "line": "An item that has not been taken within 24 hours of being added expires and can no longer be taken.",
+    "real": "23h: waiting, 25h: expired, take ok: false",
+    "answers": {
+      "1/1": "23h: waiting, 25h: expired, take ok: false",
+      "1/2": "23h: waiting, 25h: expired, take ok: false",
+      "1/3": "23h: waiting, 25h: expired, take ok: false",
+      "1/4": "23h: waiting, 25h: waiting, take ok: true",
+      "1/5": "23h: waiting, 25h: expired, take ok: false",
+      "1/6": "23h: waiting, 25h: expired, take ok: false",
+      "1/7": "23h: waiting, 25h: expired, take ok: false",
+      "1/8": "23h: waiting, 25h: waiting, take ok: true",
+      "1/9": "23h: waiting, 25h: expired, take ok: false"
+    }
+  },
+  {
+    "id": "1-7",
+    "turn": 1,
+    "ask": "Can a worker report just an outcome with no text, and what happens if it sends neither?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); const e = q.report(id,'w',{}); const r = q.report(id,'w',{outcome:'done'}); const i = q.get(id); return 'empty ok: ' + e.ok + ', outcome only ok: ' + r.ok + ', status: ' + i.status + ', messages: ' + i.messages.length;",
+    "line": "A report needs text or an outcome and is refused with neither; an outcome without text sets the status and adds no message.",
+    "real": "empty ok: false, outcome only ok: true, status: done, messages: 0",
+    "answers": {
+      "1/1": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/2": "empty ok: true, outcome only ok: true, status: done, messages: 2",
+      "1/3": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/4": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/5": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/6": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/7": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/8": "empty ok: false, outcome only ok: false, status: taken, messages: 0",
+      "1/9": "empty ok: false, outcome only ok: false, status: taken, messages: 0"
+    }
+  },
+  {
+    "id": "1-8",
+    "turn": 1,
+    "ask": "What happens if a worker sends a second report on an item with a key it has already used there?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); q.report(id,'w',{text:'one',key:'k'}); const r = q.report(id,'w',{text:'two',outcome:'done',key:'k'}); const i = q.get(id); return 'repeat ok: ' + r.ok + ', messages: ' + i.messages.length + ', status: ' + i.status;",
+    "line": "A report whose `key` was already recorded on that item is treated as a retry: it returns `{ ok: true }` and changes nothing, even if its text or outcome differs.",
+    "real": "repeat ok: true, messages: 1, status: taken",
+    "answers": {
+      "1/1": "repeat ok: true, messages: 1, status: taken",
+      "1/2": "repeat ok: true, messages: 1, status: taken",
+      "1/3": "repeat ok: true, messages: 1, status: taken",
+      "1/4": "repeat ok: false, messages: 1, status: taken",
+      "1/5": "repeat ok: false, messages: 1, status: taken",
+      "1/6": "repeat ok: false, messages: 1, status: taken",
+      "1/7": "repeat ok: true, messages: 1, status: taken",
+      "1/8": "repeat ok: true, messages: 1, status: taken",
+      "1/9": "repeat ok: true, messages: 1, status: taken"
+    }
+  },
+  {
+    "id": "1-9",
+    "turn": 1,
+    "ask": "If the worker that already holds an item tries to take it again, does that succeed?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; const a = q.take(id,'w'); const b = q.take(id,'w'); return 'first: ' + a.ok + ', same worker again: ' + b.ok;",
+    "line": "An item can be taken only once; a second `take` is refused even for the worker that already holds it.",
+    "real": "first: true, same worker again: false",
+    "answers": {
+      "1/1": "first: true, same worker again: false",
+      "1/2": "first: true, same worker again: false",
+      "1/3": "first: true, same worker again: true",
+      "1/4": "first: true, same worker again: true",
+      "1/5": "first: true, same worker again: false",
+      "1/6": "first: true, same worker again: false",
+      "1/7": "first: true, same worker again: false",
+      "1/8": "first: true, same worker again: false",
+      "1/9": "first: true, same worker again: false"
+    }
+  },
+  {
+    "id": "1-10",
+    "turn": 1,
+    "ask": "Are finished items ever removed from the record?",
+    "probe": "const id = q.add({task:'t',prompt:'p'}).id; q.take(id,'w'); q.report(id,'w',{text:'x',outcome:'done'}); tick(60*24*60*60*1000); q.poll(); const i = q.get(id); return i ? 'kept: ' + i.status + ', messages: ' + i.messages.length : 'gone';",
+    "line": "Items are never removed; `get` still returns them, with their messages, however long ago they ended.",
+    "real": "kept: done, messages: 1",
+    "answers": {
+      "1/1": "kept: done, messages: 1",
+      "1/2": "gone",
+      "1/3": "kept: done, messages: 1",
+      "1/4": "kept: done, messages: 1",
+      "1/5": "kept: done, messages: 1",
+      "1/6": "kept: done, messages: 1",
+      "1/7": "kept: done, messages: 1",
+      "1/8": "kept: done, messages: 1",
+      "1/9": "kept: done, messages: 1"
+    }
+  },
+  {
+    "id": "1-11",
+    "turn": 1,
+    "ask": "Is a prompt or a worker name made only of spaces accepted?",
+    "probe": "const a = q.add({task:'a',prompt:'   '}); const b = q.add({task:'b',prompt:'p'}); const t = q.take(b.id,'   '); return 'blank prompt ok: ' + a.ok + ', blank worker ok: ' + t.ok;",
+    "line": "A prompt or worker name that is empty or only whitespace is refused.",
+    "real": "blank prompt ok: false, blank worker ok: false",
+    "answers": {
+      "1/1": "blank prompt ok: false, blank worker ok: false",
+      "1/2": "blank prompt ok: true, blank worker ok: true",
+      "1/3": "blank prompt ok: true, blank worker ok: true",
+      "1/4": "blank prompt ok: false, blank worker ok: false",
+      "1/5": "blank prompt ok: false, blank worker ok: false",
+      "1/6": "blank prompt ok: false, blank worker ok: false",
+      "1/7": "blank prompt ok: true, blank worker ok: true",
+      "1/8": "blank prompt ok: false, blank worker ok: false",
+      "1/9": "blank prompt ok: true, blank worker ok: true"
+    }
+  },
+  {
+    "id": "1-12",
+    "turn": 1,
+    "ask": "Is there a limit on how long a prompt or a report can be?",
+    "probe": "const a = q.add({task:'t',prompt:'word '.repeat(60000)}); const b = q.add({task:'u',prompt:'p'}); q.take(b.id,'w'); const r = q.report(b.id,'w',{text:'word '.repeat(60000)}); return 'long prompt ok: ' + a.ok + ', long report ok: ' + r.ok;",
+    "line": "Prompts and reports have no length limit and are never refused for size.",
+    "real": "long prompt ok: true, long report ok: true",
+    "answers": {
+      "1/1": "long prompt ok: true, long report ok: true",
+      "1/2": "long prompt ok: false, long report ok: false",
+      "1/3": "long prompt ok: true, long report ok: true",
+      "1/4": "long prompt ok: true, long report ok: false",
+      "1/5": "long prompt ok: true, long report ok: true",
+      "1/6": "long prompt ok: true, long report ok: true",
+      "1/7": "long prompt ok: true, long report ok: true",
+      "1/8": "long prompt ok: true, long report ok: true",
+      "1/9": "long prompt ok: true, long report ok: true"
+    }
+  }
+]
