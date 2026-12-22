@@ -8,6 +8,7 @@ What the [Engine](../engine.md) tells the reader when it asks what the differenc
 >
 > - If a line in the description is wrong, unclear or too narrow, replace it with a better one instead of adding another. Shorter is better.
 > - If the description already says it clearly and only one build got it wrong, that is the builder's mistake. Leave it out.
-> - Leave out anything only a programmer would notice.
+> - If the real program does something that its owner would probably call a mistake, write it as a change of its own with `"accident": true`. The owner will decide. Do not mix it into a line about something intended.
+> - Leave out anything only a programmer would notice, and anything that has already been offered to the owner.
 >
-> Return one JSON object in a single fenced code block, and nothing else: `{"changes":[{"line":"...","replaces":"...","examples":[1,4]}]}`. Leave out `replaces` when the line is new. Do not start a line with "- ". Return an empty list if nothing should change.
+> Return one JSON object in a single fenced code block, and nothing else: `{"changes":[{"line":"...","replaces":"...","examples":[1,4],"accident":true}]}`. Leave out `replaces` when the line is new, and `accident` when it is not one. Do not start a line with "- ". Return an empty list if nothing should change.

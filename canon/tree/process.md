@@ -12,7 +12,9 @@ How to write a description and improve it.
 - If the same text turns up in two projects, make it a pack.
 - Take out any text that makes no difference to the result.
 - Test the firm details. For everything else, trying it yourself is enough.
+- After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.
 
 ## Opens into
 
+- [Existing software](process/existing.md): start from software you already have, instead of from an idea.
 - [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.

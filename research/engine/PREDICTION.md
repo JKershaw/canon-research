@@ -56,3 +56,16 @@ I expect, on minimist, judged by the 61 tests and by our own random comparison, 
 13. Checking a small change to a settled description costs less than 5 cents: one cheap build, and a random comparison that shows only what the change was meant to do.
 
 If the second engine does not beat the single request on odd commands, then for a project of this size the engine is not worth building, and we will say so.
+
+---
+
+# Added after the first write-up, before the third engine was written
+
+We put what we learned into Canon's own pages. Most of the changes are advice for people. One changes what the engine does: a crash of the real project is now listed for the owner instead of copied, and the reader can mark other behaviour as a likely accident, which the engine then offers and does not add. We run it once on minimist from the same start, with the same settings and at most $4.
+
+14. Six fresh builds of its description pass at least 60 of minimist's 61 tests on average. The second engine's passed 58.7, and 60.0 after an owner took the accidents out by hand.
+15. On our random commands, under 1% of the odd ones differ where minimist does not crash. None of the rules tells a builder to crash.
+16. Its list of crashes includes all three kinds that we found before.
+17. It still does not pass its ten-build proof within $4.
+
+This is the program that taught us the lesson, so a good result shows that the change does what it says. It does not show that it helps with other programs.
