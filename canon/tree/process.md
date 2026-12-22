@@ -12,11 +12,13 @@ How to write a description and improve it.
 - If the builder chose something you like, add it to the description. Otherwise it may be different next time.
 - If the same text turns up in two projects, make it a pack.
 - Take out any text that makes no difference to the result.
-- Test the firm details. For everything else, trying it yourself is enough.
+- Test the firm details. For everything else, trying it yourself is enough. Look at it as well: a build can pass every test and still be unpleasant.
+- Have an AI use it that has never seen it, and ask where it was confused.
 - After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.
 
 ## Opens into
 
 - [Existing software](process/existing.md): start from software you already have, instead of from an idea.
 - [Unfinished software](process/unfinished.md): start again from a project that is messy or half done.
+- [Large software](process/large.md): build something that is too big for one answer.
 - [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.
