@@ -1,0 +1,86 @@
+{
+  "budget": 2,
+  "batch": 3,
+  "detail": "ordinary",
+  "close": 1,
+  "ask": "Build the module below. Return one complete JavaScript ES module in a single fenced code block, using only the language and Node.js built-ins. Where the definition leaves something open, choose what you think a good version of this would do.",
+  "file": "queue.mjs",
+  "builders": [
+    {
+      "name": "C low",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$C\" low"
+    },
+    {
+      "name": "C high",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$C\" high"
+    },
+    {
+      "name": "B low",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$B\" low"
+    },
+    {
+      "name": "B high",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$B\" high"
+    },
+    {
+      "name": "A low",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$A\" low"
+    },
+    {
+      "name": "A high",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$A\" high"
+    },
+    {
+      "name": "D low",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$D\" low"
+    },
+    {
+      "name": "D high",
+      "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$D\" high"
+    }
+  ],
+  "starts": [
+    {
+      "name": "nothing",
+      "text": ""
+    },
+    {
+      "name": "on call",
+      "text": "You have run services like this for years, and it is you who gets woken at night when one goes wrong."
+    },
+    {
+      "name": "small",
+      "text": "You believe the best version of anything is the smallest one that does the job."
+    },
+    {
+      "name": "daily user",
+      "text": "You will be using this yourself every day, along with several workers you do not control."
+    },
+    {
+      "name": "misuse",
+      "text": "You have a talent for imagining how things get misused, by accident or on purpose."
+    },
+    {
+      "name": "number",
+      "text": "7f3a91c2 e05b d418 9ac6 1177b0ff"
+    },
+    {
+      "name": "title",
+      "text": "Antikythera mechanism"
+    },
+    {
+      "name": "poem",
+      "text": "Tyger Tyger, burning bright,\nIn the forests of the night;\nWhat immortal hand or eye,\nCould frame thy fearful symmetry?"
+    },
+    {
+      "name": "picture",
+      "text": "      .--.\n   .-(    ).\n  (___.__)__)\n   ʻ ʻ ʻ ʻ\n  ʻ  ___  ʻ\n    /___\\\n    |[ ]|"
+    }
+  ],
+  "reader": {
+    "name": "A high",
+    "command": "sh '/home/user/canon-research/research/engine/ai.sh' \"$A\" high"
+  },
+  "runner": "../../queue/runner.mjs",
+  "real": "../../queue/real"
+}

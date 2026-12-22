@@ -1,8 +1,8 @@
 // What did each signal find for its money? Usage: node signals.mjs FOLDER
 import fs from 'node:fs'; import path from 'node:path';
-const f = process.argv[2], L = JSON.parse(fs.readFileSync(path.join(f, 'log.json'))), Q = JSON.parse(fs.readFileSync(path.join(f, 'questions.json'))), all = L.turns.flatMap((t) => t.builds.map((b) => ({ ...b, turn: t.turn })));
+const f = process.argv[2], L = JSON.parse(fs.readFileSync(path.join(f, 'log.json'))), q0 = path.join(f, 'questions.json'), Q = fs.existsSync(q0) ? JSON.parse(fs.readFileSync(q0)) : null, all = L.turns.flatMap((t) => t.builds.map((b) => ({ ...b, turn: t.turn })));
 const table = (key) => { const g = {}; for (const b of all) { const x = (g[b[key]] ??= { builds: 0, cost: 0, points: 0 }); x.builds++; x.cost += b.cost; x.points += b.points ?? 0; } console.log(`\n${key}\tbuilds\tcost\tpoints\tpoints/build\tpoints/$`); for (const [k, x] of Object.entries(g).sort((a, b) => b[1].points / b[1].builds - a[1].points / a[1].builds)) console.log([k, x.builds, x.cost.toFixed(2), x.points.toFixed(1), (x.points / x.builds).toFixed(2), (x.points / x.cost).toFixed(0)].join('\t')); };
-table('builder'); table('start');
+table('builder'); table('start'); if (!Q) process.exit(); // the second engine keeps tries, not questions
 // In each turn, of the gaps the whole batch showed, how many would a few of its cheapest builds have shown on the same questions?
 console.log('\nturn\tnew questions\tgaps\tby cheapest 1\t2\t3\treader $\tbuilders $'); let was = 0;
 for (const t of L.turns) { const B = t.builds.filter((b) => b.works).sort((a, b) => a.cost - b.cost), q = Q.filter((x) => x.turn === t.turn), id = (b) => (String(b.id).includes('/') ? b.id : `${t.turn}/${b.id}`), shows = (n) => q.filter((x) => B.slice(0, n).some((b) => x.answers[id(b)] !== undefined && x.answers[id(b)] !== x.real)).length, bc = t.builds.reduce((s, b) => s + b.cost, 0); console.log([t.turn, q.length, shows(99), shows(1), shows(2), shows(3), (t.spent - was - bc).toFixed(2), bc.toFixed(2)].join('\t')); was = t.spent; }

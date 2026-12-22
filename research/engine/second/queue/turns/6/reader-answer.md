@@ -1,0 +1,3 @@
+```json
+{"changes":[{"line":"An assigned value is still replaced when there is a quote mark right after the name, or a quote mark or backtick right before the value, as in `\"password\": \"...\"`, even if the quotes are unmatched or never closed; these marks are never part of the value, so they are kept and do not count towards the 8 characters, and a shorter value after an opening quote is left alone.","replaces":"An assigned value is still replaced when there is a quote mark right after the name or right before the value, as in `\"password\": \"...\"`, even if the quotes are unmatched or never closed, and the quote marks are kept.","examples":[1,2,3]}]}
+```

@@ -1,0 +1,1313 @@
+{
+  "ready": 0.488352,
+  "spent": 2.63070722,
+  "stopped": "settled",
+  "turns": [
+    {
+      "turn": 1,
+      "spent": 0.6000454,
+      "builds": [
+        {
+          "id": "1/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.009698300000000002,
+          "works": true,
+          "points": 24,
+          "ordinary": 0,
+          "unusual": 15.3
+        },
+        {
+          "id": "1/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0251711,
+          "works": true,
+          "points": 66,
+          "ordinary": 0,
+          "unusual": 17.7
+        },
+        {
+          "id": "1/3",
+          "builder": "B low",
+          "start": "small",
+          "cost": 0.076824,
+          "works": true,
+          "points": 94,
+          "ordinary": 0,
+          "unusual": 9.7
+        }
+      ],
+      "examples": 0,
+      "changed": [],
+      "offered": []
+    },
+    {
+      "turn": 2,
+      "spent": 1.0593238999999999,
+      "builds": [
+        {
+          "id": "2/1",
+          "builder": "B high",
+          "start": "daily user",
+          "cost": 0.25870400000000005,
+          "works": true,
+          "points": 100,
+          "ordinary": 0,
+          "unusual": 7.9
+        },
+        {
+          "id": "2/2",
+          "builder": "C high",
+          "start": "misuse",
+          "cost": 0.0337438,
+          "works": true,
+          "points": 47,
+          "ordinary": 0,
+          "unusual": 17.6
+        },
+        {
+          "id": "2/3",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0107467,
+          "works": true,
+          "points": 42,
+          "ordinary": 0,
+          "unusual": 16.2
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "`add({ task, prompt })` returns `{ ok: true, id }`. `task` can be any string, even an empty or blank one, and `prompt` is a string.",
+          "replaces": "`add({ task, prompt })` returns `{ ok: true, id }`. `task` and `prompt` are strings.",
+          "examples": [
+            2,
+            6,
+            11,
+            23
+          ],
+          "shown": [
+            {
+              "number": 2,
+              "user": "unusual",
+              "did": "1. add task \"\" prompt \"  padded prompt  \" (call it first)\n2. add with {\"task\":\"fix\"}\n3. worker \"Worker-1\" takes first\n4. cancel first\n5. poll\n6. get first",
+              "real": "1. ok\n2. refused\n3. ok first: task \"\", prompt \"  padded prompt  \", taken, worker \"Worker-1\", messages []\n4. refused\n5. empty\n6. first: task \"\", prompt \"  padded prompt  \", taken, worker \"Worker-1\", messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. refused\n2. refused\n3. refused\n4. refused\n5. empty\n6. null",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "user": "unusual",
+              "did": "1. add task \"  \" prompt \"x\" (call it first)\n2. add task \"constructor\" prompt \"<b>bold</b> & more\" (call it second)\n3. cancel second\n4. cancel second\n5. poll\n6. get first\n7. get second",
+              "real": "1. ok\n2. ok\n3. ok\n4. refused\n5. first: task \"  \", prompt \"x\", waiting, worker null, messages []\n6. first: task \"  \", prompt \"x\", waiting, worker null, messages []\n7. second: task \"constructor\", prompt \"<b>bold</b> & more\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. refused\n2. ok\n3. ok\n4. refused\n5. empty\n6. null\n7. second: task \"constructor\", prompt \"<b>bold</b> & more\", cancelled, worker null, messages []",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "unusual",
+              "did": "1. add task \"  \" prompt \"line one\\nline two\" (call it first)\n2. add task \"fix \" prompt \"<b>bold</b> & more\" (call it second)\n3. get first\n4. get first\n5. resume\n6. poll\n7. get first\n8. get second",
+              "real": "1. ok\n2. ok\n3. first: task \"  \", prompt \"line one\\nline two\", waiting, worker null, messages []\n4. first: task \"  \", prompt \"line one\\nline two\", waiting, worker null, messages []\n5. ok\n6. first: task \"  \", prompt \"line one\\nline two\", waiting, worker null, messages [] | second: task \"fix \", prompt \"<b>bold</b> & more\", waiting, worker null, messages []\n7. first: task \"  \", prompt \"line one\\nline two\", waiting, worker null, messages []\n8. second: task \"fix \", prompt \"<b>bold</b> & more\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. refused\n2. ok\n3. null\n4. null\n5. ok\n6. second: task \"fix \", prompt \"<b>bold</b> & more\", waiting, worker null, messages []\n7. null\n8. second: task \"fix \", prompt \"<b>bold</b> & more\", waiting, worker null, messages []",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "1. add task \"  \" prompt \"line one\\nline two\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-2\" takes first\n4. add with {\"task\":true,\"prompt\":\"Do it.\"}\n5. cancel id \"\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"  \", prompt \"line one\\nline two\", taken, worker \"worker-1\", messages []\n3. refused\n4. refused\n5. refused\n6. empty\n7. first: task \"  \", prompt \"line one\\nline two\", taken, worker \"worker-1\", messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. refused\n2. refused\n3. refused\n4. refused\n5. refused\n6. empty\n7. null",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "`report(id, worker, { text, outcome, key })` returns `{ ok: true }`. `text` and `key` are optional strings, `outcome` is optional and either `\"done\"` or `\"failed\"`, and `null` for any of them means it was left out.",
+          "replaces": "`report(id, worker, { text, outcome, key })` returns `{ ok: true }`. `outcome` is absent, `\"done\"` or `\"failed\"`. `key` is an optional string.",
+          "examples": [
+            9
+          ],
+          "shown": [
+            {
+              "number": 9,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"hello\", outcome null, key null\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"hello\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, the service keys and tokens listed below, values of 16 or more characters after the word `Bearer`, values after `Authorization: Basic` (`Basic` without `Authorization:` before it is left alone), passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key, with these words and names in any letter case.",
+          "replaces": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, recognisable GitHub, GitLab, npm, Slack, OpenAI, Anthropic, Stripe, AWS and Google keys or tokens, bearer and basic authorization values, passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key, in any letter case.",
+          "examples": [
+            4,
+            14
+          ],
+          "shown": [
+            {
+              "number": 4,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Basic dXNlcjpwYXNz==\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Basic dXNlcjpwYXNz==\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Basic [REDACTED]\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 14,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Basic dXNlcjpwYXNz==) AKIAQ7RT2XK9LM4PZ8WB\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Basic dXNlcjpwYXNz==) [REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Basic [REDACTED]) [REDACTED]\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A service key or token is one of these prefixes and all the letters, digits, `_` or `-` that follow, with at least the number shown: `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_` or `github_pat_` (1, no `-`), `glpat-` (10), `npm_` (20, letters and digits only), `xox` plus a lowercase letter and `-` (10), `sk-` (16), `sk_live_`, `sk_test_`, `rk_live_` or `rk_test_` (10, no `-`), and `AIza` (30).",
+          "examples": [
+            1,
+            3,
+            7,
+            8,
+            10,
+            12,
+            13,
+            15,
+            17,
+            18,
+            20,
+            21,
+            22,
+            24
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"glpat-aB3dE5fG7h\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"[REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"glpat-aB3dE5fG7h\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"glpat-aB3dE5fG7hJ)\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"[REDACTED])\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"glpat-aB3dE5fG7hJ)\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"npm_aB3dE5fG7hJ9kL2mN4p)\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"npm_aB3dE5fG7hJ9kL2mN4p)\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"[REDACTED])\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"log: glpat-aB3dE5fG7h\\nnext line\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: [REDACTED]\\nnext line\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: glpat-aB3dE5fG7h\\nnext line\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"log: gho_a eyJaB3dE5f.aB3dE5fG7hJ9.\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: [REDACTED] eyJaB3dE5f.aB3dE5fG7hJ9.\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: gho_a [REDACTED].\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: gho_a [REDACTED]\" at 1700000000000]",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Used npm_aB3dE5fG7hJ9kL2mN4pQ\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used [REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used npm_aB3dE5fG7hJ9kL2mN4pQ\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 13,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"(npm_aB3dE5fG7hJ9kL2mN4p and finished\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"(npm_aB3dE5fG7hJ9kL2mN4p and finished\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"([REDACTED] and finished\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 15,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"npm_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1v\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"[REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"npm_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1v\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"(bearer aB3dE5fG7hJ9kL2mN== (glpat-aB3dE5fG7hJ\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"(bearer [REDACTED] ([REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"(bearer [REDACTED] (glpat-aB3dE5fG7hJ\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 18,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"(AIzaaB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW3xY5zC7bD\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"([REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"([REDACTED]7bD\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Use Used glpat-aB3dE5fG7hJ9kL2mN4)\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Used glpat-aB3dE5fG7hJ\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Use Used glpat-aB3dE5fG7hJ9kL2mN4)\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Use Used glpat-aB3dE5fG7hJ9kL2mN4)\", taken, worker \"worker-1\", messages [\"Used [REDACTED]\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Use Used glpat-aB3dE5fG7hJ9kL2mN4)\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Use Used glpat-aB3dE5fG7hJ9kL2mN4)\", taken, worker \"worker-1\", messages [\"Used glpat-aB3dE5fG7hJ\" at 1700000000000]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"AIzaaB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW3 and finished\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"[REDACTED] and finished\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"AIzaaB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW3 and finished\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"(npm_aB3dE5fG7hJ9kL2mN4p Used npm_aB3dE5fG7hJ9kL2mN4p\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"(npm_aB3dE5fG7hJ9kL2mN4p Used npm_aB3dE5fG7hJ9kL2mN4p\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"([REDACTED] Used [REDACTED]\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 24,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Used npm_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1v\\nnext line\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used [REDACTED]\\nnext line\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used npm_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1v\\nnext line\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An AWS key is `AKIA` or `ASIA` followed by exactly 16 capital letters or digits, and a longer run of letters or digits is left alone.",
+          "examples": [
+            5
+          ],
+          "shown": [
+            {
+              "number": 5,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Used AKIAQ7RT2XK9LM4PZ8WB3\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used AKIAQ7RT2XK9LM4PZ8WB3\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used [REDACTED]3\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A service key or token that comes straight after a letter or digit is left alone, except one starting `ghp_`, which is always replaced.",
+          "examples": [
+            19
+          ],
+          "shown": [
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Used xghu_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW3xY5zC7\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used xghu_aB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW3xY5zC7\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"Used x[REDACTED]\" at 1700000000000]",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A JSON Web Token is `eyJ` and at least 8 more characters, a dot, a second part, another dot and a signature that may be empty, where the parts use only letters, digits, `_` and `-`; anything shorter is left alone.",
+          "examples": [
+            10,
+            16
+          ],
+          "shown": [
+            {
+              "number": 10,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"log: gho_a eyJaB3dE5f.aB3dE5fG7hJ9.\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: [REDACTED] eyJaB3dE5f.aB3dE5fG7hJ9.\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: gho_a [REDACTED].\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: gho_a [REDACTED]\" at 1700000000000]",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 16,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"log: eyJaB3dE5f.aB3dE5fG7hJ9. and finished\"\n4. poll\n5. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: eyJaB3dE5f.aB3dE5fG7hJ9. and finished\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: [REDACTED]. and finished\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. ok\n4. empty\n5. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"log: [REDACTED] and finished\" at 1700000000000]",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 3,
+      "spent": 1.5937179,
+      "builds": [
+        {
+          "id": "3/1",
+          "builder": "A low",
+          "start": "title",
+          "cost": 0.345292,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 1
+        },
+        {
+          "id": "3/2",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.0138665,
+          "works": true,
+          "points": 1980,
+          "ordinary": 100,
+          "unusual": 98
+        },
+        {
+          "id": "3/3",
+          "builder": "C high",
+          "start": "picture",
+          "cost": 0.0238035,
+          "works": true,
+          "points": 17,
+          "ordinary": 0,
+          "unusual": 0.7
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "`add({ task, prompt })` returns `{ ok: true, id }`, where `id` is a unique, non-empty string (never a number) that identifies the item everywhere else. `task` can be any string, even an empty or blank one, and `prompt` is a string.",
+          "replaces": "`add({ task, prompt })` returns `{ ok: true, id }`. `task` can be any string, even an empty or blank one, and `prompt` is a string.",
+          "examples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "ordinary",
+              "did": "1. add task \"refactor billing module\" prompt \"Investigate why checkout is slow on mobile.\" (call it first)\n2. poll\n3. pause\n4. worker-1 takes first\n5. resume\n6. poll\n7. get first",
+              "real": "1. ok\n2. first: task \"refactor billing module\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n3. ok\n4. refused\n5. ok\n6. first: task \"refactor billing module\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n7. first: task \"refactor billing module\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"refactor billing module\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n3. ok\n4. refused\n5. ok\n6. an unknown id: task \"refactor billing module\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "user": "ordinary",
+              "did": "1. add task \"write-release-notes\" prompt \"Run the full test suite and report any failures.\" (call it first)\n2. wait 1000 ms\n3. cancel first\n4. poll\n5. pause\n6. resume\n7. poll\n8. get first",
+              "real": "1. ok\n3. ok\n4. empty\n5. ok\n6. ok\n7. empty\n8. first: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. refused\n4. an unknown id: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n5. ok\n6. ok\n7. an unknown id: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "user": "ordinary",
+              "did": "1. add task \"write-release-notes\" prompt \"Update all npm packages and run the tests.\" (call it first)\n2. wait 900000 ms\n3. poll\n4. poll\n5. worker-1 takes first\n6. get first\n7. poll\n8. get first",
+              "real": "1. ok\n3. first: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n4. first: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n5. ok first: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", taken, worker \"worker-1\", messages []\n6. first: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", taken, worker \"worker-1\", messages []\n7. empty\n8. first: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", taken, worker \"worker-1\", messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. an unknown id: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n4. an unknown id: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n5. refused\n6. null\n7. an unknown id: task \"write-release-notes\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "user": "ordinary",
+              "did": "1. add task \"refactor billing module\" prompt \"Run the full test suite and report any failures.\" (call it first)\n2. poll\n3. pause\n4. resume\n5. pause\n6. laptop-agent takes first\n7. poll\n8. get first",
+              "real": "1. ok\n2. first: task \"refactor billing module\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n3. ok\n4. ok\n5. ok\n6. refused\n7. empty\n8. first: task \"refactor billing module\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"refactor billing module\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n3. ok\n4. ok\n5. ok\n6. refused\n7. empty\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "user": "ordinary",
+              "did": "1. add task \"write-release-notes\" prompt \"Fix the redirect after login so it returns to the page the user came from.\" (call it first)\n2. poll\n3. wait 5000 ms\n4. pause\n5. resume\n6. poll\n7. get first",
+              "real": "1. ok\n2. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. ok\n5. ok\n6. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n7. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. ok\n5. ok\n6. an unknown id: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "user": "ordinary",
+              "did": "1. add task \"PROJ-142\" prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\" (call it first)\n2. poll\n3. get first\n4. cancel first\n5. pause\n6. resume\n7. poll\n8. get first",
+              "real": "1. ok\n2. first: task \"PROJ-142\", prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\", waiting, worker null, messages []\n3. first: task \"PROJ-142\", prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\", waiting, worker null, messages []\n4. ok\n5. ok\n6. ok\n7. empty\n8. first: task \"PROJ-142\", prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"PROJ-142\", prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\", waiting, worker null, messages []\n3. null\n4. refused\n5. ok\n6. ok\n7. an unknown id: task \"PROJ-142\", prompt \"Split billing.js into smaller modules.\\nKeep the public functions the same.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "user": "ordinary",
+              "did": "1. add task \"nightly-tests\" prompt \"Run the full test suite and report any failures.\" (call it first)\n2. wait 1000 ms\n3. pause\n4. wait 216000000 ms\n5. laptop-agent takes first\n6. cancel first\n7. poll\n8. get first",
+              "real": "1. ok\n3. ok\n5. refused\n6. refused\n7. empty\n8. first: task \"nightly-tests\", prompt \"Run the full test suite and report any failures.\", expired, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. ok\n5. refused\n6. refused\n7. empty\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "ordinary",
+              "did": "1. add task \"fix-login-redirect\" prompt \"Write release notes for version 2.4 from the merged pull requests.\" (call it first)\n2. wait 60000 ms\n3. wait 7200000 ms\n4. cancel first\n5. wait 30600000 ms\n6. poll\n7. get first",
+              "real": "1. ok\n4. ok\n6. empty\n7. first: task \"fix-login-redirect\", prompt \"Write release notes for version 2.4 from the merged pull requests.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n4. refused\n6. an unknown id: task \"fix-login-redirect\", prompt \"Write release notes for version 2.4 from the merged pull requests.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "user": "ordinary",
+              "did": "1. add task \"write-release-notes\" prompt \"Fix the redirect after login so it returns to the page the user came from.\" (call it first)\n2. wait 60000 ms\n3. poll\n4. poll\n5. wait 1200000 ms\n6. wait 7200000 ms\n7. poll\n8. get first",
+              "real": "1. ok\n3. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n7. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n8. first: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. an unknown id: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. an unknown id: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n7. an unknown id: task \"write-release-notes\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "ordinary",
+              "did": "1. add task \"update-dependencies\" prompt \"Fix the redirect after login so it returns to the page the user came from.\" (call it first)\n2. wait 60000 ms\n3. poll\n4. cancel first\n5. get first\n6. wait 7200000 ms\n7. poll\n8. get first",
+              "real": "1. ok\n3. first: task \"update-dependencies\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. ok\n5. first: task \"update-dependencies\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", cancelled, worker null, messages []\n7. empty\n8. first: task \"update-dependencies\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. an unknown id: task \"update-dependencies\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n4. refused\n5. null\n7. an unknown id: task \"update-dependencies\", prompt \"Fix the redirect after login so it returns to the page the user came from.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "ordinary",
+              "did": "1. add task \"PROJ-142\" prompt \"Run the full test suite and report any failures.\" (call it first)\n2. wait 900000 ms\n3. poll\n4. poll\n5. pause\n6. worker-2 takes first\n7. worker-1 takes first\n8. laptop-agent takes first\n9. poll\n10. get first",
+              "real": "1. ok\n3. first: task \"PROJ-142\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n4. first: task \"PROJ-142\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n5. ok\n6. refused\n7. refused\n8. refused\n9. empty\n10. first: task \"PROJ-142\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. an unknown id: task \"PROJ-142\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n4. an unknown id: task \"PROJ-142\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n5. ok\n6. refused\n7. refused\n8. refused\n9. empty\n10. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "user": "ordinary",
+              "did": "1. add task \"PROJ-142\" prompt \"Investigate why checkout is slow on mobile.\" (call it first)\n2. poll\n3. wait 30600000 ms\n4. worker-2 takes first\n5. wait 90000000 ms\n6. worker-1 reports on first with text \"Started, reading the code.\"\n7. poll\n8. get first",
+              "real": "1. ok\n2. first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n4. ok first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", taken, worker \"worker-2\", messages []\n6. refused\n7. empty\n8. first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", taken, worker \"worker-2\", messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n4. refused\n6. refused\n7. empty\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 13,
+              "user": "ordinary",
+              "did": "1. add task \"PROJ-142\" prompt \"Investigate why checkout is slow on mobile.\" (call it first)\n2. wait 60000 ms\n3. poll\n4. laptop-agent takes first\n5. laptop-agent reports on first with text \"Started, reading the code.\"\n6. pause\n7. resume\n8. poll\n9. get first",
+              "real": "1. ok\n3. first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n4. ok first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", taken, worker \"laptop-agent\", messages []\n5. ok\n6. ok\n7. ok\n8. empty\n9. first: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", taken, worker \"laptop-agent\", messages [\"Started, reading the code.\" at 1700000060000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n3. an unknown id: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n4. refused\n5. refused\n6. ok\n7. ok\n8. an unknown id: task \"PROJ-142\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n9. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 14,
+              "user": "ordinary",
+              "did": "1. add task \"PROJ-142\" prompt \"Update all npm packages and run the tests.\" (call it first)\n2. poll\n3. cancel first\n4. add task \"PROJ-142\" prompt \"Update all npm packages and run the tests.\" (call it second)\n5. cancel second\n6. poll\n7. get first\n8. get second",
+              "real": "1. ok\n2. first: task \"PROJ-142\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n3. ok\n4. ok\n5. ok\n6. empty\n7. first: task \"PROJ-142\", prompt \"Update all npm packages and run the tests.\", cancelled, worker null, messages []\n8. second: task \"PROJ-142\", prompt \"Update all npm packages and run the tests.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"PROJ-142\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"PROJ-142\", prompt \"Update all npm packages and run the tests.\", waiting, worker null, messages []\n7. null\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 15,
+              "user": "ordinary",
+              "did": "1. add task \"nightly-tests\" prompt \"Investigate why checkout is slow on mobile.\" (call it first)\n2. cancel first\n3. add task \"nightly-tests\" prompt \"Update all npm packages and run the tests.\" (call it second)\n4. cancel second\n5. poll\n6. get first\n7. get second",
+              "real": "1. ok\n2. ok\n3. ok\n4. ok\n5. empty\n6. first: task \"nightly-tests\", prompt \"Investigate why checkout is slow on mobile.\", cancelled, worker null, messages []\n7. second: task \"nightly-tests\", prompt \"Update all npm packages and run the tests.\", cancelled, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. an unknown id: task \"nightly-tests\", prompt \"Investigate why checkout is slow on mobile.\", waiting, worker null, messages []\n6. null\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 16,
+              "user": "ordinary",
+              "did": "1. add task \"write-release-notes\" prompt \"Run the full test suite and report any failures.\" (call it first)\n2. poll\n3. pause\n4. resume\n5. worker-2 takes first\n6. worker-2 reports on first with text \"Halfway there.\\n- parser done\\n- tests left\"\n7. poll\n8. get first",
+              "real": "1. ok\n2. first: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n3. ok\n4. ok\n5. ok first: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", taken, worker \"worker-2\", messages []\n6. ok\n7. empty\n8. first: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", taken, worker \"worker-2\", messages [\"Halfway there.\\n- parser done\\n- tests left\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. an unknown id: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n3. ok\n4. ok\n5. refused\n6. refused\n7. an unknown id: task \"write-release-notes\", prompt \"Run the full test suite and report any failures.\", waiting, worker null, messages []\n8. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Authorization: Basic dXNlcjpwYXNz\\nnext line\"\n4. worker \"worker-1\" reports on first with text \"bearer aB3dE5fG7hJ9kL2==)\"\n5. poll\n6. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages []\n3. ok\n4. ok\n5. empty\n6. first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages [\"Authorization: Basic [REDACTED]\\nnext line\" at 1700000000000; \"bearer aB3dE5fG7hJ9kL2==)\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages []\n3. ok\n4. ok\n5. empty\n6. first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages [\"Authorization: Basic [REDACTED]\\nnext line\" at 1700000000000; \"bearer [REDACTED])\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. an unknown id: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", waiting, worker null, messages []\n6. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 18,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. get id 0\n3. poll\n4. get first",
+              "real": "1. ok\n2. null\n3. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. null\n3. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with key \"\"\n4. worker \"worker-1\" reports on first with text \"one\", key \"\"\n5. worker \"worker-1\" reports on first with key \"\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"\"\n4. worker \"worker-1\" reports on first with text \"one\", outcome \"done\", key \"\"\n5. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. cancel id 0\n3. poll\n4. get first",
+              "real": "1. ok\n2. refused\n3. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with key \"k1\"\n4. worker \"worker-1\" reports on first with text \"one\", key \"k1\"\n5. worker \"worker-1\" reports on first with key \"k1\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"k1\"\n4. worker \"worker-1\" reports on first with text \"one\", outcome \"done\", key \"k1\"\n5. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"k1\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 24,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. cancel id \"\"\n3. poll\n4. get first",
+              "real": "1. ok\n2. refused\n3. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. first: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n4. null",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A report whose `key` was already used in an accepted report on the same item returns `{ ok: true }` and changes nothing, even if its contents differ or it has no text or outcome, but one with an outcome other than `\"done\"` or `\"failed\"` is still refused.",
+          "replaces": "A report whose `key` was already used in an accepted report on the same item returns `{ ok: true }` and changes nothing, even if its contents differ.",
+          "examples": [
+            19,
+            20,
+            22,
+            23
+          ],
+          "shown": [
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with key \"\"\n4. worker \"worker-1\" reports on first with text \"one\", key \"\"\n5. worker \"worker-1\" reports on first with key \"\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"\"\n4. worker \"worker-1\" reports on first with text \"one\", outcome \"done\", key \"\"\n5. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with key \"k1\"\n4. worker \"worker-1\" reports on first with text \"one\", key \"k1\"\n5. worker \"worker-1\" reports on first with key \"k1\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Do it.\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"k1\"\n4. worker \"worker-1\" reports on first with text \"one\", outcome \"done\", key \"k1\"\n5. worker \"worker-1\" reports on first with text \"one\", outcome \"finished\", key \"k1\"\n6. poll\n7. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. refused\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Do it.\", taken, worker \"worker-1\", messages []\n3. refused\n4. ok\n5. ok\n6. empty\n7. first: task \"fix\", prompt \"Do it.\", done, worker \"worker-1\", messages [\"one\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. refused\n6. an unknown id: task \"fix\", prompt \"Do it.\", waiting, worker null, messages []\n7. null",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, the service keys and tokens listed below, values of 16 or more characters after the word `Bearer` (any `=` signs at the end are replaced too but do not count towards the 16), values after `Authorization: Basic` (`Basic` without `Authorization:` before it is left alone), passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key, with these words and names in any letter case.",
+          "replaces": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, the service keys and tokens listed below, values of 16 or more characters after the word `Bearer`, values after `Authorization: Basic` (`Basic` without `Authorization:` before it is left alone), passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key, with these words and names in any letter case.",
+          "examples": [
+            17
+          ],
+          "shown": [
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "1. add task \"fix\" prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\" (call it first)\n2. worker \"worker-1\" takes first\n3. worker \"worker-1\" reports on first with text \"Authorization: Basic dXNlcjpwYXNz\\nnext line\"\n4. worker \"worker-1\" reports on first with text \"bearer aB3dE5fG7hJ9kL2==)\"\n5. poll\n6. get first",
+              "real": "1. ok\n2. ok first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages []\n3. ok\n4. ok\n5. empty\n6. first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages [\"Authorization: Basic [REDACTED]\\nnext line\" at 1700000000000; \"bearer aB3dE5fG7hJ9kL2==)\" at 1700000000000]",
+              "answers": [
+                {
+                  "text": "saw: 1. ok\n2. ok first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages []\n3. ok\n4. ok\n5. empty\n6. first: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", taken, worker \"worker-1\", messages [\"Authorization: Basic [REDACTED]\\nnext line\" at 1700000000000; \"bearer [REDACTED])\" at 1700000000000]",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: 1. ok without an id\n2. refused\n3. refused\n4. refused\n5. an unknown id: task \"fix\", prompt \"Use eyJaB3dE5fG.aB3dE5fG7hJ9.)\", waiting, worker null, messages []\n6. null",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 4,
+      "spent": 2.0998899,
+      "builds": [
+        {
+          "id": "4/1",
+          "builder": "A high",
+          "start": "poem",
+          "cost": 0.481644,
+          "works": true,
+          "points": 2,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "4/2",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.013419,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.2
+        },
+        {
+          "id": "4/3",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.011108999999999999,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.2
+        }
+      ],
+      "examples": 0,
+      "changed": [],
+      "offered": []
+    },
+    {
+      "turn": 5,
+      "proof": true,
+      "spent": 2.3898438200000003,
+      "builds": [
+        {
+          "id": "5/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.010973940000000001,
+          "works": true,
+          "points": 1.65,
+          "ordinary": 0,
+          "unusual": 1.2
+        },
+        {
+          "id": "5/2",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.0141689,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.4
+        },
+        {
+          "id": "5/3",
+          "builder": "C low",
+          "start": "small",
+          "cost": 0.012671400000000001,
+          "works": true,
+          "points": 7.150000000000001,
+          "ordinary": 0,
+          "unusual": 1.7
+        },
+        {
+          "id": "5/4",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.0116075,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.4
+        },
+        {
+          "id": "5/5",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.0132163,
+          "works": true,
+          "points": 7.1499999999999995,
+          "ordinary": 0,
+          "unusual": 2.5
+        },
+        {
+          "id": "5/6",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0119478,
+          "works": true,
+          "points": 11.649999999999999,
+          "ordinary": 0,
+          "unusual": 2.2
+        },
+        {
+          "id": "5/7",
+          "builder": "C low",
+          "start": "title",
+          "cost": 0.0126609,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.4
+        },
+        {
+          "id": "5/8",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.01179274,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0.4
+        },
+        {
+          "id": "5/9",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.013198,
+          "works": true,
+          "points": 6.999999999999998,
+          "ordinary": 0,
+          "unusual": 1.9
+        },
+        {
+          "id": "5/10",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.011228440000000001,
+          "works": true,
+          "points": 8.4,
+          "ordinary": 0,
+          "unusual": 2.6
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, the service keys and tokens listed below, values of 16 or more characters after the word `Bearer` (any `=` signs at the end are replaced too but do not count towards the 16), values after `Authorization: Basic` (`Basic` without `Authorization:` before it is left alone), passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key; `Bearer`, `Authorization`, `Basic` and all these names count in any mix of capital and small letters, so `bearer`, `BEARER` and `authorization: basic` are treated the same.",
+          "replaces": "Credentials here means private key blocks (even if cut off before the end), JSON Web Tokens, the service keys and tokens listed below, values of 16 or more characters after the word `Bearer` (any `=` signs at the end are replaced too but do not count towards the 16), values after `Authorization: Basic` (`Basic` without `Authorization:` before it is left alone), passwords inside URLs, and values of 8 or more characters assigned with `=` or `:` to a name ending in password, passwd, secret, token, or an API, access, private or secret key, with these words and names in any letter case.",
+          "examples": [
+            5,
+            9,
+            10,
+            13,
+            15,
+            16,
+            21,
+            22
+          ]
+        },
+        {
+          "line": "An assigned value ends just before the first space, line break, quote mark, backtick, comma, semicolon or round bracket, which is kept in the text and does not count towards the 8 characters.",
+          "examples": [
+            4,
+            6,
+            8,
+            14,
+            19,
+            20
+          ]
+        },
+        {
+          "line": "An assigned value is still replaced when there is a quote mark right after the name or right before the value, as in `\"password\": \"...\"`, even if the quotes are unmatched or never closed, and the quote marks are kept.",
+          "examples": [
+            1,
+            3,
+            11,
+            12,
+            14,
+            17,
+            18,
+            19,
+            23,
+            24
+          ]
+        },
+        {
+          "line": "The value after `Authorization: Basic` is only letters, digits, `+`, `/`, `_` and `-` plus any `=` signs at the end, so punctuation after it, such as a closing bracket, is kept.",
+          "examples": [
+            2,
+            7
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 6,
+      "proof": false,
+      "spent": 2.5036915200000003,
+      "builds": [
+        {
+          "id": "6/1",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.0137073,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "6/2",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.009648100000000001,
+          "works": true,
+          "points": 3,
+          "ordinary": 0,
+          "unusual": 0.3
+        },
+        {
+          "id": "6/3",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.0124923,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        }
+      ],
+      "examples": 3,
+      "changed": [
+        {
+          "line": "An assigned value is still replaced when there is a quote mark right after the name, or a quote mark or backtick right before the value, as in `\"password\": \"...\"`, even if the quotes are unmatched or never closed; these marks are never part of the value, so they are kept and do not count towards the 8 characters, and a shorter value after an opening quote is left alone.",
+          "replaces": "An assigned value is still replaced when there is a quote mark right after the name or right before the value, as in `\"password\": \"...\"`, even if the quotes are unmatched or never closed, and the quote marks are kept.",
+          "examples": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 7,
+      "proof": true,
+      "spent": 2.63070722,
+      "builds": [
+        {
+          "id": "7/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.013676,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/2",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.012127100000000002,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/3",
+          "builder": "C low",
+          "start": "small",
+          "cost": 0.0116665,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/4",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.0134327,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/5",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.014507800000000001,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/6",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0103672,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/7",
+          "builder": "C low",
+          "start": "title",
+          "cost": 0.0122033,
+          "works": true,
+          "points": 5,
+          "ordinary": 0,
+          "unusual": 0.5
+        },
+        {
+          "id": "7/8",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.0125048,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/9",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.014642700000000002,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        },
+        {
+          "id": "7/10",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.0118876,
+          "works": true,
+          "points": 0,
+          "ordinary": 0,
+          "unusual": 0
+        }
+      ],
+      "examples": 0,
+      "changed": [],
+      "offered": []
+    }
+  ]
+}

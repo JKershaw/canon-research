@@ -1,8 +1,8 @@
 {
-  "budget": 2,
+  "budget": 4,
   "batch": 3,
-  "detail": "ordinary",
-  "close": 1,
+  "detail": "unusual",
+  "close": 2,
   "ask": "Build the module below. Return one complete JavaScript ES module in a single fenced code block, using only the language and Node.js built-ins. Where the definition leaves something open, choose what you think a good version of this would do.",
   "file": "queue.mjs",
   "builders": [

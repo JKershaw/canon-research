@@ -1,0 +1,46 @@
+{
+  "ready": 0.488352,
+  "spent": 0.6000454,
+  "stopped": "settled",
+  "turns": [
+    {
+      "turn": 1,
+      "spent": 0.6000454,
+      "builds": [
+        {
+          "id": "1/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.009698300000000002,
+          "works": true,
+          "points": 24,
+          "ordinary": 0,
+          "unusual": 15.3
+        },
+        {
+          "id": "1/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0251711,
+          "works": true,
+          "points": 66,
+          "ordinary": 0,
+          "unusual": 17.7
+        },
+        {
+          "id": "1/3",
+          "builder": "B low",
+          "start": "small",
+          "cost": 0.076824,
+          "works": true,
+          "points": 94,
+          "ordinary": 0,
+          "unusual": 9.7
+        }
+      ],
+      "examples": 0,
+      "changed": [],
+      "offered": []
+    }
+  ]
+}
