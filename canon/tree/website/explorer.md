@@ -4,7 +4,7 @@ Canon's own definition, the one this website was made from, laid out so that peo
 
 - It starts at the top page, Canon. Following a link opens that page here. The visitor can always see where they are in the tree, go back up, and see the whole tree at a glance.
 - **Packs** have a shelf of their own, grouped as they are on the Packs page. Each shows its name and its opening paragraph, and opens into its page.
-- Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works.
+- Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page.
 - Opening a page puts the reader at the top of it.
 
 ## Firm: where the pages come from
