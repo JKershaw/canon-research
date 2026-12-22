@@ -34,3 +34,25 @@ I expect:
 7. The engine's descriptions beat the single request on both projects, but by less than 10 percentage points. The single request is a strong and very cheap rival.
 8. Minimist's builds pass about 70% of the tests at the start and more than 90% at the end.
 9. Minimist does not settle within $8, because it has more odd corners than the queue.
+
+---
+
+# Added after the first engine's results, before the second was written
+
+The first engine is a poor way to start. On the queue it found all 8 decisions in one turn, and so did a single request that cost about 7 cents: all six of its builds got all 33 decisions right. On minimist the [random comparison](arguments/random.mjs), which was written after seeing that both judges were close to full marks, shows the single request far ahead. Its builds differ from the real program on 0.0% of everyday commands and 9.9% of odd ones. After one turn the engine's differ on 15.8% and 32.6%, for almost 30 times the money. Most of that went on trying the expensive builders once each. The queue did not settle either: each turn found about ten more gaps, nearly all of them ever finer points about which text counts as a credential.
+
+The second version changes four things.
+
+- **Ask once first.** It begins with the single request, and spends the rest of its money on what that missed.
+- **Find differences without an AI.** The reader writes two pretend users once, an ordinary one and an unusual one. After that, thousands of random uses of each build are compared with the real program for nothing. The AI sees only short examples of the differences and explains them.
+- **Choose how much detail matters.** A difference that only the unusual user meets can be offered to the owner instead of added.
+- **Start with the cheapest builders,** and try at most one new builder in each turn.
+
+I expect, on minimist, judged by the 61 tests and by our own random comparison, neither of which the engine sees:
+
+10. The second engine gets below 5% on odd commands and stays under 0.5% on everyday ones, for less than $3. The single request gets 9.9%.
+11. It uses fewer words than the first engine needed, because it can sharpen a line instead of only adding.
+12. On the queue it settles at the ordinary level within three turns and $2.
+13. Checking a small change to a settled description costs less than 5 cents: one cheap build, and a random comparison that shows only what the change was meant to do.
+
+If the second engine does not beat the single request on odd commands, then for a project of this size the engine is not worth building, and we will say so.

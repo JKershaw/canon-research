@@ -1,6 +1,6 @@
 {
-  "spent": 1.3270938,
-  "stopped": null,
+  "spent": 4.5676543,
+  "stopped": "budget",
   "turns": [
     {
       "turn": 1,
@@ -82,6 +82,330 @@
       "gaps": 12,
       "added": 12,
       "surprise": 0.555555556
+    },
+    {
+      "turn": 2,
+      "spent": 1.9625378,
+      "builds": [
+        {
+          "id": "2/1",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0112954,
+          "works": true,
+          "points": 0.916666667
+        },
+        {
+          "id": "2/2",
+          "builder": "C high",
+          "start": "daily user",
+          "cost": 0.0117242,
+          "works": true,
+          "points": 0.25
+        },
+        {
+          "id": "2/3",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.0058636,
+          "works": true,
+          "points": 2
+        },
+        {
+          "id": "2/4",
+          "builder": "C high",
+          "start": "daily user",
+          "cost": 0.012289,
+          "works": true,
+          "points": 3.166666667
+        },
+        {
+          "id": "2/5",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0065115,
+          "works": true,
+          "points": 0.833333333
+        },
+        {
+          "id": "2/6",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0131939,
+          "works": true,
+          "points": 1.583333333
+        },
+        {
+          "id": "2/7",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.005399299999999999,
+          "works": true,
+          "points": 1.333333333
+        },
+        {
+          "id": "2/8",
+          "builder": "C high",
+          "start": "small",
+          "cost": 0.011276300000000001,
+          "works": true,
+          "points": 0.333333333
+        },
+        {
+          "id": "2/9",
+          "builder": "B high",
+          "start": "daily user",
+          "cost": 0.298424,
+          "works": true,
+          "points": 3.583333333
+        }
+      ],
+      "gaps": 10,
+      "added": 10,
+      "surprise": 0.777777778
+    },
+    {
+      "turn": 3,
+      "spent": 2.5372297,
+      "builds": [
+        {
+          "id": "3/1",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.013420500000000002,
+          "works": true,
+          "points": 0.5
+        },
+        {
+          "id": "3/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0233774,
+          "works": true,
+          "points": 1.583333333
+        },
+        {
+          "id": "3/3",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.010327300000000001,
+          "works": true,
+          "points": 1.083333333
+        },
+        {
+          "id": "3/4",
+          "builder": "C high",
+          "start": "misuse",
+          "cost": 0.0312761,
+          "works": true,
+          "points": 0.5
+        },
+        {
+          "id": "3/5",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0092831,
+          "works": true,
+          "points": 1.083333333
+        },
+        {
+          "id": "3/6",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0203789,
+          "works": true,
+          "points": 1.75
+        },
+        {
+          "id": "3/7",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.0113325,
+          "works": true,
+          "points": 1.75
+        },
+        {
+          "id": "3/8",
+          "builder": "B low",
+          "start": "picture",
+          "cost": 0.099472,
+          "works": true,
+          "points": 2.25
+        },
+        {
+          "id": "3/9",
+          "builder": "C high",
+          "start": "small",
+          "cost": 0.0201241,
+          "works": true,
+          "points": 0.5
+        }
+      ],
+      "gaps": 7,
+      "added": 7,
+      "surprise": 0.555555556
+    },
+    {
+      "turn": 4,
+      "spent": 3.4286862,
+      "builds": [
+        {
+          "id": "4/1",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.011711800000000001,
+          "works": true,
+          "points": 0.583333333
+        },
+        {
+          "id": "4/2",
+          "builder": "C high",
+          "start": "daily user",
+          "cost": 0.028752599999999996,
+          "works": true,
+          "points": 2.666666667
+        },
+        {
+          "id": "4/3",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.0107267,
+          "works": true,
+          "points": 0.583333333
+        },
+        {
+          "id": "4/4",
+          "builder": "C high",
+          "start": "number",
+          "cost": 0.021533300000000002,
+          "works": true,
+          "points": 0.333333333
+        },
+        {
+          "id": "4/5",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.0146351,
+          "works": true,
+          "points": 1.916666667
+        },
+        {
+          "id": "4/6",
+          "builder": "B low",
+          "start": "daily user",
+          "cost": 0.11163799999999999,
+          "works": true,
+          "points": 4.666666667
+        },
+        {
+          "id": "4/7",
+          "builder": "C high",
+          "start": "misuse",
+          "cost": 0.0344593,
+          "works": true,
+          "points": 0
+        },
+        {
+          "id": "4/8",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.0135397,
+          "works": true,
+          "points": 0.583333333
+        },
+        {
+          "id": "4/9",
+          "builder": "B high",
+          "start": "number",
+          "cost": 0.2484,
+          "works": true,
+          "points": 3.666666667
+        }
+      ],
+      "gaps": 12,
+      "added": 12,
+      "surprise": 0.444444444
+    },
+    {
+      "turn": 5,
+      "spent": 4.5676543,
+      "builds": [
+        {
+          "id": "5/1",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.0148962,
+          "works": true,
+          "points": 2.833333333
+        },
+        {
+          "id": "5/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0282278,
+          "works": true,
+          "points": 0.75
+        },
+        {
+          "id": "5/3",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.0177328,
+          "works": true,
+          "points": 0.5
+        },
+        {
+          "id": "5/4",
+          "builder": "C high",
+          "start": "daily user",
+          "cost": 0.028793199999999998,
+          "works": true,
+          "points": 0.583333333
+        },
+        {
+          "id": "5/5",
+          "builder": "B low",
+          "start": "picture",
+          "cost": 0.116104,
+          "works": true,
+          "points": 0.833333333
+        },
+        {
+          "id": "5/6",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.018658099999999997,
+          "works": true,
+          "points": 1.083333333
+        },
+        {
+          "id": "5/7",
+          "builder": "C high",
+          "start": "number",
+          "cost": 0.025557999999999997,
+          "works": true,
+          "points": 2.25
+        },
+        {
+          "id": "5/8",
+          "builder": "B high",
+          "start": "misuse",
+          "cost": 0.401216,
+          "works": true,
+          "points": 1.833333333
+        },
+        {
+          "id": "5/9",
+          "builder": "B low",
+          "start": "daily user",
+          "cost": 0.143714,
+          "works": true,
+          "points": 1.333333333
+        }
+      ],
+      "gaps": 10,
+      "added": 8,
+      "surprise": 0.666666667
     }
   ]
 }

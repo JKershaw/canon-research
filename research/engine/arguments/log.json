@@ -1,0 +1,168 @@
+{
+  "spent": 4.5794448,
+  "stopped": null,
+  "turns": [
+    {
+      "turn": 1,
+      "spent": 3.6836034,
+      "builds": [
+        {
+          "id": "1/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.0078394,
+          "works": true,
+          "points": 5
+        },
+        {
+          "id": "1/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.020446199999999998,
+          "works": true,
+          "points": 12
+        },
+        {
+          "id": "1/3",
+          "builder": "B low",
+          "start": "small",
+          "cost": 0.04662799999999999,
+          "works": true,
+          "points": 1
+        },
+        {
+          "id": "1/4",
+          "builder": "B high",
+          "start": "daily user",
+          "cost": 0.155196,
+          "works": true,
+          "points": 2
+        },
+        {
+          "id": "1/5",
+          "builder": "A low",
+          "start": "misuse",
+          "cost": 0.231528,
+          "works": true,
+          "points": 5.083333333
+        },
+        {
+          "id": "1/6",
+          "builder": "A high",
+          "start": "number",
+          "cost": 0.360296,
+          "works": true,
+          "points": 2.416666667
+        },
+        {
+          "id": "1/7",
+          "builder": "D low",
+          "start": "title",
+          "cost": 0.36008000000000007,
+          "works": true,
+          "points": 3.75
+        },
+        {
+          "id": "1/8",
+          "builder": "D high",
+          "start": "poem",
+          "cost": 2.193576,
+          "works": true,
+          "points": 3.25
+        },
+        {
+          "id": "1/9",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.004485799999999999,
+          "works": true,
+          "points": 2.5
+        }
+      ],
+      "gaps": 15,
+      "added": 15,
+      "surprise": 2.888888889
+    },
+    {
+      "turn": 2,
+      "spent": 4.1932108,
+      "builds": [
+        {
+          "id": "2/1",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.0165633,
+          "works": true,
+          "points": 1.25
+        },
+        {
+          "id": "2/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0298233,
+          "works": true,
+          "points": 4.083333333
+        },
+        {
+          "id": "2/3",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.0207165,
+          "works": true,
+          "points": 5.5
+        },
+        {
+          "id": "2/4",
+          "builder": "C high",
+          "start": "nothing",
+          "cost": 0.024621999999999998,
+          "works": true,
+          "points": 6.916666667
+        },
+        {
+          "id": "2/5",
+          "builder": "C low",
+          "start": "title",
+          "cost": 0.0153238,
+          "works": true,
+          "points": 1
+        },
+        {
+          "id": "2/6",
+          "builder": "C high",
+          "start": "poem",
+          "cost": 0.0292472,
+          "works": true,
+          "points": 1.083333333
+        },
+        {
+          "id": "2/7",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.014810900000000002,
+          "works": true,
+          "points": 4.666666667
+        },
+        {
+          "id": "2/8",
+          "builder": "C high",
+          "start": "misuse",
+          "cost": 0.0394645,
+          "works": true,
+          "points": 0.25
+        },
+        {
+          "id": "2/9",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.0166239,
+          "works": true,
+          "points": 2.25
+        }
+      ],
+      "gaps": 27,
+      "added": 14,
+      "surprise": 0.555555556
+    }
+  ]
+}
