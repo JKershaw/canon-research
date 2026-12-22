@@ -28,7 +28,9 @@ The second engine starts with that single request. Then it finds what is left by
 | First engine | $4.57 | 1,467 | 1.2% to 1.4%, and one build that used numbers as ids | 0.2% |
 | Second engine | $2.10 | 838 | 0.0% to 1.8% | 9.3% |
 
-After ten more builds to prove it, and one more round of sharpening, the second engine called the queue settled at $2.63. All ten builds in the last proof matched the real queue on every ordinary use. On odd uses the worst differed on 0.5%.
+**Has it settled?** For the queue, yes. After ten more builds to prove it, and one more round of sharpening, the second engine called it settled at $2.63. All ten builds in the last proof matched the real queue on every ordinary use. On odd uses the worst differed on 0.5%.
+
+For minimist, no. The engine stopped at $2.69 under its old rule. The ten builds of the proof, by the cheapest builder at low effort, then differed on 0% to 4.7% of ordinary uses and 1.7% to 9.7% of odd ones, judged by its own pretend users. Our random comparison was kinder to the same ten builds: 0.00% of everyday commands and 0.55% of odd ones. We stopped it at $3.17, because the rules it was adding had become very obscure. The table above describes the $2.69 version.
 
 ## What we learned
 
@@ -40,7 +42,7 @@ After ten more builds to prove it, and one more round of sharpening, the second 
 
 **One judge is not enough.** The second engine's builds matched minimist on all 8,000 of our random commands and still failed some of its own tests. If a project has tests, use them as well.
 
-**A few builds can agree by luck.** The second engine first stopped after three builds of the queue that matched perfectly. Then we made eight more, and seven of them used numbers where the real queue uses text. The engine now makes ten more cheap builds before it stops.
+**A few builds can agree by luck.** The second engine first stopped after three builds of the queue that matched perfectly. Then we made eight more, and seven of them used numbers where the real queue uses text. The engine now makes ten more cheap builds before it stops. That proof failed the first time on both programs.
 
 **Small changes are cheap once a description has settled.** We changed one line of the queue's description in three different ways and built each twice with the cheapest builder, at about 1.2 cents a build. On ordinary use, every difference involved the thing we had changed, and both builds agreed on how many there were. The unchanged control did not differ at all.
 
@@ -70,7 +72,7 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 | 7 | Beats asking once, by under 10 points | Mixed: level on the queue's decisions, behind on minimist's tests, and ahead on odd uses |
 | 8 | Minimist goes from about 70% of tests to over 90% | Half right: it started at 87% |
 | 9 | Minimist does not settle for $8 | Right for the first engine |
-| 10 | Second engine under 5% on odd commands for under $3 | Right: 0.00% for $2.69 |
+| 10 | Second engine under 5% on odd commands for under $3 | Right: 0.00% for $2.69, from six builds at high effort |
 | 11 | Uses fewer words than the first engine | Right |
 | 12 | The queue settles at the ordinary level within $2 | Right, but by luck. The proof that held came at $2.39 |
 | 13 | A small change costs under 5 cents | Right: about 1.2 cents a build |
@@ -87,7 +89,7 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 
 ## Costs
 
-We recorded about $36: $17 for the engines' four runs, $18 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and some builds we stopped early were not recorded.
+We recorded about $37: $18 for the engines' four runs, $18 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and the builds we stopped early were not recorded. We guess they add about $10.
 
 ## Run it again
 
@@ -99,7 +101,7 @@ A=... B=... C=... D=... node canon/engine.mjs research/engine/second/queue
 
 | File | What it does |
 |---|---|
-| [`second/`](second) | The second engine's two runs. `ordinary`, `unusual` and `before-proof` are copies taken on the way |
+| [`second/`](second) | The second engine's two runs. `ordinary`, `unusual` and `before-proof` are copies taken on the way, and `owner` is the version with the accidents taken out |
 | [`queue/`](queue), [`arguments/`](arguments) | The first engine's two runs, the single requests and the fresh builds |
 | [`changes/`](changes) | The small changes. `first-try` is the set that showed the queue had not settled |
 | [`arguments/random.mjs`](arguments/random.mjs), [`arguments/tests.mjs`](arguments/tests.mjs) | Our random comparison, and minimist's own tests |

@@ -1,0 +1,1787 @@
+{
+  "ready": 0.41772,
+  "spent": 3.1703374600000003,
+  "stopped": null,
+  "turns": [
+    {
+      "turn": 1,
+      "spent": 0.6847239,
+      "builds": [
+        {
+          "id": "1/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.012978800000000002,
+          "works": true,
+          "points": 291,
+          "ordinary": 4.6,
+          "unusual": 43.173
+        },
+        {
+          "id": "1/2",
+          "builder": "C high",
+          "start": "on call",
+          "cost": 0.0329051,
+          "works": true,
+          "points": 154,
+          "ordinary": 0.7,
+          "unusual": 41.165
+        },
+        {
+          "id": "1/3",
+          "builder": "B low",
+          "start": "small",
+          "cost": 0.07042,
+          "works": true,
+          "points": 139,
+          "ordinary": 0,
+          "unusual": 36.647
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "`unknown` is called for each ordinary word that is parsed and each option not named in `string`, `boolean` or `alias`, always with the whole argument as typed, such as `--name=value` or `-n=5`, so a single-dash group such as `-ab` is passed whole as `-ab` once for each such letter it sets.",
+          "replaces": "`unknown` is called with the whole argument as typed, such as `--name=value`, for each ordinary word that is parsed and each option not named in `string`, `boolean` or `alias`, and once per such letter in a single-dash group.",
+          "examples": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            16
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "ordinary",
+              "did": "parse([\"-c=2.5\",\"-v\"], {\"string\":\"name\"} plus unknown: a function that returns false for everything)",
+              "real": "result {\"_\":[]}; unknown was given [\"-c=2.5\",\"-v\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[]}; unknown was given [\"-c\",\"-v\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "user": "ordinary",
+              "did": "parse([\"test\",\"-p\",\"8080\",\"--no-watch\",\"-fh\"], {\"--\":true} plus unknown: a function that returns false for everything)",
+              "real": "result {\"--\":[],\"_\":[]}; unknown was given [\"test\",\"-p\",\"--no-watch\",\"-fh\",\"-fh\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[]}; unknown was given [\"test\",\"-p\",\"--no-watch\",\"-f\",\"-h\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "user": "ordinary",
+              "did": "parse([\"-vw\",\"-f\",\"--\"], {\"string\":[\"name\",\"output\",\"tag\"]} plus unknown: a function that returns false for everything)",
+              "real": "result {\"_\":[]}; unknown was given [\"-vw\",\"-vw\",\"-f\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[]}; unknown was given [\"-v\",\"-w\",\"-f\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "user": "ordinary",
+              "did": "parse([\"-ff\",\"--\",\"5\"], {} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"_\":[\"5\"]}; unknown was given [\"-ff\",\"-ff\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"5\"]}; unknown was given [\"-f\",\"-f\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "user": "ordinary",
+              "did": "parse([\"-tv1.2.0\"], {\"string\":\"name\"} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"_\":[]}; unknown was given [\"-tv1.2.0\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[]}; unknown was given [\"-t\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "ordinary",
+              "did": "parse([\"--help\",\"true\",\"-vt\",\"beta\"], {\"string\":[\"name\"],\"default\":{\"watch\":false}} plus unknown: a function that returns false for everything)",
+              "real": "result {\"_\":[],\"watch\":false}; unknown was given [\"--help\",\"-vt\",\"-vt\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"watch\":false}; unknown was given [\"--help\",\"-v\",\"-t\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 13,
+              "user": "ordinary",
+              "did": "parse([\"-c=-1\"], {\"boolean\":[\"verbose\",\"watch\"],\"--\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"--\":[],\"_\":[],\"verbose\":false,\"watch\":false}; unknown was given [\"-c=-1\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[],\"verbose\":false,\"watch\":false}; unknown was given [\"-c\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 15,
+              "user": "ordinary",
+              "did": "parse([\"-p=3000\",\"--help\",\"false\",\"--no-help\"], {\"default\":{\"watch\":false,\"tag\":[\"latest\"]}} plus unknown: a function that returns false for everything)",
+              "real": "result {\"_\":[],\"tag\":[\"latest\"],\"watch\":false}; unknown was given [\"-p=3000\",\"--help\",\"--no-help\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"tag\":[\"latest\"],\"watch\":false}; unknown was given [\"-p\",\"--help\",\"--no-help\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 16,
+              "user": "ordinary",
+              "did": "parse([\"--verbose\",\"-vt\",\"v1.2.0\",\"-n\",\"007\"], {\"boolean\":[\"help\",\"force\",\"watch\"],\"default\":{}} plus unknown: a function that returns false for everything)",
+              "real": "result {\"_\":[],\"force\":false,\"help\":false,\"watch\":false}; unknown was given [\"--verbose\",\"-vt\",\"-vt\",\"-n\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"force\":false,\"help\":false,\"watch\":false}; unknown was given [\"--verbose\",\"-v\",\"-t\",\"-n\"]",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "With `stopEarly`, parsing stops at the first ordinary word and everything after it goes into `_` as unchanged strings, except that the first `--` is still dropped and the words after it still go where they would without `stopEarly`.",
+          "replaces": "With `stopEarly`, parsing stops at the first ordinary word, and everything after it goes into `_` as unchanged strings.",
+          "examples": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "shown": [
+            {
+              "number": 2,
+              "user": "ordinary",
+              "did": "parse([\"README.md\",\"README.md\",\"-p\",\"3000\",\"-n\",\"alice\",\"--\",\"-x\"], {\"boolean\":[\"verbose\",\"help\",\"force\",\"watch\"],\"string\":[\"name\",\"output\",\"_\"],\"default\":{\"name\":\"world\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[\"README.md\",\"README.md\",\"-p\",\"3000\",\"-n\",\"alice\",\"-x\"],\"force\":false,\"help\":false,\"name\":\"world\",\"verbose\":false,\"watch\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"README.md\",\"README.md\",\"-p\",\"3000\",\"-n\",\"alice\",\"--\",\"-x\"],\"force\":false,\"help\":false,\"name\":\"world\",\"verbose\":false,\"watch\":false}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "user": "ordinary",
+              "did": "parse([\"README.md\",\"--\",\"file.txt\"], {\"alias\":{\"help\":\"h\",\"force\":\"f\",\"watch\":\"w\",\"output\":[\"o\",\"out\"],\"tag\":\"t\",\"port\":\"p\"},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for everything)",
+              "real": "result {\"--\":[\"file.txt\"],\"_\":[]}; unknown was given [\"README.md\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"--\",\"file.txt\"]}; unknown was given [\"README.md\"]",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "user": "ordinary",
+              "did": "parse([\"--port\",\"8080\",\"test\",\"--\",\"-x\"], {\"string\":[\"name\",\"output\",\"tag\"],\"alias\":{\"h\":\"help\",\"watch\":\"w\"},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"--\":[\"-x\"],\"_\":[\"test\"]}; unknown was given [\"--port\",\"test\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"test\",\"--\",\"-x\"]}; unknown was given [\"--port\",\"test\"]",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "ordinary",
+              "did": "parse([\"--tag\",\"1.10\",\"-o\",\"out/app.js\",\"deploy\",\"--\",\"--watch\",\"file.txt\",\"-x\",\"5\"], {\"boolean\":[\"verbose\",\"force\"],\"string\":[\"name\",\"_\"],\"alias\":{\"help\":\"h\",\"f\":\"force\",\"name\":\"n\",\"output\":[\"o\",\"out\"],\"count\":[\"c\",\"number\"]},\"stopEarly\":true})",
+              "real": "result {\"_\":[\"deploy\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"f\":false,\"force\":false,\"o\":\"out/app.js\",\"out\":\"out/app.js\",\"output\":\"out/app.js\",\"tag\":1.1,\"verbose\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"deploy\",\"--\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"f\":false,\"force\":false,\"o\":\"out/app.js\",\"out\":\"out/app.js\",\"output\":\"out/app.js\",\"tag\":1.1,\"verbose\":false}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "ordinary",
+              "did": "parse([\"--db.host\",\"db.example.com\",\"42\",\"test\",\"--\",\"--watch\",\"file.txt\",\"-x\",\"5\"], {\"alias\":{\"verbose\":\"v\",\"help\":\"h\",\"force\":\"f\",\"watch\":\"w\",\"output\":\"o\",\"p\":\"port\",\"count\":[\"c\",\"number\"]},\"default\":{\"count\":1,\"db.host\":\"localhost\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[42,\"test\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"c\":1,\"count\":1,\"db\":{\"host\":\"db.example.com\"},\"number\":1}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[42,\"test\",\"--\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"c\":1,\"count\":1,\"db\":{\"host\":\"db.example.com\"},\"number\":1}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "user": "ordinary",
+              "did": "parse([\"--name=007\",\"3.0\",\"-v\",\"--db.port=5432\",\"--\",\"5\"], {\"boolean\":[\"verbose\",\"help\",\"force\",\"watch\"],\"default\":{\"verbose\":true,\"output\":\"dist\",\"count\":1},\"stopEarly\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"_\":[3,\"-v\",\"--db.port=5432\",\"5\"],\"count\":1,\"force\":false,\"help\":false,\"output\":\"dist\",\"verbose\":true,\"watch\":false}; unknown was given [\"--name=007\",\"3.0\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[3,\"-v\",\"--db.port=5432\",\"--\",\"5\"],\"count\":1,\"force\":false,\"help\":false,\"output\":\"dist\",\"verbose\":true,\"watch\":false}; unknown was given [\"--name=007\",\"3.0\"]",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 14,
+              "user": "ordinary",
+              "did": "parse([\"deploy\",\"--count\",\"-t\",\"latest\",\"--\",\"--watch\",\"-x\"], {\"boolean\":[\"verbose\",\"help\",\"watch\"],\"alias\":{\"v\":\"verbose\",\"help\":\"h\",\"name\":[\"n\",\"title\"],\"o\":\"output\",\"tag\":\"t\",\"port\":\"p\",\"count\":[\"c\",\"number\"]},\"default\":{\"watch\":false,\"name\":\"world\",\"output\":\"dist\",\"tag\":[\"latest\"]},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"--\":[\"--watch\",\"-x\"],\"_\":[\"deploy\",\"--count\",\"-t\",\"latest\"],\"h\":false,\"help\":false,\"n\":\"world\",\"name\":\"world\",\"o\":\"dist\",\"output\":\"dist\",\"t\":[\"latest\"],\"tag\":[\"latest\"],\"title\":\"world\",\"v\":false,\"verbose\":false,\"watch\":false}; unknown was given [\"deploy\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"deploy\",\"--count\",\"-t\",\"latest\",\"--\",\"--watch\",\"-x\"],\"h\":false,\"help\":false,\"n\":\"world\",\"name\":\"world\",\"o\":\"dist\",\"output\":\"dist\",\"t\":[\"latest\"],\"tag\":[\"latest\"],\"title\":\"world\",\"v\":false,\"verbose\":false,\"watch\":false}; unknown was given [\"deploy\"]",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An option with `__proto__` or `constructor` as one part of a longer dotted name is ignored, but an option whose whole name is `__proto__`, `constructor` or another name built into every object, such as `toString`, throws an error.",
+          "replaces": "An option with `__proto__` or `constructor` as a part of its dotted name is ignored.",
+          "examples": [
+            17
+          ],
+          "shown": [
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "parse([\"--__proto__\"])",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[]}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An argument that starts with `--=` and has another `=` later in it throws an error.",
+          "examples": [
+            18
+          ],
+          "shown": [
+            {
+              "number": 18,
+              "user": "unusual",
+              "did": "parse([\"--==\"], {\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":\"=\",\"--\":[],\"_\":[]}",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[]}",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: result {\"--\":[],\"=\":\"\",\"_\":[]}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Option values and ordinary words that look like numbers become numbers, including signs, decimals such as `.5` and `5.`, exponents with a lowercase `e`, and unsigned hex starting with `0x` or `0X` with digits in either case.",
+          "replaces": "Option values and ordinary words that look like numbers become numbers, including signs, decimals such as `.5` and `5.`, exponents with a lowercase `e`, and unsigned `0x` hex.",
+          "examples": [
+            19
+          ],
+          "shown": [
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "parse([\"-bc\",\"-cn=0XfF\"], {})",
+              "real": "result {\"_\":[],\"b\":true,\"c\":true,\"n\":255}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"b\":true,\"c\":true,\"n\":\"0XfF\"}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "`--name` takes the next word as its value, unless there is none or that word is one or two dashes followed by a character that is not a dash, so `-5` is not taken but a lone `-` and any word starting with three dashes are.",
+          "replaces": "`--name` takes the next word as its value, unless there is none or that word is one or two dashes followed by something else, so `-5` is not taken but a lone `-` is.",
+          "examples": [
+            20
+          ],
+          "shown": [
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "parse([\"-bc\",\"---\",\"--b=1e-2\"])",
+              "real": "result {\"_\":[],\"b\":0.01,\"c\":\"---\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"-\":true,\"_\":[],\"b\":0.01,\"c\":true}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An option named `_` (`--_` or `-_`) adds its value to the `_` array along with the ordinary words.",
+          "examples": [
+            21,
+            22,
+            24
+          ],
+          "shown": [
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "parse([\"--_\",\"false\",\"----a\"])",
+              "real": "result {\"--a\":true,\"_\":[\"false\"]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"--a\":true,\"_\":[]}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "parse([\"-ac\",\"-x\",\"--.a\",\"-_\"])",
+              "real": "result {\"\":{\"a\":true},\"_\":[true],\"a\":true,\"c\":true,\"x\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":{\"a\":true},\"_\":[],\"a\":true,\"c\":true,\"x\":true}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 24,
+              "user": "unusual",
+              "did": "parse([\"--5\",\"NaN\",\"--_\",\"true\",\"-bb=+5\"])",
+              "real": "result {\"5\":\"NaN\",\"_\":[\"true\"],\"b\":\"b=+5\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"5\":\"NaN\",\"_\":[],\"b\":\"b=+5\"}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Setting a dotted name such as `a.b` when `a` already holds true, false, a number or text throws an error.",
+          "examples": [
+            23
+          ],
+          "shown": [
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "parse([\"--5=+5\",\"-a\",\"--no-a.b\",\"--b=-x\"])",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"5\":5,\"_\":[],\"a\":{\"b\":false},\"b\":\"-x\"}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 2,
+      "spent": 1.1608266,
+      "builds": [
+        {
+          "id": "2/1",
+          "builder": "B high",
+          "start": "daily user",
+          "cost": 0.27573,
+          "works": true,
+          "points": 43,
+          "ordinary": 0,
+          "unusual": 11.345
+        },
+        {
+          "id": "2/2",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.0274721,
+          "works": true,
+          "points": 107,
+          "ordinary": 1.1,
+          "unusual": 20.281
+        },
+        {
+          "id": "2/3",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.021444599999999998,
+          "works": true,
+          "points": 67,
+          "ordinary": 0,
+          "unusual": 16.265
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "With `stopEarly`, the first ordinary word is still handled as usual, including being turned into a number and passed to `unknown`, and then, even if `unknown` rejects it, parsing stops and everything after it goes into `_` as unchanged strings, except that the first `--` is still dropped and the words after it still go where they would without `stopEarly`.",
+          "replaces": "With `stopEarly`, parsing stops at the first ordinary word and everything after it goes into `_` as unchanged strings, except that the first `--` is still dropped and the words after it still go where they would without `stopEarly`.",
+          "examples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            19,
+            22
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "ordinary",
+              "did": "parse([\"42\",\"--colour\",\"red\",\"--db.port=3306\",\"--watch\",\"false\"], {\"boolean\":\"verbose\",\"stopEarly\":true,\"--\":true})",
+              "real": "result {\"--\":[],\"_\":[42,\"--colour\",\"red\",\"--db.port=3306\",\"--watch\",\"false\"],\"verbose\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"42\",\"--colour\",\"red\",\"--db.port=3306\",\"--watch\",\"false\"],\"verbose\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "user": "ordinary",
+              "did": "parse([\"--help\",\"42\"], {\"boolean\":\"help\",\"default\":{\"verbose\":true,\"watch\":false,\"count\":1,\"db.host\":\"localhost\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[42],\"count\":1,\"db\":{\"host\":\"localhost\"},\"help\":true,\"verbose\":true,\"watch\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"42\"],\"count\":1,\"db\":{\"host\":\"localhost\"},\"help\":true,\"verbose\":true,\"watch\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "user": "ordinary",
+              "did": "parse([\"--help\",\"3.0\",\"--colour\",\"red\",\"--db.host\",\"db.example.com\",\"-vp\",\"3000\"], {\"boolean\":[\"verbose\",\"help\",\"force\",\"watch\"],\"stopEarly\":true,\"--\":true})",
+              "real": "result {\"--\":[],\"_\":[3,\"--colour\",\"red\",\"--db.host\",\"db.example.com\",\"-vp\",\"3000\"],\"force\":false,\"help\":true,\"verbose\":false,\"watch\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"3.0\",\"--colour\",\"red\",\"--db.host\",\"db.example.com\",\"-vp\",\"3000\"],\"force\":false,\"help\":true,\"verbose\":false,\"watch\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "user": "ordinary",
+              "did": "parse([\"42\"], {\"boolean\":[\"verbose\",\"help\",\"force\",\"watch\"],\"string\":\"name\",\"alias\":{\"force\":\"f\",\"watch\":\"w\",\"name\":[\"n\",\"title\"],\"output\":\"o\",\"port\":\"p\",\"count\":[\"c\",\"number\"]},\"stopEarly\":true})",
+              "real": "result {\"_\":[42],\"f\":false,\"force\":false,\"help\":false,\"verbose\":false,\"w\":false,\"watch\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"42\"],\"f\":false,\"force\":false,\"help\":false,\"verbose\":false,\"w\":false,\"watch\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "user": "ordinary",
+              "did": "parse([\"README.md\",\"--\",\"file.txt\"], {\"alias\":{\"help\":\"h\",\"force\":\"f\",\"watch\":\"w\",\"output\":[\"o\",\"out\"],\"tag\":\"t\",\"port\":\"p\"},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for everything)",
+              "real": "result {\"--\":[\"file.txt\"],\"_\":[]}; unknown was given [\"README.md\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[\"file.txt\"],\"_\":[\"README.md\"]}; unknown was given []",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "user": "ordinary",
+              "did": "parse([\"--db.port=5432\",\"3.0\",\"--db.host\",\"db.example.com\"], {\"boolean\":[\"verbose\",\"help\",\"watch\"],\"alias\":{\"verbose\":[\"v\",\"debug\"],\"f\":\"force\",\"w\":\"watch\",\"name\":[\"n\",\"title\"],\"count\":[\"c\",\"number\"]},\"stopEarly\":true})",
+              "real": "result {\"_\":[3,\"--db.host\",\"db.example.com\"],\"db\":{\"port\":5432},\"debug\":false,\"help\":false,\"v\":false,\"verbose\":false,\"w\":false,\"watch\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"3.0\",\"--db.host\",\"db.example.com\"],\"db\":{\"port\":5432},\"debug\":false,\"help\":false,\"v\":false,\"verbose\":false,\"w\":false,\"watch\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "user": "ordinary",
+              "did": "parse([\"--port\",\"8080\",\"test\",\"--\",\"-x\"], {\"string\":[\"name\",\"output\",\"tag\"],\"alias\":{\"h\":\"help\",\"watch\":\"w\"},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"--\":[\"-x\"],\"_\":[\"test\"]}; unknown was given [\"--port\",\"test\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[\"-x\"],\"_\":[\"test\"]}; unknown was given [\"--port\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "ordinary",
+              "did": "parse([\"--db.host\",\"db.example.com\",\"42\",\"test\",\"--\",\"--watch\",\"file.txt\",\"-x\",\"5\"], {\"alias\":{\"verbose\":\"v\",\"help\":\"h\",\"force\":\"f\",\"watch\":\"w\",\"output\":\"o\",\"p\":\"port\",\"count\":[\"c\",\"number\"]},\"default\":{\"count\":1,\"db.host\":\"localhost\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[42,\"test\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"c\":1,\"count\":1,\"db\":{\"host\":\"db.example.com\"},\"number\":1}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"42\",\"test\",\"--watch\",\"file.txt\",\"-x\",\"5\"],\"c\":1,\"count\":1,\"db\":{\"host\":\"db.example.com\"},\"number\":1}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "user": "ordinary",
+              "did": "parse([\"--name=007\",\"3.0\",\"-v\",\"--db.port=5432\",\"--\",\"5\"], {\"boolean\":[\"verbose\",\"help\",\"force\",\"watch\"],\"default\":{\"verbose\":true,\"output\":\"dist\",\"count\":1},\"stopEarly\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"_\":[3,\"-v\",\"--db.port=5432\",\"5\"],\"count\":1,\"force\":false,\"help\":false,\"output\":\"dist\",\"verbose\":true,\"watch\":false}; unknown was given [\"--name=007\",\"3.0\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"3.0\",\"-v\",\"--db.port=5432\",\"5\"],\"count\":1,\"force\":false,\"help\":false,\"output\":\"dist\",\"verbose\":true,\"watch\":false}; unknown was given [\"--name=007\"]",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "ordinary",
+              "did": "parse([\"test\",\"--db.host\",\"db.example.com\",\"--watch\",\"true\",\"src/index.js\"], {\"boolean\":[\"verbose\",\"help\"],\"alias\":{\"f\":\"force\",\"output\":[\"o\",\"out\"],\"t\":\"tag\",\"count\":[\"c\",\"number\"]},\"default\":{\"output\":\"dist\",\"tag\":[\"latest\"],\"port\":8080,\"count\":1},\"stopEarly\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"_\":[\"test\",\"--db.host\",\"db.example.com\",\"--watch\",\"true\",\"src/index.js\"],\"c\":1,\"count\":1,\"help\":false,\"number\":1,\"o\":\"dist\",\"out\":\"dist\",\"output\":\"dist\",\"port\":8080,\"t\":[\"latest\"],\"tag\":[\"latest\"],\"verbose\":false}; unknown was given [\"test\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"test\",\"--db.host\",\"db.example.com\",\"--watch\",\"true\",\"src/index.js\"],\"c\":1,\"count\":1,\"help\":false,\"number\":1,\"o\":\"dist\",\"out\":\"dist\",\"output\":\"dist\",\"port\":8080,\"t\":[\"latest\"],\"tag\":[\"latest\"],\"verbose\":false}; unknown was given []",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "ordinary",
+              "did": "parse([\"deploy\",\"--count\",\"-t\",\"latest\",\"--\",\"--watch\",\"-x\"], {\"boolean\":[\"verbose\",\"help\",\"watch\"],\"alias\":{\"v\":\"verbose\",\"help\":\"h\",\"name\":[\"n\",\"title\"],\"o\":\"output\",\"tag\":\"t\",\"port\":\"p\",\"count\":[\"c\",\"number\"]},\"default\":{\"watch\":false,\"name\":\"world\",\"output\":\"dist\",\"tag\":[\"latest\"]},\"stopEarly\":true,\"--\":true} plus unknown: a function that returns false for anything starting with - and true otherwise)",
+              "real": "result {\"--\":[\"--watch\",\"-x\"],\"_\":[\"deploy\",\"--count\",\"-t\",\"latest\"],\"h\":false,\"help\":false,\"n\":\"world\",\"name\":\"world\",\"o\":\"dist\",\"output\":\"dist\",\"t\":[\"latest\"],\"tag\":[\"latest\"],\"title\":\"world\",\"v\":false,\"verbose\":false,\"watch\":false}; unknown was given [\"deploy\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[\"--watch\",\"-x\"],\"_\":[\"deploy\",\"--count\",\"-t\",\"latest\"],\"h\":false,\"help\":false,\"n\":\"world\",\"name\":\"world\",\"o\":\"dist\",\"output\":\"dist\",\"t\":[\"latest\"],\"tag\":[\"latest\"],\"title\":\"world\",\"v\":false,\"verbose\":false,\"watch\":false}; unknown was given []",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "parse([\"0\",\"--a=true\",\"--\"], {\"alias\":{\"a\":\"a\",\"foo\":\"foo.bar\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[0,\"--a=true\"]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"0\",\"--a=true\"]}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "parse([\"5.\",\"-b\",\"true\"], {\"alias\":{\"bar\":[\"foo.bar\",\"foo.bar\"]},\"stopEarly\":true})",
+              "real": "result {\"_\":[5,\"-b\",\"true\"]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"5.\",\"-b\",\"true\"]}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Names in one `alias` entry all set each other, but entries that share a name are not joined into a bigger group: setting a name sets only the other names in the last entry that mentions it.",
+          "replaces": "All names joined by an alias are equal, and setting any of them sets them all in the result.",
+          "examples": [
+            13,
+            18
+          ],
+          "shown": [
+            {
+              "number": 13,
+              "user": "unusual",
+              "did": "parse([\"-bc\"], {\"boolean\":\"a\",\"alias\":{\"c\":[\"n\",\"b\"],\"foo\":\"n\"}})",
+              "real": "result {\"_\":[],\"a\":false,\"b\":true,\"c\":true,\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":false,\"b\":true,\"c\":true,\"foo\":true,\"n\":true}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 18,
+              "user": "unusual",
+              "did": "parse([\"-an\",\"1e999\"], {\"string\":[\"b\",\"foo.bar\"],\"alias\":{\"c\":\"c.d\",\"a\":\"c\"}})",
+              "real": "result {\"_\":[],\"a\":true,\"c\":true,\"n\":\"number Infinity\"}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A name listed as its own alias receives every value twice, as if the option had been given twice.",
+          "examples": [
+            12,
+            15
+          ],
+          "shown": [
+            {
+              "number": 12,
+              "user": "unusual",
+              "did": "parse([\"-a\",\"true\",\"-a-5\",\"--a\",\"-aw\"], {\"alias\":{\"a\":\"a\"}})",
+              "real": "result {\"_\":[],\"a\":[\"true\",\"true\",-5,-5,true,true,true,true],\"w\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":[\"true\",-5,true,true],\"w\":true}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 15,
+              "user": "unusual",
+              "did": "parse([\"-c=x=y\",\"--.a\",\"--foo\"], {\"boolean\":\"a\",\"alias\":{\"c\":\"c\",\"bar\":\"a\"}})",
+              "real": "result {\"\":{\"a\":true},\"_\":[],\"a\":false,\"bar\":false,\"c\":[\"x=y\",\"x=y\"],\"foo\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":{\"a\":true},\"_\":[],\"a\":false,\"bar\":false,\"c\":\"x=y\",\"foo\":true}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Reading a single-dash group from left to right, a letter from A to Z in either case, but never a digit, takes the rest of the group as its value, even if it is a boolean, when the rest starts with `=` (which is dropped), or ends in a digit or a digit and a dot (`-n5`, and `-abc5` gives `a` the value `bc5`, but `-12` sets `1` and `2` to true).",
+          "replaces": "Reading a single-dash group from left to right, a letter takes the rest of the group as its value, even if it is a boolean, when the rest starts with `=` (which is dropped), or ends in a digit or a digit and a dot (`-n5`, and `-abc5` gives `a` the value `bc5`).",
+          "examples": [
+            14,
+            17,
+            20,
+            23
+          ],
+          "shown": [
+            {
+              "number": 14,
+              "user": "unusual",
+              "did": "parse([\"-12\",\"-b\",\"true\",\"--no-a\",\"--foo\",\"-nc\",\"v\"])",
+              "real": "result {\"1\":true,\"2\":true,\"_\":[],\"a\":false,\"b\":\"true\",\"c\":\"v\",\"foo\":true,\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"1\":2,\"_\":[],\"a\":false,\"b\":\"true\",\"c\":\"v\",\"foo\":true,\"n\":true}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "parse([\"-aa\",\"v\",\"--a\",\"-0x10\",\"-a==b\",\"--b=5.\"], {\"--\":true})",
+              "real": "result {\"0\":true,\"--\":[],\"_\":[],\"a\":[\"v\",true,\"=b\"],\"b\":5,\"x\":10}",
+              "answers": [
+                {
+                  "text": "saw: result {\"0\":\"x10\",\"--\":[],\"_\":[],\"a\":[\"v\",true,\"=b\"],\"b\":5}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "parse([\"-0x10\"], {\"alias\":{\"c\":\"foo\"},\"stopEarly\":true,\"--\":true})",
+              "real": "result {\"0\":true,\"--\":[],\"_\":[],\"x\":10}",
+              "answers": [
+                {
+                  "text": "saw: result {\"0\":\"x10\",\"--\":[],\"_\":[]}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "parse([\"-12\",\"-ba0\"], {\"string\":[\"b\",\"_\"],\"alias\":{\"c\":\"c\"},\"stopEarly\":false})",
+              "real": "result {\"1\":true,\"2\":true,\"_\":[],\"b\":\"a0\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"1\":2,\"_\":[],\"b\":\"a0\"}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An option given more than once, directly or through an alias, collects its values in an array in order, with a nested object already there from a dotted name kept as the first item (`--a.b 5 --a 3` gives `a` the value `[{b: 5}, 3]`), but if it is listed in `boolean` or its current value is true or false, the new value replaces the old one.",
+          "replaces": "An option given more than once collects its values in an array in order, but if it is listed in `boolean` or its current value is true or false, the new value replaces the old one.",
+          "examples": [
+            21,
+            24
+          ],
+          "shown": [
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "parse([\"--foo.bar\"], {\"alias\":{\"foo.bar\":[\"long-name\",\"foo\"]},\"stopEarly\":true})",
+              "real": "result {\"_\":[],\"foo\":[{\"bar\":true},true],\"long-name\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"foo\":true,\"long-name\":true}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 24,
+              "user": "unusual",
+              "did": "parse([\"--b=NaN\"], {\"boolean\":\"foo.bar\",\"alias\":{\"c\":[\"foo.bar\",\"foo\"]},\"--\":false})",
+              "real": "result {\"_\":[],\"b\":\"NaN\",\"c\":false,\"foo\":[{\"bar\":false},false]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"b\":\"NaN\",\"c\":false,\"foo\":false}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Any other default is filled in unchanged, for the option and its aliases, only if the result has nothing under that name yet, so a default for `a` is not used when `--a.b` was given, while options with no default are absent.",
+          "replaces": "Other defaults are filled in unchanged for options that were not given, and for their aliases, while options with no default are absent.",
+          "examples": [
+            16
+          ],
+          "shown": [
+            {
+              "number": 16,
+              "user": "unusual",
+              "did": "parse([\"-nc-2.5\",\"007\",\"--foo.bar\"], {\"default\":{\"no-a\":null,\"foo\":[]}})",
+              "real": "result {\"_\":[7],\"foo\":{\"bar\":true},\"n\":\"c-2.5\",\"no-a\":null}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[7],\"foo\":[],\"n\":\"c-2.5\",\"no-a\":null}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 3,
+      "spent": 1.7079796,
+      "builds": [
+        {
+          "id": "3/1",
+          "builder": "A low",
+          "start": "title",
+          "cost": 0.323268,
+          "works": true,
+          "points": 35,
+          "ordinary": 0,
+          "unusual": 4.518
+        },
+        {
+          "id": "3/2",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.020398399999999997,
+          "works": true,
+          "points": 25,
+          "ordinary": 0,
+          "unusual": 9.036
+        },
+        {
+          "id": "3/3",
+          "builder": "C high",
+          "start": "picture",
+          "cost": 0.032138599999999996,
+          "works": true,
+          "points": 24,
+          "ordinary": 0,
+          "unusual": 8.032
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "An option given more than once, directly or through an alias, collects its values in an array in order, with a nested object already there from a dotted name kept as the first item (`--a.b 5 --a 3` gives `a` the value `[{b: 5}, 3]`), and the starting value of a `boolean` option counts as given here, but if the name is listed in `boolean` or its current value is true or false, the new value replaces the old one.",
+          "replaces": "An option given more than once, directly or through an alias, collects its values in an array in order, with a nested object already there from a dotted name kept as the first item (`--a.b 5 --a 3` gives `a` the value `[{b: 5}, 3]`), but if it is listed in `boolean` or its current value is true or false, the new value replaces the old one.",
+          "examples": [
+            1,
+            20,
+            21
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "unusual",
+              "did": "parse([\"--b=NaN\"], {\"boolean\":\"foo.bar\",\"alias\":{\"c\":[\"foo.bar\",\"foo\"]},\"--\":false})",
+              "real": "result {\"_\":[],\"b\":\"NaN\",\"c\":false,\"foo\":[{\"bar\":false},false]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"b\":\"NaN\",\"c\":false,\"foo\":{\"bar\":false}}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "parse([\"-n\",\"-n\"], {\"boolean\":[\"a\",\"bar\",\"foo.bar\"],\"alias\":{\"foo\":\"n\",\"b\":\"c.d\"},\"default\":{\"a\":\"\",\"b\":{\"baz\":1}}})",
+              "real": "result {\"_\":[],\"a\":\"\",\"b\":{\"baz\":1},\"bar\":false,\"c\":{\"d\":{\"baz\":1}},\"foo\":[{\"bar\":false},true,true],\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "parse([\"--b\",\"--foo\",\"-a\",\"1e999\",\"--x-y\"], {\"boolean\":[\"foo.bar\"],\"alias\":{\"a\":\"c.d\"},\"default\":{\"c\":\"5\",\"foo.bar\":5}})",
+              "real": "result {\"_\":[],\"a\":\"number Infinity\",\"b\":true,\"c\":{\"d\":\"number Infinity\"},\"foo\":[{\"bar\":5},true],\"x-y\":true}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Each option listed in `boolean`, along with its aliases, starts out as false before any argument is read, or as the value `default` has under the listed name, which is turned into a number if it looks like one, even as the only item in an array (`[5]` becomes 5), unless it is also a `string` option; a default under only its alias is ignored.",
+          "replaces": "Each option listed in `boolean`, along with its aliases, is false when not given, unless `default` has a value under the listed name; a default under only its alias is ignored.",
+          "examples": [
+            16
+          ],
+          "shown": [
+            {
+              "number": 16,
+              "user": "unusual",
+              "did": "parse([\"--c=-x\",\"-c\",\"true\"], {\"boolean\":[\"a\",\"b\",\"bar\",\"foo.bar\"],\"default\":{\"foo.bar\":[5],\"c\":[1,2]},\"stopEarly\":true})",
+              "real": "result {\"_\":[],\"a\":false,\"b\":false,\"bar\":false,\"c\":[\"-x\",\"true\"],\"foo\":{\"bar\":5}}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":false,\"b\":false,\"bar\":false,\"c\":[\"-x\",\"true\"],\"foo\":{\"bar\":[5]}}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Any other default is filled in unchanged only if the result has nothing under the listed name yet, so a default for `a` is not used when `--a.b` was given, and it is then also given to every alias, even one that already has a value, by the same rules as an option given again, while options with no default are absent.",
+          "replaces": "Any other default is filled in unchanged, for the option and its aliases, only if the result has nothing under that name yet, so a default for `a` is not used when `--a.b` was given, while options with no default are absent.",
+          "examples": [
+            4,
+            13
+          ],
+          "shown": [
+            {
+              "number": 4,
+              "user": "unusual",
+              "did": "parse([\"--b\",\"-2.5\"], {\"boolean\":true,\"alias\":{\"a\":[\"n\",\"bar\"]},\"default\":{\"a.b\":[5],\"n\":0}})",
+              "real": "result {\"2\":0.5,\"_\":[],\"a\":[{\"b\":[5]},0],\"b\":true,\"bar\":0,\"n\":0}",
+              "answers": [
+                {
+                  "text": "saw: result {\"2\":0.5,\"_\":[],\"a\":{\"b\":[5]},\"b\":true,\"bar\":0,\"n\":0}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 13,
+              "user": "unusual",
+              "did": "parse([\"--foo.bar\",\"+5\"], {\"boolean\":true,\"alias\":{\"foo.bar\":[\"n\",\"a\"],\"foo\":\"bar\"},\"default\":{\"a\":true,\"bar\":\"text\"}})",
+              "real": "result {\"_\":[5],\"a\":true,\"bar\":\"text\",\"foo\":[{\"bar\":true},\"text\"],\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[5],\"a\":true,\"bar\":\"text\",\"foo\":{\"bar\":true},\"n\":true}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Setting a dotted name such as `a.b` when `a` already holds true, false, a number or text throws an error, even if `a` only holds the false or default it starts with as a `boolean` option, so listing `a` and then `a.b` in `boolean` throws even when neither is given.",
+          "replaces": "Setting a dotted name such as `a.b` when `a` already holds true, false, a number or text throws an error.",
+          "examples": [
+            2,
+            5,
+            7,
+            8,
+            9,
+            11,
+            17,
+            22,
+            23
+          ],
+          "shown": [
+            {
+              "number": 2,
+              "user": "unusual",
+              "did": "parse([\"--foo\",\"true\",\"--no-a\",\"1e999\",\"true\"], {\"boolean\":\"c\",\"alias\":{\"a\":[\"n\",\"c.d\"]}})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"number Infinity\",\"true\"],\"a\":false,\"c\":{\"d\":false},\"foo\":\"true\",\"n\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "user": "unusual",
+              "did": "parse([\"-ac\",\"NaN\"], {\"boolean\":[\"foo\",\"foo.bar\"],\"alias\":{\"b\":[\"foo.bar\",\"c\"]},\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"NaN\"],\"a\":true,\"b\":true,\"c\":true,\"foo\":{\"bar\":true}}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "user": "unusual",
+              "did": "parse([\"--b=line\\nbreak\",\"-cbInfinity\"], {\"boolean\":[\"foo\",\"foo.bar\"],\"default\":{\"foo.bar\":[]}})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"I\":true,\"_\":[],\"b\":[\"line\\nbreak\",true],\"c\":true,\"f\":true,\"foo\":{\"bar\":[]},\"i\":true,\"n\":true,\"t\":true,\"y\":true}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "unusual",
+              "did": "parse([\"-ac\",\"NaN\",\"5.\",\"--foo.bar\",\"x=y\"], {\"string\":[\"a\",\"bar\"],\"boolean\":\"foo\",\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[5],\"a\":\"\",\"c\":\"NaN\",\"foo\":{\"bar\":\"x=y\"}}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "user": "unusual",
+              "did": "parse([\"true\"], {\"string\":\"_\",\"boolean\":[\"c\",\"foo\",\"foo.bar\"],\"default\":{\"foo\":false,\"c\":\"5\"}})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"true\"],\"c\":\"5\",\"foo\":{\"bar\":false}}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "unusual",
+              "did": "parse([\"-n\"], {\"string\":[\"b\"],\"boolean\":[\"c\",\"foo\",\"foo.bar\"],\"default\":{\"foo\":true},\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[],\"c\":false,\"foo\":{\"bar\":false},\"n\":true}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "parse([\"-b1e999\",\"-c\",\"-ab=1=2\",\"--foo.bar\",\"true\"], {\"boolean\":[\"b\",\"foo\",\"foo.bar\"],\"default\":{\"n\":false}})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":\"b=1=2\",\"b\":\"number Infinity\",\"c\":true,\"foo\":{\"bar\":true},\"n\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "parse([\"-c\"], {\"boolean\":[\"foo\",\"bar\",\"foo.bar\"],\"alias\":{\"c\":\"a\",\"bar\":\"long-name\"},\"default\":{\"foo.bar\":0,\"b\":\"text\"},\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[],\"a\":true,\"b\":\"text\",\"bar\":false,\"c\":true,\"foo\":{\"bar\":0},\"long-name\":false}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "parse([\"-bc= 5\",\"-a\",\"0xg\",\"-a=true\"], {\"string\":\"b\",\"boolean\":[\"c\",\"bar\"],\"alias\":{\"foo\":\"bar\",\"a\":\"c.d\"},\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[],\"a\":[\"0xg\",\"true\"],\"b\":\"c= 5\",\"bar\":false,\"c\":{\"d\":[\"0xg\",\"true\"]},\"foo\":false}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Listing `_` in `boolean` replaces the `_` array with false, or with the default for `_`, and any ordinary word that would then be added to it throws an error unless that default is an array.",
+          "examples": [
+            6,
+            10,
+            19
+          ],
+          "shown": [
+            {
+              "number": 6,
+              "user": "unusual",
+              "did": "parse([\"-a\",\"false\",\"--bar\",\"--no-a\"], {\"boolean\":\"_\",\"default\":{\"_\":\"text\"},\"stopEarly\":true})",
+              "real": "result {\"_\":\"text\",\"a\":[\"false\",false],\"bar\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":[\"false\",false],\"bar\":true}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "unusual",
+              "did": "parse([\"-b0xg\"], {\"boolean\":\"_\",\"default\":{\"n\":{\"baz\":1}},\"--\":true} plus unknown: a function that always returns true)",
+              "real": "result {\"0\":true,\"--\":[],\"_\":false,\"b\":true,\"g\":true,\"n\":{\"baz\":1},\"x\":true}; unknown was given [\"-b0xg\",\"-b0xg\",\"-b0xg\",\"-b0xg\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"0\":true,\"--\":[],\"_\":[],\"b\":true,\"g\":true,\"n\":{\"baz\":1},\"x\":true}; unknown was given [\"-b0xg\",\"-b0xg\",\"-b0xg\",\"-b0xg\"]",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "parse([\"\",\"-a-\",\"--bar\",\"true\"], {\"string\":[\"foo\",\"foo.bar\"],\"boolean\":\"_\",\"alias\":{\"foo\":\"n\"},\"default\":{\"b\":0},\"--\":true})",
+              "real": "an error",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[\"\"],\"a\":\"-\",\"b\":0,\"bar\":\"true\"}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A name listed as its own alias receives every value twice, including its default, as if the option had been given twice (a default of 0 gives `[0, 0]`).",
+          "replaces": "A name listed as its own alias receives every value twice, as if the option had been given twice.",
+          "examples": [
+            3,
+            12,
+            15,
+            18
+          ],
+          "shown": [
+            {
+              "number": 3,
+              "user": "unusual",
+              "did": "parse([\"--no-foo.bar\"], {\"boolean\":true,\"alias\":{\"a\":\"a\"},\"default\":{\"a\":0,\"a.b\":\"text\"}})",
+              "real": "result {\"_\":[],\"a\":[0,0],\"foo\":{\"bar\":false}}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "user": "unusual",
+              "did": "parse([\"--no-a=false\"], {\"alias\":{\"b\":[\"long-name\",\"b\"],\"a\":\"a\"},\"default\":{\"a\":\"\",\"foo.bar\":\"\"}})",
+              "real": "result {\"_\":[],\"a\":[\"\",\"\"],\"foo\":{\"bar\":\"\"},\"no-a\":\"false\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":\"\",\"foo\":{\"bar\":\"\"},\"no-a\":\"false\"}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 15,
+              "user": "unusual",
+              "did": "parse([\"-a\",\"line\\nbreak\"], {\"string\":\"a\",\"alias\":{\"b\":[\"b\",\"c\"],\"foo\":\"c\"},\"default\":{\"b\":{\"baz\":1}},\"--\":true})",
+              "real": "result {\"--\":[],\"_\":[],\"a\":\"line\\nbreak\",\"b\":[{\"baz\":1},{\"baz\":1}],\"c\":{\"baz\":1}}",
+              "answers": [
+                {
+                  "text": "saw: result {\"--\":[],\"_\":[],\"a\":\"line\\nbreak\",\"b\":{\"baz\":1},\"c\":{\"baz\":1}}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 18,
+              "user": "unusual",
+              "did": "parse([\"-5\",\"--foo==\"], {\"string\":\"_\",\"boolean\":\"bar\",\"alias\":{\"c\":\"c\"},\"default\":{\"foo\":[\"x\"],\"c\":\"text\"},\"--\":true})",
+              "real": "result {\"5\":true,\"--\":[],\"_\":[],\"bar\":false,\"c\":[\"text\",\"text\"],\"foo\":\"=\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"5\":true,\"--\":[],\"_\":[],\"bar\":false,\"c\":\"text\",\"foo\":\"=\"}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An option with no value is true, or an empty string if it is a `string` option, even one also listed in `boolean`.",
+          "replaces": "An option with no value is true, or an empty string if it is a `string` option.",
+          "examples": [
+            14,
+            24
+          ],
+          "shown": [
+            {
+              "number": 14,
+              "user": "unusual",
+              "did": "parse([\"--c\",\"1e999\",\"--a.b\",\"-\",\"-nbline\\nbreak\"], {\"string\":[\"a\",\"b\",\"c\",\"foo.bar\"],\"boolean\":[\"b\",\"c\"]})",
+              "real": "result {\"_\":[\"number Infinity\"],\"a\":{\"b\":\"-\"},\"b\":\"\",\"c\":\"\",\"e\":\"\\nbreak\",\"i\":true,\"l\":true,\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"number Infinity\"],\"a\":{\"b\":\"-\"},\"b\":\"\",\"c\":true,\"e\":\"\\nbreak\",\"i\":true,\"l\":true,\"n\":true}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 24,
+              "user": "unusual",
+              "did": "parse([\"--bar\"], {\"string\":[\"a\",\"c\",\"bar\",\"_\"],\"boolean\":[\"c\",\"bar\",\"foo.bar\"],\"default\":{\"bar\":5,\"n\":[1,2],\"foo\":\"5\"}})",
+              "real": "result {\"_\":[],\"bar\":\"\",\"c\":false,\"foo\":{\"bar\":false},\"n\":[1,2]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"bar\":true,\"c\":false,\"foo\":{\"bar\":false},\"n\":[1,2]}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 4,
+      "spent": 2.4675135,
+      "builds": [
+        {
+          "id": "4/1",
+          "builder": "A high",
+          "start": "nothing",
+          "cost": 0.46954,
+          "works": true,
+          "points": 32,
+          "ordinary": 0,
+          "unusual": 1.606
+        },
+        {
+          "id": "4/2",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.028270699999999996,
+          "works": true,
+          "points": 6,
+          "ordinary": 0,
+          "unusual": 4.719
+        },
+        {
+          "id": "4/3",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.0285552,
+          "works": true,
+          "points": 15,
+          "ordinary": 0,
+          "unusual": 5.924
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "An option with `__proto__` or `constructor` as one part of a longer dotted name sets no value, but the parts before it are still created as empty objects if they are missing (`--x.__proto__.y` gives `{x: {}}`), while an option whose whole name is `__proto__`, `constructor` or another name built into every object, such as `toString`, throws an error.",
+          "replaces": "An option with `__proto__` or `constructor` as one part of a longer dotted name is ignored, but an option whose whole name is `__proto__`, `constructor` or another name built into every object, such as `toString`, throws an error.",
+          "examples": [
+            1,
+            4,
+            10,
+            22
+          ],
+          "shown": [
+            {
+              "number": 1,
+              "user": "unusual",
+              "did": "parse([\"--foo=-2.5\",\"--a.__proto__.polluted\",\"false\",\"-0x10\",\"null\"], {\"alias\":{\"b\":\"a\",\"foo.bar\":\"b\"},\"stopEarly\":true,\"--\":true})",
+              "real": "result {\"0\":true,\"--\":[],\"_\":[\"null\"],\"a\":{},\"foo\":-2.5,\"x\":10}",
+              "answers": [
+                {
+                  "text": "saw: result {\"0\":true,\"--\":[],\"_\":[\"null\"],\"foo\":-2.5,\"x\":10}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "user": "unusual",
+              "did": "parse([\"--no-a.constructor.prototype.polluted\",\"-na=1.2.3\"], {\"string\":[],\"alias\":{\"c\":\"long-name\",\"foo.bar\":\"foo\"},\"stopEarly\":false})",
+              "real": "result {\"_\":[],\"a\":{},\"n\":\"a=1.2.3\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"n\":\"a=1.2.3\"}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "user": "unusual",
+              "did": "parse([\"--b\",\"true\",\"--a.__proto__.polluted\"], {\"string\":[\"c\",\"foo\",\"foo.bar\",\"_\"],\"boolean\":true,\"alias\":{\"b\":\"n\",\"foo.bar\":\"foo\"},\"stopEarly\":true})",
+              "real": "result {\"_\":[],\"a\":{},\"b\":true,\"n\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"b\":true,\"n\":true}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 22,
+              "user": "unusual",
+              "did": "parse([\"--a.__proto__.polluted\",\"0xg\",\"-1a\",\"1e999\"], {\"string\":[\"a\",\"b\",\"c\"],\"boolean\":[\"b\",\"bar\"],\"alias\":{\"foo\":[\"bar\",\"long-name\"]},\"default\":{\"a\":0,\"foo\":[\"x\"]},\"--\":true})",
+              "real": "result {\"1\":true,\"--\":[],\"_\":[],\"a\":[{},\"1e999\"],\"b\":false,\"bar\":false,\"foo\":false,\"long-name\":false}",
+              "answers": [
+                {
+                  "text": "saw: result {\"1\":true,\"--\":[],\"_\":[],\"a\":\"1e999\",\"b\":false,\"bar\":false,\"foo\":false,\"long-name\":false}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Setting a dotted name such as `a.b`, including from a default or an alias, when `a` already holds an array does not throw: the value becomes a property `b` of the array itself, and the array's items stay as they were.",
+          "examples": [
+            2,
+            8,
+            11,
+            17,
+            20
+          ],
+          "shown": [
+            {
+              "number": 2,
+              "user": "unusual",
+              "did": "parse([\"--no-foo.bar\"], {\"boolean\":true,\"alias\":{\"a\":\"a\"},\"default\":{\"a\":0,\"a.b\":\"text\"}})",
+              "real": "result {\"_\":[],\"a\":[0,0],\"foo\":{\"bar\":false}}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "user": "unusual",
+              "did": "parse([\"-bc=1\"], {\"alias\":{\"a\":[\"foo.bar\",\"foo\"]},\"default\":{\"foo\":[\"x\"]}} plus unknown: a function that always returns true)",
+              "real": "result {\"_\":[],\"a\":[\"x\"],\"b\":\"c=1\",\"foo\":[\"x\"]}; unknown was given [\"-bc=1\"]",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "user": "unusual",
+              "did": "parse([\"--foo.bar.baz=false\",\"--a.b\",\"-a\",\"true\"], {\"boolean\":true,\"default\":{\"foo\":false,\"a\":[5],\"a.b\":false},\"stopEarly\":true})",
+              "real": "result {\"_\":[],\"a\":[{\"b\":true},\"true\"],\"foo\":{\"bar\":{\"baz\":\"false\"}}}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 17,
+              "user": "unusual",
+              "did": "parse([\"--b=5.\",\"--a\",\"--foo\"], {\"alias\":{\"foo\":\"b\",\"foo.bar\":\"c\"},\"default\":{\"foo.bar\":5,\"c\":true,\"foo\":[\"x\"]},\"stopEarly\":true,\"--\":true})",
+              "real": "result {\"--\":[],\"_\":[],\"a\":true,\"b\":[5,true],\"c\":5,\"foo\":[5,true]}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 20,
+              "user": "unusual",
+              "did": "parse([\"--a=true\",\"--no-foo.bar\",\"--no-x-y\",\"-an\"], {\"boolean\":[\"a\",\"b\"],\"alias\":{\"a\":\"n\",\"foo\":[\"c.d\",\"a\"]},\"default\":{\"a\":\"text\"},\"--\":true})",
+              "real": "result {\"--\":[],\"_\":[],\"a\":true,\"b\":false,\"c\":{\"d\":[\"text\",true,true]},\"foo\":[\"text\",true,true],\"n\":true,\"x-y\":false}",
+              "answers": [
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "`--no-name` sets `name` to false, but `--no-` with nothing after it is an ordinary option named `no-`.",
+          "replaces": "`--no-name` sets `name` to false.",
+          "examples": [
+            3,
+            6
+          ],
+          "shown": [
+            {
+              "number": 3,
+              "user": "unusual",
+              "did": "parse([\"--no-\",\"-bb\",\"-\"])",
+              "real": "result {\"_\":[],\"b\":\"-\",\"no-\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":false,\"_\":[],\"b\":\"-\"}",
+                  "builds": 1
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "user": "unusual",
+              "did": "parse([\"-nc\",\"--no-\"], {\"default\":{\"foo.bar\":0,\"c\":\"5\",\"a.b\":5}})",
+              "real": "result {\"_\":[],\"a\":{\"b\":5},\"c\":true,\"foo\":{\"bar\":0},\"n\":true,\"no-\":true}",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":false,\"_\":[],\"a\":{\"b\":5},\"c\":true,\"foo\":{\"bar\":0},\"n\":true}",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An argument that starts with `--=` is an ordinary option without a value attached, named by everything after the two dashes including the `=`, but it throws an error if it has another `=` later in it.",
+          "replaces": "An argument that starts with `--=` and has another `=` later in it throws an error.",
+          "examples": [
+            5
+          ],
+          "shown": [
+            {
+              "number": 5,
+              "user": "unusual",
+              "did": "parse([\"--c=.5\",\"--=x\"], {\"string\":\"a\",\"alias\":{\"foo.bar\":\"bar\"},\"default\":{\"foo\":0,\"c\":0,\"no-a\":[]}})",
+              "real": "result {\"=x\":true,\"_\":[],\"c\":0.5,\"foo\":0,\"no-a\":[]}",
+              "answers": [
+                {
+                  "text": "saw: result {\"\":\"x\",\"_\":[],\"c\":0.5,\"foo\":0,\"no-a\":[]}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "A default that is an array is used itself, not copied, so an option and its aliases share that one array, and a value added to it under one name appears under all of them and in the `default` object that was passed in.",
+          "examples": [
+            7,
+            16
+          ],
+          "shown": [
+            {
+              "number": 7,
+              "user": "unusual",
+              "did": "parse([\"--\",\"-nn=9007199254740993\"], {\"string\":[\"foo.bar\"],\"alias\":{\"foo.bar\":\"n\",\"c\":[\"bar\",\"n\"]},\"default\":{\"foo.bar\":[\"x\"],\"bar\":{\"baz\":1}}})",
+              "real": "result {\"_\":[\"-nn=9007199254740993\"],\"bar\":{\"baz\":1},\"c\":{\"baz\":1},\"foo\":{\"bar\":[\"x\",{\"baz\":1}]},\"n\":[\"x\",{\"baz\":1}]} | the words or options that were passed in are now [[[\"--\",\"-nn=9007199254740993\"]],{\"string\":[\"foo.bar\"],\"alias\":{\"foo.bar\":\"n\",\"c\":[\"bar\",\"n\"]},\"default\":{\"foo.bar\":[\"x\",{\"baz\":1}],\"bar\":{\"baz\":1}}}]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\"-nn=9007199254740993\"],\"bar\":{\"baz\":1},\"c\":{\"baz\":1},\"foo\":{\"bar\":[\"x\"]},\"n\":[\"x\",{\"baz\":1}]}",
+                  "builds": 3
+                }
+              ]
+            },
+            {
+              "number": 16,
+              "user": "unusual",
+              "did": "parse([\"-c\",\"0XfF\"], {\"string\":[\"a\",\"c\"],\"boolean\":[\"a\",\"c\",\"bar\",\"foo.bar\"],\"alias\":{\"c\":\"foo\",\"foo.bar\":[\"c\",\"long-name\"]},\"default\":{\"bar\":\"5\",\"c\":[]}})",
+              "real": "result {\"_\":[255],\"a\":false,\"bar\":5,\"c\":\"\",\"foo\":{\"bar\":\"\"},\"long-name\":[false,\"\"]} | the words or options that were passed in are now [[[\"-c\",\"0XfF\"]],{\"string\":[\"a\",\"c\"],\"boolean\":[\"a\",\"c\",\"bar\",\"foo.bar\"],\"alias\":{\"c\":\"foo\",\"foo.bar\":[\"c\",\"long-name\"]},\"default\":{\"bar\":\"5\",\"c\":[false,\"\"]}}]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[255],\"a\":false,\"bar\":5,\"c\":\"\",\"foo\":{\"bar\":\"\"},\"long-name\":[false,\"\"]}",
+                  "builds": 1
+                },
+                {
+                  "text": "saw: an error",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "An option given more than once, directly or through an alias, collects its values in an array in order, with a nested object already there from a dotted name kept as the first item (`--a.b 5 --a 3` gives `a` the value `[{b: 5}, 3]`), and the starting value of a `boolean` option counts as given here, but if the part of the name after its last dot (or the whole name if it has no dot) is itself listed in `boolean`, or the current value is true or false, the new value replaces the old one.",
+          "replaces": "An option given more than once, directly or through an alias, collects its values in an array in order, with a nested object already there from a dotted name kept as the first item (`--a.b 5 --a 3` gives `a` the value `[{b: 5}, 3]`), and the starting value of a `boolean` option counts as given here, but if the name is listed in `boolean` or its current value is true or false, the new value replaces the old one.",
+          "examples": [
+            13
+          ],
+          "shown": [
+            {
+              "number": 13,
+              "user": "unusual",
+              "did": "parse([\"--no-a=b\",\"-bc\"], {\"string\":\"a\",\"boolean\":[\"b\",\"bar\"],\"alias\":{\"a\":\"bar\",\"b\":[\"long-name\",\"foo.bar\"]},\"default\":{\"foo.bar\":[1,2],\"b\":{\"baz\":1}}})",
+              "real": "result {\"_\":[],\"a\":false,\"b\":true,\"bar\":false,\"c\":true,\"foo\":{\"bar\":true},\"long-name\":[{\"baz\":1},true],\"no-a\":\"b\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":false,\"b\":true,\"bar\":false,\"c\":true,\"foo\":{\"bar\":[{\"baz\":1},true]},\"long-name\":[{\"baz\":1},true],\"no-a\":\"b\"}",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Reading a single-dash group from left to right, a letter from A to Z in either case, but never a digit, takes the rest of the group as its value when the rest starts with `=` (which is dropped), or ends in a digit or a digit and a dot (`-n5`, and `-abc5` gives `a` the value `bc5`, but `-12` sets `1` and `2` to true), and even for a `boolean` option this value is never turned into true or false (`-b=` gives an empty string and `-b=false` the text `false`).",
+          "replaces": "Reading a single-dash group from left to right, a letter from A to Z in either case, but never a digit, takes the rest of the group as its value, even if it is a boolean, when the rest starts with `=` (which is dropped), or ends in a digit or a digit and a dot (`-n5`, and `-abc5` gives `a` the value `bc5`, but `-12` sets `1` and `2` to true).",
+          "examples": [
+            14,
+            23
+          ],
+          "shown": [
+            {
+              "number": 14,
+              "user": "unusual",
+              "did": "parse([\"é\",\"-ab=\",\"--5\",\"-\",\"-1\"], {\"string\":\"_\",\"boolean\":\"b\",\"alias\":{\"foo.bar\":\"b\",\"foo\":[\"n\",\"long-name\"]},\"default\":{\"c\":[]}})",
+              "real": "result {\"1\":true,\"5\":\"-\",\"_\":[\"é\"],\"a\":true,\"b\":\"\",\"c\":[],\"foo\":{\"bar\":\"\"}}",
+              "answers": [
+                {
+                  "text": "saw: result {\"1\":true,\"5\":\"-\",\"_\":[\"é\"],\"a\":true,\"b\":true,\"c\":[],\"foo\":{\"bar\":true}}",
+                  "builds": 2
+                }
+              ]
+            },
+            {
+              "number": 23,
+              "user": "unusual",
+              "did": "parse([\"--foo=true\",\"-c=word\",\"--foo\"], {\"string\":[\"a\",\"c\",\"foo\"],\"boolean\":[\"a\",\"c\",\"foo\",\"bar\"]} plus unknown: a function that always returns undefined)",
+              "real": "result {\"_\":[],\"a\":false,\"bar\":false,\"c\":\"word\",\"foo\":\"\"}; unknown was given []",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":false,\"bar\":false,\"c\":true,\"foo\":\"\"}; unknown was given []",
+                  "builds": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "After all arguments are read, any default, even one already used as the starting value of a `boolean` option, is filled in unchanged if the result has nothing under the listed name, so a default for `a` is not used when `--a.b` was given, but one for `a.b` is used when `a` holds an array without its own property `b`, whatever its items contain, and it is then also given to every alias, even one that already has a value, by the same rules as an option given again, while options that are not `boolean` and have no default are absent.",
+          "replaces": "Any other default is filled in unchanged only if the result has nothing under the listed name yet, so a default for `a` is not used when `--a.b` was given, and it is then also given to every alias, even one that already has a value, by the same rules as an option given again, while options with no default are absent.",
+          "examples": [
+            19
+          ],
+          "shown": [
+            {
+              "number": 19,
+              "user": "unusual",
+              "did": "parse([\"-nc\",\" 5\",\"true\"], {\"boolean\":[\"b\",\"c\",\"foo.bar\"],\"alias\":{\"foo\":\"foo.bar\"},\"default\":{\"no-a\":0,\"foo.bar\":[]}} plus unknown: a function that always returns 0)",
+              "real": "result {\"_\":[\" 5\",\"true\"],\"b\":false,\"c\":true,\"foo\":[{\"bar\":[]},[],[]],\"n\":true,\"no-a\":0}; unknown was given [\"-nc\",\" 5\",\"true\"]",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[\" 5\",\"true\"],\"b\":false,\"c\":true,\"foo\":[{\"bar\":[]},[]],\"n\":true,\"no-a\":0}; unknown was given [\"-nc\",\" 5\",\"true\"]",
+                  "builds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "line": "Each option listed in `boolean`, along with its aliases, starts out before any argument is read as false, or as the value `default` has under the listed name, while a default under only its alias is ignored; unless it is also a `string` option, a starting value that looks like a number becomes one, as does an array whose only item looks like a number (`[5]` becomes 5), but any other array stays an array.",
+          "replaces": "Each option listed in `boolean`, along with its aliases, starts out as false before any argument is read, or as the value `default` has under the listed name, which is turned into a number if it looks like one, even as the only item in an array (`[5]` becomes 5), unless it is also a `string` option; a default under only its alias is ignored.",
+          "examples": [
+            21
+          ],
+          "shown": [
+            {
+              "number": 21,
+              "user": "unusual",
+              "did": "parse([\"--a=TRUE\",\"--b\",\"true\"], {\"boolean\":[\"foo.bar\"],\"alias\":{\"b\":[\"long-name\",\"b\"],\"a\":\"bar\"},\"default\":{\"bar\":\"5\",\"a\":\"text\",\"foo.bar\":[\"x\"]}})",
+              "real": "result {\"_\":[],\"a\":\"TRUE\",\"b\":[\"true\",\"true\"],\"bar\":\"TRUE\",\"foo\":{\"bar\":[\"x\"]},\"long-name\":\"true\"}",
+              "answers": [
+                {
+                  "text": "saw: result {\"_\":[],\"a\":\"TRUE\",\"b\":[\"true\",\"true\"],\"bar\":\"TRUE\",\"foo\":{\"bar\":\"x\"},\"long-name\":\"true\"}",
+                  "builds": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "offered": []
+    },
+    {
+      "turn": 5,
+      "spent": 2.6863049,
+      "builds": [
+        {
+          "id": "5/1",
+          "builder": "C low",
+          "start": "small",
+          "cost": 0.0267407,
+          "works": true,
+          "points": 3,
+          "ordinary": 0,
+          "unusual": 0.602
+        },
+        {
+          "id": "5/2",
+          "builder": "C high",
+          "start": "nothing",
+          "cost": 0.0416007,
+          "works": true,
+          "points": 1,
+          "ordinary": 0,
+          "unusual": 0.201
+        },
+        {
+          "id": "5/3",
+          "builder": "B low",
+          "start": "misuse",
+          "cost": 0.15045,
+          "works": true,
+          "points": 2,
+          "ordinary": 0,
+          "unusual": 0.502
+        }
+      ],
+      "examples": 0,
+      "changed": [],
+      "offered": []
+    },
+    {
+      "turn": 6,
+      "proof": true,
+      "spent": 3.1703374600000003,
+      "builds": [
+        {
+          "id": "6/1",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.02351185,
+          "works": true,
+          "points": 6.983333333333333,
+          "ordinary": 0,
+          "unusual": 6.633165829145729
+        },
+        {
+          "id": "6/2",
+          "builder": "C low",
+          "start": "on call",
+          "cost": 0.0267794,
+          "works": true,
+          "points": 5.983333333333333,
+          "ordinary": 0,
+          "unusual": 6.532663316582915
+        },
+        {
+          "id": "6/3",
+          "builder": "C low",
+          "start": "small",
+          "cost": 0.02510556,
+          "works": true,
+          "points": 63.150000000000006,
+          "ordinary": 4.7,
+          "unusual": 6.130653266331659
+        },
+        {
+          "id": "6/4",
+          "builder": "C low",
+          "start": "daily user",
+          "cost": 0.0598419,
+          "works": true,
+          "points": 10.9,
+          "ordinary": 0,
+          "unusual": 7.035175879396985
+        },
+        {
+          "id": "6/5",
+          "builder": "C low",
+          "start": "misuse",
+          "cost": 0.0324293,
+          "works": true,
+          "points": 44.95,
+          "ordinary": 0,
+          "unusual": 1.7085427135678393
+        },
+        {
+          "id": "6/6",
+          "builder": "C low",
+          "start": "number",
+          "cost": 0.029432999999999997,
+          "works": true,
+          "points": 1.45,
+          "ordinary": 0,
+          "unusual": 4.321608040201005
+        },
+        {
+          "id": "6/7",
+          "builder": "C low",
+          "start": "title",
+          "cost": 0.0255463,
+          "works": true,
+          "points": 0.2,
+          "ordinary": 0,
+          "unusual": 4.0201005025125625
+        },
+        {
+          "id": "6/8",
+          "builder": "C low",
+          "start": "poem",
+          "cost": 0.0235625,
+          "works": true,
+          "points": 1.2,
+          "ordinary": 0,
+          "unusual": 4.221105527638191
+        },
+        {
+          "id": "6/9",
+          "builder": "C low",
+          "start": "picture",
+          "cost": 0.017989399999999996,
+          "works": true,
+          "points": 0.2,
+          "ordinary": 0,
+          "unusual": 4.0201005025125625
+        },
+        {
+          "id": "6/10",
+          "builder": "C low",
+          "start": "nothing",
+          "cost": 0.02436135,
+          "works": true,
+          "points": 46.983333333333334,
+          "ordinary": 1.3,
+          "unusual": 9.748743718592964
+        }
+      ],
+      "examples": 24,
+      "changed": [
+        {
+          "line": "Setting a dotted name such as `a.b` when `a` already holds true, false, a number or text throws an error, even if `a` only holds the false or default it starts with as a `boolean` option, so listing `a` and then `a.b` in `boolean` throws even when neither is given, but if the part right after `a` is `__proto__` or `constructor` nothing is set and nothing is thrown.",
+          "replaces": "Setting a dotted name such as `a.b` when `a` already holds true, false, a number or text throws an error, even if `a` only holds the false or default it starts with as a `boolean` option, so listing `a` and then `a.b` in `boolean` throws even when neither is given.",
+          "examples": [
+            17
+          ]
+        },
+        {
+          "line": "A name repeated within one `alias` list is set once per repeat when another name in that entry is given, but only once when it is given itself.",
+          "examples": [
+            18
+          ]
+        },
+        {
+          "line": "Listing `_` in `boolean` replaces the `_` array with false, or with the default for `_`, and `--_` or `-_` then replaces that value instead of adding to it, while any ordinary word that would be added throws an error unless `_` holds an array at that point.",
+          "replaces": "Listing `_` in `boolean` replaces the `_` array with false, or with the default for `_`, and any ordinary word that would then be added to it throws an error unless that default is an array.",
+          "examples": [
+            20
+          ]
+        },
+        {
+          "line": "A `boolean` option or any alias of one takes the next word only if it is exactly `true` or `false`, and the value is then a real boolean, even if the option is also a `string` option.",
+          "replaces": "A `boolean` option or any alias of one takes the next word only if it is exactly `true` or `false`, and the value is then a real boolean.",
+          "examples": [
+            21
+          ]
+        },
+        {
+          "line": "An option counts as a `string` option if it is listed in `string` or if setting a listed option also sets it, even when setting it does not set the listed one back, and its values are never turned into numbers; only the name typed decides this, and every other name it sets gets the same value, while listing `_` in `string` keeps ordinary words as text.",
+          "replaces": "Values of `string` options and their aliases are never turned into numbers, and listing `_` in `string` does the same for ordinary words.",
+          "examples": [
+            22,
+            24
+          ]
+        },
+        {
+          "line": "An option with `__proto__` or `constructor` as one part of a longer dotted name sets no value, but the parts before it are still created as empty objects if they are missing (`--x.__proto__.y` gives `{x: {}}`), while an option whose whole name is `__proto__`, `constructor` or another name built into every object, such as `toString`, always throws an error and is never passed to `unknown`, so `unknown` cannot reject it first.",
+          "replaces": "An option with `__proto__` or `constructor` as one part of a longer dotted name sets no value, but the parts before it are still created as empty objects if they are missing (`--x.__proto__.y` gives `{x: {}}`), while an option whose whole name is `__proto__`, `constructor` or another name built into every object, such as `toString`, throws an error.",
+          "examples": [
+            23
+          ]
+        }
+      ],
+      "offered": []
+    }
+  ]
+}
