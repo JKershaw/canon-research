@@ -1,3 +1,3 @@
 # Fairground poster
 
-Enormous letters, bright inks and borders. Everything is an announcement.
+Looks like an old printed poster for a fair: enormous letters, bright inks and thick borders.

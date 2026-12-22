@@ -1,9 +1,9 @@
 # Blog
 
-Write, publish and be read. Like WordPress, without the plugins.
+A place to write posts and publish them. Like WordPress, without the plugins.
 
-- Writing feels like writing. There is a page, and words go on it.
+- The editor is a plain page to type on, with as few controls as possible.
 - A draft is private until it is published, and an address never changes afterwards.
-- Readers can follow along with a feed.
+- Readers can subscribe to a feed.
 
 Made with [Storage](storage.md), [Logins](logins.md) and [Calm page](calm-page.md).

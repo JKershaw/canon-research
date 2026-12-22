@@ -1,29 +1,33 @@
 # Packs
 
-A pack is a page that many projects share. It gives something you want again a name, so the next project can say it in a few words.
+A pack is a page that many projects can reuse. It describes a programming language, a style, or something that software often needs to do.
 
-- A pack can be one sentence or a deep tree.
-- It can be firm, like an API that other software calls, or fluid, like a mood.
-- A project swaps one pack for another without changing its own words.
-- A well-known name works as a pack that somebody else already wrote. "Like WordPress" says a great deal.
+- A pack can be one sentence, or a page that opens into many others.
+- Some packs are firm, such as an API that other programs call. Others leave most of the choices to the builder, such as a visual style.
+- To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same.
+- The name of something well known also works. "Like WordPress" tells an AI a great deal.
 
-## Flavours: what it is made of
+## Flavours: what it is written in
 
-- [Node](packs/node.md): JavaScript, with as little added as possible.
-- [Rust](packs/rust.md): one careful, fast program.
-- [Python](packs/python.md): readable before clever.
+- [Node](packs/node.md): JavaScript.
+- [Rust](packs/rust.md)
+- [Python](packs/python.md)
 
-## Looks: how it feels
+## Looks: what it looks like
 
-- [Calm page](packs/calm-page.md): quiet, warm and easy to read.
-- [Fairground poster](packs/fairground-poster.md): everything is an announcement.
-- [Till receipt](packs/till-receipt.md): itemised.
+- [Calm page](packs/calm-page.md): warm, spacious and easy to read.
+- [Fairground poster](packs/fairground-poster.md): huge letters and bright colours.
+- [Till receipt](packs/till-receipt.md): a narrow strip of printed paper.
+
+## Words: how it is written
+
+- [Plain words](packs/plain-words.md): the way you would explain something to a friend.
 
 ## Behaviours: what it does
 
-- [Static page](packs/static-page.md): works from a folder.
-- [Blog](packs/blog.md): write, publish and be read.
-- [Storage](packs/storage.md): keeps what it has said yes to.
-- [Logins](packs/logins.md): knows who is who.
-- [Background jobs](packs/background-jobs.md): carries on after you have gone.
-- [Dispatch API](packs/dispatch-api.md): hands work to AI agents and hears back. Firm.
+- [Static page](packs/static-page.md): a web page that needs no server.
+- [Blog](packs/blog.md): write posts and publish them.
+- [Storage](packs/storage.md): save things without losing them.
+- [Logins](packs/logins.md): accounts and passwords.
+- [Background jobs](packs/background-jobs.md): work that carries on after the person has left.
+- [Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.

@@ -1,16 +1,17 @@
 # Settling
 
-Build the same words several times and compare what comes back. Where the builds differ, the words were silent.
+Have the same description built several times and compare the results. Where they differ, the description left something out.
 
-1. **Build.** Give the same words to a handful of builders who cannot see each other's work. Use different builders if you can.
-2. **Ask.** Give the words and the builds to a fresh reader, who turns them into questions for the owner. There are two kinds.
-   - *Where do the builds differ?* "Some builds drop work that nobody picks up for a day, and some keep it for ever. Which did you mean?"
-   - *What did every builder take for granted?* "They all let you cancel work that somebody has already started. Is that what you want?"
-3. **Answer.** "This way" becomes a line. "Fine as it is" needs no line. "I do not mind" is named as left open on purpose, so nobody asks again.
-4. **Build again.** It has settled when nothing moves except what you do not mind.
+1. **Build.** Give the same description to about five builders who cannot see each other's work. Use different AI models if you can.
+2. **Ask.** Give the description and the results to another AI, the reader. It writes questions for the owner, who is the person deciding what the software should do. There are two kinds of question.
+   - *Where do the results differ?* "Some versions drop work that nobody picks up for a day, and some keep it for ever. Which did you want?"
+   - *What did every builder assume?* "Every version lets you cancel work that somebody has already started. Is that what you want?"
+3. **Answer.** If the owner has a preference, add a line to the description. If the results are already right, add nothing. If the owner does not mind, say in the description that this is left open on purpose, so that nobody asks again.
+4. **Build again.** Ask the old questions of the new results, as well as new ones. A new line can change something that used to be right, and it can change it in every build at once, so compare with the last round too.
+5. **Repeat** until the only differences left are ones the owner does not mind. We call the description settled.
 
-- A good question is about something a person would notice, never about code, and the builds can be run to show that it is real.
-- A change is a disturbance. Settle again afterwards. The new questions should be about the change. If something far away moves, look at why the two are connected.
-- An answer can cause trouble of its own, which is a good reason to go round once more.
-- Agreement does not mean they are right. Builders share blind spots, and nobody will ask about something only you know. Look for yourself as well.
-- To see whether a line does any work, take it out and build again. If nothing moves, leave it out.
+- A good question is about something a person would notice when using the software, and never about code. The reader proves that each question is real by running the results.
+- After any change to the description, do this again. The new questions should be about the change. If something unrelated is different, find out how the two are connected.
+- An answer can cause a new problem, which is another reason to go round again.
+- Results that agree can still be wrong, because AI models tend to make the same assumptions. Nobody will ask about something only the owner knows, so the owner has to look too.
+- To find out whether a line matters, take it out and build again. If nothing changes, leave it out.

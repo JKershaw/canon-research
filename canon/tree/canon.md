@@ -1,18 +1,18 @@
 # Canon
 
-Software, kept as words. Say what a thing is, and a builder can make it.
+A way to make software by describing it in plain English and having an AI write the code.
 
-- **Any depth is complete.** "A website" is a definition. So is a deep tree of pages.
-- **It grows by opening.** Any line can open into a page of its own. Open the ones you care about and leave the rest closed.
-- **Silence is a choice.** Whatever the words leave out, the builder decides.
-- **Some parts are firm and some are fluid.** A firm part must come out exactly as written, usually because something else depends on it. The rest may be different every time.
-- **You change the words, not the code.** The code can always be made again.
+- You write a description. It can be one sentence, or a folder of pages that link to each other.
+- You give it to a builder, which is usually an AI. The builder writes the software.
+- You try the result. If something is wrong or missing, you add to the description and have the software built again. Nobody edits the code by hand.
+- Whatever the description leaves out is up to the builder. If you care about a detail, write it down.
+- Some details have to come out exactly as written, such as an API that other programs call. We call those details firm.
 
 ## Opens into
 
-- [Website](website.md): shows a newcomer what Canon is.
-- [Readme](readme.md): gets somebody from curious to building.
-- [Mechanics](mechanics.md): how the pages work.
-- [Process](process.md): how a definition grows.
-- [Packs](packs.md): definitions that many projects share.
-- [Bakery](examples/bakery.md): a small example, for a bakery that only opens when it rains.
+- [Website](website.md): the page that introduces Canon.
+- [Readme](readme.md): the introduction for people who find the project on GitHub.
+- [Mechanics](mechanics.md): how the pages work, and the tools.
+- [Process](process.md): how to write a description and improve it.
+- [Packs](packs.md): descriptions that many projects can reuse.
+- [Bakery](examples/bakery.md): a small example.

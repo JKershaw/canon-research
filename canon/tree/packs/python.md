@@ -1,3 +1,3 @@
 # Python
 
-A current version of Python and its standard library, readable before clever.
+A current version of Python and its standard library, written to be easy to read.

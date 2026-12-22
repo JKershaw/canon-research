@@ -1,6 +1,7 @@
 # Mechanics
 
-Canon is a folder of plain text pages that link to each other. Nothing needs to be installed.
+A Canon description is a folder of text files that link to each other. There is nothing to install.
 
-- [Pages](mechanics/pages.md): what a page is and how one opens into another.
-- [Tracing](../definition/spec.json): an optional tool that ties words to the code made from them. Useful when code has to be kept for a long time or changed by hand.
+- [Pages](mechanics/pages.md): what goes in a page, and how pages link together.
+- [Tools](mechanics/tools.md): three small commands that save some copying and pasting.
+- [Tracing](../definition/spec.json): an older, optional tool that records which code came from which part of a description. It is useful when the code has to be kept for a long time or changed by hand.

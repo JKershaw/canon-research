@@ -1,16 +1,18 @@
 # Process
 
-Write the shortest thing that is true, build it, and look at what comes back.
+How to write a description and improve it.
 
-- If you like it, stop.
-- If something is missing or wrong, find the line it belongs to and say more there. If there is no such line, add one.
-- If a line gets crowded, open it.
-- If something came out better than you imagined, you can leave it unsaid and be surprised again, or write it down and keep it.
-- If the same words turn up in two projects, make them a pack.
-- Rebuild what changed and leave the rest alone.
-- Cutting counts as progress. Take out any words that make no difference to what comes back.
-- For a firm part, check that it holds. For the rest, looking is enough.
+1. Write the shortest description that says what you want. One sentence is fine.
+2. Have it built, and try the result.
+3. If something is wrong or missing, find the line it belongs to and add the detail there. If there is no such line, add one.
+4. Have it built again. Only the pages that changed need building again.
+
+- When a line has a lot of detail under it, move the detail to a page of its own and link to it.
+- If the builder chose something you like, add it to the description. Otherwise it may be different next time.
+- If the same text turns up in two projects, make it a pack.
+- Take out any text that makes no difference to the result.
+- Test the firm details. For everything else, trying it yourself is enough.
 
 ## Opens into
 
-- [Settling](process/settling.md): build it several times to find out what the words have not said.
+- [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.

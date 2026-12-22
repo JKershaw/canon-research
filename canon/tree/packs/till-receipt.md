@@ -1,3 +1,3 @@
 # Till receipt
 
-A narrow strip of paper with dashed lines, plain type and everything itemised.
+Looks like a receipt from a shop: a narrow strip of paper with plain type, dashed lines and one thing on each row.
