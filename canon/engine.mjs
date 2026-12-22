@@ -1,34 +1,26 @@
-// canon/engine.mjs
-// Writes the description of an existing project, and spends a budget on finding out
-// what the description still leaves out. See tree/mechanics/tools/engine.md.
-//
+#!/usr/bin/env node
+// Engine: writes the description of an existing project, and spends a budget on
+// finding out what the description still leaves out.
 //   node canon/engine.mjs FOLDER
 
 import { spawn, fork } from 'node:child_process';
+import { readFile, writeFile, mkdir, mkdtemp, rm, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, writeFile, rename, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SELF = fileURLToPath(import.meta.url);
-const CHILD = '--canon-engine-child';
-
+const HERE = path.dirname(SELF);
 const TRIES = 1000;
-const PROOF_BUILDS = 10;
 const TRY_MS = 2000;
-const START_MS = 10000;
-const CRASH_LIMIT = 5;
-const REAL_CRASH_LIMIT = 50;
-const MAX_EXAMPLES = 24;
-const MAX_ORDINARY = 16;
 const USERS = ['ordinary', 'unusual'];
-const FENCE = '`'.repeat(3);
 
-// ───────────────────────── The child: runs code nobody has read ─────────────────────────
+// ---------------------------------------------------------------- the child
+// Builds are code nobody has read, so every try is made in another process.
 
-function seeded(n) {
-  let a = (Math.imul(n + 1, 0x9e3779b1) ^ 0x5f356495) >>> 0;
+function mulberry(seed) {
+  let a = (Math.imul(seed + 1, 0x9e3779b1) ^ 0x5f3759df) >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
     let t = a;
@@ -38,849 +30,839 @@ function seeded(n) {
   };
 }
 
-function child() {
-  const rawSend = process.send.bind(process);
-  const exit = process.exit.bind(process);
-  // Waiting for each message to leave means a later hang is blamed on the right try.
-  const send = (message) => new Promise((done) => rawSend(message, () => done()));
-  const describeError = (e) => {
-    try { return String(e?.stack ?? e).slice(0, 1500); } catch { return 'unknown error'; }
-  };
-  process.on('disconnect', () => exit(0));
+function reason(error) {
+  try {
+    return String(error?.stack ? `${error.name}: ${error.message}` : error).slice(0, 500);
+  } catch {
+    return 'an error that cannot be shown';
+  }
+}
+
+function childMain() {
+  const send = (message) => new Promise((done) => process.send(message, () => done()));
+  let pending = null;
+  process.on('disconnect', () => process.exit(0));
+  process.on('uncaughtException', (error) => {
+    if (pending === null) process.exit(1);
+    process.send({ i: pending, failed: true, why: reason(error) }, () => process.exit(1));
+    pending = null;
+  });
   process.once('message', async (job) => {
+    let open;
     try {
-      const AsyncFunction = (async () => {}).constructor;
-      const runner = await import(pathToFileURL(job.runner).href);
-      const open = runner.open ?? runner.default?.open;
-      const compiled = new Map();
-      await send({ ready: true });
-      for (let n = job.from; n < job.to; n++) {
-        let message;
-        try {
-          const opened = await open(job.folder);
-          try {
-            if (job.check) {
-              message = { n, did: '', saw: '' };
-            } else {
-              const names = Object.keys(opened.args ?? {});
-              const key = names.join(',');
-              if (!compiled.has(key)) compiled.set(key, new AsyncFunction('random', ...names, job.body));
-              const visit = await compiled.get(key)(seeded(n), ...names.map((name) => opened.args[name]));
-              const did = visit?.did;
-              const saw = visit?.saw;
-              if (typeof did !== 'string' || typeof saw !== 'string') {
-                throw new Error('A visit must return { did, saw }, two strings.');
-              }
-              message = { n, did, saw };
-            }
-          } finally {
-            await opened.close?.();
-          }
-        } catch (e) {
-          message = { n, error: describeError(e) };
-        }
-        await send(message);
+      const module = await import(pathToFileURL(job.runner).href);
+      open = module.open ?? module.default?.open;
+      if (job.check) {
+        const opened = await open(job.folder);
+        await opened.close?.();
+        await send({ checked: true });
+        return;
       }
-    } catch (e) {
-      await send({ fatal: describeError(e) });
+    } catch (error) {
+      await send({ checked: false, why: reason(error) });
+      if (job.check) return;
+      process.exit(1);
     }
-    exit(0);
+    const AsyncFunction = (async () => {}).constructor;
+    const compiled = new Map();
+    await send({ ready: true });
+    for (const i of job.tries) {
+      pending = i;
+      let message;
+      try {
+        const opened = await open(job.folder);
+        try {
+          const names = Object.keys(opened.args ?? {});
+          const key = names.join(',');
+          if (!compiled.has(key)) compiled.set(key, new AsyncFunction('random', ...names, job.body));
+          const result = await compiled.get(key)(mulberry(i), ...names.map((name) => opened.args[name]));
+          if (result?.did === undefined || result?.saw === undefined) {
+            throw new Error('the pretend user did not return { did, saw }');
+          }
+          const text = (value) => (typeof value === 'string' ? value : JSON.stringify(value) ?? String(value));
+          message = { i, did: text(result.did), saw: text(result.saw), crashed: Boolean(result.crashed) };
+        } finally {
+          await opened.close?.();
+        }
+      } catch (error) {
+        message = { i, failed: true, why: reason(error) };
+      }
+      if (pending === null) return;
+      pending = null;
+      await send(message);
+    }
   });
 }
 
-// ───────────────────────── The parent's side of running code ─────────────────────────
+// ------------------------------------------------------------- making tries
 
-function limiter(size) {
-  let active = 0;
-  const waiting = [];
-  return async (work) => {
-    if (active >= size) await new Promise((go) => waiting.push(go));
-    else active++;
-    try {
-      return await work();
-    } finally {
-      if (waiting.length) waiting.shift()();
-      else active--;
-    }
-  };
+function startChild(cwd) {
+  return fork(SELF, ['--child'], {
+    cwd,
+    stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
+    execArgv: ['--max-old-space-size=512'],
+  });
 }
 
-const pool = limiter(Math.max(2, os.availableParallelism?.() ?? os.cpus().length));
-
-// Runs tries [0, count). A hole in `results` is a try that was not made.
-async function runTries(job, count, crashLimit) {
-  const results = new Array(count);
-  let next = 0;
-  let crashes = 0;
-  if (crashLimit <= 0) return { results, crashes };
-  const scratch = await mkdtemp(path.join(os.tmpdir(), 'canon-run-'));
+async function scratch(work) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'engine-'));
   try {
-    while (next < count && crashes < crashLimit) {
-      await new Promise((resolve) => {
-        let finished = false;
-        let timer;
-        let heard = 0;
-        const proc = fork(SELF, [CHILD], {
-          cwd: scratch,
-          stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
-          execArgv: ['--max-old-space-size=512'],
-        });
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timer);
-          proc.kill('SIGKILL');
-          resolve();
-        };
-        const crash = (reason) => {
-          if (finished) return;
-          results[next++] = { error: reason };
-          crashes++;
-          finish();
-        };
-        const watch = (ms) => {
-          clearTimeout(timer);
-          const seen = heard;
-          timer = setTimeout(() => {
-            // Let any message that is already waiting arrive first.
-            setImmediate(() => { if (heard === seen) crash(`It had not ended after ${ms / 1000} seconds.`); });
-          }, ms);
-        };
-        proc.on('message', (message) => {
-          if (finished || !message || typeof message !== 'object') return;
-          heard++;
-          if (message.ready) return watch(TRY_MS);
-          if (message.fatal) return crash(message.fatal);
-          if (message.n !== next) return;
-          results[next++] = message;
-          if (message.error !== undefined) crashes++;
-          if (next >= count || crashes >= crashLimit) finish();
-          else watch(TRY_MS);
-        });
-        proc.on('error', (e) => crash(String(e.message)));
-        proc.on('close', () => crash('It crashed.'));
-        watch(START_MS);
-        proc.send({ ...job, from: next, to: count }, () => {});
-      });
-    }
+    return await work(dir);
   } finally {
-    await rm(scratch, { recursive: true, force: true }).catch(() => {});
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
   }
-  return { results, crashes };
 }
 
-// ───────────────────────── Small helpers ─────────────────────────
+function canOpen(runner, folder) {
+  return scratch((cwd) => new Promise((done) => {
+    const child = startChild(cwd);
+    let result = { ok: false, why: 'it stopped or did not finish while opening' };
+    const timer = setTimeout(() => child.kill('SIGKILL'), 15000);
+    child.on('message', (message) => {
+      if (message?.checked === undefined) return;
+      result = { ok: message.checked, why: message.why };
+      child.kill('SIGKILL');
+    });
+    child.on('error', () => {});
+    child.on('close', () => {
+      clearTimeout(timer);
+      done(result);
+    });
+    child.send({ check: true, runner, folder }, () => {});
+  }));
+}
 
-const readText = async (file) => (await readFile(file, 'utf8')).replace(/\r\n/g, '\n');
-const sum = (list) => list.reduce((a, b) => a + b, 0);
-const money = (n) => `$${n.toFixed(4)}`;
-const clip = (s, max = 4000) => (s.length > max ? `${s.slice(0, max)} […cut, ${s.length} characters in all]` : s);
+// Makes the numbered tries. Returns what happened on each, by number. After
+// `limit` crashes or time-outs the rest are not made.
+async function makeTries(runner, folder, body, numbers, limit) {
+  const outcomes = [];
+  let next = 0;
+  let failures = 0;
+  while (next < numbers.length && failures < limit) {
+    await scratch((cwd) => new Promise((done) => {
+      const child = startChild(cwd);
+      let timer;
+      let over = false;
+      const finish = () => {
+        over = true;
+        clearTimeout(timer);
+        child.kill('SIGKILL');
+      };
+      const fail = (why) => {
+        outcomes[numbers[next]] = { failed: true, why };
+        next += 1;
+        failures += 1;
+      };
+      const arm = (ms) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          fail('it had not ended after two seconds');
+          finish();
+        }, ms);
+      };
+      child.on('message', (message) => {
+        if (over) return;
+        if (message?.ready) return arm(TRY_MS);
+        if (message?.i !== numbers[next]) return;
+        if (message.failed) fail(message.why);
+        else {
+          outcomes[message.i] = { did: message.did, saw: message.saw, crashed: message.crashed };
+          next += 1;
+        }
+        if (next >= numbers.length || failures >= limit) finish();
+        else arm(TRY_MS);
+      });
+      child.on('error', () => {});
+      child.on('close', () => {
+        if (!over) {
+          over = true;
+          clearTimeout(timer);
+          fail('the program stopped the process');
+        }
+        done();
+      });
+      arm(20000);
+      child.send({ runner, folder, body, tries: numbers.slice(next) }, () => {});
+    }));
+  }
+  return { outcomes, failures };
+}
 
-async function writeAtomic(file, text) {
+async function pool(items, size, work) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await work(items[i], i);
+    }
+  }));
+  return results;
+}
+
+const keyOf = (outcome) =>
+  !outcome || outcome.failed ? '!' : JSON.stringify([outcome.saw, outcome.did, outcome.crashed]);
+
+// ---------------------------------------------------------------- text
+
+function codeBlocks(text) {
+  const blocks = [];
+  let fence = null;
+  let lines = [];
+  for (const line of String(text).split(/\r?\n/)) {
+    if (!fence) {
+      const match = line.match(/^ {0,3}(`{3,}|~{3,})/);
+      if (match) {
+        fence = match[1];
+        lines = [];
+      }
+    } else {
+      const match = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
+      if (match && match[1][0] === fence[0] && match[1].length >= fence.length) {
+        blocks.push(lines.join('\n') + '\n');
+        fence = null;
+      } else lines.push(line);
+    }
+  }
+  if (fence && lines.length) blocks.push(lines.join('\n') + '\n');
+  return blocks;
+}
+
+const longestBlock = (text) => codeBlocks(text).sort((a, b) => b.length - a.length)[0] ?? null;
+
+function jsonIn(text) {
+  const candidates = [...codeBlocks(text).sort((a, b) => b.length - a.length), String(text)];
+  for (const candidate of candidates) {
+    const from = candidate.indexOf('{');
+    const to = candidate.lastIndexOf('}');
+    if (from < 0 || to < from) continue;
+    try {
+      return JSON.parse(candidate.slice(from, to + 1));
+    } catch {}
+  }
+  return null;
+}
+
+function fenced(text) {
+  const longest = Math.max(2, ...(String(text).match(/`+/g) ?? []).map((run) => run.length));
+  const fence = '`'.repeat(longest + 1);
+  return `${fence}\n${String(text).replace(/\n$/, '')}\n${fence}`;
+}
+
+const section = (heading, body) => `## ${heading}\n\n${body}`;
+const bare = (line) => String(line).trim().replace(/^[-*]\s+/, '').trim();
+const oneLine = (line) => bare(String(line).replace(/\s*\n\s*/g, ' '));
+
+const hasLine = (description, line) => description.split('\n').some((l) => bare(l) === line);
+
+function addLine(description, line) {
+  if (hasLine(description, line)) return description;
+  const lines = description.replace(/\s+$/, '').split('\n');
+  const heading = lines.findIndex((l) => /^##\s+Rules\s*$/.test(l));
+  if (heading < 0) {
+    const before = lines.join('\n');
+    return `${before}${before ? '\n\n' : ''}## Rules\n\n- ${line}\n`;
+  }
+  let end = heading + 1;
+  while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end += 1;
+  let at = end;
+  while (at > heading + 1 && !lines[at - 1].trim()) at -= 1;
+  const added = at === heading + 1 ? ['', `- ${line}`] : [`- ${line}`];
+  lines.splice(at, 0, ...added);
+  return lines.join('\n') + '\n';
+}
+
+function changeLine(description, line, replaces) {
+  const old = replaces ? oneLine(replaces) : '';
+  const lines = description.split('\n');
+  const at = old ? lines.findIndex((l) => bare(l) === old && !/^#/.test(l)) : -1;
+  if (at < 0) return addLine(description, line);
+  if (old === line) return description;
+  if (hasLine(description, line)) lines.splice(at, 1);
+  else lines[at] = (lines[at].match(/^\s*[-*]\s+/)?.[0] ?? '') + line;
+  return lines.join('\n');
+}
+
+async function words(page) {
+  const places = [HERE, path.join(HERE, '..')].map((dir) =>
+    path.join(dir, 'tree', 'mechanics', 'tools', 'engine', page));
+  const file = places.find(existsSync);
+  if (!file) throw new Error(`Cannot find ${places[0]}`);
+  return (await readFile(file, 'utf8'))
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('>'))
+    .map((line) => line.replace(/^> ?/, ''))
+    .join('\n');
+}
+
+// ---------------------------------------------------------------- asking an AI
+
+function ask(command, message) {
+  return scratch((cwd) => new Promise((done) => {
+    const out = [];
+    const err = [];
+    const child = spawn(command, { shell: true, cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    child.stdout.on('data', (data) => out.push(data));
+    child.stderr.on('data', (data) => err.push(data));
+    child.stdin.on('error', () => {});
+    child.on('error', (error) => done({ text: null, cost: 0, problem: error.message }));
+    child.on('close', (code) => {
+      const printed = Buffer.concat(out).toString('utf8');
+      let answer = null;
+      try {
+        answer = JSON.parse(printed.trim());
+      } catch {}
+      const cost = Number.isFinite(answer?.cost) && answer.cost > 0 ? answer.cost : 0;
+      if (code === 0 && typeof answer?.text === 'string' && Number.isFinite(answer.cost)) {
+        done({ text: answer.text, cost });
+      } else {
+        const errors = Buffer.concat(err).toString('utf8');
+        done({ text: null, cost, problem: `No answer (exit ${code}).\n${errors}\n${printed}`.slice(0, 5000) });
+      }
+    });
+    child.stdin.end(message);
+  }));
+}
+
+const answerFile = (answer) => answer.text ?? answer.problem;
+
+// ---------------------------------------------------------------- the folder
+
+async function save(file, text) {
   await writeFile(`${file}.tmp`, text);
   await rename(`${file}.tmp`, file);
 }
 
-// Runs one builder or reader command. Never rejects.
-async function ask(command, message) {
-  const cwd = await mkdtemp(path.join(os.tmpdir(), 'canon-ask-'));
-  try {
-    return await new Promise((resolve) => {
-      const out = [];
-      let errors = '';
-      const proc = spawn(command, { shell: true, cwd, stdio: ['pipe', 'pipe', 'pipe'] });
-      proc.stdout.on('data', (d) => out.push(d));
-      proc.stderr.on('data', (d) => { errors = (errors + d).slice(-1000); });
-      proc.stdin.on('error', () => {});
-      proc.on('error', (e) => resolve({ text: null, cost: 0, why: e.message }));
-      proc.on('close', (code) => {
-        let reply = null;
-        try { reply = JSON.parse(Buffer.concat(out).toString('utf8').trim()); } catch { /* no answer */ }
-        const cost = Number.isFinite(reply?.cost) && reply.cost > 0 ? reply.cost : 0;
-        const good = code === 0 && typeof reply?.text === 'string' && Number.isFinite(reply?.cost);
-        resolve({
-          text: good ? reply.text.replace(/\r\n/g, '\n') : null,
-          cost,
-          why: good ? '' : `the command ended with ${code}. ${errors.trim()}`,
-        });
-      });
-      proc.stdin.end(message);
-    });
-  } finally {
-    await rm(cwd, { recursive: true, force: true }).catch(() => {});
+const saveJson = (file, value) => save(file, JSON.stringify(value, null, 2) + '\n');
+const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
+
+async function loadProject(folder) {
+  const settings = await readJson(path.join(folder, 'engine.json'));
+  for (const name of ['budget', 'batch', 'close']) {
+    if (!Number.isFinite(settings[name])) throw new Error(`engine.json needs a number called "${name}"`);
   }
+  for (const name of ['ask', 'file', 'runner', 'real']) {
+    if (typeof settings[name] !== 'string') throw new Error(`engine.json needs a text called "${name}"`);
+  }
+  if (!['ordinary', 'unusual'].includes(settings.detail)) throw new Error('"detail" is ordinary or unusual');
+  if (!settings.builders?.length) throw new Error('engine.json needs at least one builder');
+  if (!settings.reader?.command) throw new Error('engine.json needs a reader');
+  if (!(settings.batch >= 1)) throw new Error('"batch" has to be at least 1');
+  const real = path.resolve(folder, settings.real);
+  return {
+    folder,
+    settings,
+    starts: settings.starts?.length ? settings.starts : [{ name: 'none', text: '' }],
+    runner: path.resolve(folder, settings.runner),
+    real,
+    source: await readFile(path.join(real, settings.file), 'utf8'),
+    use: await readFile(path.join(folder, 'use.md'), 'utf8'),
+    descriptionFile: path.join(folder, 'description.md'),
+    logFile: path.join(folder, 'log.json'),
+  };
 }
 
-function codeBlocks(text) {
-  const found = [];
-  let fence = null;
-  let lines = [];
-  for (const line of text.split('\n')) {
-    const m = line.match(/^ {0,3}(`{3,}|~{3,})\s*(.*?)\s*$/);
-    if (!fence) {
-      if (m && !(m[1][0] === '`' && m[2].includes('`'))) {
-        fence = m[1];
-        lines = [];
+// ---------------------------------------------------------------- getting ready
+
+async function checkUsers(project, users) {
+  const numbers = Array.from({ length: 200 }, (_, i) => i);
+  for (const user of USERS) {
+    if (typeof users?.[user] !== 'string') return `There is no "${user}" function body in the answer.`;
+    const run = () => makeTries(project.runner, project.real, users[user], numbers, 20);
+    const first = await run();
+    const second = first.failures < 20 ? await run() : first;
+    let usable = 0;
+    let fine = 0;
+    let why = '';
+    for (const i of numbers) {
+      const a = first.outcomes[i];
+      const b = second.outcomes[i];
+      if (!a || !b) continue;
+      if (a.failed || b.failed) why ||= a.why ?? b.why;
+      else if (keyOf(a) !== keyOf(b)) {
+        why ||= `The same visit showed two different things when done twice:\n${a.did}\n${a.saw}\n---\n${b.did}\n${b.saw}`;
+      } else {
+        usable += 1;
+        if (!a.crashed) fine += 1;
+        else why ||= `It returned crashed: true.\n${a.did}\n${a.saw}`;
       }
-    } else if (m && m[1][0] === fence[0] && m[1].length >= fence.length && !m[2]) {
-      found.push(lines.join('\n'));
-      fence = null;
-    } else {
-      lines.push(line);
     }
-  }
-  if (fence) found.push(lines.join('\n'));
-  return found;
-}
-
-const longestBlock = (text) => codeBlocks(text).sort((a, b) => b.length - a.length)[0] ?? '';
-
-function readJson(text) {
-  if (!text) return null;
-  const candidates = [longestBlock(text), text];
-  for (const c of [...candidates]) candidates.push(c.slice(c.indexOf('{'), c.lastIndexOf('}') + 1));
-  for (const c of candidates) {
-    try {
-      const value = JSON.parse(c);
-      if (value && typeof value === 'object') return value;
-    } catch { /* try the next */ }
+    if (usable < numbers.length / 2 || !fine) {
+      return `The "${user}" user does not work on the real program. ${why}`.slice(0, 3000);
+    }
   }
   return null;
 }
 
-function fenced(body) {
-  const longest = Math.max(2, ...(body.match(/`+/g) ?? []).map((s) => s.length));
-  const fence = '`'.repeat(longest + 1);
-  return `${fence}\n${body.replace(/\n$/, '')}\n${fence}`;
-}
-
-const section = (title, body) => `## ${title}\n\n${fenced(body)}`;
-
-async function words(page) {
-  const file = path.join(path.dirname(SELF), 'tree', 'mechanics', 'tools', 'engine', `${page}.md`);
-  const quoted = (await readText(file)).split('\n').filter((l) => l.startsWith('>'));
-  if (!quoted.length) throw new Error(`There are no quoted lines in ${file}`);
-  return quoted.map((l) => l.replace(/^> ?/, '')).join('\n');
-}
-
-// ───────────────────────── Changing the description ─────────────────────────
-
-const bare = (line) => line.replace(/^\s*[-*]\s+/, '').trim();
-
-function applyChange(description, change) {
-  const line = bare(String(change.line ?? '').replace(/\s*\n\s*/g, ' '));
-  if (!line) return description;
-  const lines = description.replace(/\n+$/, '').split('\n');
-  const exists = lines.some((l) => bare(l) === line);
-  const old = change.replaces ? bare(String(change.replaces)) : '';
-  const at = old ? lines.findIndex((l) => !l.startsWith('#') && bare(l) === old) : -1;
-
-  if (at >= 0) {
-    if (old === line) return description;
-    if (exists) lines.splice(at, 1);
-    else lines[at] = (lines[at].match(/^\s*[-*]\s+/)?.[0] ?? '') + line;
-  } else {
-    if (exists) return description;
-    const head = lines.findIndex((l) => /^##\s+Rules\s*$/.test(l));
-    if (head < 0) {
-      lines.push('', '## Rules', '', `- ${line}`);
-    } else {
-      let end = head + 1;
-      while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end++;
-      let last = end - 1;
-      while (last > head && !lines[last].trim()) last--;
-      if (last === head) lines.splice(head + 1, 0, '', `- ${line}`);
-      else lines.splice(last + 1, 0, `- ${line}`);
-    }
-  }
-  return `${lines.join('\n')}\n`;
-}
-
-// ───────────────────────── Settings ─────────────────────────
-
-async function loadSettings(folder) {
-  const settings = JSON.parse(await readText(path.join(folder, 'engine.json')));
-  const need = (ok, what) => { if (!ok) throw new Error(`engine.json: ${what}`); };
-  need(Number.isFinite(settings.budget), '`budget` must be a number of dollars');
-  need(Number.isInteger(settings.batch) && settings.batch > 0, '`batch` must be a whole number above 0');
-  need(['ordinary', 'unusual'].includes(settings.detail), '`detail` must be "ordinary" or "unusual"');
-  need(Number.isFinite(settings.close), '`close` must be a percentage');
-  need(typeof settings.ask === 'string', '`ask` is missing');
-  need(typeof settings.file === 'string' && settings.file, '`file` is missing');
-  need(Array.isArray(settings.builders) && settings.builders.length
-    && settings.builders.every((b) => b.name && b.command), '`builders` must list names and commands');
-  need(settings.reader?.command, '`reader` needs a command');
-  need(settings.runner, '`runner` is missing');
-  need(settings.real, '`real` is missing');
-  settings.starts = settings.starts?.length ? settings.starts : [{ name: 'plain', text: '' }];
-  settings.runner = path.resolve(folder, settings.runner);
-  settings.real = path.resolve(folder, settings.real);
-  return settings;
-}
-
-// ───────────────────────── The real project ─────────────────────────
-
-// Does every try twice with the real project. A try that does not repeat is left out.
-async function tryReal(settings, users) {
-  const truth = {};
-  const problems = [];
-  for (const user of USERS) {
-    const job = { runner: settings.runner, folder: settings.real, body: users[user] };
-    const first = await pool(() => runTries(job, TRIES, REAL_CRASH_LIMIT));
-    const second = await pool(() => runTries(job, TRIES, REAL_CRASH_LIMIT));
-    truth[user] = Array.from({ length: TRIES }, (_, n) => {
-      const a = first.results[n];
-      const b = second.results[n];
-      const same = a && b && a.error === undefined && b.error === undefined && a.did === b.did && a.saw === b.saw;
-      return same ? { did: a.did, saw: a.saw } : null;
-    });
-    const error = [...first.results, ...second.results].find((r) => r?.error !== undefined)?.error;
-    const usable = truth[user].filter(Boolean).length;
-    if (first.crashes > CRASH_LIMIT || second.crashes > CRASH_LIMIT) {
-      problems.push(`The ${user} user failed on many visits to the real program:\n${error}`);
-    } else if (usable < TRIES / 2) {
-      problems.push(`The ${user} user saw something different on most visits when they were repeated on the real program. `
-        + `Get all chance from random, and leave out what changes by itself.${error ? `\n${error}` : ''}`);
-    }
-  }
-  return { truth, problem: problems.join('\n\n') };
-}
-
-// ───────────────────────── Getting ready ─────────────────────────
-
-async function getReady(folder, settings) {
-  const ready = path.join(folder, 'ready');
+async function getReady(project, log) {
+  const ready = path.join(project.folder, 'ready');
   await mkdir(ready, { recursive: true });
-  const description = await readText(path.join(folder, 'description.md'));
-  const use = await readText(path.join(folder, 'use.md'));
-  const real = await readText(path.join(settings.real, settings.file));
-  let cost = 0;
+  const description = await readFile(project.descriptionFile, 'utf8');
+  const { file } = project.settings;
+  const soFar = section('The description so far', fenced(description));
+  const program = section(`The real program, ${file}`, fenced(project.source));
 
-  const consult = async (name, message) => {
-    await writeFile(path.join(ready, `${name.replace('#', '-message')}.md`), message);
-    const reply = await ask(settings.reader.command, message);
-    await writeFile(path.join(ready, `${name.replace('#', '-answer')}.md`), reply.text ?? '');
-    cost += reply.cost;
-    return reply;
+  const spend = async (cost) => {
+    log.ready += cost;
+    log.spent += cost;
+    await saveJson(project.logFile, log);
+  };
+  const request = async (name, suffix, message) => {
+    await writeFile(path.join(ready, `${name}-message${suffix}.md`), message);
+    const answer = await ask(project.settings.reader.command, message);
+    await writeFile(path.join(ready, `${name}-answer${suffix}.md`), answerFile(answer));
+    await spend(answer.cost);
+    return answer;
   };
 
-  const describeMessage = [
-    await words('describe'),
-    section('The description so far', description),
-    section(`The real program, ${settings.file}`, real),
-  ].join('\n\n');
-  const usersMessage = [
-    await words('users'),
-    section('How the program is used from code', use),
-    section('The description', description),
-    section(`The real program, ${settings.file}`, real),
-  ].join('\n\n');
+  const describeMessage = [await words('describe.md'), soFar, program].join('\n\n');
+  const usersMessage = [await words('users.md'),
+    section('How the program is used from code', project.use), soFar, program].join('\n\n');
 
-  console.log('Getting ready: asking for the first description and two pretend users.');
+  console.log('Getting ready: asking for a description and two pretend users.');
+  const [described, firstUsers] = await Promise.all([
+    request('describe', '', describeMessage),
+    request('users', '', usersMessage),
+  ]);
 
-  const getRules = async () => {
-    const reply = await consult('describe#', describeMessage);
-    if (reply.text === null) throw new Error(`The reader gave no description: ${reply.why}`);
-    const block = longestBlock(reply.text) || reply.text;
-    const rules = block.split('\n').filter((l) => /^\s*- /.test(l)).map(bare);
-    if (!rules.length) throw new Error('The reader returned no rules. See ready/describe-answer.md.');
-    return rules;
-  };
-
-  const getUsers = async () => {
-    let message = usersMessage;
-    let problem = '';
-    for (const suffix of ['', '-2']) {
-      const file = (kind) => path.join(ready, `users-${kind}${suffix}.md`);
-      await writeFile(file('message'), message);
-      const reply = await ask(settings.reader.command, message);
-      await writeFile(file('answer'), reply.text ?? '');
-      cost += reply.cost;
-      const users = readJson(reply.text);
-      let truth;
-      if (reply.text === null) {
-        problem = `The reader gave no answer: ${reply.why}`;
-      } else if (typeof users?.ordinary !== 'string' || typeof users?.unusual !== 'string') {
-        problem = 'The answer was not one JSON object with the strings "ordinary" and "unusual".';
-      } else {
-        ({ truth, problem } = await tryReal(settings, users));
-        if (!problem) return { users: { ordinary: users.ordinary, unusual: users.unusual }, truth };
-      }
-      message = [
-        usersMessage,
-        section('Your last answer', reply.text ?? ''),
-        section('What went wrong with it', problem),
-      ].join('\n\n');
-    }
-    throw new Error(`The pretend users do not work on the real project.\n${problem}`);
-  };
-
-  // Both are asked at once. Let both finish before giving up on either.
-  const [rules, users] = await Promise.allSettled([getRules(), getUsers()]);
-  if (rules.status === 'rejected') throw rules.reason;
-  if (users.status === 'rejected') throw users.reason;
-
-  let next = description;
-  for (const line of rules.value) next = applyChange(next, { line });
-  await writeAtomic(path.join(folder, 'description.md'), next);
-  await writeFile(path.join(ready, 'users.json'), JSON.stringify(users.value.users, null, 2));
-  return { cost, truth: users.value.truth };
-}
-
-// ───────────────────────── Choosing ─────────────────────────
-
-function tally(log, key) {
-  const stats = new Map();
-  for (const build of log.turns.flatMap((t) => t.builds)) {
-    const s = stats.get(build[key]) ?? { builds: 0, cost: 0, points: 0, dearest: 0 };
-    s.builds++;
-    s.cost += build.cost;
-    s.points += build.points;
-    s.dearest = Math.max(s.dearest, build.cost);
-    stats.set(build[key], s);
+  let users = firstUsers.text === null ? null : jsonIn(firstUsers.text);
+  let problem = await checkUsers(project, users);
+  if (problem) {
+    console.log('The pretend users do not work. Asking once more.');
+    const again = [usersMessage,
+      ...(firstUsers.text === null ? [] : [section('Your last answer', fenced(firstUsers.text))]),
+      section('What went wrong with it', fenced(problem))].join('\n\n');
+    const answer = await request('users', '-2', again);
+    users = answer.text === null ? null : jsonIn(answer.text);
+    problem = await checkUsers(project, users);
+    if (problem) throw new Error(`The pretend users still do not work.\n${problem}`);
   }
-  return stats;
+
+  if (described.text === null) throw new Error(`The reader did not describe the project.\n${described.problem}`);
+  const rules = (longestBlock(described.text) ?? described.text)
+    .split('\n').filter((line) => /^\s*- /.test(line)).map(oneLine).filter(Boolean);
+  if (!rules.length) throw new Error('The reader returned no lines for the description.');
+
+  await save(project.descriptionFile, rules.reduce(addLine, description));
+  await saveJson(path.join(ready, 'users.json'), { ordinary: users.ordinary, unusual: users.unusual });
 }
 
-const builderScore = (s) => (s ? s.points / Math.max(s.cost, 1e-9) : 0);
-const startScore = (s) => (s ? s.points / s.builds : 0);
+// ---------------------------------------------------------------- choosing
 
-// The highest score, where each earlier choice in this turn has halved it.
-function best(candidates, score, uses) {
-  const value = (c) => score(c) * 0.5 ** (uses.get(c.name) ?? 0);
-  return [...candidates].sort((a, b) => value(b) - value(a) || (uses.get(a.name) ?? 0) - (uses.get(b.name) ?? 0))[0];
+const allBuilds = (log) => log.turns.flatMap((turn) => turn.builds);
+
+function builderScore(log, name) {
+  const builds = allBuilds(log).filter((b) => b.builder === name);
+  const points = builds.reduce((sum, b) => sum + b.points, 0);
+  const cost = builds.reduce((sum, b) => sum + b.cost, 0);
+  return points / Math.max(cost, 1e-6);
 }
 
-function chooseBuilders(settings, log, proof, allowNew) {
-  const { builders, batch } = settings;
-  if (proof) return Array(PROOF_BUILDS).fill(builders[0]);
-  if (!log.turns.length) return Array.from({ length: batch }, (_, i) => builders[i % builders.length]);
-  const stats = tally(log, 'builder');
-  const tried = builders.filter((b) => stats.has(b.name));
-  const untried = builders.find((b) => !stats.has(b.name));
-  const chosen = [];
-  const uses = new Map();
-  const take = (b) => {
-    chosen.push(b);
-    uses.set(b.name, (uses.get(b.name) ?? 0) + 1);
-  };
-  if (untried && (allowNew || !tried.length)) take(untried);
-  while (chosen.length < batch) {
-    take(tried.length ? best(tried, (b) => builderScore(stats.get(b.name)), uses) : untried);
+function startScore(log, name) {
+  const builds = allBuilds(log).filter((b) => b.start === name);
+  return builds.length ? builds.reduce((sum, b) => sum + b.points, 0) / builds.length : 0;
+}
+
+// Highest score, halved for each time it has been chosen in this turn.
+function best(list, score, chosen) {
+  const times = (item) => chosen.get(item.name) ?? 0;
+  return [...list].sort((a, b) =>
+    score(b) * 0.5 ** times(b) - score(a) * 0.5 ** times(a) || times(a) - times(b))[0];
+}
+
+function plan(project, log, proof, allowNew) {
+  const { builders, batch } = project.settings;
+  const { starts } = project;
+  if (proof) {
+    return Array.from({ length: 10 }, (_, i) => ({ builder: builders[0], start: starts[i % starts.length] }));
   }
-  return chosen;
-}
-
-function chooseStarts(settings, log, proof, count) {
-  const { starts } = settings;
-  if (proof) return Array.from({ length: count }, (_, i) => starts[i % starts.length]);
-  const stats = tally(log, 'start');
-  const untried = starts.filter((s) => !stats.has(s.name));
-  const uses = new Map();
-  return Array.from({ length: count }, () => {
-    const start = untried.shift() ?? best(starts, (s) => startScore(stats.get(s.name)), uses);
-    uses.set(start.name, (uses.get(start.name) ?? 0) + 1);
-    return start;
+  const tried = new Set(allBuilds(log).map((b) => b.builder));
+  const usedStarts = new Set(allBuilds(log).map((b) => b.start));
+  const chosenBuilders = new Map();
+  const chosenStarts = new Map();
+  const note = (map, name) => map.set(name, (map.get(name) ?? 0) + 1);
+  const first = !log.turns.length;
+  const newcomer = !first && allowNew ? builders.find((b) => !tried.has(b.name)) : undefined;
+  const known = builders.filter((b) => tried.has(b.name));
+  return Array.from({ length: Math.floor(batch) }, (_, i) => {
+    let builder;
+    if (first) builder = builders[i % builders.length];
+    else if (i === 0 && newcomer) builder = newcomer;
+    else builder = best(known.length ? known : builders, (b) => builderScore(log, b.name), chosenBuilders);
+    note(chosenBuilders, builder.name);
+    const start = starts.find((s) => !usedStarts.has(s.name))
+      ?? best(starts, (s) => startScore(log, s.name), chosenStarts);
+    usedStarts.add(start.name);
+    note(chosenStarts, start.name);
+    return { builder, start };
   });
 }
 
-function expectedCost(log, builders) {
-  const stats = tally(log, 'builder');
-  const dearest = Math.max(0, ...[...stats.values()].map((s) => s.dearest));
-  const builds = sum(builders.map((b) => {
-    const s = stats.get(b.name);
-    return s ? s.cost / s.builds : 5 * dearest;
-  }));
-  const readings = [];
-  let before = log.ready;
-  for (const turn of log.turns) {
-    if (turn.examples > 0) readings.push(Math.max(0, turn.spent - before - sum(turn.builds.map((b) => b.cost))));
-    before = turn.spent;
-  }
-  const reader = readings.length ? sum(readings) / readings.length : log.ready / 2;
-  return builds + reader;
-}
+// ---------------------------------------------------------------- stopping
 
-// The builders for the next turn, or null if it would be too dear.
-function planTurn(settings, log, proof) {
-  const spent = log.turns.at(-1)?.spent ?? log.ready;
-  const fits = (builders) => spent + expectedCost(log, builders) <= settings.budget + 1e-9;
-  for (const allowNew of [true, false]) {
-    const builders = chooseBuilders(settings, log, proof, allowNew);
-    if (fits(builders)) return builders;
-  }
-  return null;
-}
-
-// ───────────────────────── Stopping ─────────────────────────
-
-function closeEnough(turn, settings) {
+function closeEnough(project, turn) {
+  const { close, detail } = project.settings;
   const working = turn.builds.filter((b) => b.works);
-  return working.length >= 2 && working.every((b) => b.ordinary <= settings.close
-    && (settings.detail === 'ordinary' || b.unusual <= settings.close));
+  return working.length >= 2 && working.every((b) =>
+    b.ordinary <= close && (detail === 'ordinary' || b.unusual <= close));
 }
 
-const proofNext = (log, settings) => {
-  const last = log.turns.at(-1);
-  return Boolean(last && !last.proof && closeEnough(last, settings));
-};
-
-// A proof that ended the run was never explained, so it says nothing about being stuck.
-const unexplained = (turn) => turn.proof && turn.examples === 0
-  && turn.builds.some((b) => b.works && (b.ordinary > 0 || b.unusual > 0));
-
-function stopReason(log, settings) {
-  const last = log.turns.at(-1);
-  if (!last) return null;
-  if (last.proof && closeEnough(last, settings)) return 'settled';
-  if (proofNext(log, settings)) return null;
-  const two = log.turns.slice(-2);
-  if (two.length === 2 && two.every((t) => !t.changed.length && !unexplained(t))) return 'stuck';
-  return null;
+function expectedCost(log, places) {
+  const builds = allBuilds(log);
+  const dearest = Math.max(0, ...builds.map((b) => b.cost));
+  const building = places.reduce((sum, { builder }) => {
+    const costs = builds.filter((b) => b.builder === builder.name).map((b) => b.cost);
+    return sum + (costs.length ? Math.max(...costs) : 5 * dearest);
+  }, 0);
+  const reading = Math.max(log.ready / 2, ...log.turns.map((t) => t.reader ?? 0));
+  return building + reading;
 }
 
-// ───────────────────────── One turn ─────────────────────────
+// Either the reason to stop, or the next turn.
+function nextTurn(project, log) {
+  const last = log.turns.at(-1);
+  if (last?.proof && closeEnough(project, last)) return { stopped: 'settled' };
+  const proof = Boolean(last && !last.proof && closeEnough(project, last));
+  const lastTwo = log.turns.filter((t) => t.explained !== false).slice(-2);
+  if (!proof && lastTwo.length === 2 && lastTwo.every((t) => !t.changed.length)) return { stopped: 'stuck' };
+  const tooDear = (places) => log.spent + expectedCost(log, places) > project.settings.budget + 1e-9;
+  let places = plan(project, log, proof, true);
+  if (tooDear(places) && !proof) places = plan(project, log, proof, false);
+  if (tooDear(places) || log.spent >= project.settings.budget) return { stopped: 'budget' };
+  return { proof, places };
+}
 
-async function compare(settings, users, truth, build) {
-  build.results = {};
-  build.works = false;
-  if (build.hasCode) {
-    const opening = await pool(() => runTries(
-      { runner: settings.runner, folder: build.dir, check: true }, 1, 1));
-    build.works = opening.results[0]?.error === undefined;
-  }
-  let crashes = 0;
+// ---------------------------------------------------------------- one turn
+
+async function build(project, dir, id, place, description) {
+  await mkdir(dir, { recursive: true });
+  const message = [place.start.text, project.settings.ask, description].filter(Boolean).join('\n\n');
+  await writeFile(path.join(dir, 'message.md'), message);
+  const answer = await ask(place.builder.command, message);
+  await writeFile(path.join(dir, 'answer.md'), answerFile(answer));
+  const code = answer.text === null ? null : longestBlock(answer.text);
+  if (code?.trim()) await writeFile(path.join(dir, project.settings.file), code);
+  return {
+    id, builder: place.builder.name, start: place.start.name, cost: answer.cost,
+    works: Boolean(code?.trim()), points: 0, ordinary: 100, unusual: 100,
+  };
+}
+
+async function tryReal(project, users) {
+  const numbers = Array.from({ length: TRIES }, (_, i) => i);
+  const real = { counted: {}, outcomes: {}, crashes: [], crashTries: 0 };
   for (const user of USERS) {
-    if (!build.works) {
-      build[user] = 100;
-      continue;
+    const first = await makeTries(project.runner, project.real, users[user], numbers, 100);
+    const second = await makeTries(project.runner, project.real, users[user], numbers, 100);
+    real.outcomes[user] = first.outcomes;
+    real.counted[user] = [];
+    for (const i of numbers) {
+      const a = first.outcomes[i];
+      const b = second.outcomes[i];
+      if (!a || !b) continue;
+      const crash = [a, b].find((o) => o.failed || o.crashed);
+      if (crash) {
+        real.crashTries += 1;
+        real.crashes.push({ user, did: crash.did ?? `try ${i}: ${crash.why}` });
+      } else if (keyOf(a) === keyOf(b)) real.counted[user].push(i);
     }
-    const run = await pool(() => runTries(
-      { runner: settings.runner, folder: build.dir, body: users[user] }, TRIES, CRASH_LIMIT - crashes));
-    crashes += run.crashes;
-    build.results[user] = run.results;
-    let counted = 0;
-    let differs = 0;
-    truth[user].forEach((real, n) => {
-      if (!real) return;
-      counted++;
-      if (differsFrom(real, run.results[n])) differs++;
-    });
-    build[user] = counted ? (100 * differs) / counted : 0;
   }
+  const seen = new Set();
+  real.crashes = real.crashes
+    .sort((a, b) => a.did.length - b.did.length)
+    .filter((c) => !seen.has(c.did) && seen.add(c.did))
+    .slice(0, 20);
+  return real;
 }
 
-const differsFrom = (real, got) => !got || got.error !== undefined || got.did !== real.did || got.saw !== real.saw;
-const answerKey = (got) => (!got || got.error !== undefined ? 'crashed' : `${got.did}\u0000${got.saw}`);
+async function compare(project, users, real, turnDir, builds) {
+  const size = Math.max(1, os.availableParallelism() - 1);
+  const results = await pool(builds, size, async (record, index) => {
+    if (!record.works) return null;
+    const folder = path.join(turnDir, String(index + 1));
+    if (!(await canOpen(project.runner, folder)).ok) {
+      record.works = false;
+      return null;
+    }
+    const outcomes = {};
+    let allowed = 5;
+    for (const user of USERS) {
+      const made = await makeTries(project.runner, folder, users[user], real.counted[user], allowed);
+      allowed -= made.failures;
+      outcomes[user] = made.outcomes;
+    }
+    return outcomes;
+  });
 
-function givePoints(builds, truth) {
-  for (const build of builds) build.points = 0;
-  const working = builds.filter((b) => b.works);
+  builds.forEach((record, index) => {
+    if (!results[index]) return;
+    for (const user of USERS) {
+      const counted = real.counted[user];
+      const differing = counted.filter((i) =>
+        keyOf(results[index][user][i]) !== keyOf(real.outcomes[user][i])).length;
+      record[user] = counted.length ? (100 * differing) / counted.length : 100;
+    }
+  });
+
+  const working = results.map((_, index) => index).filter((index) => results[index]);
   for (const user of USERS) {
-    truth[user].forEach((real, n) => {
-      if (!real) return;
+    for (const i of real.counted[user]) {
       const answers = new Map();
-      for (const build of working) {
-        const key = answerKey(build.results[user][n]);
+      for (const index of working) {
+        const key = keyOf(results[index][user][i]);
         if (!answers.has(key)) answers.set(key, []);
-        answers.get(key).push(build);
+        answers.get(key).push(index);
       }
       const ordered = [...answers].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));
-      for (const [, givers] of ordered.slice(1)) {
-        for (const build of givers) build.points += 1 / givers.length;
+      for (const [, who] of ordered.slice(1)) {
+        for (const index of who) builds[index].points += 1 / who.length;
       }
-    });
+    }
   }
+  return results;
 }
 
-function chooseExamples(builds, truth) {
-  const working = builds.filter((b) => b.works);
-  const chosen = [];
-  const seen = new Set();
-  for (const user of USERS) {
-    const limit = user === 'ordinary' ? MAX_ORDINARY : MAX_EXAMPLES;
-    // A try that was not made, after too many crashes, cannot be shown.
-    const queues = working.map((build) => truth[user]
-      .map((real, n) => ({ user, n, real }))
-      .filter(({ real, n }) => real && build.results[user][n] && differsFrom(real, build.results[user][n]))
-      .sort((a, b) => a.real.did.length - b.real.did.length || a.n - b.n));
+function chooseExamples(real, results) {
+  const working = results.filter(Boolean);
+  const used = new Set();
+  const examples = [];
+  for (const [user, limit] of [['ordinary', 16], ['unusual', 24]]) {
+    const outcomes = real.outcomes[user];
+    const queues = working.map((result) => real.counted[user]
+      .filter((i) => result[user][i] && keyOf(result[user][i]) !== keyOf(outcomes[i]))
+      .sort((a, b) => outcomes[a].did.length - outcomes[b].did.length || a - b));
     const at = queues.map(() => 0);
-    let more = true;
-    while (more && chosen.length < limit) {
-      more = false;
-      queues.forEach((queue, q) => {
-        if (chosen.length >= limit) return;
-        while (at[q] < queue.length && seen.has(queue[at[q]].real.did)) at[q]++;
-        if (at[q] >= queue.length) return;
-        const example = queue[at[q]++];
-        seen.add(example.real.did);
-        chosen.push(example);
-        more = true;
-      });
+    let found = true;
+    while (found && examples.length < limit) {
+      found = false;
+      for (let q = 0; q < queues.length && examples.length < limit; q += 1) {
+        while (at[q] < queues[q].length && used.has(outcomes[queues[q][at[q]]].did)) at[q] += 1;
+        if (at[q] >= queues[q].length) continue;
+        const i = queues[q][at[q]];
+        used.add(outcomes[i].did);
+        const answers = new Map();
+        for (const result of working) {
+          const outcome = result[user][i];
+          const key = keyOf(outcome);
+          if (key === keyOf(outcomes[i])) continue;
+          const entry = answers.get(key) ?? { outcome, builds: 0 };
+          entry.outcome ??= outcome;
+          entry.builds += 1;
+          answers.set(key, entry);
+        }
+        examples.push({ number: examples.length + 1, user, real: outcomes[i], answers: [...answers.values()] });
+        found = true;
+      }
     }
   }
-  return chosen;
+  return examples;
 }
 
-const oneLine = (s) => clip(s.includes('\n') ? JSON.stringify(s) : s, 2000);
-
-function showExample({ user, n, real }, number, builds) {
-  const answers = new Map();
-  for (const build of builds.filter((b) => b.works)) {
-    const got = build.results[user][n];
-    if (!got || !differsFrom(real, got)) continue;
-    const key = answerKey(got);
-    const entry = answers.get(key) ?? { got, count: 0 };
-    entry.count++;
-    answers.set(key, entry);
-  }
-  const parts = [
-    `### Example ${number} (${user} user)`,
-    `What was done: ${oneLine(real.did)}`,
-    `The real program showed:\n\n${fenced(clip(real.saw))}`,
-  ];
-  for (const { got, count } of [...answers.values()].sort((a, b) => b.count - a.count)) {
-    const who = `${count} ${count === 1 ? 'build' : 'builds'}`;
-    if (got.error !== undefined) {
-      parts.push(`${who} crashed or did not end.`);
-    } else {
-      const done = got.did === real.did ? '' : `, where what was done became: ${oneLine(got.did)}\nIt`;
-      parts.push(`${who}${done} showed:\n\n${fenced(clip(got.saw))}`);
+function showExample({ number, user, real, answers }) {
+  const cut = (text) => (text.length > 4000 ? `${text.slice(0, 4000)}\n(cut short)` : text);
+  const parts = [`### Example ${number} (${user} user)`,
+    'What was done:', fenced(cut(real.did)),
+    'What the real program showed:', fenced(cut(real.saw))];
+  for (const { outcome, builds } of answers) {
+    const who = `${builds} build${builds === 1 ? '' : 's'}`;
+    if (!outcome || outcome.failed) {
+      parts.push(`${who} crashed or did not finish.`);
+      continue;
     }
+    parts.push(`${who} ${outcome.crashed ? 'broke, and showed' : 'showed'}:`, fenced(cut(outcome.saw)));
+    if (outcome.did !== real.did) parts.push('There, what was done was:', fenced(cut(outcome.did)));
   }
   return parts.join('\n\n');
 }
 
-async function oneTurn(folder, settings, log, users, truth, builders, proof) {
-  const number = log.turns.length + 1;
-  const dir = path.join(folder, 'turns', String(number));
-  await rm(dir, { recursive: true, force: true });
-  await mkdir(dir, { recursive: true });
-  const description = await readText(path.join(folder, 'description.md'));
-  await writeFile(path.join(dir, 'description.md'), description);
-  let spent = log.turns.at(-1)?.spent ?? log.ready;
+async function explain(project, log, turnDir, description, examples) {
+  const offered = log.turns.flatMap((t) => t.offered.map((c) => `- ${c.line}`));
+  const message = [
+    await words('explain.md'),
+    section('The description', fenced(description)),
+    section(`The real program, ${project.settings.file}`, fenced(project.source)),
+    section('Already offered to the owner', offered.length ? offered.join('\n') : 'Nothing yet.'),
+    section('Examples', examples.map(showExample).join('\n\n')),
+  ].join('\n\n');
+  await writeFile(path.join(turnDir, 'reader-message.md'), message);
+  const answer = await ask(project.settings.reader.command, message);
+  await writeFile(path.join(turnDir, 'reader-answer.md'), answerFile(answer));
+  const changes = answer.text === null ? null : jsonIn(answer.text)?.changes;
+  return { cost: answer.cost, changes: Array.isArray(changes) ? changes : [] };
+}
 
-  // 1. Build
-  const starts = chooseStarts(settings, log, proof, builders.length);
-  console.log(`Turn ${number}${proof ? ' (proof)' : ''}: ${builders.length} builds.`);
-  const builds = await Promise.all(builders.map(async (builder, i) => {
-    const start = starts[i];
-    const buildDir = path.join(dir, String(i + 1));
-    await mkdir(buildDir, { recursive: true });
-    const message = [start.text, settings.ask, description].filter(Boolean).join('\n\n');
-    await writeFile(path.join(buildDir, 'message.md'), message);
-    const reply = await ask(builder.command, message);
-    await writeFile(path.join(buildDir, 'answer.md'), reply.text ?? '');
-    const code = longestBlock(reply.text ?? '');
-    const hasCode = Boolean(code.trim());
-    if (hasCode) {
-      const target = path.join(buildDir, settings.file);
-      await mkdir(path.dirname(target), { recursive: true });
-      await writeFile(target, `${code}\n`);
-    }
-    return {
-      id: `${number}/${i + 1}`, builder: builder.name, start: start.name, cost: reply.cost, dir: buildDir, hasCode,
+function decide(project, log, description, changes, examples) {
+  const offeredBefore = new Set(log.turns.flatMap((t) => t.offered.map((c) => c.line)));
+  const changed = [];
+  const offered = [];
+  for (const raw of changes) {
+    if (typeof raw?.line !== 'string' || !oneLine(raw.line)) continue;
+    const shown = (Array.isArray(raw.examples) ? raw.examples : [])
+      .map((n) => examples[Number(n) - 1]).filter(Boolean);
+    const change = {
+      line: oneLine(raw.line),
+      ...(typeof raw.replaces === 'string' && raw.replaces.trim() ? { replaces: oneLine(raw.replaces) } : {}),
+      examples: shown.map((e) => e.number),
+      ...(raw.accident === true ? { accident: true } : {}),
+      seen: shown.map((e) => ({ user: e.user, did: e.real.did })),
     };
-  }));
-  spent += sum(builds.map((b) => b.cost));
+    const onlyUnusual = shown.length > 0 && shown.every((e) => e.user === 'unusual');
+    if (change.accident || (project.settings.detail === 'ordinary' && onlyUnusual)) {
+      if (!offeredBefore.has(change.line)) {
+        offeredBefore.add(change.line);
+        offered.push(change);
+      }
+      continue;
+    }
+    const updated = changeLine(description, change.line, change.replaces);
+    if (updated !== description) {
+      description = updated;
+      changed.push(change);
+    }
+  }
+  return { description, changed, offered };
+}
 
-  // 2. Compare
-  await Promise.all(builds.map((build) => compare(settings, users, truth, build)));
-  givePoints(builds, truth);
+async function takeTurn(project, log, users, real, { proof, places }) {
+  const number = log.turns.length + 1;
+  const turnDir = path.join(project.folder, 'turns', String(number));
+  await rm(turnDir, { recursive: true, force: true });
+  await mkdir(turnDir, { recursive: true });
+  const description = await readFile(project.descriptionFile, 'utf8');
+  await writeFile(path.join(turnDir, 'description.md'), description);
 
-  const turn = {
-    turn: number,
-    proof,
-    spent,
-    builds: builds.map(({ id, builder, start, cost, works, points, ordinary, unusual }) => (
-      { id, builder, start, cost, works, points, ordinary, unusual })),
-    examples: 0,
-    changed: [],
-    offered: [],
-  };
+  console.log(`Turn ${number}${proof ? ' (proof)' : ''}: building ${places.length}.`);
+  const builds = await Promise.all(places.map((place, i) =>
+    build(project, path.join(turnDir, String(i + 1)), `${number}/${i + 1}`, place, description)));
+  log.spent += builds.reduce((sum, b) => sum + b.cost, 0);
+  await saveJson(project.logFile, log);
 
-  // 3. Stop?
-  let next = description;
-  if (!(proof && closeEnough(turn, settings))) {
-    // 4. Explain
-    const examples = chooseExamples(builds, truth);
+  console.log(`Turn ${number}: comparing.`);
+  await saveJson(path.join(project.folder, 'crashes.json'), real.crashes);
+  log.crashTries = real.crashTries;
+  log.counted = { ordinary: real.counted.ordinary.length, unusual: real.counted.unusual.length };
+  const results = await compare(project, users, real, turnDir, builds);
+
+  const turn = { turn: number, proof, spent: log.spent, builds, examples: 0, changed: [], offered: [], reader: 0, explained: true };
+  if (proof && closeEnough(project, turn)) {
+    turn.explained = false;
+  } else {
+    const examples = chooseExamples(real, results);
     turn.examples = examples.length;
     if (examples.length) {
-      const message = [
-        await words('explain'),
-        section('The description', description),
-        section(`The real program, ${settings.file}`, await readText(path.join(settings.real, settings.file))),
-        `## The examples\n\n${examples.map((e, i) => showExample(e, i + 1, builds)).join('\n\n')}`,
-      ].join('\n\n');
-      await writeFile(path.join(dir, 'reader-message.md'), message);
-      const reply = await ask(settings.reader.command, message);
-      await writeFile(path.join(dir, 'reader-answer.md'), reply.text ?? '');
-      turn.spent += reply.cost;
-      const answer = readJson(reply.text);
-      if (!Array.isArray(answer?.changes)) {
-        console.log(`  The reader gave no usable answer. ${reply.why}`);
-      }
-
-      // 5. Decide
-      for (const raw of Array.isArray(answer?.changes) ? answer.changes : []) {
-        if (typeof raw?.line !== 'string' || !bare(raw.line)) continue;
-        const change = {
-          line: bare(raw.line.replace(/\s*\n\s*/g, ' ')),
-          ...(typeof raw.replaces === 'string' && raw.replaces.trim() ? { replaces: raw.replaces } : {}),
-          examples: (Array.isArray(raw.examples) ? raw.examples : [])
-            .map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= examples.length),
-        };
-        const onlyUnusual = change.examples.length > 0
-          && change.examples.every((n) => examples[n - 1].user === 'unusual');
-        if (settings.detail === 'ordinary' && onlyUnusual) {
-          turn.offered.push(change);
-          continue;
-        }
-        const after = applyChange(next, change);
-        if (after !== next) turn.changed.push(change);
-        next = after;
-      }
+      console.log(`Turn ${number}: explaining ${examples.length} examples.`);
+      const answer = await explain(project, log, turnDir, description, examples);
+      turn.reader = answer.cost;
+      log.spent += answer.cost;
+      turn.spent = log.spent;
+      const decided = decide(project, log, description, answer.changes, examples);
+      turn.changed = decided.changed;
+      turn.offered = decided.offered;
+      if (decided.description !== description) await save(project.descriptionFile, decided.description);
     }
   }
-
-  if (next !== description) await writeAtomic(path.join(folder, 'description.md'), next);
   log.turns.push(turn);
-  log.spent = turn.spent;
-  const working = turn.builds.filter((b) => b.works);
-  const worst = (user) => (working.length ? `${Math.max(...working.map((b) => b[user])).toFixed(1)}%` : '-');
-  console.log(`  ${working.length} of ${turn.builds.length} work. Worst differences: ordinary ${worst('ordinary')}, `
-    + `unusual ${worst('unusual')}. ${turn.changed.length} changes, ${turn.offered.length} offered. `
-    + `Spent ${money(turn.spent)}.`);
+  await saveJson(project.logFile, log);
 }
 
-// ───────────────────────── The report ─────────────────────────
+// ---------------------------------------------------------------- the report
 
-const STOPPED = {
-  settled: 'Settled: the builds are close enough to the real project, and ten more agreed.',
-  stuck: 'Stuck: two turns in a row led to no change in the description.',
-  budget: 'Out of budget: another turn was expected to cost more than is left.',
-};
-
-async function writeReport(folder, settings, log) {
-  const out = ['# Engine report', ''];
-  out.push(STOPPED[log.stopped] ?? 'Still running, or interrupted.', '');
-
-  out.push('## How close the builds are', '',
-    `Each figure is the share of visits on which a working build differs from the real project: the average, `
-    + `then the worst. Close enough means no more than ${settings.close}% for `
-    + `${settings.detail === 'ordinary' ? 'the ordinary user' : 'both users'}.`, '',
-    '| Turn | Builds that work | Ordinary | Unusual | Lines changed | Spent |',
-    '| --- | --- | --- | --- | --- | --- |');
-  for (const turn of log.turns) {
-    const working = turn.builds.filter((b) => b.works);
-    const figure = (user) => (working.length
-      ? `${(sum(working.map((b) => b[user])) / working.length).toFixed(1)}% / `
-        + `${Math.max(...working.map((b) => b[user])).toFixed(1)}%`
-      : '-');
-    out.push(`| ${turn.turn}${turn.proof ? ' (proof)' : ''} | ${working.length} of ${turn.builds.length} `
-      + `| ${figure('ordinary')} | ${figure('unusual')} | ${turn.changed.length} | ${money(turn.spent)} |`);
-  }
-
-  const shown = async (turn, change) => {
-    const message = await readText(path.join(folder, 'turns', String(turn), 'reader-message.md')).catch(() => '');
-    return change.examples.slice(0, 3).map((n) => {
-      const found = message.match(new RegExp(`^### Example ${n} \\((\\w+) user\\)\\n\\nWhat was done: (.*)$`, 'm'));
-      return found ? `  - Shown by example ${n}, ${found[1]}: ${clip(found[2], 200)}` : `  - Shown by example ${n}`;
-    });
+async function writeReport(project, log) {
+  const crashFile = path.join(project.folder, 'crashes.json');
+  const crashes = existsSync(crashFile) ? await readJson(crashFile) : [];
+  const money = (n) => `$${n.toFixed(4)}`;
+  const inline = (text) => {
+    const flat = String(text).replace(/\s+/g, ' ').trim();
+    return flat.length > 300 ? `${flat.slice(0, 300)}…` : flat;
   };
-  for (const [title, key, empty] of [
-    ['What was added', 'changed', 'Nothing yet.'],
-    ['Offered to you', 'offered', 'Nothing.'],
-  ]) {
-    out.push('', `## ${title}`, '');
-    if (key === 'offered') {
-      out.push('Only unusual use showed these, so they were not made. Add any that you care about to the description.', '');
-    }
-    const listed = new Set();
-    for (const turn of log.turns) {
-      for (const change of turn[key]) {
-        if (key === 'offered' && listed.has(change.line)) continue;
-        listed.add(change.line);
-        out.push(`- Turn ${turn.turn}: ${change.line}`);
-        if (change.replaces) out.push(`  - In place of: ${bare(change.replaces)}`);
-        out.push(...await shown(turn.turn, change));
-      }
-    }
-    if (!listed.size) out.push(empty);
-  }
+  const list = (items, none) => (items.length ? items.join('\n') : none);
+  const shownBy = (change) => (change.seen ?? []).slice(0, 3)
+    .map((s) => `  - ${s.user}: ${inline(s.did)}`).join('\n');
+  const entry = (change, turn) => [`- ${change.line} (turn ${turn})`,
+    ...(change.replaces ? [`  - replaces: ${change.replaces}`] : []),
+    ...(change.seen?.length ? [shownBy(change)] : [])].join('\n');
+  const offered = log.turns.flatMap((t) => t.offered.map((c) => ({ c, turn: t.turn })));
+  const range = (builds, user) => {
+    if (!builds.length) return '-';
+    const values = builds.map((b) => b[user]);
+    return `${Math.min(...values).toFixed(1)}% to ${Math.max(...values).toFixed(1)}%`;
+  };
+  const rows = log.turns.map((t) => {
+    const working = t.builds.filter((b) => b.works);
+    return `| ${t.turn}${t.proof ? ' (proof)' : ''} | ${working.length} of ${t.builds.length} | ${range(working, 'ordinary')} | ${range(working, 'unusual')} |`;
+  });
+  const names = (field) => [...new Set(allBuilds(log).map((b) => b[field]))];
+  const why = {
+    settled: 'Settled: the builds are close enough, and ten more agree.',
+    stuck: 'Stuck: two turns in a row changed nothing.',
+    budget: 'Stopped: another turn was expected to go over the budget.',
+  };
 
-  const readyCost = log.ready;
-  const buildCost = sum(log.turns.flatMap((t) => t.builds.map((b) => b.cost)));
-  out.push('', '## What it cost', '',
-    `${money(log.spent)} of a budget of ${money(settings.budget)}: ${money(readyCost)} to get ready, `
-    + `${money(buildCost)} for builds and ${money(Math.max(0, log.spent - readyCost - buildCost))} for explaining.`);
-
-  out.push('', '## Builders', '', '| Builder | Builds | Cost | Points | Points per dollar |', '| --- | --- | --- | --- | --- |');
-  for (const [name, s] of tally(log, 'builder')) {
-    out.push(`| ${name} | ${s.builds} | ${money(s.cost)} | ${s.points.toFixed(1)} `
-      + `| ${s.cost > 0 ? builderScore(s).toFixed(1) : 'free'} |`);
-  }
-  out.push('', '## Starts', '', '| Start | Builds | Points | Points per build |', '| --- | --- | --- | --- |');
-  for (const [name, s] of tally(log, 'start')) {
-    out.push(`| ${name} | ${s.builds} | ${s.points.toFixed(1)} | ${startScore(s).toFixed(1)} |`);
-  }
-  await writeFile(path.join(folder, 'report.md'), `${out.join('\n')}\n`);
+  const report = [
+    '# Report',
+    why[log.stopped] ?? 'Not finished.',
+    '## What crashes the real project',
+    `${log.crashTries ?? 0} of ${TRIES * USERS.length} tries crashed it.`,
+    list(crashes.map((c) => `- ${c.user}: ${inline(c.did)}`), 'Nothing found.'),
+    '## What looks like an accident',
+    list(offered.filter((o) => o.c.accident).map((o) => entry(o.c, o.turn)), 'Nothing found.'),
+    '## How close the builds are',
+    'The share of tries on which a working build differs from the real project, best to worst.',
+    ...(log.counted ? [`Tries compared: ${log.counted.ordinary} ordinary, ${log.counted.unusual} unusual.`] : []),
+    ['| Turn | Builds that work | Ordinary | Unusual |', '|---|---|---|---|', ...rows].join('\n'),
+    '## What was added',
+    list(log.turns.flatMap((t) => t.changed.map((c) => entry(c, t.turn))), 'Nothing.'),
+    '## Offered to you',
+    'Not in the description. Add any that you want.',
+    list(offered.filter((o) => !o.c.accident).map((o) => entry(o.c, o.turn)), 'Nothing else.'),
+    '## Cost',
+    `${money(log.spent)} of ${money(project.settings.budget)}. Getting ready cost ${money(log.ready)}.`,
+    '## Builders',
+    list(names('builder').map((n) => `- ${n}: ${builderScore(log, n).toFixed(1)} points for each dollar`), 'None yet.'),
+    '## Starts',
+    list(names('start').map((n) => `- ${n}: ${startScore(log, n).toFixed(1)} points for each build`), 'None yet.'),
+  ].join('\n\n');
+  await save(path.join(project.folder, 'report.md'), report + '\n');
 }
 
-// ───────────────────────── The whole run ─────────────────────────
+// ---------------------------------------------------------------- running
 
 async function main() {
-  const given = process.argv[2];
-  if (!given) throw new Error('Use: node canon/engine.mjs FOLDER');
-  const folder = path.resolve(given);
-  const settings = await loadSettings(folder);
-  const logFile = path.join(folder, 'log.json');
-  const save = async (log) => {
-    await writeAtomic(logFile, `${JSON.stringify(log, null, 2)}\n`);
-    await writeReport(folder, settings, log);
-  };
+  if (process.argv.length !== 3) throw new Error('Usage: node canon/engine.mjs FOLDER');
+  const project = await loadProject(path.resolve(process.argv[2]));
+  const log = existsSync(project.logFile)
+    ? await readJson(project.logFile)
+    : { ready: 0, spent: 0, stopped: null, turns: [] };
 
-  let log;
-  let users;
-  let truth;
-  if (existsSync(logFile)) {
-    log = JSON.parse(await readText(logFile));
-  } else {
-    const ready = await getReady(folder, settings);
-    truth = ready.truth;
-    log = { ready: ready.cost, spent: ready.cost, stopped: null, turns: [] };
-    await save(log);
-  }
+  const opened = await canOpen(project.runner, project.real);
+  if (!opened.ok) throw new Error(`The runner cannot open the real project: ${opened.why}`);
 
-  let reason;
+  const usersFile = path.join(project.folder, 'ready', 'users.json');
+  if (!existsSync(usersFile)) await getReady(project, log);
+  const users = await readJson(usersFile);
+
+  let real = null;
+  log.stopped = null;
   for (;;) {
-    reason = stopReason(log, settings);
-    if (reason) break;
-    const proof = proofNext(log, settings);
-    const builders = planTurn(settings, log, proof);
-    if (!builders) {
-      reason = 'budget';
+    const next = nextTurn(project, log);
+    if (next.stopped) {
+      log.stopped = next.stopped;
       break;
     }
-    log.stopped = null;
-    users ??= JSON.parse(await readText(path.join(folder, 'ready', 'users.json')));
-    if (!truth) {
-      const real = await tryReal(settings, users);
-      if (real.problem) throw new Error(`The pretend users no longer work on the real project.\n${real.problem}`);
-      truth = real.truth;
+    if (!real) {
+      console.log('Trying the real project.');
+      real = await tryReal(project, users);
     }
-    await oneTurn(folder, settings, log, users, truth, builders, proof);
-    await save(log);
+    await takeTurn(project, log, users, real, next);
+    await writeReport(project, log);
   }
-
-  log.stopped = reason;
-  await save(log);
-  console.log(`${STOPPED[reason]}\nSee ${path.join(folder, 'report.md')}`);
+  await saveJson(project.logFile, log);
+  await writeReport(project, log);
+  console.log(`Stopped: ${log.stopped}. Spent $${log.spent.toFixed(4)}. See ${path.join(project.folder, 'report.md')}`);
 }
 
-if (process.argv[2] === CHILD && process.send) {
-  child();
-} else {
+if (process.argv[2] === '--child') childMain();
+else {
   main().catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
