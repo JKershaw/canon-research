@@ -9,19 +9,21 @@ A pack is a page that many projects share. It gives something you want again a n
 
 ## Flavours: what it is made of
 
-- **Node**: JavaScript on a current version of Node.js, using what is built in before reaching for a library.
-- **Rust**: written the way an experienced Rust programmer would, and shipped as a single program.
-- **Python**: a current version of Python and its standard library, readable before clever.
+- [Node](packs/node.md): JavaScript, with as little added as possible.
+- [Rust](packs/rust.md): one careful, fast program.
+- [Python](packs/python.md): readable before clever.
 
 ## Looks: how it feels
 
 - [Calm page](packs/calm-page.md): quiet, warm and easy to read.
-- [Static page](packs/static-page.md): a page that works from a folder.
+- [Fairground poster](packs/fairground-poster.md): everything is an announcement.
+- [Till receipt](packs/till-receipt.md): itemised.
 
 ## Behaviours: what it does
 
+- [Static page](packs/static-page.md): works from a folder.
+- [Blog](packs/blog.md): write, publish and be read.
 - [Storage](packs/storage.md): keeps what it has said yes to.
-- **Logins**: people prove who they are, stay signed in on their own devices, and can sign out everywhere.
-- **Background jobs**: work that carries on after the person has gone, survives a restart, and never quietly disappears.
-- **Blog**: write, publish and be read. Like WordPress without the plugins.
+- [Logins](packs/logins.md): knows who is who.
+- [Background jobs](packs/background-jobs.md): carries on after you have gone.
 - [Dispatch API](packs/dispatch-api.md): hands work to AI agents and hears back. Firm.

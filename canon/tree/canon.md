@@ -15,3 +15,4 @@ Software, kept as words. Say what a thing is, and a builder can make it.
 - [Mechanics](mechanics.md): how the pages work.
 - [Process](process.md): how a definition grows.
 - [Packs](packs.md): definitions that many projects share.
+- [Bakery](examples/bakery.md): a small example, for a bakery that only opens when it rains.
