@@ -89,7 +89,7 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 
 ## Costs
 
-We recorded about $37: $18 for the engines' four runs, $18 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and the builds we stopped early were not recorded. We guess they add about $10.
+We recorded about $36: $18 for the engines' four runs, $18 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and the builds we stopped early were not recorded. We guess they add about $10.
 
 ## Run it again
 
