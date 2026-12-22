@@ -1,0 +1,1 @@
+A visit receives `(q, tick)`. `q` is a new empty queue, with the functions in the description. `tick(ms)` moves the queue's clock forward. Ids are chosen at random, so call them "first", "second" and so on. Times count from where the clock started.

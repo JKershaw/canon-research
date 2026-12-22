@@ -1,0 +1,4 @@
+// Settings for the second engine: the same builders and starts as the first, with the cheapest first. Usage: node make-settings.mjs PROJECT BUDGET DETAIL CLOSE BATCH
+import fs from 'node:fs'; import path from 'node:path';
+const [name, budget, detail, close, batch] = process.argv.slice(2), here = import.meta.dirname, old = JSON.parse(fs.readFileSync(path.join(here, '..', name, 'engine.json'))), order = ['C low', 'C high', 'B low', 'B high', 'A low', 'A high', 'D low', 'D high'];
+fs.writeFileSync(path.join(here, name, 'engine.json'), JSON.stringify({ budget: +budget, batch: +batch, detail, close: +close, ask: old.ask, file: old.file, builders: order.map((n) => old.builders.find((b) => b.name === n)), starts: old.starts, reader: old.reader, runner: `../../${name}/runner.mjs`, real: `../../${name}/real` }, null, 2) + '\n');

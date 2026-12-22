@@ -1,53 +1,66 @@
 # Engine
 
-Spends a budget on finding out what a description leaves out, and stops when there is little left to find. It does the [Settling](../../process/settling.md) steps by itself.
+Writes the description of an existing project, and spends a budget on finding out what the description still leaves out. It does the [Settling](../../process/settling.md) steps by itself.
 
 `node canon/engine.mjs FOLDER`
 
-It works best with an existing project to learn from. Then the project answers the questions, and the engine writes the description that would lead a builder to make it. All of this page is firm, except how the report looks.
+An AI is used to describe, to build and to explain. Finding the differences takes thousands of random tries and no AI, so it costs nothing. All of this page is firm, except how the report looks.
 
 ## The folder
 
-- `description.md` is the description. The engine adds lines to it.
-- `reader.md` is what to tell the reader.
+- `description.md` is the description so far. It can be one sentence.
+- `use.md` says how a program is used from code: what a test receives, and what to avoid because it changes by itself, such as random ids.
 - `engine.json` holds these settings. Paths in it start from the folder.
   - `budget`, in dollars, and `batch`, how many builds to make in each turn
+  - `detail`, which is `ordinary` or `unusual`, and `close`, a percentage. Together they say when the description is good enough.
   - `ask`, which tells a builder what to return, and `file`, the name for the file it writes, such as `queue.mjs`
-  - `builders`, a list of `{ name, command }`
+  - `builders`, a list of `{ name, command }` with the cheapest first
   - `starts`, a list of `{ name, text }`. A start is a few words that go ahead of everything else a builder is told, to nudge it into thinking differently. It can be empty.
   - `reader`, one `{ name, command }`
-  - `runner`, a module as [Compare](compare.md) describes. A build is given to it as the full path of a folder with `file` in it.
-  - `real`, the folder of an existing project. It can be missing.
+  - `runner`, a module as [Compare](compare.md) describes. It is given the full path of a folder with `file` in it, and what it returns as `args` is what a test receives.
+  - `real`, the folder of the existing project, with `file` in it
 
-A command runs in a shell, in a new empty folder, with the message as its input. It prints one JSON object, `{ "text", "cost" }`, with the cost in dollars. A command that fails or prints anything else is a build that does not work.
+A command runs in a shell, in a new empty folder, with the message as its input. It prints one JSON object, `{ "text", "cost" }`, with the cost in dollars. A command that fails or prints anything else gave no answer. A build with no answer, no code or code that cannot be opened does not work.
+
+## What the reader is told
+
+The words are on three pages: [Describe](engine/describe.md), [Pretend users](engine/users.md) and [Explain](engine/explain.md). The engine reads them each time it runs, from `tree/mechanics/tools/engine/` next to `engine.mjs`. It sends the quoted lines, which start with `>`, without that mark. So changing those words changes the engine without building it again. Everything else the reader is given comes after them, each part under a heading that says what it is.
+
+## Getting ready
+
+This happens once. The reader is asked for two things, at the same time.
+
+1. **The first description.** It is given the Describe words, the description so far and the real project's `file`. The lines it returns go under `## Rules` in the description.
+2. **Two pretend users.** It is given the Pretend users words, `use.md`, the description so far and the real project's `file`. It returns two function bodies, `ordinary` and `unusual`. Each receives `random`, which gives a number from 0 up to 1, and then the runner's `args`. Each returns `{ did, saw }`, two short strings: what the user did, and everything the program showed.
+
+If the pretend users do not work on the real project, the reader is asked once more, with the error. If they still do not work, the engine stops and says so.
 
 ## One turn
 
-1. **Build.** Choose a builder and a start for each build in the batch, and run them all at once. A builder is told the start, then `ask`, then the description, and nothing else. It never sees the real project, the questions or another build.
-2. **Read.** Send the reader `reader.md`, the description, the real project's `file` if there is one, and up to four working builds from this turn, from different builders where possible. The answer contains one JSON object, `{"questions":[{"ask","probe","line"}]}`. `line` is a sentence that would settle the question in the description. The new questions join the ones from earlier turns.
-3. **Run.** Put every question, old and new, to every build of this turn with Compare, and to the real project twice. Throw a question away for good if its probe fails on the real project or gives two different answers there.
-4. **Decide.** A question is a gap when any working build answers it differently from the real project. Add the `line` of each gap to the end of the list under `## Rules` in the description, which is made if it is missing. A question whose line is already there is reported as said but not followed, and is not added again.
-5. **Report.** Then start the next turn, unless one of the reasons to stop applies.
-
-Without a real project, a question is a gap when two working builds differ. The engine then stops after one turn, because only the owner can answer. The report lists the questions.
+1. **Build.** Choose a builder and a start for each build in the batch, and run them all at once. A builder is told the start, then `ask`, then the description, and nothing else.
+2. **Compare.** Each pretend user makes 1,000 tries with every build and with the real project. The number of the try decides the random numbers, so they are the same for all of them and in every turn. Every try starts from a fresh `open` of the runner. Leave out a try if the real project shows two different things when it is done twice. A build differs on a try when `did` or `saw` is not the same as with the real project. Something that crashes, or has not ended after two seconds, counts as a difference and must not stop the engine. Once that has happened five times to a build, count the rest of its tries as differences without making them.
+3. **Stop?** See below.
+4. **Explain.** Choose up to 24 examples: tries on which a build differs, taking the builds in turn and the shortest `did` first, and never two with the same `did`. Ordinary ones come first while there are any, and take up to 16 of the places. The reader is given the Explain words, the description, the real project's `file` and the examples. Each example has a number, says which user it came from, what was done, what the real project showed, and what each different answer was with how many builds gave it. The answer is a list of changes. Each has a `line`, and sometimes `replaces`, which is an exact copy of a line to be replaced, and `examples`, the numbers of the examples it explains.
+5. **Decide.** If `detail` is `ordinary`, a change that explains only unusual examples is offered to the owner in the report, and is not made. Make all the others. A new line goes to the end of the list under `## Rules`. If the line to be replaced is not there, add the new one instead. A line that is already there is not added again.
 
 ## Choosing
 
-- For each question, every answer except the commonest is worth one point, shared equally between the builds that gave it. A build that does not work gets no points. Between two equally common answers, the one that comes first in the alphabet counts as the commonest.
-- A builder's score is its points for each dollar it has cost so far. A start's score is its points for each build. Both count every turn.
-- Anything that has never been tried comes first, in the order of the settings. After that, the highest score wins. Each time something is chosen, its score counts for half as much for the rest of that turn, so that a turn is always a mixture.
+- The first turn uses the first builders in the list. After that, one place in each turn goes to the next builder that has never been tried, and the others go to the highest scores.
+- Starts are used in order until each has been tried. After that, the highest score wins.
+- For each try, every answer except the commonest is worth one point, shared equally between the builds that gave it. A build that does not work gets no points. Between two equally common answers, the one that comes first in the alphabet counts as the commonest.
+- A builder's score is its points for each dollar it has cost so far. A start's score is its points for each build. Each time something is chosen, its score counts for half as much for the rest of that turn, so that a turn is always a mixture.
 
 ## Stopping
 
-- It stops when two turns in a row have no gaps that needed a new line. The description has settled.
-- It never starts a turn that it expects to go over the budget, judging by what its builders and reader have cost so far.
-- It also gives the chance of surprise: across all the questions, the number of answers given by exactly one working build of this turn, divided by the number of working builds. That is about how many new answers the next build would bring.
+- `settled`: in this turn at least two builds work, and every build that works differs on no more than `close` percent of the tries. If `detail` is `ordinary`, only the ordinary user counts. If it is `unusual`, both users have to be that close.
+- `stuck`: two turns in a row led to no change in the description.
+- `budget`: it never starts a turn that it expects to go over the budget, judging by what its builders and reader have cost so far. A builder that has never been tried is expected to cost five times the dearest build so far. If only that builder would make the turn too dear, use the highest score in its place.
 
 ## What it leaves behind
 
-- `turns/1`, `turns/2` and so on. Each has `description.md` as it was at the start of the turn, `reader-message.md`, `reader-answer.md`, and a folder for each build with `message.md`, `answer.md` and the longest code block of the answer as `file`.
-- `questions.json`, a list of `{ id, turn, ask, probe, line, real, answers }`. `answers` maps each build, such as `2/5` for the fifth build of turn 2, to its answer.
-- `log.json`: `{ spent, stopped, turns: [{ turn, spent, builds: [{ id, builder, start, cost, works, points }], gaps, added, surprise }] }`. `spent` in a turn is the total so far. `gaps` and `added` are counts. `stopped` is `settled`, `budget` or `owner`.
-- `report.md`, for the owner: what was added and why, what every build already got right without being told, what is said but not followed, how the chance of surprise and the cost changed, and the scores of the builders and starts.
+- `ready/`, with `describe-message.md`, `describe-answer.md`, `users-message.md`, `users-answer.md` and `users.json`, which holds `{ ordinary, unusual }`. If the reader was asked twice, the second pair of files has `-2` in the name.
+- `turns/1`, `turns/2` and so on. Each has `description.md` as it was when the turn started, `reader-message.md` and `reader-answer.md` if there were any, and folders `1`, `2` and so on, one for each build, with `message.md`, `answer.md` and the longest code block of the answer as `file`.
+- `log.json`: `{ ready, spent, stopped, turns: [{ turn, spent, builds: [{ id, builder, start, cost, works, points, ordinary, unusual }], examples, changed, offered }] }`. `ready` is what getting ready cost. `spent` in a turn is the total so far. `ordinary` and `unusual` are the percentages of tries on which that build differs. `examples` is a count. `changed` and `offered` are lists of the changes.
+- `report.md`, for the owner: how close the builds are to the real project and how that changed, what was added and which examples showed it, what is offered, what it cost, and the scores of the builders and starts.
 
-Running it again carries on after the last finished turn. Builds are code that nobody has read, so one that crashes or never ends must not stop the engine.
+Running it again carries on after the last finished turn, and does not get ready again. If it had stopped, it looks at the reasons to stop again with the settings as they are now.
