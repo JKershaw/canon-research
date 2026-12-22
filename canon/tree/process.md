@@ -17,4 +17,5 @@ How to write a description and improve it.
 ## Opens into
 
 - [Existing software](process/existing.md): start from software you already have, instead of from an idea.
+- [Unfinished software](process/unfinished.md): start again from a project that is messy or half done.
 - [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.
