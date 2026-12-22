@@ -1,0 +1,3 @@
+```json
+{"changes":[{"line":"`string` and `boolean` each name one option or an array of options. `boolean` can also be `true` or `false`; neither is the name of an option, so neither adds anything to the result by itself, and `false` is the same as leaving `boolean` out.","replaces":"`string` and `boolean` each name one option or an array of options. `boolean` can also be `true`.","examples":[1,3,5,7,9,10,11,13,15,18,21,24]}]}
+```

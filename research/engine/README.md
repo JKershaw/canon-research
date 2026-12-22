@@ -19,6 +19,7 @@ The second engine starts with that single request. Then it finds what is left by
 | First engine | $7.48 | 2,030 | 0.0% | 0.01% | 58.7 |
 | Second engine | $2.69 | 1,401 | 0.0% | 0.00% | 58.7 |
 | Second engine, after an owner's edit | the same | 1,278 | 0.0% | 4.8%, nearly all where minimist crashes | 60.0 |
+| Third engine, which [leaves crashes to the owner](#putting-it-back-into-canon) | $2.47 | 942 | 0.0% | 5.6%, of which 4.7% is where minimist crashes | 60.3 |
 
 **The queue.** All of these get all 33 of our decisions right, so we needed finer judges. One is the second engine's pretend users, which favour the second engine. The other is the first engine's 72 questions, which favour the first.
 
@@ -59,6 +60,17 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 
 **We cannot say much about starting words.** Roles such as "you are on call" did well in some runs, and so did a poem and no words at all. Each start was used only a few times and with different builders, so the results are mixed up with the builders'.
 
+## Putting it back into Canon
+
+Canon's own pages had nothing to say about software that already exists, so we wrote [a page about it](../../canon/tree/process/existing.md). [Settling](../../canon/tree/process/settling.md) now asks for ten more cheap builds before you believe a result, and says when to stop. [Process](../../canon/tree/process.md) says how to check a small change.
+
+One change needed testing. The [engine's page](../../canon/tree/mechanics/tools/engine.md) now says that a crash is listed for the owner and never copied, and that anything else that looks like a mistake is offered and not added. Two builders each wrote the engine again from the page, and both passed [every check](../self/tree/tools/check-engine-3.mjs) first time. We ran one of them on minimist from the same start.
+
+- Its builds passed 60.3 of the 61 tests, against 58.7 before. That is about the same as when we took the accidents out by hand. All six leave the protected names alone.
+- On the odd commands where minimist does not crash, they differ on 0.9%. In the examples we looked at, minimist itself was inconsistent, such as giving `n` one value and its other name `name` two.
+- Its [list of crashes](third/arguments/crashes.json) has all three kinds we knew about and some new combinations. It also [offered nine likely accidents](third/arguments/report.md), such as an option that is set twice when it is listed as its own alias. An owner can say yes or no to each.
+- **What it does not do yet:** know when to stop. An accident it has offered still counts as a difference, so the odd uses stayed between 19% and 34% by its own count and it kept paying to look at them again. We stopped it at $2.47. It needs a way to set aside what it has already offered.
+
 ## How the predictions did
 
 | | Prediction | Result |
@@ -76,6 +88,10 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 | 11 | Uses fewer words than the first engine | Right |
 | 12 | The queue settles at the ordinary level within $2 | Right, but by luck. The proof that held came at $2.39 |
 | 13 | A small change costs under 5 cents | Right: about 1.2 cents a build |
+| 14 | The third engine's builds pass at least 60 tests | Right: 60.3 |
+| 15 | They differ on under 1% of odd commands where minimist does not crash, and no rule asks for a crash | Right: 0.9% |
+| 16 | It lists all three kinds of crash | Right |
+| 17 | It does not pass its proof within $4 | It had not settled when we stopped it at $2.47 |
 
 ## Limits
 
@@ -85,11 +101,12 @@ On odd uses, up to 18 of the 1,000 tries differed for no obvious reason. That is
 - The author of this trial wrote our random comparison and made the owner's edit, after seeing the results.
 - We planned to use all four models for the fresh builds, but left out the dearest because it was slow and costly.
 - We wanted a random Wikipedia title as one of the starts. Wikipedia turned us away, so the title was picked by hand.
-- The engine was built three times. The [first](../self/tree/tools/engine-1) and [second](../self/tree/tools/engine-2) are kept with [what they were told](../self/tree/tools/engine-3). A [test bench](../self/tree/tools/check-engine-2.mjs) with pretend AIs checks its sums, its budget and what each builder may see. The bench had mistakes of its own, which we corrected.
+- The third engine was tested on the program that taught us the lesson. We do not know yet that it helps with others.
+- The engine was built four times. All four are [kept with what they were told](../self/tree/tools). The third of those is the second engine with its proof added. A [test bench](../self/tree/tools/check-engine-3.mjs) with pretend AIs checks its sums, its budget and what each builder may see. The bench had mistakes of its own, which we corrected.
 
 ## Costs
 
-We recorded about $36: $18 for the engines' four runs, $18 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and the builds we stopped early were not recorded. We guess they add about $10.
+We recorded about $40: $20 for the engines' five runs, $19 for the fresh builds used to judge them, and under $1 for the single requests and the small changes. Building the engine from its page and the builds we stopped early were not recorded. We guess they add about $10.
 
 ## Run it again
 
@@ -101,6 +118,7 @@ A=... B=... C=... D=... node canon/engine.mjs research/engine/second/queue
 
 | File | What it does |
 |---|---|
+| [`third/`](third) | The third engine's run on minimist. [`show.mjs`](show.mjs) prints a short account of any run |
 | [`second/`](second) | The second engine's two runs. `ordinary`, `unusual` and `before-proof` are copies taken on the way, and `owner` is the version with the accidents taken out |
 | [`queue/`](queue), [`arguments/`](arguments) | The first engine's two runs, the single requests and the fresh builds |
 | [`changes/`](changes) | The small changes. `first-try` is the set that showed the queue had not settled |

@@ -1,0 +1,3 @@
+// A short account of a run of the second engine or later. Usage: node show.mjs FOLDER
+import fs from 'node:fs'; const L = JSON.parse(fs.readFileSync(process.argv[2] + '/log.json')), n = (x) => (+x).toFixed(1); console.log('ready $' + L.ready.toFixed(2), 'spent $' + L.spent.toFixed(2), L.stopped ?? 'not stopped');
+for (const t of L.turns) { console.log(`turn ${t.turn}${t.proof ? ' (proof)' : ''} $${t.spent.toFixed(2)} ` + t.builds.map((b) => (b.works ? `${b.builder} ${n(b.ordinary)}/${n(b.unusual)}` : b.builder + ' did not work')).join(', ')); for (const c of t.changed) console.log('  ', c.replaces ? 'sharpened' : 'added', '|', c.line.slice(0, 220)); for (const c of t.offered) console.log('   offered', '|', c.line.slice(0, 260)); }

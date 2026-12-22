@@ -1,0 +1,82 @@
+[
+  {
+    "user": "unusual",
+    "did": "parse([\"NaN\",\"--constructor=1\",\"--a\",\"5\"])"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--A=Infinity\",\"-a\",\"--a..b\"], {\"boolean\":\"A\"})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--==x\",\"--no-x=1e1000\"], {\"boolean\":[\"bar\",\"no-x\"]})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--_\",\"+7\",\"--n\"], {\"boolean\":\"_\",\"default\":{\"n\":\"5\",\"a\":[]}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--a\",\"5\",\"--a.b\",\"1e1000\"], {\"string\":[\"a\"],\"alias\":{\"a\":\"a.b\"}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-b0xZZ\",\"--==x\",\"-n\",\"-x\"], {\"string\":[\"foo\"],\"boolean\":[\"foo\"]})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-a\",\"x\",\"--\",\"-a\"], {\"alias\":{\"a\":\"a.b\",\"b\":\"A\",\"_\":[\"n\",\"a.b\"]}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-b\",\".5\"], {\"string\":[\"x\"],\"boolean\":[\"b\",\"foo.bar\"],\"alias\":{\"b\":\"foo\"}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--bar=true\",\"--foo\",\"false\"], {\"default\":{\"foo.bar\":1.5},\"stopEarly\":true})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--__proto__=1\"], {\"boolean\":[\"A\"],\"default\":{\"foo\":false,\"A\":\"<undefined>\"}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-a\",\"false\",\"--a.b\",\"1.50\"], {\"string\":\"a.b\",\"default\":{\"a.b\":null},\"--\":true})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-na=Infinity\"], {\"string\":[\"n\"],\"boolean\":true,\"alias\":{\"a.b\":[\"a\",\"dry-run\"]}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-a1E3\"], {\"string\":[\"a\"],\"boolean\":[\"a\",\"a\"],\"default\":{\"a.b\":[1,2],\"a\":\"word\"}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--n\"], {\"boolean\":\"a\",\"alias\":{\"a\":\"a.b\"},\"unknown\":\"a function that returns 0\"})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--__proto__=1\",\"é\",\"--x=.5\"], {\"string\":[\"x\"],\"boolean\":[],\"default\":{\"x\":[1,2]}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"--==x\",\"--no-a.b\"], {\"default\":{\"n\":[\"x\"]},\"unknown\":\"a function that returns 0\"})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-xa\",\"5.\",\"--\",\"--\"], {\"string\":[\"bar\",\"_\"],\"alias\":{\"a.c\":\"a\"},\"default\":{\"a\":5}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-x5\",\"x\",\"--5\",\"1e3\",\"--foo.bar\",\"true\"], {\"boolean\":[\"foo\"],\"default\":{\"5\":[\"x\"]}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-ax\\ny\",\"-b\",\"0x1F\",\"-a1e-2\"], {\"string\":[\"a.c\",\"dry-run\"],\"default\":{\"a.c\":false}})"
+  },
+  {
+    "user": "unusual",
+    "did": "parse([\"-a\",\"-A=a b\",\"-ab-\",\"-A\",\"true\"], {\"boolean\":[\"A\"],\"default\":{\"a.c\":{},\"a.b\":false}})"
+  }
+]
