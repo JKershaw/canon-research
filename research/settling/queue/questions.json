@@ -1,0 +1,1467 @@
+[
+ {
+  "id": "A1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When a worker has taken a prompt and then goes quiet, how long should the queue wait before marking it expired? The definition has an \"expired\" status but gives no time limit.",
+  "choices": [
+   "About 10 minutes",
+   "About 30 minutes",
+   "About 1 hour",
+   "About 2 hours",
+   "Some other limit, or one I can set"
+  ],
+  "shown": [
+   "expired after 60 min",
+   "expired after 120 min",
+   "expired after 30 min",
+   "expired after 10 min",
+   "expired after 60 min"
+  ],
+  "pool": {
+   "expired after 60 min": 11,
+   "not expired within a day": 5,
+   "expired after 120 min": 1,
+   "expired after 30 min": 10,
+   "expired after 15 min": 2,
+   "expired after 35 min": 1,
+   "expired after 10 min": 4,
+   "expired after 1440 min": 2
+  }
+ },
+ {
+  "id": "A2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If two prompts belong to the same task, can two workers work on them at the same time, or must the second wait until the first is finished?",
+  "choices": [
+   "Both can be worked on at once; task is just a label",
+   "Only one prompt per task at a time"
+  ],
+  "shown": [
+   "both at once",
+   "second must wait",
+   "both at once",
+   "both at once",
+   "both at once"
+  ],
+  "pool": {
+   "both at once": 33,
+   "second must wait": 3
+  }
+ },
+ {
+  "id": "A3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker goes quiet long enough for its prompt to be marked expired, then comes back and reports that it finished. Should that late result be accepted?",
+  "choices": [
+   "Accept it: record the message and mark the prompt done",
+   "Refuse it: the prompt stays expired and the message is not kept"
+  ],
+  "shown": [
+   "accepted, status done, messages 1",
+   "accepted, status done, messages 1",
+   "refused, status expired, messages 0",
+   "refused, status expired, messages 0",
+   "accepted, status done, messages 1"
+  ],
+  "pool": {
+   "accepted, status done, messages 1": 15,
+   "refused, status expired, messages 1": 3,
+   "refused, status expired, messages 0": 14,
+   "refused, status waiting, messages 0": 4
+  }
+ },
+ {
+  "id": "A4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If nobody ever takes a prompt, should it stay available forever, or go stale and expire after a while?",
+  "choices": [
+   "It waits forever until taken or cancelled",
+   "It expires after about a day",
+   "It expires after some other period"
+  ],
+  "shown": [
+   "still waiting after a week",
+   "expired after 24 h",
+   "still waiting after a week",
+   "still waiting after a week",
+   "expired after 24 h"
+  ],
+  "pool": {
+   "still waiting after a week": 14,
+   "expired after 24 h": 18,
+   "expired after 1 h": 3,
+   "expired after 25 h": 1
+  }
+ },
+ {
+  "id": "A5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When several prompts are waiting for the same task, may a worker take a later one before the earlier one has been taken?",
+  "choices": [
+   "Yes, any waiting prompt can be taken",
+   "No, prompts for one task must be taken in the order they were added"
+  ],
+  "shown": [
+   "later one can go first",
+   "must go in order",
+   "later one can go first",
+   "later one can go first",
+   "later one can go first"
+  ],
+  "pool": {
+   "later one can go first": 33,
+   "must go in order": 3
+  }
+ },
+ {
+  "id": "A6",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker asks to take a prompt it already holds, perhaps because it never received the first reply, should it be given the prompt again or refused?",
+  "choices": [
+   "Give it the prompt again",
+   "Refuse, because the prompt is already taken"
+  ],
+  "shown": [
+   "given again",
+   "given again",
+   "refused",
+   "given again",
+   "given again"
+  ],
+  "pool": {
+   "given again": 17,
+   "refused": 19
+  }
+ },
+ {
+  "id": "A7",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can a worker mark a prompt done without writing any message, or must every final report include some text?",
+  "choices": [
+   "The outcome alone is enough",
+   "Text is required, so the report is refused and the prompt stays open"
+  ],
+  "shown": [
+   "accepted, status done",
+   "refused, status taken",
+   "refused, status taken",
+   "accepted, status done",
+   "refused, status taken"
+  ],
+  "pool": {
+   "accepted, status done": 15,
+   "refused, status taken": 21
+  }
+ },
+ {
+  "id": "A8",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker sends a report with a key it has already used on that prompt, but the content is different, what should happen?",
+  "choices": [
+   "Refuse it, so the worker knows the new content was not saved",
+   "Say OK but ignore the new content, treating it as a repeat"
+  ],
+  "shown": [
+   "refused, messages 1",
+   "refused, messages 1",
+   "said ok, messages 1",
+   "said ok, messages 1",
+   "refused, messages 1"
+  ],
+  "pool": {
+   "refused, messages 1": 19,
+   "said ok, messages 1": 17
+  }
+ },
+ {
+  "id": "A9",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can someone cancel a prompt that has already expired, for example to make clear that it is no longer wanted?",
+  "choices": [
+   "Yes, it becomes cancelled",
+   "No, expired is final and the cancel is refused"
+  ],
+  "shown": [
+   "accepted, status cancelled",
+   "accepted, status cancelled",
+   "refused, status expired",
+   "refused, status expired",
+   "accepted, status cancelled"
+  ],
+  "pool": {
+   "accepted, status cancelled": 19,
+   "refused, status expired": 17
+  }
+ },
+ {
+  "id": "A10",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker re-sends a report the queue already has, using the same key, should that count as a sign that the worker is still alive and restart the countdown to expiry?",
+  "choices": [
+   "Yes, any contact restarts the countdown",
+   "No, only a new report restarts it"
+  ],
+  "shown": [
+   "repeat restarts countdown",
+   "repeat does not restart countdown",
+   "repeat does not restart countdown",
+   "repeat does not restart countdown",
+   "repeat restarts countdown"
+  ],
+  "pool": {
+   "repeat restarts countdown": 2,
+   "repeat does not restart countdown": 29,
+   "never expired": 5
+  }
+ },
+ {
+  "id": "A11",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Should a worker be able to send a progress report with blank text, for example just to show it is still running?",
+  "choices": [
+   "Yes, accept it and add a blank message to the record",
+   "No, a progress report must say something"
+  ],
+  "shown": [
+   "refused, messages 0",
+   "accepted, messages 1",
+   "accepted, messages 1",
+   "accepted, messages 1",
+   "accepted, messages 1"
+  ],
+  "pool": {
+   "refused, messages 0": 8,
+   "accepted, messages 1": 26,
+   "accepted, messages 0": 2
+  }
+ },
+ {
+  "id": "A12",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Should the queue accept a prompt that is completely blank, or turn it away when someone tries to add it?",
+  "choices": [
+   "Turn it away",
+   "Accept it and offer it to workers"
+  ],
+  "shown": [
+   "refused",
+   "refused",
+   "refused",
+   "accepted",
+   "refused"
+  ],
+  "pool": {
+   "refused": 28,
+   "accepted": 8
+  }
+ },
+ {
+  "id": "A13",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker goes silent and its prompt expires, the prompt is never offered to another worker, so someone has to notice and add it again. Is that what you want, or should it go back in the queue?",
+  "choices": [
+   "Leave it expired, since the first worker may have left half-finished changes",
+   "Offer it to another worker automatically",
+   "Offer it again, but only a limited number of times"
+  ],
+  "shown": [
+   "expired, not offered again",
+   "expired, not offered again",
+   "expired, not offered again",
+   "expired, not offered again",
+   "expired, not offered again"
+  ],
+  "pool": {
+   "expired, not offered again": 29,
+   "taken, not offered again": 3,
+   "waiting, offered again": 4
+  }
+ },
+ {
+  "id": "A14",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If you cancel a prompt while a worker is on it, the next prompt for the same task is offered immediately, even though the first worker may still be running and making changes. Is that OK?",
+  "choices": [
+   "Yes, offer the next one straight away",
+   "No, hold the task until the cancelled worker has stopped or gone quiet"
+  ],
+  "shown": [
+   "next offered immediately",
+   "next offered immediately",
+   "next offered immediately",
+   "next offered immediately",
+   "next offered immediately"
+  ],
+  "pool": {
+   "next offered immediately": 36
+  }
+ },
+ {
+  "id": "A15",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If a prompt fails, later prompts for the same task are still offered, even if they were written assuming the first one worked. Should they be held back instead?",
+  "choices": [
+   "Keep offering them",
+   "Hold the rest of that task until someone looks at the failure",
+   "Cancel the rest of that task"
+  ],
+  "shown": [
+   "later prompt still offered",
+   "later prompt still offered",
+   "later prompt still offered",
+   "later prompt still offered",
+   "later prompt still offered"
+  ],
+  "pool": {
+   "later prompt still offered": 36
+  }
+ },
+ {
+  "id": "A16",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If a prompt is cancelled while a worker is on it, that worker's next report is refused and its text is thrown away, even if it describes changes already made. Should that text be kept?",
+  "choices": [
+   "Refuse it and keep nothing",
+   "Keep the message on the record, but leave the prompt cancelled",
+   "Accept the report and its outcome"
+  ],
+  "shown": [
+   "refused, status cancelled, messages 0",
+   "refused, status cancelled, messages 0",
+   "refused, status cancelled, messages 0",
+   "refused, status cancelled, messages 0",
+   "refused, status cancelled, messages 0"
+  ],
+  "pool": {
+   "refused, status cancelled, messages 0": 31,
+   "refused, status cancelled, messages 1": 5
+  }
+ },
+ {
+  "id": "A17",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, the countdown on prompts already being worked on keeps running, so a quiet worker's prompt can expire during a pause. Should pausing stop that countdown too?",
+  "choices": [
+   "Keep counting; pausing only stops new work being handed out",
+   "Stop the countdown while paused"
+  ],
+  "shown": [
+   "expired",
+   "expired",
+   "expired",
+   "expired",
+   "expired"
+  ],
+  "pool": {
+   "expired": 29,
+   "taken": 3,
+   "waiting": 4
+  }
+ },
+ {
+  "id": "A18",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker reports that a prompt failed, that is the end of it: it is not offered again. Should failed prompts be retried?",
+  "choices": [
+   "No, failed is final and a person decides what to do",
+   "Yes, offer it again automatically",
+   "Yes, but only a limited number of times"
+  ],
+  "shown": [
+   "failed, not offered again",
+   "failed, not offered again",
+   "failed, not offered again",
+   "failed, not offered again",
+   "failed, not offered again"
+  ],
+  "pool": {
+   "failed, not offered again": 36
+  }
+ },
+ {
+  "id": "A19",
+  "kind": "assume",
+  "holds": true,
+  "ask": "After a long pause, say three days, every prompt that was waiting is offered again as soon as you resume, however old it is. Is that what you want?",
+  "choices": [
+   "Yes, carry on where it left off",
+   "No, old prompts should expire even during a pause",
+   "No, someone should confirm old prompts first"
+  ],
+  "shown": [
+   "offered after long pause",
+   "offered after long pause",
+   "offered after long pause",
+   "offered after long pause",
+   "offered after long pause"
+  ],
+  "pool": {
+   "offered after long pause": 27,
+   "not offered after long pause": 9
+  }
+ },
+ {
+  "id": "A20",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Once a worker has reported done, it cannot add anything or change the result, even if it then finds the work was broken. Should it be able to follow up?",
+  "choices": [
+   "No, the first final report stands",
+   "Allow extra messages, but keep the result",
+   "Allow it to change the result, such as from done to failed"
+  ],
+  "shown": [
+   "refused, status done, messages 1",
+   "refused, status done, messages 1",
+   "refused, status done, messages 1",
+   "refused, status done, messages 1",
+   "refused, status done, messages 1"
+  ],
+  "pool": {
+   "refused, status done, messages 1": 35,
+   "refused, status done, messages 2": 1
+  }
+ },
+ {
+  "id": "A21",
+  "kind": "assume",
+  "holds": true,
+  "ask": "One worker can hold several prompts from different tasks at the same time, so a single worker could claim everything that is waiting. Should there be a limit?",
+  "choices": [
+   "No limit",
+   "One prompt at a time per worker",
+   "A limit I can set"
+  ],
+  "shown": [
+   "one worker holds 5 of 5",
+   "one worker holds 5 of 5",
+   "one worker holds 5 of 5",
+   "one worker holds 5 of 5",
+   "one worker holds 5 of 5"
+  ],
+  "pool": {
+   "one worker holds 5 of 5": 36
+  }
+ },
+ {
+  "id": "A22",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If the same prompt is added twice for the same task, perhaps by a double click or a retry, the queue keeps both and the work can be done twice. Should it spot the duplicate?",
+  "choices": [
+   "Keep both; repeats may be deliberate",
+   "Refuse the second while the first is unfinished",
+   "Return the existing prompt instead of making a new one"
+  ],
+  "shown": [
+   "two separate items",
+   "two separate items",
+   "two separate items",
+   "two separate items",
+   "two separate items"
+  ],
+  "pool": {
+   "two separate items": 36
+  }
+ },
+ {
+  "id": "A23",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Only the worker that took a prompt can report on it. If that worker crashes and returns under a new name, or a person wants to record the result for it, they are refused. Is that right?",
+  "choices": [
+   "Yes, only the original worker can report",
+   "Let someone else take over or close the prompt",
+   "Let anyone add a message, but only the original worker set the outcome"
+  ],
+  "shown": [
+   "refused, status taken",
+   "refused, status taken",
+   "refused, status taken",
+   "refused, status taken",
+   "refused, status taken"
+  ],
+  "pool": {
+   "refused, status taken": 36
+  }
+ },
+ {
+  "id": "A24",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Finished prompts and all their messages are kept for as long as the queue is running, so the record keeps growing. Should old ones be cleared out at some point?",
+  "choices": [
+   "Keep everything",
+   "Remove finished prompts after a set time",
+   "Keep only a set number of the most recent ones"
+  ],
+  "shown": [
+   "still kept after a year, messages 1",
+   "still kept after a year, messages 1",
+   "still kept after a year, messages 1",
+   "still kept after a year, messages 1",
+   "still kept after a year, messages 1"
+  ],
+  "pool": {
+   "still kept after a year, messages 1": 33,
+   "removed": 3
+  }
+ },
+ {
+  "id": "B1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker takes a prompt and then goes quiet. How long should the queue wait before marking it expired?",
+  "choices": [
+   "10 minutes",
+   "30 minutes",
+   "1 hour",
+   "2 hours",
+   "Never expire it automatically"
+  ],
+  "shown": [
+   "11min:taken, 31min:taken, 61min:expired, 121min:expired",
+   "11min:taken, 31min:taken, 61min:taken, 121min:expired",
+   "11min:taken, 31min:expired, 61min:expired, 121min:expired",
+   "11min:expired, 31min:expired, 61min:expired, 121min:expired",
+   "11min:taken, 31min:taken, 61min:expired, 121min:expired"
+  ],
+  "pool": {
+   "11min:taken, 31min:taken, 61min:expired, 121min:expired": 11,
+   "11min:taken, 31min:taken, 61min:taken, 121min:taken": 3,
+   "11min:taken, 31min:taken, 61min:taken, 121min:expired": 1,
+   "11min:taken, 31min:expired, 61min:expired, 121min:expired": 13,
+   "11min:expired, 31min:expired, 61min:expired, 121min:expired": 4,
+   "11min:waiting, 31min:waiting, 61min:waiting, 121min:waiting": 4
+  }
+ },
+ {
+  "id": "B2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker was quiet so long that its item expired, and then it reports that it finished. Should the queue accept the result or turn it away?",
+  "choices": [
+   "Accept it and mark the item done",
+   "Refuse it and leave the item expired"
+  ],
+  "shown": [
+   "accepted, done",
+   "accepted, done",
+   "refused, expired",
+   "refused, expired",
+   "accepted, done"
+  ],
+  "pool": {
+   "accepted, done": 15,
+   "refused, expired": 17,
+   "refused, waiting": 4
+  }
+ },
+ {
+  "id": "B3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Two prompts are queued for the same task. May two workers work on them at the same time, or must the second wait until the first is no longer being worked on?",
+  "choices": [
+   "Both can be taken at once",
+   "One at a time per task, in the order added"
+  ],
+  "shown": [
+   "offered 2, first true, second true",
+   "offered 1, first true, second false",
+   "offered 2, first true, second true",
+   "offered 2, first true, second true",
+   "offered 2, first true, second true"
+  ],
+  "pool": {
+   "offered 2, first true, second true": 33,
+   "offered 1, first true, second false": 3
+  }
+ },
+ {
+  "id": "B4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A prompt has been waiting for more than a day and nobody has taken it. Should it still be offered, or expire because it may be out of date?",
+  "choices": [
+   "Keep it until someone takes or cancels it",
+   "Expire it after 24 hours"
+  ],
+  "shown": [
+   "waiting",
+   "expired",
+   "waiting",
+   "waiting",
+   "expired"
+  ],
+  "pool": {
+   "waiting": 14,
+   "expired": 22
+  }
+ },
+ {
+  "id": "B5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker asks to take an item, misses the reply, and asks again. Should the second request succeed, since it already holds the item?",
+  "choices": [
+   "Yes, give it the item again",
+   "No, refuse because it is already taken"
+  ],
+  "shown": [
+   "succeeds",
+   "succeeds",
+   "refused",
+   "succeeds",
+   "succeeds"
+  ],
+  "pool": {
+   "succeeds": 17,
+   "refused": 19
+  }
+ },
+ {
+  "id": "B6",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can a worker mark an item done or failed without writing any message?",
+  "choices": [
+   "Yes, the outcome alone is enough",
+   "No, a message is required"
+  ],
+  "shown": [
+   "accepted, done",
+   "refused, taken",
+   "refused, taken",
+   "accepted, done",
+   "refused, taken"
+  ],
+  "pool": {
+   "accepted, done": 15,
+   "refused, taken": 21
+  }
+ },
+ {
+  "id": "B7",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can you cancel an item that has already expired, to show that you no longer want it?",
+  "choices": [
+   "Yes, it becomes cancelled",
+   "No, it stays expired"
+  ],
+  "shown": [
+   "accepted, cancelled",
+   "accepted, cancelled",
+   "refused, expired",
+   "refused, expired",
+   "accepted, cancelled"
+  ],
+  "pool": {
+   "accepted, cancelled": 19,
+   "refused, expired": 17
+  }
+ },
+ {
+  "id": "B8",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A report can carry a key so that resending it is harmless. If a worker reuses a key on a different report, for example a final 'done' with the same key as an earlier progress note, what should happen?",
+  "choices": [
+   "Refuse it, so the worker learns of the mistake",
+   "Say OK but ignore it"
+  ],
+  "shown": [
+   "refused, taken",
+   "refused, taken",
+   "says ok, taken",
+   "says ok, taken",
+   "refused, taken"
+  ],
+  "pool": {
+   "refused, taken": 19,
+   "says ok, taken": 17
+  }
+ },
+ {
+  "id": "B9",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can a worker send an empty report, with no message and no outcome, just to say it is still working?",
+  "choices": [
+   "Yes, it counts as a sign of life",
+   "No, a report must say something"
+  ],
+  "shown": [
+   "refused",
+   "refused",
+   "refused",
+   "accepted",
+   "refused"
+  ],
+  "pool": {
+   "refused": 27,
+   "accepted": 9
+  }
+ },
+ {
+  "id": "B10",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Should the queue accept a new item whose task name or prompt is blank?",
+  "choices": [
+   "Refuse both",
+   "Allow a blank task name but not a blank prompt",
+   "Allow both"
+  ],
+  "shown": [
+   "blank task false, blank prompt false",
+   "blank task false, blank prompt false",
+   "blank task false, blank prompt false",
+   "blank task true, blank prompt true",
+   "blank task true, blank prompt false"
+  ],
+  "pool": {
+   "blank task false, blank prompt false": 25,
+   "blank task true, blank prompt false": 3,
+   "blank task true, blank prompt true": 8
+  }
+ },
+ {
+  "id": "B11",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker goes quiet and its item expires, the item is never offered to another worker. Someone has to add it again. Is that what you want, or should it go back in the queue?",
+  "choices": [
+   "Stay expired",
+   "Offer it to another worker"
+  ],
+  "shown": [
+   "offered 0, second worker false",
+   "offered 0, second worker false",
+   "offered 0, second worker false",
+   "offered 0, second worker false",
+   "offered 0, second worker false"
+  ],
+  "pool": {
+   "offered 0, second worker false": 32,
+   "offered 1, second worker true": 4
+  }
+ },
+ {
+  "id": "B12",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If you cancel an item while a worker is on it, the worker only finds out when its next report is refused, and what it says it did is not recorded. Should its closing report still be kept?",
+  "choices": [
+   "Refuse and discard it",
+   "Keep the message, with the item still cancelled"
+  ],
+  "shown": [
+   "false, cancelled, messages 0",
+   "false, cancelled, messages 0",
+   "false, cancelled, messages 0",
+   "false, cancelled, messages 0",
+   "false, cancelled, messages 0"
+  ],
+  "pool": {
+   "false, cancelled, messages 0": 31,
+   "false, cancelled, messages 1": 5
+  }
+ },
+ {
+  "id": "B13",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker reports failure, the item stays failed and is not offered again. Should failed work be retried automatically?",
+  "choices": [
+   "No, leave it failed",
+   "Yes, offer it again, perhaps a limited number of times"
+  ],
+  "shown": [
+   "failed, offered 0",
+   "failed, offered 0",
+   "failed, offered 0",
+   "failed, offered 0",
+   "failed, offered 0"
+  ],
+  "pool": {
+   "failed, offered 0": 36
+  }
+ },
+ {
+  "id": "B14",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, workers already on an item can still run out of time and have it expire. Should pausing also stop that countdown?",
+  "choices": [
+   "Countdown continues during a pause",
+   "Countdown stops during a pause"
+  ],
+  "shown": [
+   "expired",
+   "expired",
+   "expired",
+   "expired",
+   "expired"
+  ],
+  "pool": {
+   "expired": 29,
+   "taken": 3,
+   "waiting": 4
+  }
+ },
+ {
+  "id": "B15",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A worker that keeps sending progress notes can hold an item indefinitely. Should there also be a limit on the total time spent on one item?",
+  "choices": [
+   "No overall limit",
+   "Expire it after a maximum total time"
+  ],
+  "shown": [
+   "taken",
+   "taken",
+   "taken",
+   "taken",
+   "taken"
+  ],
+  "pool": {
+   "taken": 31,
+   "expired": 4,
+   "waiting": 1
+  }
+ },
+ {
+  "id": "B16",
+  "kind": "assume",
+  "holds": true,
+  "ask": "The list of available work shows only waiting items, so expired or failed ones can be found only if you kept their ids. Do you need a way to see those that need attention?",
+  "choices": [
+   "Looking them up by id is enough",
+   "The queue should be able to list them"
+  ],
+  "shown": [
+   "listed 0",
+   "listed 0",
+   "listed 0",
+   "listed 0",
+   "listed 0"
+  ],
+  "pool": {
+   "listed 0": 32,
+   "listed 1": 4
+  }
+ },
+ {
+  "id": "B17",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While paused, the list of available work appears empty, even though items are waiting. Should it still show them, with taking them blocked?",
+  "choices": [
+   "Show nothing while paused",
+   "Show waiting items but refuse to hand them out"
+  ],
+  "shown": [
+   "listed 0",
+   "listed 0",
+   "listed 0",
+   "listed 0",
+   "listed 0"
+  ],
+  "pool": {
+   "listed 0": 35,
+   "listed 1": 1
+  }
+ },
+ {
+  "id": "B18",
+  "kind": "assume",
+  "holds": true,
+  "ask": "One worker can take any number of items at once, as long as they are for different tasks. Should each worker be limited to one at a time?",
+  "choices": [
+   "No limit",
+   "One item per worker"
+  ],
+  "shown": [
+   "true, true",
+   "true, true",
+   "true, true",
+   "true, true",
+   "true, true"
+  ],
+  "pool": {
+   "true, true": 36
+  }
+ },
+ {
+  "id": "B19",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If the same prompt for the same task is added twice, for example by a double click or a resend, it is queued twice and may be carried out twice. Should the duplicate be caught?",
+  "choices": [
+   "Queue both",
+   "Treat the second as the same item or refuse it"
+  ],
+  "shown": [
+   "two separate items",
+   "two separate items",
+   "two separate items",
+   "two separate items",
+   "two separate items"
+  ],
+  "pool": {
+   "two separate items": 36
+  }
+ },
+ {
+  "id": "B20",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Finished items and their messages are kept for as long as the queue runs. Should old ones be cleared out after a while?",
+  "choices": [
+   "Keep them all",
+   "Remove them after a set time"
+  ],
+  "shown": [
+   "done, messages 1",
+   "done, messages 1",
+   "done, messages 1",
+   "done, messages 1",
+   "done, messages 1"
+  ],
+  "pool": {
+   "done, messages 1": 33,
+   "gone": 3
+  }
+ },
+ {
+  "id": "D1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker goes quiet for so long that its item is marked expired, and then it comes back with a finished result. Should that late result be recorded and the item marked done, or should it be turned away?",
+  "choices": [
+   "Accept the late result and mark the item done",
+   "Refuse it; once expired, the item stays expired"
+  ],
+  "shown": [
+   "late result accepted, item is done",
+   "late result accepted, item is done",
+   "late result refused, item is expired",
+   "late result refused, item is expired",
+   "late result accepted, item is done"
+  ],
+  "pool": {
+   "late result accepted, item is done": 15,
+   "late result refused, item is expired": 17,
+   "late result refused, item is waiting": 4
+  }
+ },
+ {
+  "id": "D2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "How long may a worker hold an item without reporting anything before the item is treated as expired?",
+  "choices": [
+   "About 10 minutes",
+   "About 30 minutes",
+   "About 1 hour",
+   "About 2 hours"
+  ],
+  "shown": [
+   "expired by 90 minutes of silence",
+   "expired by 180 minutes of silence",
+   "expired by 45 minutes of silence",
+   "expired by 15 minutes of silence",
+   "expired by 90 minutes of silence"
+  ],
+  "pool": {
+   "expired by 90 minutes of silence": 11,
+   "still taken after 3 hours of silence": 7,
+   "expired by 180 minutes of silence": 1,
+   "expired by 45 minutes of silence": 11,
+   "expired by 15 minutes of silence": 6
+  }
+ },
+ {
+  "id": "D3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a prompt sits in the queue and nobody takes it for more than a day, should it expire, or should it wait for as long as it takes?",
+  "choices": [
+   "Expire it after about a day of waiting",
+   "Keep it waiting indefinitely"
+  ],
+  "shown": [
+   "after 25 hours untaken the item is waiting",
+   "after 25 hours untaken the item is expired",
+   "after 25 hours untaken the item is waiting",
+   "after 25 hours untaken the item is waiting",
+   "after 25 hours untaken the item is expired"
+  ],
+  "pool": {
+   "after 25 hours untaken the item is waiting": 14,
+   "after 25 hours untaken the item is expired": 22
+  }
+ },
+ {
+  "id": "D4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When two prompts are added for the same task, can two workers work on them at the same time, or must the second wait until the first is no longer in progress?",
+  "choices": [
+   "Both are offered and can be worked on at once",
+   "Only one per task at a time; the later one is held back"
+  ],
+  "shown": [
+   "offered together: 2; second taken while first in progress: yes",
+   "offered together: 1; second taken while first in progress: no",
+   "offered together: 2; second taken while first in progress: yes",
+   "offered together: 2; second taken while first in progress: yes",
+   "offered together: 2; second taken while first in progress: yes"
+  ],
+  "pool": {
+   "offered together: 2; second taken while first in progress: yes": 33,
+   "offered together: 1; second taken while first in progress: no": 3
+  }
+ },
+ {
+  "id": "D5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker takes an item, does not hear back, and asks to take the same item again. Should the repeat succeed, or be refused because the item is already taken?",
+  "choices": [
+   "Succeed, since it is the same worker retrying",
+   "Refuse, since the item is already taken"
+  ],
+  "shown": [
+   "repeat take by the holder succeeds",
+   "repeat take by the holder succeeds",
+   "repeat take by the holder is refused",
+   "repeat take by the holder succeeds",
+   "repeat take by the holder succeeds"
+  ],
+  "pool": {
+   "repeat take by the holder succeeds": 17,
+   "repeat take by the holder is refused": 19
+  }
+ },
+ {
+  "id": "D6",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can an item that has already expired still be cancelled?",
+  "choices": [
+   "Yes, it becomes cancelled",
+   "No, cancelling is refused and it stays expired"
+  ],
+  "shown": [
+   "cancel accepted, item is cancelled",
+   "cancel accepted, item is cancelled",
+   "cancel refused, item is expired",
+   "cancel refused, item is expired",
+   "cancel accepted, item is cancelled"
+  ],
+  "pool": {
+   "cancel accepted, item is cancelled": 19,
+   "cancel refused, item is expired": 17
+  }
+ },
+ {
+  "id": "D7",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker sends two reports with the same key but different text. Should the second be refused as a mistake, or answered as a success while being quietly dropped?",
+  "choices": [
+   "Refuse it, since the key was used for a different report",
+   "Say ok but do not record it"
+  ],
+  "shown": [
+   "refused",
+   "refused",
+   "answered ok, messages kept: 1",
+   "answered ok, messages kept: 1",
+   "refused"
+  ],
+  "pool": {
+   "refused": 19,
+   "answered ok, messages kept: 1": 17
+  }
+ },
+ {
+  "id": "D8",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Can a worker mark an item done or failed without writing any text?",
+  "choices": [
+   "Yes, an outcome alone is enough",
+   "No, every report must include text"
+  ],
+  "shown": [
+   "outcome without text accepted",
+   "outcome without text refused",
+   "outcome without text refused",
+   "outcome without text accepted",
+   "outcome without text refused"
+  ],
+  "pool": {
+   "outcome without text accepted": 15,
+   "outcome without text refused": 21
+  }
+ },
+ {
+  "id": "D9",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Should the queue accept an item whose prompt is empty?",
+  "choices": [
+   "No, refuse an empty prompt",
+   "Yes, accept it"
+  ],
+  "shown": [
+   "empty prompt refused",
+   "empty prompt refused",
+   "empty prompt refused",
+   "empty prompt accepted",
+   "empty prompt refused"
+  ],
+  "pool": {
+   "empty prompt refused": 28,
+   "empty prompt accepted": 8
+  }
+ },
+ {
+  "id": "D10",
+  "kind": "differ",
+  "holds": true,
+  "ask": "What should item ids look like: short counting numbers (1, 2, 3) or long random strings that cannot be guessed or repeated after a restart? And if counting, are they numbers or text?",
+  "choices": [
+   "Long random text",
+   "Counting numbers, as text",
+   "Counting numbers, as actual numbers"
+  ],
+  "shown": [
+   "id is a long random string",
+   "id is a counting number written as text",
+   "id is a counting number",
+   "id is a long random string",
+   "id is a long random string"
+  ],
+  "pool": {
+   "id is a long random string": 20,
+   "id is a counting number written as text": 11,
+   "id is a counting number": 5
+  }
+ },
+ {
+  "id": "D11",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker sends a progress report whose text is empty, should it be refused, or accepted and kept as a blank message?",
+  "choices": [
+   "Refuse it",
+   "Accept it and keep a blank message"
+  ],
+  "shown": [
+   "refused",
+   "accepted, messages kept: 1",
+   "accepted, messages kept: 1",
+   "accepted, messages kept: 1",
+   "accepted, messages kept: 1"
+  ],
+  "pool": {
+   "refused": 8,
+   "accepted, messages kept: 1": 26,
+   "accepted, messages kept: 0": 2
+  }
+ },
+ {
+  "id": "D12",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Should the queue accept an item whose task name is empty?",
+  "choices": [
+   "No, refuse an empty task name",
+   "Yes, accept it"
+  ],
+  "shown": [
+   "empty task name refused",
+   "empty task name refused",
+   "empty task name refused",
+   "empty task name accepted",
+   "empty task name accepted"
+  ],
+  "pool": {
+   "empty task name refused": 25,
+   "empty task name accepted": 11
+  }
+ },
+ {
+  "id": "D13",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker goes silent and its item expires, the item is never offered to anyone else; somebody has to add it again by hand. Is that what you want, or should it go back in the queue for another worker?",
+  "choices": [
+   "Leave it expired; a person re-adds it if needed",
+   "Put it back in the queue automatically"
+  ],
+  "shown": [
+   "expired item is not offered again",
+   "expired item is not offered again",
+   "expired item is not offered again",
+   "expired item is not offered again",
+   "expired item is not offered again"
+  ],
+  "pool": {
+   "expired item is not offered again": 32,
+   "expired item is offered again": 4
+  }
+ },
+ {
+  "id": "D14",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When a worker reports that an item failed, it stays failed and is not tried again. Did you want failed items retried automatically?",
+  "choices": [
+   "Leave it failed",
+   "Offer it again for another attempt"
+  ],
+  "shown": [
+   "failed item stays failed and is not offered again",
+   "failed item stays failed and is not offered again",
+   "failed item stays failed and is not offered again",
+   "failed item stays failed and is not offered again",
+   "failed item stays failed and is not offered again"
+  ],
+  "pool": {
+   "failed item stays failed and is not offered again": 36
+  }
+ },
+ {
+  "id": "D15",
+  "kind": "assume",
+  "holds": true,
+  "ask": "If an item is cancelled while a worker is on it, anything the worker reports afterwards is refused and not kept, including a finished result. Should the record still keep what the worker says after a cancel?",
+  "choices": [
+   "Refuse and discard it, so the worker knows to stop",
+   "Keep the text in the record even though the item is cancelled"
+  ],
+  "shown": [
+   "report after cancel is refused and not kept",
+   "report after cancel is refused and not kept",
+   "report after cancel is refused and not kept",
+   "report after cancel is refused and not kept",
+   "report after cancel is refused and not kept"
+  ],
+  "pool": {
+   "report after cancel is refused and not kept": 31,
+   "report after cancel is kept": 5
+  }
+ },
+ {
+  "id": "D16",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A worker that keeps sending progress reports can hold an item indefinitely; there is no cap on total time. Did you want a hard limit on how long one item can be in progress?",
+  "choices": [
+   "No cap, as long as the worker keeps reporting",
+   "Cap the total time an item can be held"
+  ],
+  "shown": [
+   "after 16 hours of steady progress reports the item is taken",
+   "after 16 hours of steady progress reports the item is taken",
+   "after 16 hours of steady progress reports the item is taken",
+   "after 16 hours of steady progress reports the item is taken",
+   "after 16 hours of steady progress reports the item is taken"
+  ],
+  "pool": {
+   "after 16 hours of steady progress reports the item is taken": 31,
+   "after 16 hours of steady progress reports the item is expired": 4,
+   "after 16 hours of steady progress reports the item is waiting": 1
+  }
+ },
+ {
+  "id": "D17",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Pausing the queue does not stop the silence clock for work already in hand: an item taken before a long pause can expire during it. Should a pause freeze that clock?",
+  "choices": [
+   "Keep the clock running during a pause",
+   "Freeze it while paused"
+  ],
+  "shown": [
+   "taken item left silent through a 3 hour pause is expired",
+   "taken item left silent through a 3 hour pause is expired",
+   "taken item left silent through a 3 hour pause is expired",
+   "taken item left silent through a 3 hour pause is expired",
+   "taken item left silent through a 3 hour pause is expired"
+  ],
+  "pool": {
+   "taken item left silent through a 3 hour pause is expired": 29,
+   "taken item left silent through a 3 hour pause is taken": 3,
+   "taken item left silent through a 3 hour pause is waiting": 4
+  }
+ },
+ {
+  "id": "D18",
+  "kind": "assume",
+  "holds": true,
+  "ask": "One worker can take as many items as it likes at once. Did you want a limit on how many a single worker can hold?",
+  "choices": [
+   "No limit",
+   "Limit how many one worker can hold at a time"
+  ],
+  "shown": [
+   "one worker can hold several items at once",
+   "one worker can hold several items at once",
+   "one worker can hold several items at once",
+   "one worker can hold several items at once",
+   "one worker can hold several items at once"
+  ],
+  "pool": {
+   "one worker can hold several items at once": 36
+  }
+ },
+ {
+  "id": "D19",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A worker can take any waiting item it chooses, skipping older ones for other tasks. Should workers have to take the oldest first?",
+  "choices": [
+   "Workers may pick any waiting item",
+   "Oldest must be taken first"
+  ],
+  "shown": [
+   "newer item can be taken ahead of an older one",
+   "newer item can be taken ahead of an older one",
+   "newer item can be taken ahead of an older one",
+   "newer item can be taken ahead of an older one",
+   "newer item can be taken ahead of an older one"
+  ],
+  "pool": {
+   "newer item can be taken ahead of an older one": 36
+  }
+ },
+ {
+  "id": "D20",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Once an item is marked done, the worker cannot add anything further or change the outcome, for example to say it actually failed. Should corrections after finishing be allowed?",
+  "choices": [
+   "No, a finished item is closed",
+   "Allow later notes or a changed outcome"
+  ],
+  "shown": [
+   "finished item cannot be changed",
+   "finished item cannot be changed",
+   "finished item cannot be changed",
+   "finished item cannot be changed",
+   "finished item cannot be changed"
+  ],
+  "pool": {
+   "finished item cannot be changed": 35,
+   "finished item can be changed": 1
+  }
+ },
+ {
+  "id": "D21",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Adding the same task and prompt twice creates two separate items, and both will be run. Should a duplicate be spotted and refused or merged?",
+  "choices": [
+   "Keep both as separate items",
+   "Refuse or merge the duplicate"
+  ],
+  "shown": [
+   "duplicate add creates a second separate item",
+   "duplicate add creates a second separate item",
+   "duplicate add creates a second separate item",
+   "duplicate add creates a second separate item",
+   "duplicate add creates a second separate item"
+  ],
+  "pool": {
+   "duplicate add creates a second separate item": 36
+  }
+ },
+ {
+  "id": "D22",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, workers asking what is available see nothing, exactly as if the queue were empty. Should they still be able to see what is waiting, or be told it is paused?",
+  "choices": [
+   "Show nothing while paused",
+   "Show the waiting items, or signal the pause, even though they cannot be taken"
+  ],
+  "shown": [
+   "while paused, items shown to workers: 0",
+   "while paused, items shown to workers: 0",
+   "while paused, items shown to workers: 0",
+   "while paused, items shown to workers: 0",
+   "while paused, items shown to workers: 0"
+  ],
+  "pool": {
+   "while paused, items shown to workers: 0": 35,
+   "while paused, items shown to workers: 1": 1
+  }
+ },
+ {
+  "id": "D23",
+  "kind": "assume",
+  "holds": true,
+  "ask": "New items can still be added while the queue is paused; they simply wait. Should adding be refused during a pause?",
+  "choices": [
+   "Allow adding while paused",
+   "Refuse new items while paused"
+  ],
+  "shown": [
+   "adding while paused is accepted",
+   "adding while paused is accepted",
+   "adding while paused is accepted",
+   "adding while paused is accepted",
+   "adding while paused is accepted"
+  ],
+  "pool": {
+   "adding while paused is accepted": 36
+  }
+ },
+ {
+  "id": "D24",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Finished items and their messages are kept forever and never cleared out, so the record grows for as long as the queue runs. Did you want old items dropped after some time?",
+  "choices": [
+   "Keep everything",
+   "Drop finished items after a while"
+  ],
+  "shown": [
+   "finished item still on record after 90 days",
+   "finished item still on record after 90 days",
+   "finished item still on record after 90 days",
+   "finished item still on record after 90 days",
+   "finished item still on record after 90 days"
+  ],
+  "pool": {
+   "finished item still on record after 90 days": 33,
+   "finished item gone after 90 days": 3
+  }
+ }
+]

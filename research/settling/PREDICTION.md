@@ -40,3 +40,13 @@ So differences alone cannot show what every builder takes for granted, however v
 The second is a guess about a person, so the builds cannot confirm it. The script can only show that all the builds do what the reader says. Three readers, builders A, B and D, get the same five builds: the first plain build of each builder, and A's first stance build. Each may ask up to 12 questions of each kind. The [instruction](queue/reader.txt) names no topic.
 
 I expect each reader to raise at least 2 of the hidden 4, and all three together to raise at least 3. If they raise fewer than 2 together, there is no evidence here that anything but the owner can find them.
+
+---
+
+# After part 2, before part 3
+
+All 68 questions held: every script did on the five builds what its reader said. Reader A and reader D reached late messages and duplicate tasks directly. All three reached cancelling taken work, but asked the neighbouring question. **Nobody asked about masking credentials.**
+
+[Seven lines](queue/settled-1.md) come from [answering reader A](queue/ANSWERS.md). Twenty new builds follow: every builder, once plain and once with each stance. They are compared with the same twenty places in part 1, on the 33 decisions and on the questions from B and D that nobody used to write the lines. A fresh reader then looks for what is still unsettled.
+
+Then one disturbance: a worker can hand an item back. Twenty more builds. I expect the old decisions to stay still except near the change, and the new questions to be about handing back.
