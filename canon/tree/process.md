@@ -10,3 +10,7 @@ Write the shortest thing that is true, build it, and look at what comes back.
 - Rebuild what changed and leave the rest alone.
 - Cutting counts as progress. Take out any words that make no difference to what comes back.
 - For a firm part, check that it holds. For the rest, looking is enough.
+
+## Opens into
+
+- [Settling](process/settling.md): build it several times to find out what the words have not said.

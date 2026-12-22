@@ -1,0 +1,863 @@
+[
+ {
+  "id": "A1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker takes an item, keeps it past the 24-hour mark, then hands it back. Should it get a fresh 24 hours for someone else to pick it up, or does the clock still run from when it was first added, so that it expires the moment it is handed back?",
+  "choices": [
+   "It gets a fresh 24 hours from when it was handed back",
+   "The 24 hours always run from when it was first added, so it expires at once"
+  ],
+  "shown": [
+   "after late hand-back: expired",
+   "after late hand-back: expired",
+   "after late hand-back: waiting",
+   "after late hand-back: waiting",
+   "after late hand-back: expired"
+  ],
+  "pool": {
+   "after late hand-back: expired": 18,
+   "after late hand-back: waiting": 2
+  }
+ },
+ {
+  "id": "A2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker sends a report with a key and then hands the item back. It never saw the reply to its report, so it sends the identical report again. Should it be told the report was accepted, or be refused because it no longer holds the item?",
+  "choices": [
+   "Told it was accepted, since the report was already recorded",
+   "Refused, since the worker no longer holds the item"
+  ],
+  "shown": [
+   "retry accepted",
+   "retry accepted",
+   "retry refused",
+   "retry refused",
+   "retry accepted"
+  ],
+  "pool": {
+   "retry accepted": 8,
+   "retry refused": 12
+  }
+ },
+ {
+  "id": "A3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "One worker reports on an item using a key, then hands it back. A second worker takes it and happens to send the same text with the same key. Should the second worker's message be recorded as new, or treated as a repeat and not recorded?",
+  "choices": [
+   "Recorded, because keys belong to each worker separately",
+   "Treated as a repeat and not recorded, because keys are shared across everyone who works on the item"
+  ],
+  "shown": [
+   "messages recorded: 2",
+   "messages recorded: 2",
+   "messages recorded: 1",
+   "messages recorded: 2",
+   "messages recorded: 2"
+  ],
+  "pool": {
+   "messages recorded: 2": 14,
+   "messages recorded: 1": 6
+  }
+ },
+ {
+  "id": "A4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When an item is handed back, where should it appear in the list of available work: in its original place by age, or at the back behind items that have been waiting in the meantime?",
+  "choices": [
+   "In its original place, by when it was first added",
+   "At the back, behind everything already waiting"
+  ],
+  "shown": [
+   "first, second",
+   "first, second",
+   "first, second",
+   "second, first",
+   "first, second"
+  ],
+  "pool": {
+   "first, second": 19,
+   "second, first": 1
+  }
+ },
+ {
+  "id": "A5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If someone cancels an item that is already cancelled, for example by clicking twice, should that count as a success or be refused?",
+  "choices": [
+   "Success, since the item is cancelled as they wanted",
+   "Refused, since there is nothing left to cancel"
+  ],
+  "shown": [
+   "second cancel refused",
+   "second cancel succeeds",
+   "second cancel succeeds",
+   "second cancel refused",
+   "second cancel refused"
+  ],
+  "pool": {
+   "second cancel refused": 13,
+   "second cancel succeeds": 7
+  }
+ },
+ {
+  "id": "A6",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, waiting items keep ageing, so a pause of a day or more can expire everything in the queue before anyone could take it. Is that what you want, or should the 24-hour clock stop during a pause?",
+  "choices": [
+   "Items keep ageing and can expire during a pause",
+   "The clock stops while paused, so a pause never costs an item its time"
+  ],
+  "shown": [
+   "after a 25 hour pause: expired",
+   "after a 25 hour pause: expired",
+   "after a 25 hour pause: expired",
+   "after a 25 hour pause: expired",
+   "after a 25 hour pause: expired"
+  ],
+  "pool": {
+   "after a 25 hour pause: expired": 20
+  }
+ },
+ {
+  "id": "A7",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A worker reports an item as done, then later reports it as failed. The item stays done, but the worker is told the second report was accepted, with no sign that the new outcome was ignored. Is that right, or should it be told?",
+  "choices": [
+   "Accept the report and quietly keep the first outcome",
+   "Refuse the conflicting outcome so the worker knows it did not count"
+  ],
+  "shown": [
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done"
+  ],
+  "pool": {
+   "accepted, status done": 20
+  }
+ },
+ {
+  "id": "A8",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, the list of available work comes back empty even when items are waiting, so a paused queue looks the same as one with nothing in it. Is that what you want, or should waiting items still be listed even though they cannot be taken?",
+  "choices": [
+   "Show an empty list while paused",
+   "Still list waiting items while paused, but refuse to hand them out"
+  ],
+  "shown": [
+   "listed while paused: 0",
+   "listed while paused: 0",
+   "listed while paused: 0",
+   "listed while paused: 0",
+   "listed while paused: 0"
+  ],
+  "pool": {
+   "listed while paused: 0": 20
+  }
+ },
+ {
+  "id": "A9",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Pausing stops work being handed out, but new prompts can still be added and pile up until you resume. Should a pause also turn away new prompts?",
+  "choices": [
+   "Keep accepting new prompts while paused",
+   "Refuse new prompts while paused"
+  ],
+  "shown": [
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused"
+  ],
+  "pool": {
+   "add accepted while paused": 20
+  }
+ },
+ {
+  "id": "A10",
+  "kind": "assume",
+  "holds": true,
+  "ask": "One worker can take any number of items at once. Since a taken item never expires and cannot be cancelled, a worker that grabs many and then goes silent locks them all up. Should there be a limit on how many a worker can hold?",
+  "choices": [
+   "No limit",
+   "A worker can hold only one item, or a set number, at a time"
+  ],
+  "shown": [
+   "one worker holds 20 of 20",
+   "one worker holds 20 of 20",
+   "one worker holds 20 of 20",
+   "one worker holds 20 of 20",
+   "one worker holds 20 of 20"
+  ],
+  "pool": {
+   "one worker holds 20 of 20": 20
+  }
+ },
+ {
+  "id": "A11",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Once a worker has handed an item back, it can no longer add a message to it, such as a late note on why it gave up or what it had tried. Is that right, or should a former holder still be able to leave notes?",
+  "choices": [
+   "Refuse new messages once the item is handed back",
+   "Let a former holder still add messages"
+  ],
+  "shown": [
+   "late note refused, messages 0",
+   "late note refused, messages 0",
+   "late note refused, messages 0",
+   "late note refused, messages 0",
+   "late note refused, messages 0"
+  ],
+  "pool": {
+   "late note refused, messages 0": 20
+  }
+ },
+ {
+  "id": "B1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When a worker hands an item back, does its 24-hour limit still count from when it was first added, or does it get a fresh 24 hours? For example, a worker holds an item for 25 hours and then hands it back.",
+  "choices": [
+   "Count from when it was added, so it expires straight away",
+   "Give it a fresh 24 hours of waiting"
+  ],
+  "shown": [
+   "after handback the item is expired",
+   "after handback the item is expired",
+   "after handback the item is waiting",
+   "after handback the item is waiting",
+   "after handback the item is expired"
+  ],
+  "pool": {
+   "after handback the item is expired": 18,
+   "after handback the item is waiting": 2
+  }
+ },
+ {
+  "id": "B2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker sends a report with a retry key and it is accepted, then hands the item back. If the same report arrives again (a network retry), should it be confirmed as already received, or refused?",
+  "choices": [
+   "Confirm it, without recording it twice",
+   "Refuse it, because the worker no longer holds the item"
+  ],
+  "shown": [
+   "retry confirmed",
+   "retry confirmed",
+   "retry refused",
+   "retry refused",
+   "retry confirmed"
+  ],
+  "pool": {
+   "retry confirmed": 8,
+   "retry refused": 12
+  }
+ },
+ {
+  "id": "B3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Two different workers take the same item one after the other, and both happen to use the same retry key with the same text (say, key \"1\" and \"started\"). Should the second worker's message be recorded?",
+  "choices": [
+   "Yes, each worker's keys are separate",
+   "No, treat it as a repeat of the first"
+  ],
+  "shown": [
+   "messages recorded: 2",
+   "messages recorded: 2",
+   "messages recorded: 1",
+   "messages recorded: 2",
+   "messages recorded: 2"
+  ],
+  "pool": {
+   "messages recorded: 2": 14,
+   "messages recorded: 1": 6
+  }
+ },
+ {
+  "id": "B4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A handed-back item is waiting again. Where should it appear in the list of available work, compared with items added after it?",
+  "choices": [
+   "In its original place, by when it was added",
+   "At the back of the line"
+  ],
+  "shown": [
+   "first, second",
+   "first, second",
+   "first, second",
+   "second, first",
+   "first, second"
+  ],
+  "pool": {
+   "first, second": 19,
+   "second, first": 1
+  }
+ },
+ {
+  "id": "B5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If someone cancels an item that is already cancelled (a double click or a retry), should they be told it worked, or be refused?",
+  "choices": [
+   "It worked, since the item is cancelled",
+   "Refuse, since there was nothing to cancel"
+  ],
+  "shown": [
+   "second cancel refused",
+   "second cancel succeeds",
+   "second cancel succeeds",
+   "second cancel refused",
+   "second cancel refused"
+  ],
+  "pool": {
+   "second cancel refused": 13,
+   "second cancel succeeds": 7
+  }
+ },
+ {
+  "id": "B6",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Item ids can be short running numbers that start again when the queue restarts, or long random ones that are never reused. Do you care? With numbers, a worker holding an id from before a restart could act on a different, new item.",
+  "choices": [
+   "Random ids that are not reused",
+   "Short numbered ids are fine"
+  ],
+  "shown": [
+   "long random id",
+   "short numbered id",
+   "long random id",
+   "short numbered id",
+   "long random id"
+  ],
+  "pool": {
+   "long random id": 11,
+   "short numbered id": 9
+  }
+ },
+ {
+  "id": "B7",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker sends a report whose retry key is an empty string, should the report be refused as malformed, or accepted?",
+  "choices": [
+   "Refuse it",
+   "Accept it"
+  ],
+  "shown": [
+   "refused",
+   "accepted",
+   "accepted",
+   "refused",
+   "refused"
+  ],
+  "pool": {
+   "refused": 10,
+   "accepted": 10
+  }
+ },
+ {
+  "id": "B8",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Once a worker hands an item back, anything more it reports on that item is refused and lost, such as a final note explaining why it gave up. Is that what you want?",
+  "choices": [
+   "Yes, refuse it",
+   "No, still record late messages from earlier holders"
+  ],
+  "shown": [
+   "refused, messages 0",
+   "refused, messages 0",
+   "refused, messages 0",
+   "refused, messages 0",
+   "refused, messages 0"
+  ],
+  "pool": {
+   "refused, messages 0": 20
+  }
+ },
+ {
+  "id": "B9",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Pausing stops work being handed out: the list of available work shows nothing and takes are refused, but new items can still be added. Is that what pause should do?",
+  "choices": [
+   "Yes",
+   "No, the list should still show what is waiting",
+   "No, adding should be refused too"
+  ],
+  "shown": [
+   "listed 0, add true, take false",
+   "listed 0, add true, take false",
+   "listed 0, add true, take false",
+   "listed 0, add true, take false",
+   "listed 0, add true, take false"
+  ],
+  "pool": {
+   "listed 0, add true, take false": 20
+  }
+ },
+ {
+  "id": "B10",
+  "kind": "assume",
+  "holds": true,
+  "ask": "The 24-hour limit keeps running while the queue is paused, so a long pause can expire everything that was waiting. Should time spent paused count?",
+  "choices": [
+   "Yes, it counts",
+   "No, the clock should stop while paused"
+  ],
+  "shown": [
+   "expired",
+   "expired",
+   "expired",
+   "expired",
+   "expired"
+  ],
+  "pool": {
+   "expired": 20
+  }
+ },
+ {
+  "id": "B11",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A worker reports \"done\" and later reports \"failed\" (say the tests broke afterwards). The item stays done, but the worker is told the report was accepted. Should it instead be told the new outcome was ignored?",
+  "choices": [
+   "Accepting it quietly is fine",
+   "Refuse it, or say the outcome was ignored"
+  ],
+  "shown": [
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done"
+  ],
+  "pool": {
+   "accepted, status done": 19,
+   "refused, status done": 1
+  }
+ },
+ {
+  "id": "B12",
+  "kind": "assume",
+  "holds": true,
+  "ask": "A failed item stays failed and is not offered to anyone again. Someone has to add the task afresh to retry it. Is that right?",
+  "choices": [
+   "Yes, retries are added by hand",
+   "No, it should go back to waiting"
+  ],
+  "shown": [
+   "failed, available 0",
+   "failed, available 0",
+   "failed, available 0",
+   "failed, available 0",
+   "failed, available 0"
+  ],
+  "pool": {
+   "failed, available 0": 20
+  }
+ },
+ {
+  "id": "B13",
+  "kind": "assume",
+  "holds": true,
+  "ask": "There is no limit on how many items one worker can hold at once, and held items never expire or get cancelled. Should one worker be able to take several?",
+  "choices": [
+   "Yes, no limit",
+   "No, one item at a time"
+  ],
+  "shown": [
+   "second take allowed",
+   "second take allowed",
+   "second take allowed",
+   "second take allowed",
+   "second take allowed"
+  ],
+  "pool": {
+   "second take allowed": 20
+  }
+ },
+ {
+  "id": "B14",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Task names must match exactly to count as the same task, so \"Fix-login\" and \"fix-login \" can both be queued and worked on at once. Should small differences in capitals or spaces be ignored?",
+  "choices": [
+   "Exact match is right",
+   "Ignore capitals and surrounding spaces"
+  ],
+  "shown": [
+   "both queued",
+   "both queued",
+   "both queued",
+   "both queued",
+   "both queued"
+  ],
+  "pool": {
+   "both queued": 20
+  }
+ },
+ {
+  "id": "B15",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When an item is handed back, the next worker can see the earlier worker's messages, with nothing showing who wrote each one. Is that what you want?",
+  "choices": [
+   "Yes, keep them as they are",
+   "Keep them, but show who wrote each",
+   "Start the next worker with a clean record"
+  ],
+  "shown": [
+   "1 earlier message(s), fields at+text",
+   "1 earlier message(s), fields at+text",
+   "1 earlier message(s), fields at+text",
+   "1 earlier message(s), fields at+text",
+   "1 earlier message(s), fields at+text"
+  ],
+  "pool": {
+   "1 earlier message(s), fields at+text": 20
+  }
+ },
+ {
+  "id": "B16",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Finished items and their reports are kept for as long as the queue runs and are never cleared out. Is that intended?",
+  "choices": [
+   "Yes, keep everything",
+   "No, remove old finished items after a while"
+  ],
+  "shown": [
+   "done still readable",
+   "done still readable",
+   "done still readable",
+   "done still readable",
+   "done still readable"
+  ],
+  "pool": {
+   "done still readable": 20
+  }
+ },
+ {
+  "id": "D1",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When a worker hands an item back, does it get a fresh 24 hours to be picked up, or does the original 24 hours from when it was added still count (so an item handed back after a day expires immediately)?",
+  "choices": [
+   "Handing back starts a fresh 24 hours",
+   "The 24 hours always run from when the item was first added"
+  ],
+  "shown": [
+   "expired on hand back",
+   "expired on hand back",
+   "waits again with a fresh day",
+   "waits again with a fresh day",
+   "expired on hand back"
+  ],
+  "pool": {
+   "expired on hand back": 18,
+   "waits again with a fresh day": 2
+  }
+ },
+ {
+  "id": "D2",
+  "kind": "differ",
+  "holds": true,
+  "ask": "A worker sends a report with a key, then hands the item back, then sends the very same report again (for example because it never saw the first reply). Should the repeat be acknowledged as already received, or refused because the worker no longer holds the item?",
+  "choices": [
+   "Acknowledge the repeat",
+   "Refuse it, the worker no longer holds the item"
+  ],
+  "shown": [
+   "retry acknowledged",
+   "retry acknowledged",
+   "retry refused",
+   "retry refused",
+   "retry acknowledged"
+  ],
+  "pool": {
+   "retry acknowledged": 8,
+   "retry refused": 12
+  }
+ },
+ {
+  "id": "D3",
+  "kind": "differ",
+  "holds": true,
+  "ask": "Two different workers hold the same item one after the other, and both happen to send a report with the same key and the same text. Is the second worker's report recorded as its own message, or dropped as a repeat of the first?",
+  "choices": [
+   "Keys belong to each worker, so both are recorded",
+   "Keys belong to the item, so the second is treated as a repeat and not recorded"
+  ],
+  "shown": [
+   "both recorded",
+   "both recorded",
+   "second dropped as repeat",
+   "both recorded",
+   "both recorded"
+  ],
+  "pool": {
+   "both recorded": 14,
+   "second dropped as repeat": 6
+  }
+ },
+ {
+  "id": "D4",
+  "kind": "differ",
+  "holds": true,
+  "ask": "When an item is handed back, does it return to its original place in the list of waiting work (ahead of newer items), or go to the back of the line?",
+  "choices": [
+   "It keeps its original place, by when it was added",
+   "It goes to the back of the line"
+  ],
+  "shown": [
+   "keeps original place",
+   "keeps original place",
+   "keeps original place",
+   "goes to the back",
+   "keeps original place"
+  ],
+  "pool": {
+   "keeps original place": 19,
+   "goes to the back": 1
+  }
+ },
+ {
+  "id": "D5",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If someone cancels an item that is already cancelled, should that be accepted quietly or refused?",
+  "choices": [
+   "Accepted, it is already cancelled",
+   "Refused"
+  ],
+  "shown": [
+   "second cancel refused",
+   "second cancel accepted",
+   "second cancel accepted",
+   "second cancel refused",
+   "second cancel refused"
+  ],
+  "pool": {
+   "second cancel refused": 13,
+   "second cancel accepted": 7
+  }
+ },
+ {
+  "id": "D6",
+  "kind": "differ",
+  "holds": true,
+  "ask": "If a worker sends a report whose key is an empty string, should the report be refused, or accepted with the empty string treated as a real key?",
+  "choices": [
+   "Refused as an invalid key",
+   "Accepted, the empty string counts as a key"
+  ],
+  "shown": [
+   "empty key refused",
+   "empty key accepted",
+   "empty key accepted",
+   "empty key refused",
+   "empty key refused"
+  ],
+  "pool": {
+   "empty key refused": 10,
+   "empty key accepted": 10
+  }
+ },
+ {
+  "id": "D7",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While the queue is paused, the 24-hour clock on waiting items keeps running, so a long pause (say over a weekend) expires everything that was waiting. Is that what you want, or should pausing stop the clock?",
+  "choices": [
+   "The clock keeps running during a pause",
+   "Pausing should stop the clock"
+  ],
+  "shown": [
+   "expired during pause",
+   "expired during pause",
+   "expired during pause",
+   "expired during pause",
+   "expired during pause"
+  ],
+  "pool": {
+   "expired during pause": 20
+  }
+ },
+ {
+  "id": "D8",
+  "kind": "assume",
+  "holds": true,
+  "ask": "The definition does not say what pausing does. Every build took it to mean workers cannot take items while paused. Is that the meaning you intended?",
+  "choices": [
+   "Yes, pausing stops items being taken",
+   "No, pausing means something else"
+  ],
+  "shown": [
+   "take refused while paused",
+   "take refused while paused",
+   "take refused while paused",
+   "take refused while paused",
+   "take refused while paused"
+  ],
+  "pool": {
+   "take refused while paused": 20
+  }
+ },
+ {
+  "id": "D9",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While paused, the list of available work comes back empty, so waiting items cannot be seen that way, as if the queue were empty. Should they be hidden, or still listed even though they cannot be taken?",
+  "choices": [
+   "Hidden while paused",
+   "Still listed while paused"
+  ],
+  "shown": [
+   "waiting items hidden while paused",
+   "waiting items hidden while paused",
+   "waiting items hidden while paused",
+   "waiting items hidden while paused",
+   "waiting items hidden while paused"
+  ],
+  "pool": {
+   "waiting items hidden while paused": 20
+  }
+ },
+ {
+  "id": "D10",
+  "kind": "assume",
+  "holds": true,
+  "ask": "While paused, new work can still be added, and it waits (with its 24 hours counting). Should adding be allowed during a pause?",
+  "choices": [
+   "Yes, pausing only stops work going out",
+   "No, adding should be refused while paused"
+  ],
+  "shown": [
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused",
+   "add accepted while paused"
+  ],
+  "pool": {
+   "add accepted while paused": 20
+  }
+ },
+ {
+  "id": "D11",
+  "kind": "assume",
+  "holds": true,
+  "ask": "After an item is finished, if its worker sends a second, different outcome (say 'failed' after 'done'), the worker is told it succeeded even though the outcome did not change. Should the worker instead be told the new outcome was not applied?",
+  "choices": [
+   "Accept quietly and keep the first outcome",
+   "Refuse the later outcome so the worker knows"
+  ],
+  "shown": [
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done",
+   "accepted, status done"
+  ],
+  "pool": {
+   "accepted, status done": 20
+  }
+ },
+ {
+  "id": "D12",
+  "kind": "assume",
+  "holds": true,
+  "ask": "The list of work only ever shows waiting items. Taken, finished, cancelled and expired items can only be looked up one at a time by their id, so there is no way to see everything in progress. Is that enough?",
+  "choices": [
+   "Yes, list only what can be taken",
+   "No, the list should also show other items"
+  ],
+  "shown": [
+   "only waiting items listed",
+   "only waiting items listed",
+   "only waiting items listed",
+   "only waiting items listed",
+   "only waiting items listed"
+  ],
+  "pool": {
+   "only waiting items listed": 20
+  }
+ },
+ {
+  "id": "D13",
+  "kind": "assume",
+  "holds": true,
+  "ask": "When an item is handed back and another worker takes it, the messages from the earlier worker stay on the item and the new worker sees them. Is that intended, or should the item start clean?",
+  "choices": [
+   "Keep the earlier messages",
+   "Start clean for the next worker"
+  ],
+  "shown": [
+   "next worker sees earlier messages",
+   "next worker sees earlier messages",
+   "next worker sees earlier messages",
+   "next worker sees earlier messages",
+   "next worker sees earlier messages"
+  ],
+  "pool": {
+   "next worker sees earlier messages": 20
+  }
+ },
+ {
+  "id": "D14",
+  "kind": "assume",
+  "holds": true,
+  "ask": "One worker can take any number of items at once. Since a taken item never expires, a worker that grabs everything and then goes quiet locks it all up. Should there be a limit on how many items one worker can hold?",
+  "choices": [
+   "No limit",
+   "Limit how many one worker can hold"
+  ],
+  "shown": [
+   "one worker can hold several",
+   "one worker can hold several",
+   "one worker can hold several",
+   "one worker can hold several",
+   "one worker can hold several"
+  ],
+  "pool": {
+   "one worker can hold several": 20
+  }
+ },
+ {
+  "id": "D15",
+  "kind": "assume",
+  "holds": true,
+  "ask": "Task names are compared exactly, so 'fix' and 'Fix ' (different capital letter, trailing space) count as different tasks and can both be waiting at once. Should names that differ only in case or surrounding spaces be treated as the same task?",
+  "choices": [
+   "Exact match only",
+   "Ignore case and surrounding spaces"
+  ],
+  "shown": [
+   "treated as a different task",
+   "treated as a different task",
+   "treated as a different task",
+   "treated as a different task",
+   "treated as a different task"
+  ],
+  "pool": {
+   "treated as a different task": 20
+  }
+ }
+]

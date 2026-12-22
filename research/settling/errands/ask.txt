@@ -1,0 +1,4 @@
+Build the project below. Return one complete source file in a single fenced code block, using only the language and its standard library, with nothing to install. The other pages are packs the project is made with. Where the pages leave something open, choose what you think a good version of this would do.
+
+---
+
