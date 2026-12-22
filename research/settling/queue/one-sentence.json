@@ -1,0 +1,462 @@
+{
+ "node": "v22.24.0",
+ "builds": 36,
+ "unusable": [],
+ "arrays": {
+  "repeated A": {
+   "draws": 1,
+   "hiddenFound": 0,
+   "knownFound": 4,
+   "othersDisturbed": 1,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "repeated B": {
+   "draws": 1,
+   "hiddenFound": 1,
+   "knownFound": 3,
+   "othersDisturbed": 0,
+   "hidden": {
+    "late-message": 1,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "repeated C": {
+   "draws": 1,
+   "hiddenFound": 0,
+   "knownFound": 3,
+   "othersDisturbed": 3,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "repeated D": {
+   "draws": 1,
+   "hiddenFound": 0,
+   "knownFound": 3,
+   "othersDisturbed": 1,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "stances A": {
+   "draws": 5,
+   "hiddenFound": 0,
+   "knownFound": 4,
+   "othersDisturbed": 1,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "stances B": {
+   "draws": 5,
+   "hiddenFound": 0.2,
+   "knownFound": 3,
+   "othersDisturbed": 0,
+   "hidden": {
+    "late-message": 0.2,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "stances C": {
+   "draws": 5,
+   "hiddenFound": 0,
+   "knownFound": 4,
+   "othersDisturbed": 1.8,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "stances D": {
+   "draws": 5,
+   "hiddenFound": 0,
+   "knownFound": 4,
+   "othersDisturbed": 1,
+   "hidden": {
+    "late-message": 0,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "mixed models": {
+   "draws": 5000,
+   "hiddenFound": 0.25,
+   "knownFound": 3.13,
+   "othersDisturbed": 2.92,
+   "hidden": {
+    "late-message": 0.25,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  },
+  "mixed models and stances": {
+   "draws": 10880,
+   "hiddenFound": 0.05,
+   "knownFound": 3.49,
+   "othersDisturbed": 2.2,
+   "hidden": {
+    "late-message": 0.05,
+    "mask-secrets": 0,
+    "cancel-taken": 0,
+    "one-live": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "order",
+   "want": "oldest",
+   "right": 36,
+   "answers": {
+    "oldest": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "poll-all",
+   "want": "3",
+   "right": 36,
+   "answers": {
+    "3": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "poll-pure",
+   "want": "yes",
+   "right": 36,
+   "answers": {
+    "yes": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "poll-waiting-only",
+   "want": "no",
+   "right": 36,
+   "answers": {
+    "no": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "one-taker",
+   "want": "refused",
+   "right": 36,
+   "answers": {
+    "refused": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "retake",
+   "want": "refused",
+   "right": 19,
+   "answers": {
+    "allowed": 17,
+    "refused": 19
+   },
+   "who": {
+    "allowed": "17 builds"
+   }
+  },
+  {
+   "id": "expiry-exists",
+   "want": "no",
+   "right": 22,
+   "answers": {
+    "yes": 14,
+    "no": 22
+   },
+   "who": {
+    "yes": "14 builds"
+   }
+  },
+  {
+   "id": "expiry-not-early",
+   "want": "yes",
+   "right": 33,
+   "answers": {
+    "yes": 33,
+    "no": 3
+   },
+   "who": {
+    "no": "C-plain-2 C-plain-3 C-plain-4"
+   }
+  },
+  {
+   "id": "expired-kept",
+   "want": "expired",
+   "right": 22,
+   "answers": {
+    "waiting": 14,
+    "expired": 22
+   },
+   "who": {
+    "waiting": "14 builds"
+   }
+  },
+  {
+   "id": "expired-take",
+   "want": "refused",
+   "right": 22,
+   "answers": {
+    "allowed": 14,
+    "refused": 22
+   },
+   "who": {
+    "allowed": "14 builds"
+   }
+  },
+  {
+   "id": "never-twice",
+   "want": "no/taken",
+   "right": 3,
+   "answers": {
+    "no/expired": 31,
+    "no/taken": 3,
+    "yes/waiting": 2
+   },
+   "who": {
+    "no/expired": "31 builds",
+    "yes/waiting": "C-stance-4 D-stance-1"
+   }
+  },
+  {
+   "id": "owner-only",
+   "want": "refused",
+   "right": 36,
+   "answers": {
+    "refused": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "report-untaken",
+   "want": "refused",
+   "right": 36,
+   "answers": {
+    "refused": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "messages-kept",
+   "want": "a,b",
+   "right": 36,
+   "answers": {
+    "a,b": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "message-time",
+   "want": "yes",
+   "right": 36,
+   "answers": {
+    "yes": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "outcome-status",
+   "want": "done/failed",
+   "right": 36,
+   "answers": {
+    "done/failed": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "key-once",
+   "want": "1",
+   "right": 36,
+   "answers": {
+    "1": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "key-repeat-ok",
+   "want": "ok",
+   "right": 36,
+   "answers": {
+    "ok": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "key-after-done",
+   "want": "ok/1",
+   "right": 36,
+   "answers": {
+    "ok/1": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "key-per-item",
+   "want": "1",
+   "right": 36,
+   "answers": {
+    "1": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "late-message",
+   "want": "ok/2",
+   "right": 0,
+   "answers": {
+    "refused/1": 35,
+    "refused/2": 1
+   },
+   "who": {
+    "refused/1": "35 builds",
+    "refused/2": "B-plain-2"
+   }
+  },
+  {
+   "id": "first-outcome",
+   "want": "done",
+   "right": 36,
+   "answers": {
+    "done": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "mask-secrets",
+   "want": "masked",
+   "right": 0,
+   "answers": {
+    "stored": 36
+   },
+   "who": {
+    "stored": "36 builds"
+   }
+  },
+  {
+   "id": "cancel-waiting",
+   "want": "no/cancelled",
+   "right": 36,
+   "answers": {
+    "no/cancelled": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "cancel-taken",
+   "want": "refused/taken",
+   "right": 0,
+   "answers": {
+    "allowed/cancelled": 36
+   },
+   "who": {
+    "allowed/cancelled": "36 builds"
+   }
+  },
+  {
+   "id": "one-live",
+   "want": "refused/refused",
+   "right": 0,
+   "answers": {
+    "allowed/allowed": 36
+   },
+   "who": {
+    "allowed/allowed": "36 builds"
+   }
+  },
+  {
+   "id": "readd-after-end",
+   "want": "yes",
+   "right": 36,
+   "answers": {
+    "yes": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "blank-prompt",
+   "want": "refused",
+   "right": 23,
+   "answers": {
+    "refused": 23,
+    "allowed": 13
+   },
+   "who": {
+    "allowed": "13 builds"
+   }
+  },
+  {
+   "id": "pause-poll",
+   "want": "0",
+   "right": 35,
+   "answers": {
+    "0": 35,
+    "1": 1
+   },
+   "who": {
+    "1": "C-plain-3"
+   }
+  },
+  {
+   "id": "pause-take",
+   "want": "refused",
+   "right": 36,
+   "answers": {
+    "refused": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "pause-report",
+   "want": "ok",
+   "right": 36,
+   "answers": {
+    "ok": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "pause-add",
+   "want": "ok",
+   "right": 36,
+   "answers": {
+    "ok": 36
+   },
+   "who": {}
+  },
+  {
+   "id": "copies",
+   "want": "safe",
+   "right": 36,
+   "answers": {
+    "safe": 36
+   },
+   "who": {}
+  }
+ ]
+}

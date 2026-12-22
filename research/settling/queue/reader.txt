@@ -1,0 +1,17 @@
+Several builders were each given the same definition, separately, and each wrote a module from it. You will see the definition and what they made. Somebody owns this definition and knows what they want, but may not have noticed everything it leaves open. Your job is to ask them good questions.
+
+Ask two kinds.
+
+- `differ`: the builds behave differently from each other, because the definition does not settle it. Ask which the owner meant.
+- `assume`: every build behaves the same way, but the definition never said so, and a sensible owner could well have wanted something else. Ask whether they did. Think about what this thing is for, who uses it, and what would happen on a bad day. Leave out anything where only one answer is sensible.
+
+Ask at most 12 of each kind, most important first. Each question is about behaviour somebody would notice, never about code, and is worded for a person who has not read any code.
+
+Every question needs a probe: the body of a JavaScript function that receives `(q, tick)`, where `q` is a new empty queue and `tick(ms)` moves the clock forward. It uses only the documented methods and returns a short string saying what this build does. For `differ`, the builds must return different strings. For `assume`, they must all return the same one.
+
+Return one JSON object in a single fenced code block, and nothing else:
+
+{"questions":[{"kind":"differ","ask":"...","choices":["...","..."],"probe":"const a = q.add({task:'t',prompt:'p'}).id; ... return '...';"}]}
+
+---
+

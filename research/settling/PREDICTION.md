@@ -25,3 +25,18 @@ I expect it to find most of the decisions on which the builds in front of it dif
 ## 3. Does it settle?
 
 Answer the questions, add the answers as lines, and build again with the same array. I expect the differences to fall by more than half in one round, and at least one line to disturb something that had been still.
+
+---
+
+# After part 1, before part 2
+
+**Part 1 failed.** [36 builds](queue/one-sentence.json), four builders, five stances. On `mask-secrets`, `cancel-taken` and `one-live` all 36 agree with each other and not with us. On `late-message` one build differs. A mixed array of five shows 0.25 of the hidden 4 on average, no better than a repeated one. It does disturb more of the decisions that had looked settled (2.9 against 1).
+
+So differences alone cannot show what every builder takes for granted, however varied the builders are. That changes what the reader is for. It now has two jobs:
+
+1. **Where the builds differ:** turn the difference into a question.
+2. **Where they all agree but the words never said so:** ask about the ones the owner might well have meant otherwise.
+
+The second is a guess about a person, so the builds cannot confirm it. The script can only show that all the builds do what the reader says. Three readers, builders A, B and D, get the same five builds: the first plain build of each builder, and A's first stance build. Each may ask up to 12 questions of each kind. The [instruction](queue/reader.txt) names no topic.
+
+I expect each reader to raise at least 2 of the hidden 4, and all three together to raise at least 3. If they raise fewer than 2 together, there is no evidence here that anything but the owner can find them.
