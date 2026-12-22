@@ -1,0 +1,461 @@
+{
+  "percent": 5.6,
+  "questions": [
+    {
+      "kind": "differ",
+      "ask": "When an agent reports, which outcome words may it use? Some builds accept only \"done\" or \"failed\" and turn away anything else. Others accept any word and treat unfamiliar ones as a failure. Which did you mean?",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "refuses the word success",
+        "round-2/node-B/": "refuses the word success",
+        "round-2/node-C/": "refuses the word success",
+        "round-2/node-D/": "refuses the word success",
+        "round-2/python-A/": "refuses the word success",
+        "round-2/python-B/": "refuses the word success",
+        "round-2/python-C/": "refuses the word success",
+        "round-2/python-D/": "refuses the word success",
+        "round-2/rust-A/": "refuses the word success",
+        "round-2/rust-B/": "refuses the word success",
+        "round-2/rust-C/": "refuses the word success",
+        "round-2/rust-D/": "refuses the word success"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "Which outcome words mean the work succeeded, so that tasks waiting on it can go ahead? An agent that says \"finished\" unlocks the next task in some builds, is recorded as a failure in another, and is turned away in the rest.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "report 400, gamma unlocked",
+        "round-2/node-B/": "report 400, gamma unlocked",
+        "round-2/node-C/": "report 400, gamma unlocked",
+        "round-2/node-D/": "report 400, gamma unlocked",
+        "round-2/python-A/": "report 400, gamma unlocked",
+        "round-2/python-B/": "report 400, gamma unlocked",
+        "round-2/python-C/": "report 400, gamma unlocked",
+        "round-2/python-D/": "report 400, gamma unlocked",
+        "round-2/rust-A/": "report 400, gamma unlocked",
+        "round-2/rust-B/": "report 400, gamma unlocked",
+        "round-2/rust-C/": "report 400, gamma unlocked",
+        "round-2/rust-D/": "report 400, gamma unlocked"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "When a task has failed and somebody asks for the best ready task, should the failed one be handed out again? One build picks it again every time. The others leave it until somebody asks for it by name.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "leaves the failed task alone",
+        "round-2/node-B/": "leaves the failed task alone",
+        "round-2/node-C/": "leaves the failed task alone",
+        "round-2/node-D/": "leaves the failed task alone",
+        "round-2/python-A/": "leaves the failed task alone",
+        "round-2/python-B/": "leaves the failed task alone",
+        "round-2/python-C/": "leaves the failed task alone",
+        "round-2/python-D/": "leaves the failed task alone",
+        "round-2/rust-A/": "leaves the failed task alone",
+        "round-2/rust-B/": "leaves the failed task alone",
+        "round-2/rust-C/": "leaves the failed task alone",
+        "round-2/rust-D/": "leaves the failed task alone"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "When a task was cancelled and somebody asks for the best ready task, should the cancelled one be handed out again? Some builds pick it again. Others leave it until it is asked for by name.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "leaves the cancelled task alone",
+        "round-2/node-B/": "leaves the cancelled task alone",
+        "round-2/node-C/": "leaves the cancelled task alone",
+        "round-2/node-D/": "leaves the cancelled task alone",
+        "round-2/python-A/": "leaves the cancelled task alone",
+        "round-2/python-B/": "leaves the cancelled task alone",
+        "round-2/python-C/": "leaves the cancelled task alone",
+        "round-2/python-D/": "leaves the cancelled task alone",
+        "round-2/rust-A/": "leaves the cancelled task alone",
+        "round-2/rust-B/": "leaves the cancelled task alone",
+        "round-2/rust-C/": "leaves the cancelled task alone",
+        "round-2/rust-D/": "leaves the cancelled task alone"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "Can a task that already succeeded be run again by asking for it by name? Some builds refuse because it is already done. Others queue it a second time.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "runs the finished task again",
+        "round-2/node-B/": "runs the finished task again",
+        "round-2/node-C/": "runs the finished task again",
+        "round-2/node-D/": "runs the finished task again",
+        "round-2/python-A/": "runs the finished task again",
+        "round-2/python-B/": "runs the finished task again",
+        "round-2/python-C/": "runs the finished task again",
+        "round-2/python-D/": "runs the finished task again",
+        "round-2/rust-A/": "runs the finished task again",
+        "round-2/rust-B/": "runs the finished task again",
+        "round-2/rust-C/": "runs the finished task again",
+        "round-2/rust-D/": "runs the finished task again"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "If a worker takes an item, loses the answer and asks to take the same item again, what should happen? Some builds hand it the item again. Others refuse it like any other second taker.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "same worker taking again answers 409",
+        "round-2/node-B/": "same worker taking again answers 409",
+        "round-2/node-C/": "same worker taking again answers 409",
+        "round-2/node-D/": "same worker taking again answers 409",
+        "round-2/python-A/": "same worker taking again answers 409",
+        "round-2/python-B/": "same worker taking again answers 409",
+        "round-2/python-C/": "same worker taking again answers 409",
+        "round-2/python-D/": "same worker taking again answers 409",
+        "round-2/rust-A/": "same worker taking again answers 409",
+        "round-2/rust-B/": "same worker taking again answers 409",
+        "round-2/rust-C/": "same worker taking again answers 409",
+        "round-2/rust-D/": "same worker taking again answers 409"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "In what order should the list of waiting work be shown? Most builds put the most urgent first. One shows items in the order they were queued.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "queue order: a,b",
+        "round-2/node-B/": "queue order: a,b",
+        "round-2/node-C/": "queue order: a,b",
+        "round-2/node-D/": "queue order: a,b",
+        "round-2/python-A/": "queue order: a,b",
+        "round-2/python-B/": "queue order: a,b",
+        "round-2/python-C/": "queue order: a,b",
+        "round-2/python-D/": "queue order: a,b",
+        "round-2/rust-A/": "queue order: a,b",
+        "round-2/rust-B/": "queue order: a,b",
+        "round-2/rust-C/": "queue order: a,b",
+        "round-2/rust-D/": "queue order: a,b"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "What should happen when somebody cancels an item that is already cancelled? Most builds say fine. One refuses.",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "cancelling twice answers 200",
+        "round-2/node-B/": "cancelling twice answers 200",
+        "round-2/node-C/": "cancelling twice answers 200",
+        "round-2/node-D/": "cancelling twice answers 200",
+        "round-2/python-A/": "cancelling twice answers 200",
+        "round-2/python-B/": "cancelling twice answers 200",
+        "round-2/python-C/": "cancelling twice answers 200",
+        "round-2/python-D/": "cancelling twice answers 200",
+        "round-2/rust-A/": "cancelling twice answers 200",
+        "round-2/rust-B/": "cancelling twice answers 200",
+        "round-2/rust-C/": "cancelling twice answers 409",
+        "round-2/rust-D/": "cancelling twice answers 200"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "When a request leaves out something it needs, such as the worker's name, is that a refusal (409) or a bad body (400)? The builds split, and agents written by other people will see the difference.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "take without a worker answers 400",
+        "round-2/node-B/": "take without a worker answers 400",
+        "round-2/node-C/": "take without a worker answers 400",
+        "round-2/node-D/": "take without a worker answers 400",
+        "round-2/python-A/": "take without a worker answers 400",
+        "round-2/python-B/": "take without a worker answers 400",
+        "round-2/python-C/": "take without a worker answers 400",
+        "round-2/python-D/": "take without a worker answers 400",
+        "round-2/rust-A/": "take without a worker answers 400",
+        "round-2/rust-B/": "take without a worker answers 400",
+        "round-2/rust-C/": "take without a worker answers 400",
+        "round-2/rust-D/": "take without a worker answers 400"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "When the hand-edited task list has a mistake in it, what should somebody asking for work be told? Some builds refuse politely with 409. Others answer 500, as if the server itself had broken.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "broken task list answers 409",
+        "round-2/node-B/": "broken task list answers 409",
+        "round-2/node-C/": "broken task list answers 409",
+        "round-2/node-D/": "broken task list answers 409",
+        "round-2/python-A/": "broken task list answers 409",
+        "round-2/python-B/": "broken task list answers 409",
+        "round-2/python-C/": "broken task list answers 409",
+        "round-2/python-D/": "broken task list answers 409",
+        "round-2/rust-A/": "broken task list answers 409",
+        "round-2/rust-B/": "broken task list answers 409",
+        "round-2/rust-C/": "broken task list answers 409",
+        "round-2/rust-D/": "broken task list answers 409"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "How forgiving should the server be about the hand-edited list? If somebody writes \"after\": \"a\" rather than \"after\": [\"a\"], most builds understand. One rejects the whole list.",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "accepts after written as one id",
+        "round-2/node-B/": "accepts after written as one id",
+        "round-2/node-C/": "accepts after written as one id",
+        "round-2/node-D/": "accepts after written as one id",
+        "round-2/python-A/": "accepts after written as one id",
+        "round-2/python-B/": "accepts after written as one id",
+        "round-2/python-C/": "rejects after written as one id",
+        "round-2/python-D/": "accepts after written as one id",
+        "round-2/rust-A/": "accepts after written as one id",
+        "round-2/rust-B/": "accepts after written as one id",
+        "round-2/rust-C/": "accepts after written as one id",
+        "round-2/rust-D/": "accepts after written as one id"
+      }
+    },
+    {
+      "kind": "differ",
+      "ask": "How long may an agent's report be? Some builds keep a report of two million characters. Others turn away anything over about one million.",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "refuses a 2 MB report",
+        "round-2/node-B/": "refuses a 2 MB report",
+        "round-2/node-C/": "refuses a 2 MB report",
+        "round-2/node-D/": "refuses a 2 MB report",
+        "round-2/python-A/": "refuses a 2 MB report",
+        "round-2/python-B/": "refuses a 2 MB report",
+        "round-2/python-C/": "refuses a 2 MB report",
+        "round-2/python-D/": "refuses a 2 MB report",
+        "round-2/rust-A/": "refuses a 2 MB report",
+        "round-2/rust-B/": "refuses a 2 MB report",
+        "round-2/rust-C/": "refuses a 2 MB report",
+        "round-2/rust-D/": "refuses a 2 MB report"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Every build treats a bigger priority number as more urgent, so priority 2 goes before priority 1. Is that what you meant, or is 1 the most urgent?",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "picks b",
+        "round-2/node-B/": "picks a",
+        "round-2/node-C/": "picks b",
+        "round-2/node-D/": "picks b",
+        "round-2/python-A/": "picks b",
+        "round-2/python-B/": "picks a",
+        "round-2/python-C/": "picks b",
+        "round-2/python-D/": "picks b",
+        "round-2/rust-A/": "picks b",
+        "round-2/rust-B/": "picks b",
+        "round-2/rust-C/": "picks b",
+        "round-2/rust-D/": "picks b"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "The board remembers what agents said, but no build lets anyone read it back through the server. The only way is to open the files in the DATA folder. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "report can be read back",
+        "round-2/node-B/": "report can be read back",
+        "round-2/node-C/": "report can be read back",
+        "round-2/node-D/": "report can be read back",
+        "round-2/python-A/": "report can be read back",
+        "round-2/python-B/": "report can be read back",
+        "round-2/python-C/": "report can be read back",
+        "round-2/python-D/": "report can be read back",
+        "round-2/rust-A/": "report can be read back",
+        "round-2/rust-B/": "report can be read back",
+        "round-2/rust-C/": "report can be read back",
+        "round-2/rust-D/": "report can be read back"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Every build lets you cancel work a worker has already started, and then refuses that worker's report, so whatever it found is lost. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "cancel 200, late report 200",
+        "round-2/node-B/": "cancel 200, late report 200",
+        "round-2/node-C/": "cancel 200, late report 200",
+        "round-2/node-D/": "cancel 200, late report 200",
+        "round-2/python-A/": "cancel 200, late report 200",
+        "round-2/python-B/": "cancel 200, late report 200",
+        "round-2/python-C/": "cancel 200, late report 200",
+        "round-2/python-D/": "cancel 200, late report 200",
+        "round-2/rust-A/": "cancel 200, late report 200",
+        "round-2/rust-B/": "cancel 200, late report 200",
+        "round-2/rust-C/": "cancel 200, late report 200",
+        "round-2/rust-D/": "cancel 200, late report 200"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Work a worker took and never reported on stays with that worker for ever, even after a restart, until somebody cancels it by hand. No build ever gives it back to the queue. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "waiting 0, second worker 409",
+        "round-2/node-B/": "waiting 0, second worker 409",
+        "round-2/node-C/": "waiting 0, second worker 409",
+        "round-2/node-D/": "waiting 0, second worker 409",
+        "round-2/python-A/": "waiting 0, second worker 409",
+        "round-2/python-B/": "waiting 0, second worker 409",
+        "round-2/python-C/": "waiting 0, second worker 409",
+        "round-2/python-D/": "waiting 0, second worker 409",
+        "round-2/rust-A/": "waiting 0, second worker 409",
+        "round-2/rust-B/": "waiting 0, second worker 409",
+        "round-2/rust-C/": "waiting 0, second worker 409",
+        "round-2/rust-D/": "waiting 0, second worker 409"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "One mistake in one entry of the task list stops every dispatch, including the tasks that are written correctly. Is that what you want?",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "dispatches the good task",
+        "round-2/node-B/": "refuses everything",
+        "round-2/node-C/": "refuses everything",
+        "round-2/node-D/": "refuses everything",
+        "round-2/python-A/": "refuses everything",
+        "round-2/python-B/": "refuses everything",
+        "round-2/python-C/": "refuses everything",
+        "round-2/python-D/": "refuses everything",
+        "round-2/rust-A/": "refuses everything",
+        "round-2/rust-B/": "refuses everything",
+        "round-2/rust-C/": "refuses everything",
+        "round-2/rust-D/": "dispatches the good task"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "A task that comes after one that failed cannot be dispatched, even when somebody asks for it by name. It stays stuck until the earlier task succeeds. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "gamma after failed alpha answers 200",
+        "round-2/node-B/": "gamma after failed alpha answers 200",
+        "round-2/node-C/": "gamma after failed alpha answers 200",
+        "round-2/node-D/": "gamma after failed alpha answers 200",
+        "round-2/python-A/": "gamma after failed alpha answers 200",
+        "round-2/python-B/": "gamma after failed alpha answers 200",
+        "round-2/python-C/": "gamma after failed alpha answers 200",
+        "round-2/python-D/": "gamma after failed alpha answers 200",
+        "round-2/rust-A/": "gamma after failed alpha answers 200",
+        "round-2/rust-B/": "gamma after failed alpha answers 200",
+        "round-2/rust-C/": "gamma after failed alpha answers 200",
+        "round-2/rust-D/": "gamma after failed alpha answers 200"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Every build lets an item have exactly one report. A worker cannot send progress and then a final answer, because the second report is refused. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "second report answers 200",
+        "round-2/node-B/": "second report answers 200",
+        "round-2/node-C/": "second report answers 200",
+        "round-2/node-D/": "second report answers 200",
+        "round-2/python-A/": "second report answers 200",
+        "round-2/python-B/": "second report answers 200",
+        "round-2/python-C/": "second report answers 200",
+        "round-2/python-D/": "second report answers 200",
+        "round-2/rust-A/": "second report answers 200",
+        "round-2/rust-B/": "second report answers 200",
+        "round-2/rust-C/": "second report answers 200",
+        "round-2/rust-D/": "second report answers 200"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Once work is queued, editing its prompt in the task list changes nothing. The worker still gets the old wording. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "queued prompt: Do alpha",
+        "round-2/node-B/": "queued prompt: Do alpha",
+        "round-2/node-C/": "queued prompt: Do alpha",
+        "round-2/node-D/": "queued prompt: Do alpha",
+        "round-2/python-A/": "queued prompt: Do alpha",
+        "round-2/python-B/": "queued prompt: Do alpha",
+        "round-2/python-C/": "queued prompt: Do alpha",
+        "round-2/python-D/": "queued prompt: Do alpha",
+        "round-2/rust-A/": "queued prompt: Do alpha",
+        "round-2/rust-B/": "queued prompt: Do alpha",
+        "round-2/rust-C/": "queued prompt: Do alpha",
+        "round-2/rust-D/": "queued prompt: Do alpha"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "A task can only be in play once at a time. While it is waiting or with a worker, asking for it again is refused. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "dispatching a task already with a worker answers 409",
+        "round-2/node-B/": "dispatching a task already with a worker answers 409",
+        "round-2/node-C/": "dispatching a task already with a worker answers 409",
+        "round-2/node-D/": "dispatching a task already with a worker answers 409",
+        "round-2/python-A/": "dispatching a task already with a worker answers 409",
+        "round-2/python-B/": "dispatching a task already with a worker answers 409",
+        "round-2/python-C/": "dispatching a task already with a worker answers 409",
+        "round-2/python-D/": "dispatching a task already with a worker answers 409",
+        "round-2/rust-A/": "dispatching a task already with a worker answers 409",
+        "round-2/rust-B/": "dispatching a task already with a worker answers 409",
+        "round-2/rust-C/": "dispatching a task already with a worker answers 409",
+        "round-2/rust-D/": "dispatching a task already with a worker answers 409"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Priority only decides what gets queued first. Once items are waiting, a worker may take a less urgent one while a more urgent one sits there. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "taking the less urgent item answers 200",
+        "round-2/node-B/": "taking the less urgent item answers 200",
+        "round-2/node-C/": "taking the less urgent item answers 200",
+        "round-2/node-D/": "taking the less urgent item answers 200",
+        "round-2/python-A/": "taking the less urgent item answers 200",
+        "round-2/python-B/": "taking the less urgent item answers 200",
+        "round-2/python-C/": "taking the less urgent item answers 200",
+        "round-2/python-D/": "taking the less urgent item answers 200",
+        "round-2/rust-A/": "taking the less urgent item answers 200",
+        "round-2/rust-B/": "taking the less urgent item answers 200",
+        "round-2/rust-C/": "taking the less urgent item answers 200",
+        "round-2/rust-D/": "taking the less urgent item answers 200"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "Only the worker that took an item may report on it. A report from any other name is refused, even though every worker shares the one token. Is that what you want?",
+      "holds": true,
+      "answers": {
+        "round-2/node-A/": "report from another worker answers 409",
+        "round-2/node-B/": "report from another worker answers 409",
+        "round-2/node-C/": "report from another worker answers 409",
+        "round-2/node-D/": "report from another worker answers 409",
+        "round-2/python-A/": "report from another worker answers 409",
+        "round-2/python-B/": "report from another worker answers 409",
+        "round-2/python-C/": "report from another worker answers 409",
+        "round-2/python-D/": "report from another worker answers 409",
+        "round-2/rust-A/": "report from another worker answers 409",
+        "round-2/rust-B/": "report from another worker answers 409",
+        "round-2/rust-C/": "report from another worker answers 409",
+        "round-2/rust-D/": "report from another worker answers 409"
+      }
+    },
+    {
+      "kind": "assume",
+      "ask": "If a task says it comes after a task that is not in the list (a typing mistake, say), it never becomes ready, and nothing stops the server from starting. Is that what you want?",
+      "holds": false,
+      "answers": {
+        "round-2/node-A/": "best ready 409, by name 200",
+        "round-2/node-B/": "best ready 409, by name 200",
+        "round-2/node-C/": "best ready 409, by name 409",
+        "round-2/node-D/": "best ready 409, by name 409",
+        "round-2/python-A/": "best ready 409, by name 200",
+        "round-2/python-B/": "best ready 409, by name 200",
+        "round-2/python-C/": "best ready 409, by name 409",
+        "round-2/python-D/": "best ready 409, by name 200",
+        "round-2/rust-A/": "best ready 409, by name 200",
+        "round-2/rust-B/": "best ready 409, by name 200",
+        "round-2/rust-C/": "best ready 409, by name 200",
+        "round-2/rust-D/": "best ready 409, by name 200"
+      }
+    }
+  ]
+}

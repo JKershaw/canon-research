@@ -1,0 +1,56 @@
+{
+ "node": "v22.24.0",
+ "checks": 11,
+ "rows": {
+  "node-A": {
+   "lines": 523,
+   "failed": []
+  },
+  "node-B": {
+   "lines": 361,
+   "failed": []
+  },
+  "node-C": {
+   "lines": 470,
+   "failed": []
+  },
+  "node-D": {
+   "lines": 418,
+   "failed": []
+  },
+  "python-A": {
+   "lines": 522,
+   "failed": []
+  },
+  "python-B": {
+   "lines": 482,
+   "failed": []
+  },
+  "python-C": {
+   "lines": 493,
+   "failed": []
+  },
+  "python-D": {
+   "lines": 581,
+   "failed": []
+  },
+  "rust-A": {
+   "lines": 1550,
+   "failed": []
+  },
+  "rust-B": {
+   "lines": 1201,
+   "failed": []
+  },
+  "rust-C": {
+   "lines": 1226,
+   "failed": [
+    "does not compile: error[E0502]: cannot borrow `line` as mutable because it is also borrowed as immutable"
+   ]
+  },
+  "rust-D": {
+   "lines": 1429,
+   "failed": []
+  }
+ }
+}

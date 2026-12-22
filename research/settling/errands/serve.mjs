@@ -1,7 +1,7 @@
 // Turn a build into a program, and run it as a real server in its own folder with no secrets in its environment.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import net from 'node:net'; import { spawn, spawnSync } from 'node:child_process';
 export const TASKS = [{ id: 'a', title: 'Alpha', prompt: 'Do alpha', priority: 1, after: [] }, { id: 'b', title: 'Beta', prompt: 'Do beta', priority: 2, after: [] }, { id: 'c', title: 'Gamma', prompt: 'Do gamma', priority: 3, after: ['a'] }];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), kind = { node: 'server.mjs', python: 'server.py', rust: 'main.rs' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), kind = { node: 'server.js', python: 'server.py', rust: 'main.rs' };
 export function make(dir) {
   const f = path.basename(dir).split('-')[0], b = [...fs.readFileSync(path.join(dir, 'response.md'), 'utf8').matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map((m) => m[1]).sort((x, y) => y.length - x.length)[0], src = path.join(dir, kind[f]); if (!b) return { error: 'no code block' }; fs.writeFileSync(src, b);
   if (f !== 'rust') return { cmd: [f === 'node' ? process.execPath : 'python3', path.resolve(src)] };

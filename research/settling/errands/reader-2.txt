@@ -1,0 +1,20 @@
+
+---
+
+Ask at most 12 questions of each kind, the most important first. Mark them `differ` and `assume`.
+
+Show that each question is real with a probe: the body of an async JavaScript function that receives `(call, restart, tasks)` and returns a short string saying what this build does. For `differ` the builds must return different strings. For `assume` they must all return the same one.
+
+- `await call(method, path, body)` sends one request with the right token and returns `{ status, body }`.
+- `await restart()` kills the server without warning and starts it again.
+- `tasks(list)` replaces the tasks file. It starts as `[{id:'a',title:'Alpha',prompt:'Do alpha',priority:1,after:[]},{id:'b',title:'Beta',prompt:'Do beta',priority:2,after:[]},{id:'c',title:'Gamma',prompt:'Do gamma',priority:3,after:['a']}]`.
+- Every probe starts with a new server and an empty `DATA` folder. There is no way to move the clock.
+
+Return one JSON object in a single fenced code block, and nothing else:
+
+{"questions":[{"kind":"differ","ask":"...","choices":["...","..."],"probe":"const d = await call('POST','/api/dispatch',{task:'a'}); return '...';"}]}
+
+The words and the builds follow.
+
+---
+

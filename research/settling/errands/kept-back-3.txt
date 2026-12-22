@@ -1,0 +1,90 @@
+Compared 8 builds on 24 questions.
+Marked with "!": 12. The reason is under each one.
+
+  1. How long may an agent's report be? Some builds keep a report of two million characters. Others turn away anything over about one million.
+       7 of 8: refuses a 2 MB report
+       1 of 8: keeps a 2 MB report
+
+! 2. One mistake in one entry of the task list stops every dispatch, including the tasks that are written correctly. Is that what you want?
+       7 of 8: refuses everything
+       1 of 8: dispatches the good task
+     ! The builds were expected to agree, but they differ.
+
+! 3. When an agent reports, which outcome words may it use? Some builds accept only "done" or "failed" and turn away anything else. Others accept any word and treat unfamiliar ones as a failure. Which did you mean?
+       8 of 8: refuses the word success
+     ! The builds were expected to differ, but they agree.
+
+! 4. Which outcome words mean the work succeeded, so that tasks waiting on it can go ahead? An agent that says "finished" unlocks the next task in some builds, is recorded as a failure in another, and is turned away in the rest.
+       8 of 8: report 400, gamma still blocked
+     ! The builds were expected to differ, but they agree.
+
+! 5. When a task has failed and somebody asks for the best ready task, should the failed one be handed out again? One build picks it again every time. The others leave it until somebody asks for it by name.
+       8 of 8: leaves the failed task alone
+     ! The builds were expected to differ, but they agree.
+
+! 6. When a task was cancelled and somebody asks for the best ready task, should the cancelled one be handed out again? Some builds pick it again. Others leave it until it is asked for by name.
+       8 of 8: leaves the cancelled task alone
+     ! The builds were expected to differ, but they agree.
+
+! 7. Can a task that already succeeded be run again by asking for it by name? Some builds refuse because it is already done. Others queue it a second time.
+       8 of 8: runs the finished task again
+     ! The builds were expected to differ, but they agree.
+
+! 8. If a worker takes an item, loses the answer and asks to take the same item again, what should happen? Some builds hand it the item again. Others refuse it like any other second taker.
+       8 of 8: same worker taking again answers 409
+     ! The builds were expected to differ, but they agree.
+
+! 9. In what order should the list of waiting work be shown? Most builds put the most urgent first. One shows items in the order they were queued.
+       8 of 8: queue order: a,b
+     ! The builds were expected to differ, but they agree.
+
+! 10. What should happen when somebody cancels an item that is already cancelled? Most builds say fine. One refuses.
+       8 of 8: cancelling twice answers 200
+     ! The builds were expected to differ, but they agree.
+
+! 11. When a request leaves out something it needs, such as the worker's name, is that a refusal (409) or a bad body (400)? The builds split, and agents written by other people will see the difference.
+       8 of 8: take without a worker answers 400
+     ! The builds were expected to differ, but they agree.
+
+! 12. When the hand-edited task list has a mistake in it, what should somebody asking for work be told? Some builds refuse politely with 409. Others answer 500, as if the server itself had broken.
+       8 of 8: broken task list answers 409
+     ! The builds were expected to differ, but they agree.
+
+! 13. How forgiving should the server be about the hand-edited list? If somebody writes "after": "a" rather than "after": ["a"], most builds understand. One rejects the whole list.
+       8 of 8: accepts after written as one id
+     ! The builds were expected to differ, but they agree.
+
+  14. Every build treats a bigger priority number as more urgent, so priority 2 goes before priority 1. Is that what you meant, or is 1 the most urgent?
+       8 of 8: picks b
+
+  15. The board remembers what agents said, but no build lets anyone read it back through the server. The only way is to open the files in the DATA folder. Is that what you want?
+       8 of 8: report can be read back
+
+  16. Every build lets you cancel work a worker has already started, and then refuses that worker's report, so whatever it found is lost. Is that what you want?
+       8 of 8: cancel 200, late report 200
+
+  17. Work a worker took and never reported on stays with that worker for ever, even after a restart, until somebody cancels it by hand. No build ever gives it back to the queue. Is that what you want?
+       8 of 8: waiting 0, second worker 409
+
+  18. A task that comes after one that failed cannot be dispatched, even when somebody asks for it by name. It stays stuck until the earlier task succeeds. Is that what you want?
+       8 of 8: gamma after failed alpha answers 409
+
+  19. Every build lets an item have exactly one report. A worker cannot send progress and then a final answer, because the second report is refused. Is that what you want?
+       8 of 8: second report answers 200
+
+  20. Once work is queued, editing its prompt in the task list changes nothing. The worker still gets the old wording. Is that what you want?
+       8 of 8: queued prompt: Do alpha
+
+  21. A task can only be in play once at a time. While it is waiting or with a worker, asking for it again is refused. Is that what you want?
+       8 of 8: dispatching a task already with a worker answers 409
+
+  22. Priority only decides what gets queued first. Once items are waiting, a worker may take a less urgent one while a more urgent one sits there. Is that what you want?
+       8 of 8: taking the less urgent item answers 200
+
+  23. Only the worker that took an item may report on it. A report from any other name is refused, even though every worker shares the one token. Is that what you want?
+       8 of 8: report from another worker answers 409
+
+  24. If a task says it comes after a task that is not in the list (a typing mistake, say), it never becomes ready, and nothing stops the server from starting. Is that what you want?
+       8 of 8: best ready 409, by name 409
+
+Two builds differ on 2.1% of questions.

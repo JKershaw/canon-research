@@ -1,0 +1,1122 @@
+{
+ "node": "v22.24.0",
+ "builds": 11,
+ "unusable": [
+  "rust-C"
+ ],
+ "twoBuildsDiffer": 0.2431,
+ "rows": [
+  {
+   "id": "A1",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.327,
+   "ask": "An agent reports that a task failed. When the next dispatch does not name a task, some builds pick the failed task again straight away, and could do so for ever. Others leave it until someone asks for it by name. Which did you mean?",
+   "answers": {
+    "moves on to another task": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "picks the failed task again": [
+     "node-C",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.691,
+   "ask": "Which words may an agent use for `outcome`, and which of them count as finished? Some builds accept only \"done\" and \"failed\" and refuse the rest. Others accept any word, but disagree about which ones unlock the tasks that come after: \"finished\" does in some and not in others.",
+   "answers": {
+    "\"finished\" is accepted and unlocks the next task": [
+     "node-A",
+     "python-A"
+    ],
+    "\"finished\" is accepted but does not unlock the next task": [
+     "node-B",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "outcome \"finished\" is refused": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A3",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "Can a task that is already done be run again by naming it? Some builds queue it again, and some refuse for good, so the only way to repeat it is to give it a new ID in the file.",
+   "answers": {
+    "a done task is refused": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "python-B",
+     "python-C",
+     "python-D"
+    ],
+    "a done task can be run again": [
+     "node-D",
+     "python-A",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A4",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "You cancel a piece of work. When the next dispatch does not name a task, some builds pick the cancelled task straight back up. Others leave it until someone names it. Does cancelling mean \"not now\" or \"not unless I say so\"?",
+   "answers": {
+    "leaves the cancelled task out": [
+     "node-A",
+     "node-D",
+     "python-D",
+     "rust-D"
+    ],
+    "picks the cancelled task again": [
+     "node-B",
+     "node-C",
+     "python-A",
+     "python-B",
+     "python-C",
+     "rust-A",
+     "rust-B"
+    ]
+   }
+  },
+  {
+   "id": "A5",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "A worker takes an item, loses the answer and asks again under the same name. Some builds give it the item again. Others refuse, so the worker holds work it never saw. Which did you mean?",
+   "answers": {
+    "same worker gets the item again": [
+     "node-A",
+     "node-D",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "same worker is refused": [
+     "node-B",
+     "node-C",
+     "python-A",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "A6",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.436,
+   "ask": "In what order should the queue list waiting work? Most builds put the highest priority first, and one lists it in the order it was dispatched. An agent that takes the first item will do different work.",
+   "answers": {
+    "order: b,a": [
+     "node-A",
+     "node-C",
+     "node-D",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-B",
+     "rust-D"
+    ],
+    "order: a,b": [
+     "node-B",
+     "python-A",
+     "rust-A"
+    ]
+   }
+  },
+  {
+   "id": "A7",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "How long may a report be? Some builds refuse anything over about 1 MB, so the agent's words are not saved. Others accept up to about 10 MB.",
+   "answers": {
+    "a 2 MB report is accepted": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "python-C",
+     "rust-A",
+     "rust-B"
+    ],
+    "a 2 MB report is refused": [
+     "node-C",
+     "node-D",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A8",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.327,
+   "ask": "In the task file, may `after` be a single ID, as in \"after\": \"a\", or must it always be a list? One build refuses to dispatch anything at all when it sees a single ID. The others read it as a list of one.",
+   "answers": {
+    "a single ID is understood": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "a single ID stops dispatching": [
+     "node-C",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "A9",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "A different worker sends a report with a key that has already been used on that item. Some builds answer ok and change nothing, so that worker believes its report counted. Others refuse because the item is not theirs. Which did you mean?",
+   "answers": {
+    "another worker with the same key is refused": [
+     "node-A",
+     "python-A",
+     "rust-A",
+     "rust-D"
+    ],
+    "another worker with the same key is told ok": [
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-B"
+    ]
+   }
+  },
+  {
+   "id": "A10",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "Someone makes a mistake while editing the task file and an agent then asks for work. Some builds answer 409, the same as an ordinary refusal such as \"nothing is ready\". Others answer 500, meaning the server has a problem. Which should agents see?",
+   "answers": {
+    "broken task file answers 409": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "broken task file answers 500": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A11",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "A request is a proper JSON object but leaves out something needed, such as `worker`. Some builds answer 400 and others 409. The page gives 400 only for a body that is not a JSON object. Which should agent authors expect?",
+   "answers": {
+    "missing worker answers 409": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "missing worker answers 400": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A12",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.182,
+   "ask": "Someone cancels an item that is already cancelled, perhaps by clicking twice or retrying after a lost answer. Most builds say ok, and one refuses. Which did you mean?",
+   "answers": {
+    "second cancel is ok": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "second cancel is refused": [
+     "node-C"
+    ]
+   }
+  },
+  {
+   "id": "A13",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "The board remembers what agents said, but no build offers a way to read it back over HTTP. Once a report is in, you have to open the files in the DATA folder to see it. Is that what you want?",
+   "answers": {
+    "the report cannot be read back": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A14",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Every build treats a bigger priority number as more urgent, so priority 2 goes before priority 1. Many people write 1 for the most important. Is bigger first what you want?",
+   "answers": {
+    "priority 2 goes before priority 1": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A15",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "If a worker takes an item and disappears, every build leaves the item with that worker for ever, even after a restart. It is no longer listed in the queue and the task cannot be dispatched again until someone cancels the item. Is that what you want?",
+   "answers": {
+    "abandoned work stays taken and is not listed": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A16",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "You can cancel work that an agent has already started. When that agent then reports, every build refuses the report, so what it said is not kept. Is that what you want?",
+   "answers": {
+    "started work can be cancelled, late report refused": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A17",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Every build allows one report per item, and that report closes it. An agent cannot send progress along the way, or correct itself afterwards with a new key. Is that what you want?",
+   "answers": {
+    "a second report is refused": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A18",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "`after` is taken to mean \"after it has succeeded\". If the earlier task is reported as failed, everything that comes after it stays blocked until a later attempt succeeds. Is that what you want?",
+   "answers": {
+    "a failure keeps the next task blocked": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A19",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "One faulty entry in the task file, such as a task with no prompt, stops every build from dispatching anything, including the tasks that are fine. Is that what you want?",
+   "answers": {
+    "one faulty entry stops everything": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A20",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Once a task is done, no build picks it again by itself, even if you rewrite its prompt in the file. Is that what you want?",
+   "answers": {
+    "the edited task is not picked again": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A21",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "If you edit a task's prompt while it is waiting in the queue, the agent still gets the old prompt in every build. Is that what you want?",
+   "answers": {
+    "the agent gets the old prompt": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A22",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "If you delete a task from the file while it is waiting in the queue, agents can still take it and do it in every build. You would have to cancel it as well. Is that what you want?",
+   "answers": {
+    "a deleted task can still be taken": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "A23",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0.182,
+   "ask": "If `after` names a task that is not in the file and has never been done, perhaps because of a typing mistake, every build blocks that task and carries on with the others. The file is not treated as faulty. Is that what you want?",
+   "answers": {
+    "the task is blocked, other tasks carry on": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "the task is blocked, other tasks stop": [
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "A24",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Asking for a task by name does not override `after`. Every build refuses if the earlier tasks are not done, so a person cannot push a task through early without editing the file. Is that what you want?",
+   "answers": {
+    "naming a blocked task is refused": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D1",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "When an agent reports, which outcome words may it use? Some builds accept only \"done\" or \"failed\" and turn away anything else. Others accept any word and treat unfamiliar ones as a failure. Which did you mean?",
+   "answers": {
+    "accepts the word success": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "refuses the word success": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.691,
+   "ask": "Which outcome words mean the work succeeded, so that tasks waiting on it can go ahead? An agent that says \"finished\" unlocks the next task in some builds, is recorded as a failure in another, and is turned away in the rest.",
+   "answers": {
+    "report 200, gamma unlocked": [
+     "node-A",
+     "python-A"
+    ],
+    "report 200, gamma still blocked": [
+     "node-B",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "report 400, gamma still blocked": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D3",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.327,
+   "ask": "When a task has failed and somebody asks for the best ready task, should the failed one be handed out again? One build picks it again every time. The others leave it until somebody asks for it by name.",
+   "answers": {
+    "leaves the failed task alone": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "picks the failed task again": [
+     "node-C",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "D4",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "When a task was cancelled and somebody asks for the best ready task, should the cancelled one be handed out again? Some builds pick it again. Others leave it until it is asked for by name.",
+   "answers": {
+    "leaves the cancelled task alone": [
+     "node-A",
+     "node-D",
+     "python-D",
+     "rust-D"
+    ],
+    "picks the cancelled task again": [
+     "node-B",
+     "node-C",
+     "python-A",
+     "python-B",
+     "python-C",
+     "rust-A",
+     "rust-B"
+    ]
+   }
+  },
+  {
+   "id": "D5",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "Can a task that already succeeded be run again by asking for it by name? Some builds refuse because it is already done. Others queue it a second time.",
+   "answers": {
+    "refuses to run the finished task again": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "python-B",
+     "python-C",
+     "python-D"
+    ],
+    "runs the finished task again": [
+     "node-D",
+     "python-A",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D6",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "If a worker takes an item, loses the answer and asks to take the same item again, what should happen? Some builds hand it the item again. Others refuse it like any other second taker.",
+   "answers": {
+    "same worker taking again answers 200": [
+     "node-A",
+     "node-D",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "same worker taking again answers 409": [
+     "node-B",
+     "node-C",
+     "python-A",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "D7",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.436,
+   "ask": "In what order should the list of waiting work be shown? Most builds put the most urgent first. One shows items in the order they were queued.",
+   "answers": {
+    "queue order: b,a": [
+     "node-A",
+     "node-C",
+     "node-D",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-B",
+     "rust-D"
+    ],
+    "queue order: a,b": [
+     "node-B",
+     "python-A",
+     "rust-A"
+    ]
+   }
+  },
+  {
+   "id": "D8",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.182,
+   "ask": "What should happen when somebody cancels an item that is already cancelled? Most builds say fine. One refuses.",
+   "answers": {
+    "cancelling twice answers 200": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "cancelling twice answers 409": [
+     "node-C"
+    ]
+   }
+  },
+  {
+   "id": "D9",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "When a request leaves out something it needs, such as the worker's name, is that a refusal (409) or a bad body (400)? The builds split, and agents written by other people will see the difference.",
+   "answers": {
+    "take without a worker answers 409": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "take without a worker answers 400": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D10",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.545,
+   "ask": "When the hand-edited task list has a mistake in it, what should somebody asking for work be told? Some builds refuse politely with 409. Others answer 500, as if the server itself had broken.",
+   "answers": {
+    "broken task list answers 409": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "rust-A",
+     "rust-B"
+    ],
+    "broken task list answers 500": [
+     "node-C",
+     "node-D",
+     "python-C",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D11",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.327,
+   "ask": "How forgiving should the server be about the hand-edited list? If somebody writes \"after\": \"a\" rather than \"after\": [\"a\"], most builds understand. One rejects the whole list.",
+   "answers": {
+    "accepts after written as one id": [
+     "node-A",
+     "node-B",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "rejects after written as one id": [
+     "node-C",
+     "python-C"
+    ]
+   }
+  },
+  {
+   "id": "D12",
+   "kind": "differ",
+   "holds": true,
+   "differ": 0.509,
+   "ask": "How long may an agent's report be? Some builds keep a report of two million characters. Others turn away anything over about one million.",
+   "answers": {
+    "keeps a 2 MB report": [
+     "node-A",
+     "node-B",
+     "python-A",
+     "python-B",
+     "python-C",
+     "rust-A",
+     "rust-B"
+    ],
+    "refuses a 2 MB report": [
+     "node-C",
+     "node-D",
+     "python-D",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D13",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Every build treats a bigger priority number as more urgent, so priority 2 goes before priority 1. Is that what you meant, or is 1 the most urgent?",
+   "answers": {
+    "picks b": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D14",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "The board remembers what agents said, but no build lets anyone read it back through the server. The only way is to open the files in the DATA folder. Is that what you want?",
+   "answers": {
+    "report cannot be read back": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D15",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Every build lets you cancel work a worker has already started, and then refuses that worker's report, so whatever it found is lost. Is that what you want?",
+   "answers": {
+    "cancel 200, late report 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D16",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Work a worker took and never reported on stays with that worker for ever, even after a restart, until somebody cancels it by hand. No build ever gives it back to the queue. Is that what you want?",
+   "answers": {
+    "waiting 0, second worker 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D17",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "One mistake in one entry of the task list stops every dispatch, including the tasks that are written correctly. Is that what you want?",
+   "answers": {
+    "refuses everything": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D18",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "A task that comes after one that failed cannot be dispatched, even when somebody asks for it by name. It stays stuck until the earlier task succeeds. Is that what you want?",
+   "answers": {
+    "gamma after failed alpha answers 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D19",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Every build lets an item have exactly one report. A worker cannot send progress and then a final answer, because the second report is refused. Is that what you want?",
+   "answers": {
+    "second report answers 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D20",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Once work is queued, editing its prompt in the task list changes nothing. The worker still gets the old wording. Is that what you want?",
+   "answers": {
+    "queued prompt: Do alpha": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D21",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "A task can only be in play once at a time. While it is waiting or with a worker, asking for it again is refused. Is that what you want?",
+   "answers": {
+    "dispatching a task already with a worker answers 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D22",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Priority only decides what gets queued first. Once items are waiting, a worker may take a less urgent one while a more urgent one sits there. Is that what you want?",
+   "answers": {
+    "taking the less urgent item answers 200": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D23",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0,
+   "ask": "Only the worker that took an item may report on it. A report from any other name is refused, even though every worker shares the one token. Is that what you want?",
+   "answers": {
+    "report from another worker answers 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-C",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ]
+   }
+  },
+  {
+   "id": "D24",
+   "kind": "assume",
+   "holds": true,
+   "differ": 0.182,
+   "ask": "If a task says it comes after a task that is not in the list (a typing mistake, say), it never becomes ready, and nothing stops the server from starting. Is that what you want?",
+   "answers": {
+    "best ready 409, by name 409": [
+     "node-A",
+     "node-B",
+     "node-C",
+     "node-D",
+     "python-A",
+     "python-B",
+     "python-D",
+     "rust-A",
+     "rust-B",
+     "rust-D"
+    ],
+    "best ready 500, by name 500": [
+     "python-C"
+    ]
+   }
+  }
+ ]
+}
