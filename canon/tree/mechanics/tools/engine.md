@@ -37,7 +37,7 @@ If the pretend users do not work on the real project, the reader is asked once m
 
 ## One turn
 
-1. **Build.** Choose a builder and a start for each build in the batch, and run them all at once. A builder is told the start, then `ask`, then the description, and nothing else.
+1. **Build.** Choose a builder and a start for each build, and run them all at once. A builder is told the start, then `ask`, then the description, and nothing else.
 2. **Compare.** Each pretend user makes 1,000 tries with every build and with the real project. The number of the try decides the random numbers, so they are the same for all of them and in every turn. Every try starts from a fresh `open` of the runner. Leave out a try if the real project shows two different things when it is done twice. A build differs on a try when `did` or `saw` is not the same as with the real project. Something that crashes, or has not ended after two seconds, counts as a difference and must not stop the engine. Once that has happened five times to a build, count the rest of its tries as differences without making them.
 3. **Stop?** See below.
 4. **Explain.** Choose up to 24 examples: tries on which a build differs, taking the builds in turn and the shortest `did` first, and never two with the same `did`. Ordinary ones come first while there are any, and take up to 16 of the places. The reader is given the Explain words, the description, the real project's `file` and the examples. Each example has a number, says which user it came from, what was done, what the real project showed, and what each different answer was with how many builds gave it. The answer is a list of changes. Each has a `line`, and sometimes `replaces`, which is an exact copy of a line to be replaced, and `examples`, the numbers of the examples it explains.
@@ -45,14 +45,14 @@ If the pretend users do not work on the real project, the reader is asked once m
 
 ## Choosing
 
-- The first turn uses the first builders in the list. After that, one place in each turn goes to the next builder that has never been tried, and the others go to the highest scores.
+- The first turn uses the first builders in the list. A proof, described below, uses only the first builder. In every other turn, one place in each turn goes to the next builder that has never been tried, and the others go to the highest scores.
 - Starts are used in order until each has been tried. After that, the highest score wins.
 - For each try, every answer except the commonest is worth one point, shared equally between the builds that gave it. A build that does not work gets no points. Between two equally common answers, the one that comes first in the alphabet counts as the commonest.
 - A builder's score is its points for each dollar it has cost so far. A start's score is its points for each build. Each time something is chosen, its score counts for half as much for the rest of that turn, so that a turn is always a mixture.
 
 ## Stopping
 
-- `settled`: in this turn at least two builds work, and every build that works differs on no more than `close` percent of the tries. If `detail` is `ordinary`, only the ordinary user counts. If it is `unusual`, both users have to be that close.
+- `settled`: the builds are close enough, and ten more agree. Close enough means that at least two builds in the turn work, and every build that works differs on no more than `close` percent of the tries. If `detail` is `ordinary`, only the ordinary user counts. If it is `unusual`, both users have to be that close. A few builds can agree by luck, so when a turn is close enough the next turn is a proof: ten builds by the first builder in the list, which is the cheapest, using the starts in order. If the proof is close enough as well, stop. If not, it is a turn like any other, and its differences are explained.
 - `stuck`: two turns in a row led to no change in the description.
 - `budget`: it never starts a turn that it expects to go over the budget, judging by what its builders and reader have cost so far. A builder that has never been tried is expected to cost five times the dearest build so far. If only that builder would make the turn too dear, use the highest score in its place.
 
@@ -60,7 +60,7 @@ If the pretend users do not work on the real project, the reader is asked once m
 
 - `ready/`, with `describe-message.md`, `describe-answer.md`, `users-message.md`, `users-answer.md` and `users.json`, which holds `{ ordinary, unusual }`. If the reader was asked twice, the second pair of files has `-2` in the name.
 - `turns/1`, `turns/2` and so on. Each has `description.md` as it was when the turn started, `reader-message.md` and `reader-answer.md` if there were any, and folders `1`, `2` and so on, one for each build, with `message.md`, `answer.md` and the longest code block of the answer as `file`.
-- `log.json`: `{ ready, spent, stopped, turns: [{ turn, spent, builds: [{ id, builder, start, cost, works, points, ordinary, unusual }], examples, changed, offered }] }`. `ready` is what getting ready cost. `spent` in a turn is the total so far. `ordinary` and `unusual` are the percentages of tries on which that build differs. `examples` is a count. `changed` and `offered` are lists of the changes.
+- `log.json`: `{ ready, spent, stopped, turns: [{ turn, proof, spent, builds: [{ id, builder, start, cost, works, points, ordinary, unusual }], examples, changed, offered }] }`. `ready` is what getting ready cost. `spent` in a turn is the total so far. `ordinary` and `unusual` are the percentages of tries on which that build differs. `proof` is true or false. `examples` is a count. `changed` and `offered` are lists of the changes.
 - `report.md`, for the owner: how close the builds are to the real project and how that changed, what was added and which examples showed it, what is offered, what it cost, and the scores of the builders and starts.
 
 Running it again carries on after the last finished turn, and does not get ready again. If it had stopped, it looks at the reasons to stop again with the settings as they are now.
