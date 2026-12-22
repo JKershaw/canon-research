@@ -8,7 +8,7 @@ The destination is software you can change by changing the reviewed words. Gherk
 
 ## Change a rule and keep everything it still promises
 
-Suppose free delivery moves from £30 to £50. A £40 basket now pays for delivery. A £20 basket still pays and a £60 basket still qualifies for free delivery. The old and new definitions explain the change. Running the same cases on each build shows both what moved and what held. [Try the checkout example](https://www.jkershaw.com/canon-research/#demo)
+Suppose free delivery moves from £30 to £50. A £40 basket now pays for delivery. A £20 basket still pays and a £60 basket still qualifies for free delivery. The old and new definitions explain the change. Running the same cases on each build shows both what moved and what held. [Try the checkout example](https://www.jkershaw.com/canon-research/v8.html#demo)
 
 State makes this more interesting. A stock service should remember every acknowledged adjustment when it restarts. If retries later become safe, a repeated adjustment should count once even if the first acknowledgement was lost and the service restarted. A definition that carries those rules lets a builder choose how to store the data. A separate check can send requests and stop the process to see which guarantees held. [Stock service research](research/external/stock-service/README.md)
 

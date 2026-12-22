@@ -1,0 +1,2 @@
+// The three pictures of the real bakeries. Usage: node pictures.cjs SITE_DIR   (needs Playwright)
+const {chromium}=require('playwright'),d=require('path').resolve(process.argv[2],'bakery');(async()=>{const b=await chromium.launch();await Promise.all(['one-line','opened','poster'].map(async n=>{const p=await b.newPage({viewport:{width:1200,height:900}});await p.goto('file://'+d+'/'+n+'.html');await p.waitForTimeout(1500);await p.screenshot({path:d+'/'+n+'.jpg',type:'jpeg',quality:80})}));await b.close()})()

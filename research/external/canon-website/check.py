@@ -34,7 +34,7 @@ BUILDS = {
     5: ("v5.html", "research/external/canon-website/v5/index.html"),
     6: ("v6.html", "docs/v6.html"),
     7: ("v7.html", "docs/v7.html"),
-    8: ("", "docs/index.html"),
+    8: ("v8.html", "docs/v8.html"),
 }
 
 
