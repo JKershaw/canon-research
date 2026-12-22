@@ -1,6 +1,6 @@
 # Dispatch API
 
-Hands work to AI agents over HTTP and hears back from them. Agents are written by other people, so this page is firm.
+Hands work to AI agents over HTTP and hears back from them. Other people write the agents, so a builder has to follow this page exactly. All of it is firm.
 
 - Every request carries `Authorization: Bearer TOKEN`. Bodies and answers are JSON.
 

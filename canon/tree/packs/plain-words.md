@@ -1,6 +1,6 @@
 # Plain words
 
-Writing that sounds like somebody explaining a thing to a friend who has never heard of it.
+Text that explains something to a person who has never heard of it.
 
 - Say what it is first, in words the reader already knows. If an AI does the work, say "an AI".
 - Every sentence tells the reader something. Leave out any sentence that is only there to sound good.
