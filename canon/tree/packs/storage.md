@@ -6,3 +6,5 @@ Saves things so that they are still there if the machine stops suddenly.
 - Stopping halfway through a save leaves the old version or the new one, never a mixture.
 - Damaged data is reported and left alone. It is never treated as empty.
 - What it has saved outlives the code. The next build can read it.
+- It is tried with as much as anybody is likely to keep, and not only with a small example.
+- In a browser, large things go into IndexedDB as a `Blob`. Chromium refuses any other single value of more than 133 MB (tried with version 159 in December 2026).

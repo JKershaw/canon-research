@@ -4,7 +4,7 @@ A pack is a page that many projects can reuse. It describes a programming langua
 
 - A pack can be one sentence, or a page that opens into many others.
 - Some packs are firm, such as an API that other programs call. Others leave most of the choices to the builder, such as a visual style.
-- A pack about software that somebody else makes says which version it was tested with, and when. The tests are kept with it, because that software will change.
+- A pack about software that somebody else makes says which version it was tested with, and when. When it gives a number, it says how much was tried, and what happens beyond that. The tests are kept with it, because that software will change.
 - To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same.
 - The name of something well known also works. "Like WordPress" tells an AI a great deal.
 
