@@ -1,14 +1,30 @@
-# Canon research
+# Canon
 
-An experimental investigation into software specifications as persistent, canonical knowledge, independent of any particular implementation.
+Canon is a way to make software. You describe what you want in plain English, and an AI writes the code. You save the description. When you want to change the software, you edit the description and the AI writes all the code again.
 
-## Start here
+For example, this is a complete description:
+
+> A website for a bakery that only opens when it rains.
+
+An AI made [this website](https://www.jkershaw.com/canon-research/bakery/one-line.html) from it. After we added thirteen more lines, an AI made [this one](https://www.jkershaw.com/canon-research/bakery/opened.html).
+
+- **To see it working,** go to [the website](https://www.jkershaw.com/canon-research/).
+- **To try it,** write a sentence, send it to an AI that can write code, and add a line for anything that comes out wrong. There is nothing to install.
+- **To read Canon's own description,** start at [canon.md](canon/tree/canon.md). The website and the [three small tools](canon/tree/mechanics/tools.md) were made from it.
+
+This is an experiment. It works for small websites, small servers and command-line tools. We don't know yet how well it works for large projects. The rest of this page is about the research.
+
+## The research
 
 - Read the idea and see what it would mean to replace an implementation. [If we lost the code](VISION.md)
 - Give a builder one file with the rules, interfaces and a worked example for the Canon engine. [Standalone Canon definition](CANON.md)
 - Follow the experiments, counterexamples and instructions for a fresh build or evaluation. [Research record](research/record.md)
 
-## Latest: definitions that zoom
+## Latest: finding out what a description leaves out
+
+We had the same description built many times and compared the results. Where they differ, the description left something out. After one round of answering an AI's questions about the differences, two builds of a small work queue went from differing on 32% of questions to 3%. Two builds of a small web server went from 26% to 6%, and to 2% after a second round. Using a mix of AI models did not reveal the assumptions that all of them share. [Read the trial](research/settling/README.md)
+
+## Before that: definitions that zoom
 
 A Canon rule can now open into a definition of its own, so a large system reads as one page at every level and each part can be built from its own page. In trials, [five rules and the name WordPress](research/zoom/wordpress/README.md) matched real WordPress on all 146 main questions. [Thirty-six real Harbour files](research/zoom/harbour/README.md) were replaced by code built only from definitions, and Harbour's full test suite found two small behavioural differences. An exact definition of a whole project that size would still be very long, so [the next work](research/roadmap.md#where-scaling-stands) is finding what can go unsaid.
 
