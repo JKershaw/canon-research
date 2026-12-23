@@ -17,15 +17,19 @@ Where somebody reads a description, changes it, and sees how far it is true.
 - **As it was.** Every version of a page that was saved can be looked at by its day and put back, also without git. The pages and the software of one day can be put back together, as long as that build is still kept.
 - Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.
 
+The project's menu says at its end how to remove the app: "To take Canon off this computer, type `canon remove`."
+
 ## Starting with nothing
 
 In an empty folder there is one question, "What would you like to make?", with room for a sentence or two, and one button. That becomes the first page, named after the folder. Below it is **Open a project**, because somebody may have started the app only to look at one. The next thing to press is Build. Lists, signs and costs appear when there is something in them.
 
-Under it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example.
+Under it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example, and the button says that this is what it opens.
 
 Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and the question which folder to use. In a window of 640 by 480 the first three of them and **Choose a folder…** are in view without scrolling.
 
-In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.
+In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: "There are pages here: Bakery and Opening hours. Are they your description?" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. It never says that there is no description when somebody has written one.
+
+In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is what this software is for, in one sentence. That becomes the first page, and below it stands how to go on from there: Canon's page on [existing software](../process/existing.md).
 
 ## How it looks
 

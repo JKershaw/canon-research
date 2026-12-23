@@ -21,6 +21,6 @@ Button: Demo
 npm install -g https://www.jkershaw.com/canon-research/canon-app.tgz
 ```
 
-> Then make an empty folder, and type `canon` in it.
+> Then type `canon`. In your home folder it asks which project to open. In an empty folder it asks what you would like to make. To take it off your computer again, type `canon remove`.
 >
 > Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet.

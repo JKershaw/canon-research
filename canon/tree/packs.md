@@ -47,5 +47,6 @@ We tried it with three descriptions of one sentence each, in December 2026. For 
 - [Background jobs](packs/background-jobs.md): work that carries on after the person has left.
 - [Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.
 - [Reading from GitHub](packs/reading-from-github.md): get the files and the history of a project there without `git`, also from a web page.
+- [Through a relay](packs/through-a-relay.md): let a web page talk to a service that refuses web pages, so that nobody in between can read it.
 - [Building agent](packs/building-agent.md): have an AI build something by itself for hours, and get what was wanted.
 - [Claude Code](packs/claude-code.md): have a coding agent on the same computer do some work.

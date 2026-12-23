@@ -1,0 +1,19 @@
+# Somebody with a wish
+
+23 December 2026. The question: would a stranger who wants something find what the owner of the software finds in their first ten minutes, before the owner does?
+
+An owner had just used two finished programs, a desktop that runs in the browser and the Canon app, each of which had passed hundreds of hidden tests. They had three complaints about the first and one about the second. Both versions were still online, so we could see whether a stranger finds the same.
+
+**What we did.** Two fresh AIs, one for each program, got the message [To somebody who has never seen it](../../canon/tree/process/messages.md#to-somebody-who-has-never-seen-it), one sentence about the program, its public address and four or five wishes. They had a tool with only eyes and hands: a picture of the screen, a pointer and a keyboard. The one for the Canon app had a terminal as well. They knew nothing of the complaints. Somebody who did know them wrote the wishes, in general words: sign in, have five things open and find your way among them, be rid of something, come back tomorrow, open what you began earlier.
+
+| | The desktop | The Canon app |
+| --- | --- | --- |
+| Cost and time | $1.70, 8 minutes | $0.94, 3 minutes |
+| The owner's complaints it found | 3 of 3 | 1 of 1 |
+| Other things that went on the pages | 7 | 6 |
+
+Among the others: a search showed a stranger's package with nearly the right name and hid the right one below it. Something was "deleted for good" and came back after a reload. The app said "There is software here already, but no description" in a folder with a description, because the pages weren't in a folder called `canon`. After it was closed and removed, two of its processes were still running.
+
+**What it shows.** Hidden tests and going down the lines had missed all four complaints. None of the four contradicted a line of the pages. Most were missing from the pages, and one line was true and useless: a folder could be chosen by looking through the folders, below a field for typing that everybody saw first.
+
+**What it doesn't show.** The wishes were written after the complaints, by somebody who knew them, and so they may lead there more than they would have without. "Be rid of it", "come back" and "every way in that needs an account" are now always among the wishes, so that the next ones don't depend on that. It is one run each, with one family of models. A stranger can't sign in with a real account, and stopped there. An AI looks at still pictures, so it doesn't feel whether something is slow or jerky. The next real test is whether the owner finds less in the next version.
