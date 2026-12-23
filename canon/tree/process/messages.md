@@ -28,6 +28,10 @@ Leave out what is about parts if there is only one.
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
 
+## To somebody who explains
+
+> The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.
+
 ## To somebody who writes the tests
 
 > Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.

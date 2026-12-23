@@ -6,8 +6,8 @@ The same app in a terminal. All of this is firm, except for the wording.
 | --- | --- |
 | `canon` | Opens the window for this folder, and prints its address. If one is open already, that one is shown |
 | `canon new "SENTENCE"` | Makes a description out of one sentence. It starts no worker |
-| `canon status` | The parts, how each stands, what isn't true, what is being done now, and the cost |
-| `canon build [PART...]` | Builds these parts from nothing. Without a name, those that need it. `--model NAME` chooses the model, here and for `check` |
+| `canon status` | The next step, the parts, how each stands, what isn't true, what is being done now, and the cost |
+| `canon build [PART...]` | Builds these parts from nothing. Without a name, those that need it. `--model NAME` chooses the model and `--worker COMMAND` another worker, here and for `check` and `explain` |
 | `canon check [PART...]` | Has the lines of these parts tried that have no answer yet. `--again` tries all of them. Without a name, those that need it |
 | `canon notes [PART]` | What the builder wrote down |
 | `canon open [PART]` | Starts what was made, and prints its address if it has one |
@@ -15,12 +15,16 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
 | `canon pack [NAME]` | Copies one of Canon's own packs into the description. Without a name, lists them |
 | `canon stop` | Stops the work that is going on |
+| `canon projects` | The list of [projects](projects.md), and how each stands. `--forget NAME` takes one off |
+| `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |
+| `canon explain` | Has a worker explain what this is and what has been going on |
+| `canon share FOLDER` | Writes a [copy to show](projects.md) |
 | `canon guide [PAGE]` | Prints how to work with Canon, for an AI that has never heard of it. With a page, such as `process/large`, prints that page of Canon |
 
-- A folder is what the command is run in. `--in FOLDER` names another.
-- `build` and `check` say what they will do and the most it can cost, and ask. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run the command in `canon.json`, and `--replace` to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing.
+- A folder is what the command is run in. `--in FOLDER` names another, or the address of a repository to look at.
+- `build`, `check` and `explain` say what they will do and the most it can cost, and ask. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run the command in `canon.json`, and `--replace` to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing.
 - `--max DOLLARS` is the most that everything started by this command may cost together. If that is less than the limit for one part, it is the limit for the part as well. Otherwise a part starts only if its whole limit still fits. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.
-- `--json` prints one JSON object and nothing else. For `status` it is `{ first, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost }], working: [job], cost }`. `state` is one of those in [What it knows](files.md), `lines` is a list of `{ number, page, line, answer, saw, accepted }`, and the four after it are counts, a job being what is in `job.json` of [What it knows](files.md). For `build` and `check` it is `{ jobs: [job] }`. After a mistake it is `{ error }`.
+- `--json` prints one JSON object and nothing else. For `status` it is `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost }], working: [job], cost }`. `state` is one of those in [What it knows](files.md), `lines` is a list of `{ number, page, line, answer, saw, accepted }`, and the four after it are counts, a job being what is in `job.json` of [What it knows](files.md). For `build` and `check` it is `{ jobs: [job] }`. After a mistake it is `{ error }`.
 - `build` and `check` stay until the work is done and say how it goes. Ctrl+C stops the work.
 - The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true. `status` gives 0.
 - A message about something that went wrong says what to do next.
