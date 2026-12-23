@@ -22,7 +22,7 @@ What lies in a folder that the app looks after. All of this is firm, because oth
 
 ## Lines
 
-A line that can be checked is one point of a list, with everything under it, one row of a table except its heading, or one paragraph, except for a page's title and lines that only name packs. The app numbers them for whoever checks. An answer belongs to the exact text of its line, on its page. When the text changes, the answer no longer counts, and when it is changed back, it counts again. When a part is built again, its old answers don't count any more, but the app still shows what they were. When an earlier build is put back, its answers count again.
+A line that can be checked is one point of a list, with everything under it, one row of a table except its heading, or one paragraph, except for a page's title and lines that only name packs. The app numbers them for whoever checks: from 1, through the pages of a part, in the order they are read. The same number is shown everywhere. An answer belongs to the exact text of its line, on its page. When the text changes, the answer no longer counts, and when it is changed back, it counts again. When a part is built again, its old answers don't count any more, but the app still shows what they were. When an earlier build is put back, its answers count again.
 
 The whole has lines too, those of the first page and of `meet`, and is checked like a part.
 
@@ -32,6 +32,8 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
 - When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.
 - A part needs checking when it was built and some line of its page, or of a page inside it, has no answer that counts.
 - When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.
+
+The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. A line that was accepted counts as true for this.
 
 ## In `.canon/`
 
