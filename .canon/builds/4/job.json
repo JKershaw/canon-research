@@ -1,0 +1,17 @@
+{
+  "number": 4,
+  "kind": "check",
+  "part": "website",
+  "worker": "Claude Code",
+  "model": "a mid-sized one",
+  "started": "2026-12-23T19:44:11.027Z",
+  "ended": null,
+  "state": "running",
+  "why": "",
+  "cost": null,
+  "dollars": 5,
+  "minutes": 40,
+  "in_use": false,
+  "page": "pages:7fa376915fbd9644 whole:23238f8230233bbb packs:e3b0c44298fc1c14",
+  "packs": []
+}
