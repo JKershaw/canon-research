@@ -1,0 +1,16 @@
+{
+  "number": 3,
+  "kind": "build",
+  "part": "app",
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-23T17:10:55.518Z",
+  "ended": null,
+  "state": "running",
+  "why": "It is going on.",
+  "cost": null,
+  "dollars": 16,
+  "minutes": 80,
+  "in_use": false,
+  "page": "21762e5d5404eaa8:b8403926a149bac0"
+}
