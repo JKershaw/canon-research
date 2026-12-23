@@ -2,9 +2,10 @@
 
 Where somebody reads a description, changes it, and sees how far it is true.
 
-- **How it stands** comes first when a project is opened: what it is, in the words of its first page, how much of it is built, how many lines are true, not true and not tried, what is new since last time, and what it has cost.
+- **[The picture](picture.md)** comes first when a project is opened: the whole description, to go into, with the words of the page in view.
+- **How it stands** is one short sentence with it, such as "3 of 5 parts are built, and two lines aren't true." It opens into the rest: each part, how many lines are true, not true and not tried, what is new since last time, and what it has cost. What is nought isn't mentioned.
 - **The next step** is always in sight, as one sentence with one button. For example: "Two lines aren't true. Look at the first one.", "You changed three lines since this was built. Build it again." or "Everything is true. Use it, and write down what you miss." In a project that is only for looking: "Five pages are new since Monday. Read them."
-- **The pages are a tree**, and on a wide screen the whole tree is always in sight. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs and the words of a page always count everything below it.
+- **The pages are also a tree**, as a list that is one press away. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs and the words of a page always count everything below it.
 - **A page is shown as text to read**, with its links working. Each line that can be checked has its answer beside it: true, not true, can't tell, or not tried since it was changed. Opening an answer shows what was tried and what was seen, and what can be done about it: change the line, build the part again, or accept it as it is, with a reason. That is for "can't tell" as well.
 - **Changing a page** happens in the same place, as plain text, with **Edit** and **Save**. Adding a page is done by writing a link to it. A link to a [pack](packs.md) from the shelf that isn't in the folder yet offers to copy it there. A link that leads nowhere is marked, and opening it offers to write that page. The file is there once it has been saved.
 - **Build** and **Check** are for the page in view, if it is a part or the whole, and for everything that needs it. Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.
@@ -24,7 +25,7 @@ In a folder that has software and no description, it says that first, and that n
 
 ## How it looks
 
-A quiet tool that can stay open all day. The words of the page come first, and everything around them is small. It is light or dark as the computer is, and works on a narrow screen, where the tree opens over the page. Everything can be reached with the keyboard.
+A quiet tool that can stay open all day. The picture and the words come first, and everything around them is small. It is light or dark as the computer is, and works as well on a phone. Everything can be reached with the keyboard.
 
 ## Safe
 
