@@ -10,6 +10,8 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 >
 > Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say.
 >
+> If it saves anything on the disk, that goes into the folder that `DATA_DIR` names, and never into FOLDER, which is thrown away with the next build. What an earlier build saved may be there already. Write into NOTES.md how it is saved, so that it can go onto a page.
+>
 > Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.
 >
 > Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.

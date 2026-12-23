@@ -7,6 +7,7 @@ What lies in a folder that the app looks after. All of this is firm, because oth
 | `canon/` | The description, as [Pages](../mechanics/pages.md) says. Packs are in `canon/packs/` |
 | `canon/canon.json` | The few things that can't be read from the pages. It may be missing |
 | `made/` | What was built and is in use, unless `canon.json` names another folder |
+| `data/` | What the software that was built has saved, unless `canon.json` names another folder |
 | `.canon/` | What the app remembers |
 
 The list of projects, the copies of repositories, when somebody last looked, and what was agreed to are kept for each person, outside all projects.
@@ -18,10 +19,19 @@ The list of projects, the copies of repositories, when somebody last looked, and
 - `parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole.
 - `meet`: the page that says how the parts meet
 - `made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.
+- `data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built.
 - `workers`: see [Workers](workers.md)
-- `limits`: `{ dollars, minutes, at_once }`. The first two are for one part. Without them it is 10 dollars, 45 minutes and 3 at once.
+- `limits`: `{ dollars, minutes, at_once }`. The first two are for one part, however many goes a check of it takes. Without them it is 10 dollars, 45 minutes and 3 at once.
 
 `canon.json` can come from somebody else, and its `workers` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.
+
+## What the software saves
+
+Somebody who has used what was built for a week wants the next build to know what they did.
+
+- When the app starts something, it names a folder in `DATA_DIR`: `data/`, or `data/NAME/` for a part. It makes the folder, and never changes or deletes anything in it. So every build finds what the one before saved.
+- A new build may read the old data wrongly and spoil it. So before a build is started for the first time, the app keeps a copy of the folder as it was, and says where.
+- A page in a browser keeps its things in the browser. The app can't look after those.
 
 ## Lines
 
@@ -36,13 +46,13 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
 - A part needs checking when it was built and some line of its page, or of a page inside it, has no answer that counts.
 - When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.
 
-The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. A line that was accepted counts as true for this.
+The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.
 
 ## In `.canon/`
 
 - `builds/NUMBER/`: one for each time a part was built or checked. A number is never used twice. In it are `job.json`, `message.md`, `answer.md`, `pages/` as they were, `notes.md`, and `made/`, which holds what was made. The last five that were finished of each part keep their `made/`. So does the one in use, and any in which there is something that the app didn't put there.
 - `job.json`: `{ number, kind, part, worker, model, started, ended, state, why, cost, dollars, minutes, in_use, page }`. `kind` is `build`, `check` or `explain`. `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence. Times are ISO texts, `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits. `in_use` is true for the build that is in use, and `page` is a mark of the text it was built from, so that somebody who has only this file can tell whether the pages have changed since.
-- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, build, check, accepted }`. `line` is the text of the line, `answer` is `true`, `false` or `null`, `build` and `check` are the numbers of the build that was tried and of the check, and `accepted` is the reason, if the owner gave one.
+- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, build, check, accepted }`. `line` is the text of the line, `answer` is `true`, `false`, or `null` for "can't tell". A line that nobody has tried isn't in the list. `build` and `check` are the numbers of the build that was tried and of the check, and `accepted` is the reason, if the owner gave one.
 - `running.json`: the app that is at work here, `{ pid, address }`.
 - `.gitignore`: written by the app, so that a git repository gets `answers.json`, every `job.json` and the notes, and nothing else from here. Somebody who only looks at a project then sees how true it is and what it cost.
 
