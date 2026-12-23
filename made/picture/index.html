@@ -54,13 +54,14 @@ body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; 
       const plain = line.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').replace(/^[-+]\s+/, '').replace(/\s+/g, ' ')
       return (/^.*?[.!?](?=\s|$)/.exec(plain) || [plain])[0]
     }
-    let now = '', here = null, quiet = false
+    const single = project.pages.length === 1 // then its words are the whole
+    let now = '', here = single ? { place: '', page: project.first, reading: true } : null, quiet = false
     const tell = ({ place, page }) => {
       const p = pages.get(page), whole = !place
       const inside = project.pages.some(q => q.parent === page), reading = here && here.reading
       name.textContent = p.title; says.textContent = first(p.text)
       const up = whole ? null : inside && reading && page !== project.first ? p : pages.get(p.parent)
-      button.hidden = whole
+      button.hidden = whole || (single && reading)
       button.firstChild.textContent = !up || up.id === project.first ? 'Back to the whole' : 'Back to ' + up.title
       button.setAttribute('aria-label', button.firstChild.textContent)
       document.title = whole ? project.name + ', as a picture' : p.title + ' · ' + project.name

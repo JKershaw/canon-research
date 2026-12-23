@@ -733,16 +733,18 @@ export function picture(element, project, options = {}) {
     if (!C.dark) return mix(a, b, t)
     return mix(mix(b, '#17141d', .58), mix(b, '#17141d', .26), t * .9)
   }
+  const partOf = (n) => { while (n.depth > 1) n = n.parent; return n } // the circle in the whole that a page lies in
   const strong = (n) => C.dark ? mix(hue(n)[0], '#ffffff', .1) : mix(hue(n)[1], '#1b1626', .52)
 
   // ---- sizes
+  let newLetters = false // a font has arrived: until everything is measured again, the old measures hold
   function measure() {
     const cs = getComputedStyle(element)
     em = parseFloat(cs.fontSize) || 16
     let fam = cs.fontFamily || 'sans-serif'
     if (/^\s*("?Times New Roman"?|Times|serif)\s*$/i.test(fam)) fam = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
     box.style.fontFamily = fam; box.style.fontSize = em + 'px'
-    if (!L || L.family !== fam) L = new Letters(fam)
+    if (!L || L.family !== fam || newLetters) { L = new Letters(fam); newLetters = false }
     // Whoever has set letters twice as large reads them so. The names in the picture grow half as much, or nothing would have room.
     const b = em / 16, soft = b > 1 ? 1 + (b - 1) * .5 : b, wide = W / b >= 740 && W > H * 1.15
     const sheet = wide ? clamp(W - 2 * 200 * b, 440 * b, 690 * b) : Math.min(W - 12, 640 * b)
@@ -758,6 +760,7 @@ export function picture(element, project, options = {}) {
   const discOf = (n) => n.kids.length ? n.core : n
   const reads = (n) => M.w / (PW * discOf(n).r) // how close one has to be to read
   const kids = (n) => n.kids.length > 0
+  const lone = () => !model.none && !kids(model.root) // one page: there is nothing to fly into, and its words are the whole
 
   function layout() {
     const root = model.root, gap = (W / M.b < 600 ? 9 : 14)
@@ -1486,8 +1489,8 @@ export function picture(element, project, options = {}) {
 
   // ---- places, and the way there
   const split = (place) => {
-    const s = String(place ?? '')
-    if (!s) return { node: model.root, stage: 'whole' }
+    const s = String(place ?? ''), whole = () => lone() ? { node: model.root, stage: 'words', at: null, whole: true } : { node: model.root, stage: 'whole' }
+    if (!s) return whole()
     if (model.nodes.has(s)) { const n = model.nodes.get(s); return { node: n, stage: kids(n) && n !== model.root ? 'around' : 'words', at: null } }
     let m = /^(.*):(\d+)$/.exec(s)
     if (m && model.nodes.has(m[1])) { const n = model.nodes.get(m[1]), line = +m[2]; return { node: n, stage: 'words', at: null, line: n.lines.some(l => l.number === line) ? line : null } }
@@ -1497,20 +1500,22 @@ export function picture(element, project, options = {}) {
       if (v === 'words') return { node: n, stage: 'words', at: null }
       if (v === 'sheet') return { node: n, stage: 'sheet' }
       if (v === 'open') return { node: n, stage: 'words', ask: true }
-      if (/^\d+(\.\d+)?$/.test(v)) return { node: n, stage: 'words', at: v }
+      if (/^-?\d+(\.\d+)?$/.test(v)) return { node: n, stage: 'words', at: v }
       const q = v.split(',').map(Number)
-      if ((q.length === 3 || q.length === 4) && q.every(Number.isFinite) && q[2] > 0) return { node: n, stage: 'free', free: q }
+      if ((q.length === 3 || q.length === 4) && q.every(Number.isFinite) && q[2] > 0) return lone() && q[2] * Math.min(W, H) * PW / M.w < OPENS ? whole() : { node: n, stage: 'free', free: q }
     }
-    return { node: model.root, stage: 'whole' }
+    return whole()
   }
-  const placeOf = (n, stage) => stage === 'whole' ? '' : stage === 'sheet' ? n.id + '@sheet' : stage === 'words' && kids(n) && n !== model.root ? n.id + '@words' : n.id
+  const placeOf = (n, stage) => stage === 'whole' || (stage === 'words' && lone()) ? '' : stage === 'sheet' ? n.id + '@sheet' : stage === 'words' && kids(n) && n !== model.root ? n.id + '@words' : n.id
 
   // Reading: how far the sheet can be moved, and where it stands.
   let above = 0 // the room that the names above the sheet need, on a phone
+  let slack = null // a sheet that stood still while things changed around it may stand a little beyond its ends
   function sheetSpan(n) {
     const d = discOf(n), k = reads(n), a = sheetAt(n, d.r * k, false, true)
     const foot = 28 * M.b, top = above ? above + 8 : M.wide ? Math.max(22 * M.b, Math.min((H - a.h) / 3, 110 * M.b)) : 10
-    return { d, k, a, top, most: Math.max(0, a.h + top + foot - H) }
+    const held = slack && slack.id === n.id ? slack.y : 0
+    return { d, k, a, top, least: Math.min(0, held), most: Math.max(0, a.h + top + foot - H, held) }
   }
   // Rows of a sheet: the top, then each block. A place within a page is a block and how far into it.
   function marksOf(n) {
@@ -1534,6 +1539,7 @@ export function picture(element, project, options = {}) {
     let scroll = 0
     if (p.line != null) scroll = lineScroll(n, p.line)
     else if (p.ask) { const m = marksOf(n), q = m.a.s.asks.find(a => a.open) || m.a.s.asks[0]; if (q) scroll = clamp(m.a.head.h + q.y + m.top - H * .24, 0, m.most) }
+    else if (p.at != null && p.at[0] === '-') scroll = marksOf(n).top * (1 + +p.at) // above its beginning: how much of the room there is in view
     else if (p.at != null) {
       const m = marksOf(n), i = Math.min(Math.floor(+p.at), m.ys.length - 2), f = +('0.' + (String(p.at).split('.')[1] || '0'))
       scroll = clamp(lerp(m.ys[Math.max(0, i)], m.ys[Math.max(0, i) + 1], f) + m.top, 0, m.most)
@@ -1546,7 +1552,7 @@ export function picture(element, project, options = {}) {
       const m = marksOf(n), y = scrollOf(n)
       if (Math.abs(y) < .6) return placeOf(n, 'words')
       const at = y - m.top
-      if (at <= 0) { return n.id + '@0.' + String(Math.round(0)).padStart(5, '0') }
+      if (at <= 0) return n.id + '@-' + (-at / m.top).toFixed(6)
       let i = 0
       while (i < m.ys.length - 2 && m.ys[i + 1] <= at) i++
       const f = clamp((at - m.ys[i]) / Math.max(1, m.ys[i + 1] - m.ys[i]), 0, .999999)
@@ -1568,9 +1574,10 @@ export function picture(element, project, options = {}) {
       else trail = []
     } else if (!o.back) trail = []
     setRoads(p.stage === 'whole' || p.stage === 'free' ? null : p.node, p.stage)
-    hideOver()
+    hideOver(); slack = null
     if (p.stage === 'words') { const n = p.node, a = wordsFor(n.id); if (n.btn && a.join('\n') !== n.btn.list.map(b => b.t).join('\n')) { n.btn = undefined; layerFor = null } } // the words on its buttons may have changed
     const to = camFor(p)
+    if (p.at && p.at[0] === '-') slack = { id: p.node.id, y: to.scroll }
     aim = { place: String(place ?? ''), p, to, o }
     if (p.line != null) mark = { id: p.node.id, line: p.line }
     const d = discOf(p.node), opened = PW * d.r * cam.k / M.w > .8, y0 = opened ? scrollOf(p.node) : to.scroll || 0, y1 = to.scroll || 0
@@ -1598,11 +1605,16 @@ export function picture(element, project, options = {}) {
   function arrive() {
     const p = aim.p
     cur = { node: p.node, stage: p.stage, place: aim.place }
+    if (p.whole) cur.place = ''
     if (cur.stage === 'whole') { cur.place = ''; cur.node = model.root }
     if (cur.stage === 'free') cur.node = focusAt()
     const wants = aim.o && aim.o.focus
     for (const id of [...scrolls.keys()]) if (id !== cur.node.id || (cur.stage !== 'words' && cur.stage !== 'free')) scrolls.delete(id)
     aim = null; rest(wants)
+  }
+  function begin() { // the first thing that somebody sees
+    setRoads(null); slack = null; scrolls.clear()
+    cur = { node: model.root, stage: lone() ? 'words' : 'whole', place: '' }; cam = lone() ? camAt(model.root, 0) : { x: 0, y: 0, k: 1 }
   }
   // The picture has come to rest.
   function rest(focus) {
@@ -1630,9 +1642,13 @@ export function picture(element, project, options = {}) {
     if (fly) return
     const from = cur.place
     const go = (place) => { flyTo(place, { keep: true, back: true }) }
-    if (cam.k <= 1.03 && Math.hypot(cam.x, cam.y) < Math.min(W, H) * .2 || cam.k <= .97) return go('')
+    if (!lone()) if (cam.k <= 1.03 && Math.hypot(cam.x, cam.y) < Math.min(W, H) * .2 || cam.k <= .97) return go('')
     const n = focusAt(), d = discOf(n), sx = PW * d.r * cam.k / M.w, dp = d.r * cam.k
     const near = Math.abs(cam.x - d.x) * cam.k < Math.max(W, sheetW()) * .5
+    if (lone() && (sx <= OPENS || (!near && sx < 1.14))) { // back to the words, where they were, unless lines are lit up all over the page
+      if (lit && sx <= OPENS) return go(n.id + '@sheet')
+      cur = { node: n, stage: 'words', place: from }; return slide(camAt(n, scrollOf(n)), n, 'words')
+    }
     if (near && sx > OPENS && sx < 1.14) { // back to reading, with the same words in the same place
       const now = sheetAt(n, dp), m = sheetSpan(n), y = (d.y - cam.y) * cam.k + H / 2 + now.top // where the top of the sheet is at the moment
       cur = { node: n, stage: 'words', place: from }
@@ -1661,6 +1677,7 @@ export function picture(element, project, options = {}) {
   function out() { // one step out, and where that is
     const n = cur.node, up = (m) => !m || m === model.root ? '' : m.id
     if (cur.stage === 'whole') return null
+    if (lone() && cur.stage === 'words') return trail.length ? '' : null
     if (cur.stage === 'around') return up(n.parent)
     if (cur.stage === 'free') return kids(n) && n !== model.root && n.r * cam.k > around() * 1.2 ? n.id : n === model.root ? '' : up(n.parent)
     return kids(n) ? up(n) : up(n.parent)
@@ -1668,6 +1685,12 @@ export function picture(element, project, options = {}) {
   function back(o = {}) {
     if (!model || !W) return
     if (aim && aim.p) { cur = { node: aim.p.node, stage: aim.p.stage, place: aim.place } }
+    if (lone()) trail = trail.filter(t => (t.stage === 'words' || t.stage === 'free') && t.place !== cur.place) // only where there were words to read
+    if (lone() && cur.stage === 'free' && readingFree()) { // from larger letters to those of the usual size, at the same words
+      const n = cur.node, d = discOf(n), now = sheetAt(n, d.r * cam.k), m = sheetSpan(n), y = (d.y - cam.y) * cam.k + H / 2 + now.top
+      closeNote(); hideOver(); aim = null; trail = []; cur = { node: n, stage: 'words', place: '' }
+      return slide(camAt(n, clamp(m.top - H / 2 - (y - H / 2) / now.sx, 0, m.most)), n, 'words')
+    }
     const to = out()
     if (to == null) return
     const p = split(to), last = trail[trail.length - 1]
@@ -1684,7 +1707,7 @@ export function picture(element, project, options = {}) {
     if (cur.stage === 'sheet') return step(placeOf(n, 'words'))
     if (cur.stage === 'free') {
       if (readingFree()) return
-      return step(kids(n) && n !== model.root && n.r * cam.k < around() * .95 ? n.id : discOf(n).r * cam.k < alone() * .9 ? placeOf(n, 'sheet') : placeOf(n, 'words'))
+      return step(kids(n) && n !== model.root && n.r * cam.k < around() * .95 ? n.id : !lone() && discOf(n).r * cam.k < alone() * .9 ? placeOf(n, 'sheet') : placeOf(n, 'words'))
     }
   }
   const enter = (n, o) => flyTo(n === model.root ? placeOf(n, 'words') : n.id, { step: true, ...o })
@@ -1956,7 +1979,9 @@ export function picture(element, project, options = {}) {
   const fingers = new Map()
   let hold = null, moved0 = false, pinch = null
   // Inside a longer page, the whole picture lets somebody scroll past.
-  const passes = () => { const d = document.scrollingElement; return cur.stage === 'whole' && d && d.scrollHeight > innerHeight + 2 && H < innerHeight * .95 }
+  const inLonger = () => { const d = document.scrollingElement; return d && d.scrollHeight > innerHeight + 2 && H < innerHeight * .95 }
+  const allInView = () => { const m = sheetSpan(cur.node); return m.most - m.least < 1 }
+  const passes = () => (cur.stage === 'whole' || (lone() && isReading() && allInView())) && inLonger()
   const touchWay = () => { box.style.touchAction = passes() ? 'pan-y' : 'none' }
   function took() { // somebody has taken the picture in their hand
     if (fly || aim) { const a = aim; fly = null; aim = null; if (a && a.p) cur = { node: a.p.node, stage: 'free', place: '' } }
@@ -1967,13 +1992,13 @@ export function picture(element, project, options = {}) {
     if (cur.stage !== 'free') { trail = []; cur = { node: cur.node, stage: 'free', place: '' }; closeNote(); setRoads(null); hideOver() }
   }
   function scrollBy(d) {
-    const n = cur.node, m = sheetSpan(n), y = scrollOf(n), to = clamp(y + d, 0, m.most)
+    const n = cur.node, m = sheetSpan(n), y = scrollOf(n), to = clamp(y + d, m.least, m.most)
     if (note) closeNote()
     scrolls.set(n.id, to); placeCards(); wake()
     return to !== y
   }
   function zoomAt(x, y, f) {
-    const k = clamp(cam.k * f, .82, reads(focusAt()) * 2.4), wx = cam.x + (x - W / 2) / cam.k, wy = cam.y + (y - H / 2) / cam.k
+    const k = clamp(cam.k * f, lone() ? Math.min(cam.k, reads(model.root) * .6) : .82, reads(focusAt()) * 2.4), wx = cam.x + (x - W / 2) / cam.k, wy = cam.y + (y - H / 2) / cam.k
     cam = { x: wx - (x - W / 2) / k, y: wy - (y - H / 2) / k, k }
   }
   function pan(dx, dy) { // a sheet that has been made larger is moved within itself
@@ -2039,6 +2064,7 @@ export function picture(element, project, options = {}) {
     const c = e.target.closest('.cnv-cards')
     if (c && !e.ctrlKey && (c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2)) return
     if (passes() && !e.ctrlKey) return
+    if (lone() && isReading() && !e.ctrlKey && !wheel.scroll && inLonger()) { const m = sheetSpan(cur.node), y = scrollOf(cur.node); if (e.deltaY < 0 ? y <= m.least + .6 : y >= m.most - .6) return } // at its end, the page around it goes on
     e.preventDefault()
     const now = performance.now(), begins = now - wheel.last > 260, d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H * .8 : 1)
     wheel.last = now; byKeys = false
@@ -2173,24 +2199,55 @@ export function picture(element, project, options = {}) {
 
   // ---- new information, another size, other letters
   function remember() { // where somebody is, in a way that holds when the words have changed
-    if (!cur.node) return null
+    if (!cur.node || !model || !M) return null
+    if (!aim && !lit && lone() && cur.stage === 'free' && PW * discOf(cur.node).r * cam.k / M.w < .95) { // on the way back to the words of the only page
+      wheel.zoom = 0; cam = camAt(cur.node, scrollOf(cur.node)); cur = { node: cur.node, stage: 'words', place: '' }; cur.place = placeNow()
+    }
     const p = aim ? { place: aim.place, flying: true } : { place: cur.place, node: cur.node, stage: cur.stage }
-    if (!aim && cur.stage === 'words' && model && M) { const m = marksOf(cur.node), y = scrollOf(cur.node); if (y >= .6 || cur.place !== placeOf(cur.node, 'words')) { const at = y - m.top; let i = 0; while (i < m.keys.length - 1 && m.ys[i + 1] <= at) i++; p.key = m.keys[i]; p.i = i; p.into = at - m.ys[i]; p.exact = cur.place } }
+    p.lone = lone()
+    if (!aim && cur.stage === 'words' && (wheel.scroll || glide)) p.place = cur.place = placeNow() // still moving
+    if (aim) { if (aim.p && aim.p.stage === 'words') { p.words = true; p.disc = { ...discOf(aim.p.node) } } return p }
+    const n = cur.node, d = discOf(n), sx = PW * d.r * cam.k / M.w
+    p.large = cur.stage === 'free' && sx > .95 && readingFree()
+    if (cur.stage === 'words' || p.large) { // the block at the upper edge, and how far into it
+      const m = marksOf(n), at = p.large ? ((cam.y - d.y) * cam.k - H / 2 - sheetAt(n, d.r * cam.k).top) / sx : scrollOf(n) - m.top
+      let i = 0; while (i < m.keys.length - 1 && m.ys[i + 1] <= at) i++
+      p.key = m.keys[i]; p.i = i; p.into = at - m.ys[i]; p.exact = cur.place
+      if (p.large) p.view = { x: (cam.x - d.x) * cam.k, y: (cam.y - d.y) * cam.k, r: d.r * cam.k, sx }
+    }
     return p
   }
   function restore(p, changed) {
     if (!p) return flyTo('', { now: true })
-    if (p.flying) return flyTo(p.place)
+    if (p.flying) {
+      const n = model.root
+      if (changed && p.words && p.lone !== lone() && model.nodes.has(split(p.place || n.id).node.id)) { // the same sheet, in a circle of another size
+        const to = p.lone ? n : split(p.place).node, d = discOf(to), k = cam.k * p.disc.r / d.r
+        cam = { x: d.x + (cam.x - p.disc.x) * cam.k / k, y: d.y + (cam.y - p.disc.y) * cam.k / k, k }
+      }
+      return flyTo(p.words && !p.place ? placeOf(n, 'words') : p.place)
+    }
     let node = p.node && model.nodes.get(p.node.id), gone = false
     for (let n = p.node; !node && n; n = n.parent) { gone = true; node = model.nodes.get(n.id) }
     node = node || model.root
     if (gone) return flyTo(node === model.root ? '' : node.id)
+    if (changed && lone() && p.key == null && !(lit && lit.has(node.id))) return flyTo('', { now: true })
     if (p.key != null && changed) { // the same words stay in the same place, also when others came in above them
-      setRoads(node, 'words'); const m = marksOf(node)
+      fly = null; setRoads(node, 'words'); slack = null; const m = marksOf(node)
       let best = -1
       m.keys.forEach((k, i) => { if (k === p.key && (best < 0 || Math.abs(i - p.i) < Math.abs(best - p.i))) best = i })
       if (best < 0) best = Math.min(p.i, m.keys.length - 1)
-      const y = clamp(m.ys[best] + p.into + m.top, 0, m.most); cam = camAt(node, y); scrolls.clear(); scrolls.set(node.id, y); cur = { node, stage: 'words', place: '' }; cur.place = placeNow(); if (/:\d+$/.test(p.exact) && split(p.exact).line != null) { const c = camFor(split(p.exact)); if (Math.abs(c.scroll - y) < 1) cur.place = p.exact }
+      if (p.large) {
+        const d = discOf(node), k = p.view.r / d.r; scrolls.clear(); setRoads(null)
+        const y = (H / 2 - p.view.y + sheetAt(node, p.view.r).top) / p.view.sx + m.ys[best] + p.into
+        cam = { x: d.x + p.view.x / k, y: d.y + (p.view.y + Math.min(0, y) * p.view.sx) / k, k }
+        if (y > 0) scrolls.set(node.id, y)
+        cur = { node, stage: 'free', place: '' }; cur.place = placeNow(); return rest()
+      }
+      const want = m.ys[best] + p.into + m.top, y = best === 0 && p.into < 0 ? want : clamp(want, 0, m.most)
+      if (y < 0 || y > m.most) slack = { id: node.id, y }
+      cam = camAt(node, y); scrolls.clear(); scrolls.set(node.id, y); cur = { node, stage: 'words', place: '' }; cur.place = placeNow()
+      const e = split(p.exact); if (e.stage === 'words' && e.node === node && (e.line != null || !/:\d+$/.test(p.exact)) && Math.abs(camFor(e).scroll - y) < 1) cur.place = p.exact
       return rest()
     }
     if (p.stage === 'around' && !kids(node)) return flyTo(node.id, { now: true })
@@ -2198,14 +2255,14 @@ export function picture(element, project, options = {}) {
   }
   function resize(force) {
     const w = element.clientWidth ? box.clientWidth : 0, h = box.clientHeight, d = Math.min(3, window.devicePixelRatio || 1)
-    if (!w || !h || (!force && w === W && h === H && d === dpr)) return
+    if (!w || !h || (!force && !newLetters && w === W && h === H && d === dpr)) return
     const p = W ? remember() : null, first = !W, later = !W && aim ? aim : null
     W = w; H = h; dpr = d; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d)
     measure(); colour()
     if (!model) return
     const open = note && mark ? { ...mark } : null, held = trail, marked = mark
     cardsFor = null; layerFor = null; views.clear(); layout(); layer.replaceChildren(); aim = null; fly = null; wheel.zoom = wheel.scroll = 0; glide = null
-    if (first) { cur = { node: model.root, stage: 'whole', place: '' }; cam = { x: 0, y: 0, k: 1 }; seenPlace = null; rest(); if (later) flyTo(later.place, later.o); if (lit) show(litList) }
+    if (first) { begin(); seenPlace = null; rest(); if (later) flyTo(later.place, later.o); if (lit) show(litList) }
     else { restore(p, false); trail = held; mark = marked; if (open) { const n = model.nodes.get(open.id), l = n && n.lines.find(l => l.number === open.line); if (l && !aim) pressLine(n, l) } }
     touchWay(); wake()
   }
@@ -2229,7 +2286,7 @@ export function picture(element, project, options = {}) {
           return flyTo(at)
         }
       }
-      return flyTo(placeOf(n, 'sheet'))
+      return flyTo(placeOf(n, lone() && !on.length ? 'words' : 'sheet'))
     }
     const ds = nodes.map(discOf), x0 = Math.min(...ds.map(d => d.x - d.r)), x1 = Math.max(...ds.map(d => d.x + d.r)), y0 = Math.min(...ds.map(d => d.y - d.r)), y1 = Math.max(...ds.map(d => d.y + d.r))
     let k = Math.min((W - 90 * M.b) / (x1 - x0), (H - 90 * M.b) / (y1 - y0))
@@ -2247,15 +2304,15 @@ export function picture(element, project, options = {}) {
     if (model && W) for (const n of model.nodes.values()) was.set(n.id, { n: { x: n.x, y: n.y, r: n.r }, core: n.kids.length && n.core ? { ...n.core } : null })
     const open = note && mark ? { ...mark } : null, held = trail, marked = mark, old = open && model.nodes.get(open.id).lines.find(l => l.number === open.line)
     model = understand(next)
-    if (!model) { model = understand({ name: (next && next.name) || '', first: 'x', pages: [{ id: 'x', title: (next && next.name) || 'Nothing here yet', text: '', lines: [], links: [] }] }) }
+    if (!model) { model = understand({ name: (next && next.name) || '', first: 'x', pages: [{ id: 'x', title: (next && next.name) || 'Nothing here yet', text: '', lines: [], links: [] }] }); model.none = true }
     if (!W) return
     cardsFor = null; layerFor = null; layer.replaceChildren(); tween = null
     layout()
-    if (!p) { cur = { node: model.root, stage: 'whole', place: '' }; cam = { x: 0, y: 0, k: 1 }; rest(); wake(); return }
+    if (!p) { begin(); rest(); wake(); return }
     if (note) { note.remove(); note = null }
     const active = document.activeElement
     restore(p, true)
-    trail = held.map(t => ({ ...t, node: model.nodes.get(t.node.id) })).filter(t => t.node); mark = marked && model.nodes.has(marked.id) ? marked : null
+    trail = held.map(t => ({ ...t, node: model.nodes.get(t.node.id), place: t.place || (t.stage === 'words' ? placeOf(model.root, 'words') : '') })).filter(t => t.node && !(t.stage === 'free' && p.lone !== lone())); mark = marked && model.nodes.has(marked.id) ? marked : null
     // The circles go to their new places, seen from where somebody is.
     if (!less.matches && !fly) {
       const list = [], put = (o, a) => {
@@ -2276,13 +2333,14 @@ export function picture(element, project, options = {}) {
   new ResizeObserver(() => resize()).observe(box)
   resize()
   night.addEventListener('change', () => { colour(); if (cardsFor) { const { n, stage } = cardsFor; cardsFor = null; setRoads(n, stage); if (!aim) showOver() } wake() })
-  if (document.fonts) document.fonts.addEventListener('loadingdone', () => { L = null; resize(true) })
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => { newLetters = true; resize(true) })
 
   return {
     go: (place) => { flyTo(place, { focus: false }); touchWay() },
     closer: () => closer(),
     back: () => back(),
     update: (next) => take(next),
+    colour: (page) => tone(partOf(model.nodes.get(page) || model.root)),
     show: (list) => show(list),
     light: (on) => { lightOn = !!on; if (model && W && !aim && resting) showOver(); wake() },
   }

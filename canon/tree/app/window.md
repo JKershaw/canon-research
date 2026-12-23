@@ -31,7 +31,7 @@ In a folder that has software and no description, it says that first, and that n
 
 It looks as the pack [Quiet tool](../packs/quiet-tool.md) says. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.
 
-- The margin has a soft colour of its own for each part that somebody is in, close to the one it has in the picture, and that of sand at the whole.
+- The margin has the colour of the part that somebody is in, as the picture gives it, only softer, and that of sand at the whole.
 - From the top there is the project's name, the way back and where one is, one sentence, and the button. **Find**, **Say it** and **Is it clear?** are at the bottom, and work that is going on is above them.
 - On a phone the one row that stays while somebody reads has the way back, a short sentence and the button. Pressing the sentence brings back the rest.
 - Red means not true, or that the words and the software don't match. Yellow is what the light, or somebody's finger, has lit up.

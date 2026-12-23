@@ -6,7 +6,7 @@ More than one description in the same window: one's own to work on, and any othe
 - **Open** takes a folder on this computer, found by looking through the folders or by typing its path, or the address of a git repository, such as `https://github.com/NAME/PROJECT` or only `NAME/PROJECT`. If there is a folder of that name here, the folder is meant.
 - **What was opened by its address is for looking.** Nothing in it can be changed, built or checked, and nothing of its own is started. It says so, and how to get a folder of one's own to work in. The newest is fetched every time it is opened, also by a command, then every five minutes while it is in view, and with a button. It shows the branch that the repository shows first, and others can be chosen.
 - If a project of somebody else's has no `.canon/`, the app says that it isn't known what was built and what is true. It doesn't say "never built".
-- Several projects can be open at once, each with an address of its own in the browser. Stopping or closing one leaves the others alone.
+- Several projects can be open at once, each with an address of its own in the browser. Stopping or closing one leaves the others alone. With WebContainers, whatever shows the window gives every new address a window of its own. There the window in which somebody chose the project stays as it is, and says that the project opens in another one. If the project is open already, it goes there itself.
 
 ## What has changed
 

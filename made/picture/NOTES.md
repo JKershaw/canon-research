@@ -10,8 +10,12 @@ What is here: `picture.js` (the module), `index.html` (shows the example), `pict
 ## What the pages left open, and what I decided
 
 - **Going to a page that has others inside** shows its circle with all of them. Pressing the middle opens its words. A page with none inside opens with its words. `closer()` goes circle, sheet in miniature, words. At the whole it goes to the first page.
-- **Places** that `moved` can give besides an `id` and `id:7`: `id@words`, `id@sheet`, `id@open` (its open question), `id@4.250000` (how far somebody has read) and `id@x,y,size` (moved by hand). An unknown place is the whole.
+- **With one page, its words are the whole.** It opens with them, the empty place is their beginning, and at the words `back()` leads nowhere, except to other words on the page that somebody came from. Making them smaller by hand springs back to the same words. The circle with the small sheet is only shown when `show` lights up lines that don't fit on the screen together, or when somebody goes to the place `id@sheet`. `index.html` has no button for going back while the only page is read. With no pages at all, there is still a circle.
+- **While somebody reads, new information leaves the words where they are**, also when a second page comes or goes, and also with larger letters. On a phone the names of new roads then come in above the edge, and one moves up to see them.
+- **Inside a longer page**, a single page lets the wheel go on at its ends, and a finger too if all of it is in view.
+- **Places** that `moved` can give besides an `id` and `id:7`: `id@words`, `id@sheet`, `id@open` (its open question), `id@4.250000` (how far somebody has read), `id@-0.140000` (the same above the first line, where the number is how much of the room there is in view) and `id@x,y,size` (moved by hand). An unknown place is the whole.
 - **How loose a circle is**: as the loosest page inside it, and as red as the reddest, so that the way can be followed. An average would hide one loose page among twenty.
+- **`colour(page)`** gives the colour of the part as it is drawn at the moment, light or dark, as `#rrggbb`. A page deep inside a part gets the colour of the part and not its own stronger tone, and holding the picture to the light changes nothing in it. An `id` that isn't there gets sand. When the computer changes between light and dark, one has to ask again.
 - **Sizes** are compared among the pages that lie in the same circle, not across the whole project. If a circle is made larger so that its sentence fits, the ones with more to read grow too.
 - **New** is a blue star and not a yellow one as in the window's drawing, because yellow means lit up.
 - **Firm lines** have a bead with corners. Can't tell is half filled, not tried is empty.
@@ -41,10 +45,13 @@ What is here: `picture.js` (the module), `index.html` (shows the example), `pict
 
 In Chromium only: 320 by 568 to 1920 by 1080, light and dark, touch, mouse and keyboard, less movement, letters twice as large, inside a longer page, one page, two pages, none, and 339 pages. Every bead of the 57 pages stands at its line. No names lie on each other in any circle of the example at 14 sizes. The parts cover 50 to 58 % of the whole picture, and 43 % on a phone held sideways. Of 19 small changes, none moved anything by more than 5 points. About 300 random presses, movements, updates and changes of size caused no error.
 
+After the change for one page, in Chromium at 1280 by 800 and 390 by 844: opening, `go('')`, `back()`, wheel, fingers, Escape, turning the phone, lines and signs, and updates from none, one and two pages to each other, at the beginning, in the middle, with larger letters and during a movement. The words stayed in the same place to a tenth of a point. 60 random steps on one page never ended at the circle. A font that arrives while words are open stopped the picture, which now would have been at its opening. It doesn't any more, in 64 openings, also when the picture was hidden while the font arrived, and a change of size while the words are moving keeps the place. In the example, 30 steps at both sizes gave the same places as before the change.
+
 ## What doesn't work yet
 
 - Nobody has tried it on a real phone, in Safari or Firefox, or with a screen reader.
 - With 28 pages with long names in one circle, names overlap on a phone.
 - On a computer slowed down four times and without a graphics chip, movements stutter (7 to 15 pictures a second). My own part of that is about 8 ms for each picture.
+- A single page that is longer than its place, inside a longer page: a finger on it moves only the sheet, so one has to take the page around it beside the picture.
 - Pictures inside a page are shown as their description. Markdown that is rarer than lists, tables, quotations and code isn't understood.
 - While words change their lines in flight, they pass over each other for a moment.
