@@ -30,6 +30,22 @@ Leave out what is about parts if there is only one.
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
 
+## For the light
+
+Three messages, for the [workbench](../app/workbench.md). The first goes to the reader, the second to each of the others, and the third to the reader again.
+
+> The description of THE THING is in PAGES. THE THING AS IT IS NOW. We want to find out what others make of these words. Choose the things that they should be asked about, for each of these pages: LIST.
+>
+> For each page, take three to eight things that count for somebody who uses it, or that others depend on. Think of what one sees, what happens when somebody does something, what it says, what it keeps and in what form, what it promises, and what an idea or a rule on the page means. Take different kinds. Take what matters most, and what you think the words may leave open. Leave out what is only about code. Words that say outright that something is left to the builder aren't a thing.
+>
+> Ask one question about each. It has one short and exact answer, it can be understood by somebody who has the pages, and it doesn't give the answer away. Then find out how it really is now, by using it and not from the pages, and write that down as an answer to the question. If it can't be found out, leave it empty. These were asked before: OLD THINGS. Keep each that is still about something on its page, with its `id` and its question.
+
+> The description of THE THING is in PAGES, and you are going to build it. Nobody can answer questions. Before you start, say exactly what you will make. Answer each of the questions in QUESTIONS in at most 25 words, as definitely as if it were finished. For something that happens, write each step in a line of its own, starting with what somebody does. Where the pages say it, do what they say, and name the line or lines. Where they don't, decide as you would when building, and say that it is your own choice. Never say that it depends, and don't offer two ways.
+
+> Here are the questions, how it is now, and what each of the others answered: ANSWERS. The pages are in PAGES. For each question, put the answers together that mean the same to somebody who uses it. Different words for the same thing are the same. A number, a name, an order or a step that somebody would notice makes a difference. Group 0 is how it is now, and an answer belongs to it only if it matches that. Name the lines of the page that decide the question, word for word, and none if nobody has written about it. For each group, write the one sentence that would have led everybody there, as it could stand on the page.
+
+The forms that they write their answers in are the app's own business.
+
 ## To somebody who explains
 
 > The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.

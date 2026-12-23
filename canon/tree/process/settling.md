@@ -10,6 +10,8 @@ Have the same description built several times and compare the results. Where the
 4. **Build again.** Ask the old questions of the new results, as well as new ones. A new line can change something that used to be right, and it can change it in every build at once, so compare with the last round too.
 5. **Repeat** until the only differences left are ones the owner does not mind. We call the description settled. A few results can agree by luck, so before you believe it, have about ten more built by a cheap model and compare those too.
 
+- Builders who get only a few words make much the same of them, even when the words allow a great deal. We had 21 websites made from the one sentence "A website for a bakery that only opens when it rains", and nearly all were cream pages with a shop front and a striped awning. So agreement among builders says little about what nobody has written.
+- It can be done more cheaply first: the builders only say what they would make. The [workbench](../app/workbench.md) shows both.
 - A good question is about something a person would notice when using the software, and never about code. The reader proves that each question is real by running the results.
 - After any change to the description, do this again. The new questions should be about the change. If something unrelated is different, find out how the two are connected.
 - An answer can cause a new problem, which is another reason to go round again.

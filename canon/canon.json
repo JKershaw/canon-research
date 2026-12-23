@@ -4,6 +4,7 @@
   "parts": [
     { "name": "website", "page": "website.md", "folder": "website" },
     { "name": "picture", "page": "app/picture.md", "folder": "picture" },
+    { "name": "workbench", "page": "app/workbench.md", "folder": "workbench" },
     { "name": "app", "page": "app.md", "folder": "app" }
   ],
   "limits": { "dollars": 16, "minutes": 80, "at_once": 2 }

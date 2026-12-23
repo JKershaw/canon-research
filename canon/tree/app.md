@@ -4,6 +4,7 @@ Canon on your own computer: read and write a description, have it built and chec
 
 - Installing it gives one command, `canon`. In a folder with a description, `canon` opens a **[window](app/window.md)** in the browser.
 - The window opens on **[the picture](app/picture.md)** of the whole project. That is a part of its own, finished before the app is built. The app's package holds it unchanged, in `ui/picture/`, so that a newer one can be put in its place without building the app again.
+- Any page can be put on the **[workbench](app/workbench.md)** and held to the light: what would others make of these words, and is that what is really there? That is a part of its own too, in `ui/workbench/`.
 - Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.
 - It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.
 - The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.
@@ -27,6 +28,6 @@ All of this is firm.
 
 It is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. Its licence is MIT, and the package has the text of it.
 
-Not in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.
+Not in the first version: describing software that exists already, writing and running tests, really building a page several times to compare, renaming and deleting pages, more than one person at a time.
 
 Made with [Node](packs/node.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).
