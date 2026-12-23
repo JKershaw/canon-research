@@ -1,0 +1,628 @@
+{
+  "website": [
+    {
+      "page": "website.md",
+      "line": "One page that explains Canon to somebody who has never heard of it and shows it working.",
+      "answer": true,
+      "saw": "Opened index.html: it explains Canon, and the bakery example changes as lines are added.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "A visitor who reads only the first screen can say what Canon is.",
+      "answer": true,
+      "saw": "First screen at 1280x800 and 375x667 shows heading Canon and 'Canon is a way to make software...'.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "On a computer, the introduction and the working example are both in view as soon as the page opens, down to a window of 1280 by 800. The visitor can add a line and see the website change without having scrolled. On a phone the example comes straight after the introduction.",
+      "answer": true,
+      "saw": "At 1280x800 intro and example are in view on load; pressed Add the next line without scrolling and the site changed. At 375 wide the example follows the intro.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "It has five parts, in this order: the introduction, the [example](website/example.md), [try it](website/try-it.md), the [app](website/app.md) and the [explorer](website/explorer.md). A visitor can jump between them from anywhere on the page.",
+      "answer": true,
+      "saw": "Sections run intro, example, try it, app, explorer; from the bottom of the page each of the five top-bar links jumped to its part.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "The wording below is firm. The builder uses it exactly, and adds only the short labels and messages that the controls need. Those follow [Plain words](packs/plain-words.md).",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page). Extras are short labels and messages.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "Heading: Canon",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "You save the description. When you want to change the software, you edit the description and the AI writes all the code again.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "You need some text files and an AI that can write code. There is also an app that makes it easier.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "Under it are two buttons: Demo, which opens the [app's demo](website/app.md), and Get the app, which goes to that part of the page.",
+      "answer": null,
+      "saw": "Both buttons are there and Get the app jumps to the app part. Demo links to demo/index.html, but this copy has no demo/ folder, so opening the demo couldn't be tried.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "Heading: Why work this way?",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "A description is much shorter than the code. We described a small web server in about 520 words. An AI turned that into 478 lines of JavaScript, 480 lines of Python and 1,374 lines of Rust. All three passed the same tests.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page). The figures themselves were not checked.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "You also don't need to know how to program to read a description, spot a mistake in it or suggest a change.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "At its smallest, this is the same as saving a prompt. The difference comes when the description grows. You can split it into pages, reuse a page in another project, or swap the page about Python for one about Rust.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "Heading: What goes wrong?",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "The AI has to guess anything you leave out, and it guesses differently each time. Some of its guesses are bad. A detail you liked can also change the next time the code is written, unless you add it to the description. To find those details, we have the same description built several times and compare the results.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website.md",
+      "line": "This is an experiment. We have used it on small projects like the ones on this page, and we don't know yet how well it works on large ones. The code and all the results are on [GitHub](https://github.com/JKershaw/canon-research).",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page). The GitHub link points to the given address (not followed).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "A demonstration that needs no explaining. A description of a bakery's website is on one side and the website it produces is on the other. The visitor adds lines to the description and watches the website change.",
+      "answer": true,
+      "saw": "1280x800: description left, website right; adding lines changed the website.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.",
+      "answer": true,
+      "saw": "Starts with the first sentence only; after 13 presses all 14 lines equal canon/examples/bakery.md. Choose a line also works.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last.",
+      "answer": true,
+      "saw": "Added all 13 lines at 320x568, 375x667, 667x375, 768x1024, 1280x800, 1920x1080 in all three styles, and in reverse order with Choose a line: each changed the site, was outlined for about 2.5s, and new line and change were both in view.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well.",
+      "answer": false,
+      "saw": "Open at 667x375 (small phone sideways): the style switch is 66px wide for 200px of labels, showing 'Calm page' and 'Fa'; Till receipt is not visible. At 768x1024 it shows 'Calm page', 'Fairgroun... poster', no Till receipt. At 844x390 Till receipt is half cut. Full names do show in portrait phones (320-414) and at 1280/1920; switching keeps the same bakery.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "\"Build it again\" gives something different wherever the description says nothing. Firm lines come out the same every time.",
+      "answer": true,
+      "saw": "Pressed Build it again 6 times at the first sentence and fully added, 3 times at steps 1, 5, 11: name, tagline, news, prices, address, unnamed breads changed; OPEN and described items stayed. The drawing of the shop never changes.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "A short note names the things the description has not mentioned yet, so the AI would have to make them up.",
+      "answer": true,
+      "saw": "'Not mentioned yet: ... The AI would have to make these up.' shortens as lines are added.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "On a phone, the first sentence can be read before anything is pressed. Nothing covers it.",
+      "answer": true,
+      "saw": "At 320, 375, 414 wide, scrolled to the first sentence before pressing anything; hit-testing and screenshots show nothing over it.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "The website never sits in a large empty box, at any point.",
+      "answer": true,
+      "saw": "Website frame fits its content at every step in all styles and after Start again; no large empty area inside it. (The description box is largely empty at the start.)",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Heading: An example",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "This made-up bakery's website starts as one sentence. Add lines to the description and watch the website change.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Labels: \"The description\" and \"The website\".",
+      "answer": true,
+      "saw": "Both labels read as given.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Under the example:",
+      "answer": true,
+      "saw": "The note sits under the example.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "To make this quick, the demonstration uses pieces prepared in advance. The three websites below were really written by an AI.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Under the example are three websites that a real AI wrote from the bakery's description, each used exactly as it came. They are shown as pictures, side by side where there is room, and each opens the website itself.",
+      "answer": true,
+      "saw": "Three pictures under the example, in a row at 1000 and 1280 wide, stacked at 375 and 768; clicking each opened its page, which matches the picture. 'Exactly as it came' can't be checked.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "Heading: What a real AI made",
+      "answer": true,
+      "saw": "Heading reads as given.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "**From the first sentence only.** The description doesn't say where the bakery is. The AI put it in Bergen, Norway, and checks the real weather there to decide whether it is open.",
+      "answer": true,
+      "saw": "one-line.html says Bergen, Norway; it requested api.met.no for Bergen and said closed because it isn't raining.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "**From the whole description.** The description now mentions an OPEN sign, three things in the oven and directions by puddle, so the website has all of them.",
+      "answer": true,
+      "saw": "opened.html has the OPEN sign, puddle buns, thunder loaf, drizzle cake and puddle directions.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "**From the whole description, in another style.** The same description, plus a few words about what an old fairground poster looks like.",
+      "answer": true,
+      "saw": "poster.html shows the same bakery content in a fairground poster style.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/example.md",
+      "line": "A builder doesn't make these three. They are in `docs/bakery/` in Canon's repository, and are put beside the page when it is published. These addresses are firm. The pages are `bakery/one-line.html`, `bakery/opened.html` and `bakery/poster.html`. Their pictures are `bakery/one-line.jpg`, `bakery/opened.jpg` and `bakery/poster.jpg`, each 1200 by 900.",
+      "answer": true,
+      "saw": "All six files exist at those addresses beside the page; the three jpgs are 1200x900. Where they came from can't be tried.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "examples/bakery.md",
+      "line": "A website for a bakery that only opens when it rains.",
+      "answer": true,
+      "saw": "The example starts with this sentence and draws a bakery in the rain.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "examples/bakery.md",
+      "line": "It says whether the bakery is open.\n- In the rain, the sign says exactly OPEN. Firm.\n  - The baker's dog reads the sign. It is the only word he knows.\n- It treats the rain as good news.",
+      "answer": true,
+      "saw": "Added these lines: open status, sign reads exactly OPEN in all styles and every rebuild, the dog reads it, 'Good news: it's raining!'.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "examples/bakery.md",
+      "line": "It shows what is in the oven.\n- Puddle buns.\n  - Round, with a dip in the middle for the jam.\n- Thunder loaf.\n  - You can hear the crust from the street.\n- Drizzle cake, obviously.",
+      "answer": true,
+      "saw": "Added these lines: In the oven with puddle buns (round, jam dip), thunder loaf (CRACKLE!), drizzle cake.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "examples/bakery.md",
+      "line": "It tells you how to get there.\n- By puddle, never by map.\n  - The last puddle is shaped like a duck.",
+      "answer": true,
+      "saw": "Added these lines: How to get here, follow the puddles with no map, last puddle drawn as a duck.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "Lets a visitor do the same with an idea of their own, using an AI they already have.",
+      "answer": true,
+      "saw": "Typed my own idea and the message carried it; Copy the message put it on the clipboard.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "The visitor types a sentence and gets a message to copy. The message updates as they type.",
+      "answer": true,
+      "saw": "Typed a new sentence key by key; the message showed it.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "The box starts with the example sentence, so there is something to copy straight away.",
+      "answer": true,
+      "saw": "On load the box holds the houseplants sentence and the message is ready to copy.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "Heading: Try it yourself",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "You need an AI assistant that can write code, such as Claude or ChatGPT.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "**Describe something small.** One sentence is enough.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "**Copy this message and send it to the AI.**",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "**Look at what it made.** If something isn't what you wanted, add a line to your description that says what you did want. Then send the whole message again in a new chat.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "The example sentence:",
+      "answer": true,
+      "saw": "Box holds the example sentence exactly.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "A web page that tells me which of my houseplants needs watering today.",
+      "answer": true,
+      "saw": "Box holds it exactly.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "The message:",
+      "answer": true,
+      "saw": "Copied message has the given form.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "Please build this:",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "[the visitor's description]",
+      "answer": true,
+      "saw": "The visitor's sentence appears in that place.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/try-it.md",
+      "line": "If I haven't mentioned something, decide for yourself. Give me one HTML file that I can open in a browser.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "Shows what the [Canon app](../app.md) looks like, and says how to get it.",
+      "answer": null,
+      "saw": "It says how to install, but the part has no picture of the app; the only way to see it is Demo, and demo/ isn't in this copy.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "**Demo** opens the folder `demo/` next to this page. That is the app itself, as [a copy to show](../app/projects.md), with Canon's own description open in it as it was on the day the website was published.",
+      "answer": null,
+      "saw": "Demo links to demo/index.html next to the page, but the folder isn't there, so the app copy couldn't be tried.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "What has to be typed can be copied with one press.",
+      "answer": true,
+      "saw": "Copy put the npm install command on the clipboard; Copy “canon” put 'canon'. Both showed Copied.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "Heading: The Canon app",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "The app opens a description in your browser. You read and change it there, have an AI build it and somebody else check it, and see which lines are true. It runs on your own computer, and the work is done by Claude Code.",
+      "answer": true,
+      "saw": "Text on the page matches canon/ word for word (compared by script against the rendered page). What the app does was not tried.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "In the demo you can look at Canon's own description in the app. You can't change or build anything there.",
+      "answer": null,
+      "saw": "The wording is on the page, but there is no demo here to try.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "Button: Demo",
+      "answer": true,
+      "saw": "App part shows a 'Demo' button (href demo/index.html). Clicked it: ERR_FILE_NOT_FOUND, as made/website has no demo/ folder; it is taken to be added at publishing, and I could not make one ('canon share' said there is no description to show).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "To install it, you need [Node](https://nodejs.org) 22 or later and [Claude Code](https://code.claude.com). Type this in a terminal:",
+      "answer": true,
+      "saw": "Website shows the Node/Claude Code sentence with links and the npm command; Copy gave the exact command. Ran it with a prefix in tries/ (Node 22.24): 'added 1 package', and a canon command appeared.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "Then make an empty folder, and type `canon` in it.",
+      "answer": true,
+      "saw": "Made empty folder tries/empty, ran canon there: 'Canon is at http://127.0.0.1:35735/' and the window worked in Chrome (browser auto-open was suppressed here by CANON_NO_BROWSER).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/app.md",
+      "line": "Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet.",
+      "answer": null,
+      "saw": "Could not reach the cost question: both 'canon build' and the window's Build button said 'This is a worker's folder, and a worker can't start workers.' I did not bypass that. Mac/Windows cannot be tried here. The text itself is on the page.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "Canon is described in the same way as everything else it makes. This part shows that description, which includes the pages this website was built from.",
+      "answer": true,
+      "saw": "Published a copy (put canon/*.md into the pages tag): explorer shows Canon's description, including website.md, website/*.md and the packs.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "It starts at the top page, Canon. Following a link opens that page here. The visitor can always see where they are in the tree, go back up, and see the whole tree at a glance. No part of the tree is cut off or hidden behind a scroll of its own.",
+      "answer": true,
+      "saw": "Starts at Canon; 51 pages in tree; sticky breadcrumb, Go up, Whole tree stay in view while reading. Widths 320-1920: no element in explorer clipped or scrolling. Tree is 330px at 1280x800; on a phone about one screen tall (786px at 390).",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "**Packs** have a shelf of their own, grouped as they are on the Packs page. Each shows its name and its opening paragraph, and opens into its page.",
+      "answer": true,
+      "saw": "Shelf has the four groups of packs.md in its order, each card with name and opening paragraph; card click opens the page. Made-up packs.md with groups reordered was followed.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page.",
+      "answer": true,
+      "saw": "#/packs/rust.md in a new tab opens Rust; Copy link gives that address; back and forward work; #/nope.md, #/packs/rust, #/__proto__ say 'There is no page here' with 'Open the top page'.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "Opening a page puts the reader at the top of it.",
+      "answer": true,
+      "saw": "At 1280 and 390, opening from tree, article link, shelf, Go up, back, and re-clicking the current page all put the page title just under the bars.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "Heading: Canon's own description",
+      "answer": true,
+      "saw": "Heading 'Canon's own description' is above the explorer.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "We wrote a description of Canon too, and an AI built this website from it. A bigger description like this one is a set of pages that link to each other. You can read all of them here.",
+      "answer": true,
+      "saw": "Paragraph shown as written; all 51 pages open in the explorer. (That an AI built it cannot be checked.)",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "Heading above the shelf of packs: Packs",
+      "answer": true,
+      "saw": "Heading 'Packs' sits above the shelf.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A pack is a page that many projects can reuse. Some describe a programming language, some describe a style, and some describe a feature such as signing in.",
+      "answer": true,
+      "saw": "The paragraph under Packs matches word for word.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "The pages are shown word for word. They are not written into the website by its builder, because they change more often than it does.",
+      "answer": true,
+      "saw": "All 51 rendered pages compared with their Markdown (ignoring spacing): no differences. Delivered HTML holds {} and says the pages are put in at publishing; made-up pages showed in place of real ones.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "The HTML contains the line `<script type=\"application/json\" id=\"pages\">{}</script>` exactly once. When the site is published, `{}` is replaced with an object whose keys are paths, such as `canon.md` and `packs/rust.md`, and whose values are the Markdown text of each page.",
+      "answer": true,
+      "saw": "grep: the exact line appears once in index.html. Replacing {} with a path-to-Markdown object filled the explorer.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "The pages use headings, paragraphs, tables, bold, italics, inline code, links, quotes, and bulleted and numbered lists. Lists can be nested, by two spaces under a bullet and three under a number. A quote can hold paragraphs and lists. Nothing else.",
+      "answer": false,
+      "saw": "website/app.md, one of the published pages (lines 20-22), uses a fenced code block, which is not in the list. Open #/website/app.md: the npm command shows as a code block. The explorer renders it, and nested lists and quotes with lists, correctly.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A link is relative to the page it is on. A link to another of the pages opens it in the explorer. Any other relative link goes to `https://github.com/JKershaw/canon-research/blob/main/canon/tree/` followed by the page's folder and the link. Web addresses go where they say.",
+      "answer": true,
+      "saw": "All 115 links on 51 pages had the expected address: internal to #/path, other relative to the GitHub tree URL plus folder, web addresses unchanged.",
+      "build": 2,
+      "check": 4
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. The shape of the tree comes from links, where a page belongs to the first page found to link to it, reading from `canon.md` outwards one level at a time.",
+      "answer": true,
+      "saw": "Tree parents matched my own breadth-first reading from canon.md (51/51); titles and opening paragraphs on made-up pages came from # heading and first paragraph; groups followed packs.md.",
+      "build": 2,
+      "check": 4
+    }
+  ]
+}
