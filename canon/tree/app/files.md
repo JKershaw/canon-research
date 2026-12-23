@@ -27,11 +27,10 @@ The list of projects, the copies of repositories, when somebody last looked, and
 
 ## What the software saves
 
-Somebody who has used what was built for a week wants the next build to know what they did.
+The app throws away what was built, so it offers a place that it never touches.
 
-- When the app starts something, it names a folder in `DATA_DIR`: `data/`, or `data/NAME/` for a part. It makes the folder, and never changes or deletes anything in it. So every build finds what the one before saved.
-- A new build may read the old data wrongly and spoil it. So before a build is started for the first time, the app keeps a copy of the folder as it was, and says where.
-- A page in a browser keeps its things in the browser. The app can't look after those.
+- When it starts something, it names that folder in `DATA_DIR`: `data/`, or `data/NAME/` for a part. How to use it is in the pack [Storage](../packs/storage.md), and in what form things are saved is for the project's own page to say.
+- If the software has saved something among its own files instead, the next build won't have it. The app says so before it builds again, and offers to copy the pack.
 
 ## Lines
 
