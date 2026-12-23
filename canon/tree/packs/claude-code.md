@@ -9,6 +9,6 @@ Lets a program give work to Claude Code, the coding agent from Anthropic that ru
 - `--model` and `--effort` choose how clever and how thorough it is.
 - So that it knows only what it is told: `--setting-sources ""`, `--strict-mcp-config`, `--disable-slash-commands` and `--no-session-persistence`.
 - With a subscription, the cost it names is what the same work would have cost with a key, and it counts towards the limits of the subscription instead.
-- Whoever uses it has to have signed in to it. If nobody has, it ends with `is_error` and says so in `result`, and the person has to start `claude` once by hand. A program that starts it never asks for that, and never handles the key.
-- In a browser, with WebContainers, it never ends by itself. The JSON object is there all the same.
+- Whoever uses it has to have signed in to it. If nobody has, it ends with 1, `is_error` is true and `result` is "Not logged in · Please run /login". The person then has to start `claude` once by hand. A program that starts it never asks for that, and never handles the key.
+- In a browser, with WebContainers, 2.1.112 works with `-p` as well, and ends. Started without `-p`, for a person, it never ends there.
 - There is no limit on time or memory. Whoever starts it sets those.
