@@ -1,0 +1,1196 @@
+{
+ "about": "The same as said.json, but the four were asked to name everything that somebody would notice, and an answer that left something out counted as different.",
+ "rounds": [
+  {
+   "round": 1,
+   "cost": 0.321,
+   "things": [
+    {
+     "id": "headline",
+     "kind": "says",
+     "said": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the big headline at the top say, and how does it look?",
+     "answers": {
+      "A": "The big headline says “Good news, it’s raining.” It is very large and bold, in dark ink on the cream page, on the left of the top row beside the sign.",
+      "B": "It reads “Good news, it’s raining.” in large, bold, near-black sans-serif letters on the left, with the blue sign beside it on the right.",
+      "C": "“Good news, it’s raining.” Very large, heavy, near-black serif on cream, left-aligned over two or three lines. Choosing “Not raining” changes it to “Dry, for now.”",
+      "D": "“Good news, it’s raining.” It’s the largest text on the page: extra-bold, near-black sans-serif, tightly set over two lines, left-aligned, with “Good news,” on the first line and “it’s raining.” on the second."
+     }
+    },
+    {
+     "id": "idea",
+     "kind": "says",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "ask": "What does the short text right under the headline say?",
+     "answers": {
+      "A": "The short text right under the headline says “Look out of the window and choose:”, in regular-size dark ink, followed by the two options.",
+      "B": "Directly under the headline, in regular text larger than body text: “We only open when it rains. Look out of the window and choose below.”",
+      "C": "“We’re a bakery that only opens when it rains. Look out of the window and tell us what you see.”",
+      "D": "“We’re a bakery that only opens when it rains. The ovens go on at the first drop and off at the last.”"
+     }
+    },
+    {
+     "id": "sign",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the sign beside the headline look like, and what does it say?",
+     "answers": {
+      "A": "A big blue sign hangs on the right of the headline from a nail by two string lines. It says OPEN in cream capitals while raining, and CLOSED when dry.",
+      "B": "A large blue rectangle with rounded corners hangs from a nail on two cords, on the right of the headline. It says OPEN in bold cream capitals, changing to CLOSED when dry.",
+      "C": "A big solid-blue rounded rectangle, hanging slightly tilted by two thin dark strings from one drawn nail, with OPEN in huge cream capitals. When dry it says CLOSED.",
+      "D": "A big, flat blue rectangle with slightly rounded corners, tilted a little, hanging by two black strings from one black nail. It says OPEN in huge cream capitals, or CLOSED when it’s dry. Nothing else is on it."
+     }
+    },
+    {
+     "id": "weather",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "How is the visitor asked about the weather?",
+     "answers": {
+      "A": "Visitors are asked to look out of the window and pick one of two options: “Raining”, selected when the page loads, or “Not raining”. Nothing is sent anywhere.",
+      "B": "Under the heading “Check the window”, they are asked to look out of the window and pick one of two pill-shaped buttons: “Raining”, selected at first, or “Not raining”.",
+      "C": "Under the short text, “What’s it doing out there?” with two side-by-side pill-shaped radio buttons, “Raining” and “Not raining”. “Raining” is chosen at first, filled near-black with cream lettering.",
+      "D": "Below the short text stands “Look out of the window. What’s it doing?” Under it are two pill-shaped buttons side by side: “Raining”, chosen at first and filled near-black with cream letters, and “Not raining”, only outlined."
+     }
+    },
+    {
+     "id": "dry",
+     "kind": "happens",
+     "said": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "What happens when somebody chooses \"Not raining\"?",
+     "answers": {
+      "A": "Visitor chooses “Not raining”.\nVisitor sees the headline change to “Dry, for now.”\nVisitor sees the sign change from OPEN to CLOSED.\nVisitor chooses “Raining” again to change everything back.",
+      "B": "Somebody chooses “Not raining”.\nSomebody sees the headline change to “Dry, for now.”\nSomebody sees the sign change from OPEN to CLOSED.\nSomebody chooses “Raining” again, and the headline and sign go back.",
+      "C": "Somebody clicks “Not raining”.\nThat button fills dark and “Raining” empties.\nThe headline becomes “Dry, for now.”\nThe sign changes from OPEN to CLOSED, staying blue.\nEverything else stays the same.",
+      "D": "Somebody clicks “Not raining”.\nThat button fills near-black; “Raining” empties.\nThe headline becomes “Dry, for now.”\nThe text below becomes “We’re closed. The dough is resting until the next shower.”\nThe sign swings briefly and says CLOSED."
+     }
+    },
+    {
+     "id": "bakes",
+     "kind": "says",
+     "said": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "Which three bakes are there, and what is said about each?",
+     "answers": {
+      "A": "It won’t have them. The page has no list of bakes, so there are no three bakes and nothing is said about any of them.",
+      "B": "The website has no bakes, so it names no three bakes and says nothing about any bake.",
+      "C": "Cinnamon bun: “Sticky, warm, worth wet socks.” Sourdough loaf: “Crust that crackles louder than the gutters.” Jam tart: “A small red-letter day, minus the red.”",
+      "D": "Puddle bun: “A soft bun with a pool of lemon curd in the middle.”\nDrizzle cake: “Lemon, and soaked right through.”\nThunder loaf: “Dark rye with a crust that cracks loudly.”"
+     }
+    },
+    {
+     "id": "drawings",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "How are the three bakes drawn?",
+     "answers": {
+      "A": "It won’t have them, because the page has no bakes to draw. The only drawings are the blue sign and the four puddles, all made in SVG.",
+      "B": "The website has no bakes, so none are drawn. Its SVG drawings are the nail-hung sign, the three blue puddles and the blue duck.",
+      "C": "Simple SVG line drawings in near-black with no colour fill: a spiral bun seen from above, a round loaf with three slashes, and a scalloped tart with a jam circle. Each sits above its name.",
+      "D": "In even near-black outlines, unfilled: a round bun from above with a wobbly pool in its centre, a loaf-shaped cake with icing dripping down its side, and a domed loaf with a lightning-shaped crack."
+     }
+    },
+    {
+     "id": "directions",
+     "kind": "says",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      2,
+      3,
+      1,
+      1
+     ],
+     "ask": "How are people told the way to the bakery?",
+     "answers": {
+      "A": "Somebody starts on the first puddle, by the gate.\nSomebody hops to the second puddle, by the bins.\nSomebody steps to the third puddle, by the lamp post.\nSomebody jumps onto the duck puddle, beside the door.",
+      "B": "Walk to the first puddle by the bus shelter.\nFollow the second puddle past the corner shop.\nSplash through the third puddle beside the park railings.\nStep into the last puddle, the duck, outside the bakery.",
+      "C": "Four numbered steps going down the page, zigzagging left and right, each beside a puddle: start at the puddle by your door, follow the gutter downhill, turn where drips are loudest, stop when you smell cinnamon. No address or map.",
+      "D": "Four numbered steps, each beside its puddle:\n1. “Step over the puddle outside your door.”\n2. “Follow the gutter to the long one.”\n3. “Turn left at the ripples.”\n4. “Stop at the duck. We’re the door behind it.”"
+     }
+    },
+    {
+     "id": "duck",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "made": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "ask": "What does the last puddle look like?",
+     "answers": {
+      "A": "The last puddle is a flat blue duck shape: a wide body with a tail, a round head on a short neck, and a small pointed beak. It is the biggest of the four puddles.",
+      "B": "The last puddle is the biggest, a flat blue duck with a round head, a short beak and an upturned tail, in the fourth step.",
+      "C": "The biggest of the four: a flat blue puddle shaped like a duck in side view, with round head, pointed beak, plump body and upturned tail, and a small cream dot for an eye.",
+      "D": "It’s the biggest puddle, a flat blue duck silhouette seen from the side, facing right: round head, short beak, plump body and upturned tail, all with soft, watery edges. A small cream dot is its eye."
+     }
+    },
+    {
+     "id": "dog",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "What does the baker’s dog look like, and where is he?",
+     "answers": {
+      "A": "It won’t have one. The site has no baker’s dog, so nothing shows him or says where he is.",
+      "B": "The website has no dog, so it is not drawn and not placed anywhere on the page.",
+      "C": "There won’t be a dog: the page doesn’t ask for one, so my website has no baker’s dog, drawn or mentioned.",
+      "D": "There is no dog on the website: the baker’s dog is neither drawn nor mentioned anywhere."
+     }
+    },
+    {
+     "id": "colours",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "Which colours does the page have?",
+     "answers": {
+      "A": "Three colours: cream for the background, blue for the sign and every puddle, and dark ink for the text.",
+      "B": "Cream for the page, one strong blue for the sign and the puddles, and near-black for all text and the button outlines. The selected button is filled near-black with cream text.",
+      "C": "Cream background, near-black text and line drawings, and one strong blue used for the sign and the puddles. No other colours.",
+      "D": "Plain cream for the whole background, near-black for text, outlines, strings and nail, and one strong, bright blue for the sign and the four puddles. Cream returns as the sign’s letters, the chosen button’s letters and the puddles’ details."
+     }
+    },
+    {
+     "id": "letters",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      2,
+      0,
+      1,
+      1
+     ],
+     "ask": "What kind of letters are the words in?",
+     "answers": {
+      "A": "Plain sans-serif letters in dark ink. The headline is bold and very large; the other words are regular weight.",
+      "B": "Plain sans-serif letters. The headline and the sign’s OPEN or CLOSED are bold; everything else is regular weight.",
+      "C": "Serif letters throughout, in Georgia or the device’s similar serif: bold for headline and headings, regular for body text. The sign’s OPEN/CLOSED is in bold, widely spaced sans-serif capitals.",
+      "D": "One plain sans-serif throughout, Helvetica or Arial from the visitor’s own device. The headline, section headings and sign are extra-bold, bake names are bold, and everything else is regular. Only the sign is in all capitals."
+     }
+    },
+    {
+     "id": "order",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      2,
+      2,
+      2
+     ],
+     "ask": "In which order do the parts come, from top to bottom?",
+     "answers": {
+      "A": "Top to bottom: the small “Bakery” name line; the headline with the sign beside it; the short text and the two options; then the four puddles with their steps.",
+      "B": "From top to bottom: the headline with the sign beside it; the idea line; the heading “Check the window” with its two buttons; the heading “The way here” with its four puddle steps; the goodbye line.",
+      "C": "Headline, short text and weather choice, with the sign beside them; then the three bakes; then the four-step way here; then the goodbye line.",
+      "D": "Headline, with the sign beside it\nShort text about opening in rain\nWeather question and two buttons\n“Baked while it pours”: three bakes\n“The way here, by puddle”: four steps\nClosing line"
+     }
+    },
+    {
+     "id": "puddles",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "made": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "ask": "How are the first three puddles drawn?",
+     "answers": {
+      "A": "The first three puddles are flat blue ellipses, each a little wider than the one before, so they grow from step one to step three. Each has its step text beside it.",
+      "B": "The first three are flat blue blobs with no outline, drawn as SVG beside their steps, each a little bigger than the one before.",
+      "C": "Flat solid-blue irregular blobs with smooth wobbly edges, wider than tall, each a different shape and each a bit bigger than the one before. No outlines or ripples.",
+      "D": "As flat blue shapes with wobbly, rounded edges, each bigger than the one before. The first is a small, roundish blob, the second is long and thin, and the third is a wide oval with two cream ripple rings inside."
+     }
+    },
+    {
+     "id": "layout",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      0,
+      0,
+      1,
+      2
+     ],
+     "ask": "How are the parts arranged on the page?",
+     "answers": {
+      "A": "The headline is on the left and the sign hangs on the right in one row; on narrow screens they stack. The choice sits below, then the four puddle steps run down the page.",
+      "B": "A single column, centred and no wider than 760 pixels. The headline and sign share the top row, with the sign on the right. Each step is a row: puddle on the left, its sentence on the right.",
+      "C": "One centred column with generous space. At top, words left and sign right; bakes in a row of three; puddle steps zigzag downward. On phones everything stacks, with the sign below the weather choice.",
+      "D": "Headline, text and buttons are left, the sign right. Bakes stand in three equal columns. Steps run down the page, puddle left, words right. On phones, the sign drops below the buttons and bakes stack."
+     }
+    },
+    {
+     "id": "headings",
+     "kind": "says",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      1,
+      2,
+      3,
+      3
+     ],
+     "ask": "What are the two section headings, and what stands below each?",
+     "answers": {
+      "A": "The page has no section headings, so none are shown. Nothing stands below any heading.",
+      "B": "“Check the window”, with its two buttons below it, “Raining” selected and “Not raining”; “The way here”, with its four puddle steps below it.",
+      "C": "“Out of the oven”, with the three bakes in a row below it. “Follow the puddles”, with the four numbered puddle steps below it.",
+      "D": "“Baked while it pours”: below it, the three bakes, each with drawing, name and one line.\n“The way here, by puddle”: below it, the four numbered steps, each with its blue puddle, ending at the duck."
+     }
+    },
+    {
+     "id": "goodbye",
+     "kind": "says",
+     "said": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "made": [
+      1,
+      2,
+      2,
+      2
+     ],
+     "ask": "What does the line at the very end of the page say, and how does it look?",
+     "answers": {
+      "A": "The page has no closing line. It ends with the duck puddle and its last step, so no line is shown after it.",
+      "B": "“See you in the puddles.” in regular-size near-black text, centred at the very bottom of the page.",
+      "C": "“See you at the next downpour.” Small italic near-black serif, centred, under a thin dark rule with plenty of space above.",
+      "D": "“If the sun comes out, finish your bun. We’re closing.” It’s one line of regular, near-black text at normal reading size, left-aligned beneath the duck, with plenty of empty cream above it. It stays the same in dry weather."
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "cost": 0.328,
+   "things": [
+    {
+     "id": "headline",
+     "kind": "says",
+     "said": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the big headline at the top say, and how does it look?",
+     "answers": {
+      "A": "It reads “Good news, it’s raining.” in large dark sans-serif text at the top left, on the cream page. Its words change to “Dry, for now.” when “Not raining” is chosen.",
+      "B": "“Good news, it’s raining.” is the big bold headline at the top left, in dark Georgia serif letters. Choosing “Not raining” changes it to “Dry, for now.”",
+      "C": "“Good news, it’s raining.” in very large, bold, dark slate serif letters, left-aligned on cream beside the sign; no other decoration.",
+      "D": "It says “Good news, it’s raining.” in very large, bold, near-black serif letters, left-aligned on plain cream, over two lines on a wide screen. When it’s dry, it says “Dry, for now.”"
+     }
+    },
+    {
+     "id": "idea",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the short text right under the headline say?",
+     "answers": {
+      "A": "Right under the headline: “We’re a bakery that only opens when it rains. So today is a lovely day.” When “Not raining” is chosen, the second sentence becomes “Keep an eye on the clouds and hope for the best.”",
+      "B": "“We’re a bakery that only opens when it rains. So today is a lovely day.” When it’s dry, the second sentence becomes “Keep an eye on the clouds and hope for the best.”",
+      "C": "“We’re a bakery that only opens when it rains. So today is a lovely day.” When dry: “We’re a bakery that only opens when it rains. Keep an eye on the clouds and hope for the best.”",
+      "D": "“We’re a bakery that only opens when it rains. So today is a lovely day.” When it’s dry, the second sentence is “Keep an eye on the clouds and hope for the best.”"
+     }
+    },
+    {
+     "id": "sign",
+     "kind": "sees",
+     "said": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the sign beside the headline look like, and what does it say?",
+     "answers": {
+      "A": "A big blue sign hangs beside the headline from a nail. Its deep greyish blue never changes. It says OPEN while “Raining” is chosen, and CLOSED when “Not raining” is chosen.",
+      "B": "A big deep greyish-blue sign hangs from a nail beside the headline, on the right. It says OPEN, or CLOSED when it’s dry, in cream capitals.",
+      "C": "A big rounded rectangle in deep greyish blue, hanging by two dark strings from one nail, with OPEN in large cream serif capitals. When dry it says CLOSED; same colour and shape.",
+      "D": "A big, wide rectangle in deep, greyish rainy-evening blue, with slightly rounded corners, hanging by two dark strings from one nail. Large cream capitals say OPEN, or CLOSED when it’s dry."
+     }
+    },
+    {
+     "id": "weather",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "made": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "ask": "How is the visitor asked about the weather?",
+     "answers": {
+      "A": "Visitors are asked to look out of the window and choose one of two radio buttons: “Raining” or “Not raining”. “Raining” is selected at first.",
+      "B": "Visitors are asked to look out of the window and choose “Raining”, selected at first, or “Not raining”. Choosing “Raining” again switches back.",
+      "C": "Below the introduction: “Look out of the window.” followed by two side-by-side pill-shaped radio buttons, “Raining” (chosen at first, filled blue) and “Not raining” (outlined).",
+      "D": "Below the headline’s text stands “Look out of the window. What do you see?” Under it are two side-by-side buttons, “Raining” and “Not raining”. “Raining” is chosen at first; the chosen one is filled near-black, the other only outlined."
+     }
+    },
+    {
+     "id": "dry",
+     "kind": "happens",
+     "said": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "What happens when somebody chooses \"Not raining\"?",
+     "answers": {
+      "A": "Somebody chooses “Not raining”.\nThe headline becomes “Dry, for now.”\nThe second sentence becomes “Keep an eye on the clouds and hope for the best.”\nThe sign says CLOSED.\nThe dog’s caption changes to its dry wording.\nNothing else changes.",
+      "B": "Somebody chooses “Not raining”.\nThey see the headline: “Dry, for now.”\nThey see the second sentence: “Keep an eye on the clouds and hope for the best.”\nThey see the sign: CLOSED.\nThey see the dog’s words change.",
+      "C": "Somebody chooses “Not raining”; it fills blue.\nHeadline: “Dry, for now.”\nSecond sentence: “Keep an eye on the clouds and hope for the best.”\nSign: CLOSED.\nDog: “The baker’s dog is studying the sign. He only knows the other one.”",
+      "D": "Somebody chooses “Not raining”.\nHeadline becomes “Dry, for now.”\nSecond sentence: “Keep an eye on the clouds and hope for the best.”\nSign says CLOSED.\nDog’s words: “The baker’s dog is studying the sign. He only knows the other one.”"
+     }
+    },
+    {
+     "id": "bakes",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "Which three bakes are there, and what is said about each?",
+     "answers": {
+      "A": "Puddle buns, Thunder loaf and Drizzle cake, side by side. Puddle buns: “Round, with a dip in the middle for the jam.” Thunder loaf: “You can hear the crust from the street.” Drizzle cake: “Obviously.”",
+      "B": "Puddle buns: “Round, with a dip in the middle for the jam.” Thunder loaf: “You can hear the crust from the street.” Drizzle cake: “Obviously.”",
+      "C": "Puddle buns: “Round, with a dip in the middle for the jam.”\nThunder loaf: “You can hear the crust from the street.”\nDrizzle cake: “Obviously.”",
+      "D": "Puddle buns: “Round, with a dip in the middle for the jam.”\nThunder loaf: “You can hear the crust from the street.”\nDrizzle cake: “Obviously.”"
+     }
+    },
+    {
+     "id": "drawings",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How are the three bakes drawn?",
+     "answers": {
+      "A": "Each is a simple tan drawing with a dark outline. Puddle buns has a blue puddle in the bun; Thunder loaf has a blue lightning bolt; Drizzle cake has blue icing dripping down it.",
+      "B": "Each is a simple tan drawing with a dark outline and one bit of weather in the sign’s blue: a puddle in the bun, a lightning bolt on the loaf, dripping icing on the cake.",
+      "C": "Flat tan SVG shapes with thick dark outlines: a round bun with a blue jam puddle in its dip; a domed loaf with a blue lightning bolt; a tall round cake with blue icing dripping down its sides.",
+      "D": "Simple, flat tan shapes with a thick dark outline, each with one detail in the sign’s blue: a puddle in the round bun’s dip, a lightning bolt on the long loaf, icing dripping down the cake."
+     }
+    },
+    {
+     "id": "directions",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How are people told the way to the bakery?",
+     "answers": {
+      "A": "Four steps, puddle to puddle, never with an address or map: “The first puddle”, “The long one”, “The deep one”, “The last puddle”. Each has a blue drawing and a joking instruction beside it.",
+      "B": "They are told the way in four puddle steps, never with an address or a map: the first puddle, the long one, the deep one, the last puddle, each with a joking instruction beside its drawing.",
+      "C": "“Getting here”: four numberless steps stacked vertically, each a blue puddle drawing on the left, with its name and joking instruction on the right: The first puddle, The long one, The deep one, The last puddle. No address or map.",
+      "D": "In four steps from puddle to puddle, one below the other: “The first puddle”, “The long one”, “The deep one”, “The last puddle”. Each has a blue puddle drawing beside a joking instruction. There’s no address and no map."
+     }
+    },
+    {
+     "id": "duck",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the last puddle look like?",
+     "answers": {
+      "A": "The last puddle is the biggest of the four and shaped like a duck, drawn in blue. Its instruction: “It’s shaped like a duck. When you see the duck, look up. That’s us.”",
+      "B": "The last puddle is the biggest, drawn in the same blue, shaped like a duck with head, bill and body. Beside it: “It’s shaped like a duck. When you see the duck, look up. That’s us.”",
+      "C": "The biggest puddle: a flat blue duck silhouette in side view, facing left, with round head, pointed beak, plump body and upturned tail. It has no outline, eye or other details.",
+      "D": "The biggest puddle: a flat blue duck seen from the side, with round head, beak, plump body and upturned tail. Beside it: “It’s shaped like a duck. When you see the duck, look up. That’s us.”"
+     }
+    },
+    {
+     "id": "dog",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the baker’s dog look like, and where is he?",
+     "answers": {
+      "A": "A small dark dog with a blue collar sits below the sign, looking up at it. Beside him: “The baker’s dog has read the sign. It is the only word he knows.”",
+      "B": "A small dark dog with a blue collar, looking up at the sign. He sits below the sign, with his words beside him.",
+      "C": "A small, near-black sitting dog in side view, with floppy ears, a short tail and a blue collar. He sits below the sign, head tilted up at it, with his sentence beside him.",
+      "D": "He’s small and nearly black, with floppy ears and a collar in the sign’s blue. He sits below the sign, seen from the side, nose lifted towards it, with his words beside him."
+     }
+    },
+    {
+     "id": "colours",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "Which colours does the page have?",
+     "answers": {
+      "A": "The page is cream. Deep greyish blue is used for the sign, puddles, lightning, icing drips and dog’s collar. Bakes are tan. Outlines, text and the dog are dark.",
+      "B": "Cream page. Deep greyish blue for the sign, puddles, weather bits and dog’s collar, with a darker blue centre in the deep puddle. Tan bakes. Dark ink for outlines, the dog and all text. Cream sign lettering.",
+      "C": "Plain cream background, dark slate-charcoal text and outlines, deep greyish rain blue (sign, puddles, weather details, chosen button, collar), tan bakes, and a near-black dog. Blue is the only strong colour.",
+      "D": "Plain cream background, near-black text, outlines and dog, and tan bakes. The only strong colour is the deep, greyish blue of the sign, repeated in the dog’s collar, the bakes’ weather details and the puddles."
+     }
+    },
+    {
+     "id": "letters",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "ask": "What kind of letters are the words in?",
+     "answers": {
+      "A": "Plain sans-serif letters, the browser’s own sans-serif face, with no web fonts. The sign’s OPEN and CLOSED are capitals; everything else is in sentence case.",
+      "B": "Georgia serif letters, in sentence case, except OPEN and CLOSED on the sign, which are capitals. The headline is bold.",
+      "C": "Serif throughout, using the device’s Georgia-style font: large bold headline and headings, regular body text, and spaced bold capitals on the sign. No downloaded fonts.",
+      "D": "All words are in Georgia, a sturdy, old-fashioned book serif already on most computers. The headline, section headings and names are bold, the rest regular. Only the sign is in capitals, bold and widely spaced."
+     }
+    },
+    {
+     "id": "order",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "In which order do the parts come, from top to bottom?",
+     "answers": {
+      "A": "The top block (headline, idea, choice, sign and dog), then “In the oven”, then “Getting here”.",
+      "B": "From top: headline, idea and weather choice on the left, sign and dog on the right; then “In the oven” with its three bakes; then “Getting here” with its four steps.",
+      "C": "Headline, introduction and weather choice (with sign and dog alongside); “In the oven” with the three bakes; “Getting here” with the four puddle steps; finally a short goodbye line.",
+      "D": "1. Headline, its short text and the weather question, with the sign and dog beside them.\n2. “In the oven” with three bakes.\n3. “Getting here” with four puddles, ending at the duck.\nThere’s no menu or footer."
+     }
+    },
+    {
+     "id": "puddles",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      3,
+      3
+     ],
+     "made": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "ask": "How are the first three puddles drawn?",
+     "answers": {
+      "A": "The first three puddles are blue ovals, each smaller than the last. The long one is stretched wide; the deep one has a darker blue band at its bottom.",
+      "B": "Each is a flat solid blue shape: the first a small oval, the long one a long thin strip, the deep one a round pool with a darker centre.",
+      "C": "First: a small, wobbly blue oval.\nLong one: a narrow, stretched, wavy blue strip lying horizontally.\nDeep one: a rounded blue puddle with two darker concentric ovals inside, suggesting depth.",
+      "D": "All are flat, sign-blue shapes with wobbly edges and no outline. The first is a small, roundish blob; the long one a thin, winding strip; the deep one a rounder oval with darker blue rings towards its middle."
+     }
+    },
+    {
+     "id": "layout",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "made": [
+      3,
+      2,
+      1,
+      1
+     ],
+     "ask": "How are the parts arranged on the page?",
+     "answers": {
+      "A": "Top: headline on the left, sign on the right, dog under the sign. The idea and weather choice sit under the headline. Then the three bakes in one row, then the four steps stacked.",
+      "B": "Centred on cream: headline, idea and weather choice on the left at the top, sign and dog on the right. Bakes sit in one row, and the four steps stack, each drawing left of its instruction.",
+      "C": "A centred single column. At top, headline, text and buttons sit left; sign and dog right. Bakes stand three across; puddle steps stack. On narrow phones everything becomes one column, sign and dog after the buttons.",
+      "D": "On wide screens, headline and question stand left, sign and dog right. Below, three bakes share a row, then four stacked steps, drawing left, words right. On phones, everything stacks, the sign after the question. No boxes or dividing lines."
+     }
+    },
+    {
+     "id": "headings",
+     "kind": "says",
+     "said": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "made": [
+      2,
+      1,
+      1,
+      1
+     ],
+     "ask": "What are the two section headings, and what stands below each?",
+     "answers": {
+      "A": "“In the oven”, above three bakes side by side. “Getting here”, above four puddle steps stacked one below the other.",
+      "B": "The two section headings are “In the oven” and “Getting here”. Below “In the oven”: the three bakes. Below “Getting here”: the four puddle steps.",
+      "C": "“In the oven”: Puddle buns, Thunder loaf and Drizzle cake side by side, each drawing above its name and description.\n“Getting here”: the four puddle steps, one below another, from The first puddle to The last puddle.",
+      "D": "“In the oven”: three bakes side by side, each a drawing with its name and a short line below.\n“Getting here”: four steps one below the other, each a blue puddle with its name and instruction beside it."
+     }
+    },
+    {
+     "id": "goodbye",
+     "kind": "says",
+     "said": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "made": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ask": "What does the line at the very end of the page say, and how does it look?",
+     "answers": {
+      "A": "The website won’t have a closing line. Its last words are the duck instruction, “It’s shaped like a duck. When you see the duck, look up. That’s us.”",
+      "B": "The website won’t have a closing line. Its last text, in dark ink, is the last puddle’s note beside the blue duck: “It’s shaped like a duck. When you see the duck, look up. That’s us.”",
+      "C": "“See you when it pours.” in small, italic, dark slate serif, centred below a thin pale dividing line at the foot of the page. It stays the same when dry.",
+      "D": "There won’t be a separate closing line or footer. The page ends with the duck puddle’s instruction, whose final words are “When you see the duck, look up. That’s us.”, in the same regular, near-black letters as the other steps."
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "cost": 0.379,
+   "things": [
+    {
+     "id": "headline",
+     "kind": "says",
+     "said": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the big headline at the top say, and how does it look?",
+     "answers": {
+      "A": "Beside the sign at the top, the big bold headline reads “Good news, it’s raining.” It is set in the same serif typeface as all other text, at the largest size on the page, 56px.",
+      "B": "“Good news, it’s raining.” is the big bold headline at the top, in one serif typeface. Choosing “Not raining” changes it to “Dry, for now.”",
+      "C": "“Good news, it’s raining.” in very large, bold, dark, old-fashioned serif, left-aligned on cream, with generous empty space around it.",
+      "D": "“Good news, it’s raining.” It’s the biggest text on the page: bold, old-fashioned serif letters in dark brown on plain cream, lined up on the left. When it’s dry, it says “Dry, for now.”"
+     }
+    },
+    {
+     "id": "idea",
+     "kind": "says",
+     "said": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the short text right under the headline say?",
+     "answers": {
+      "A": "Right under the headline, in the same typeface: “We’re a bakery that only opens when it rains. So today is a lovely day.” It is plain, normal weight, and stays left-aligned.",
+      "B": "Under the headline: “We’re a bakery that only opens when it rains. So today is a lovely day.” When Not raining is chosen, the second sentence becomes “Keep an eye on the clouds and hope for the best.”",
+      "C": "“We’re a bakery that only opens when it rains. So today is a lovely day.” In quiet, regular-weight dark serif, directly under the headline.",
+      "D": "“We’re a bakery that only opens when it rains. So today is a lovely day.” When it’s dry, the second sentence becomes “Keep an eye on the clouds and hope for the best.”"
+     }
+    },
+    {
+     "id": "sign",
+     "kind": "sees",
+     "said": [
+      1,
+      2,
+      0,
+      2
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the sign beside the headline look like, and what does it say?",
+     "answers": {
+      "A": "A wide, deep grey blue sign with a hint of green, not teal, hangs from a nail, held by a string that slants down to both of its top corners. It shows OPEN in large bold cream capitals.",
+      "B": "A big, wide, deep grey-blue sign hangs from one nail by a V of string, to the right of the headline. It reads OPEN in large bold cream capitals; choosing “Not raining” changes it to CLOSED.",
+      "C": "A big, wide, deep grey-blue board hanging from a nail by a string slanting down to both sides, saying OPEN in large, bold, cream serif capitals.",
+      "D": "A big, wide, deep grey-blue sign hangs from a nail by a string slanting down to both sides. It says OPEN in large, bold, cream serif capitals, or CLOSED when it’s dry."
+     }
+    },
+    {
+     "id": "weather",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How is the visitor asked about the weather?",
+     "answers": {
+      "A": "Visitors read the quiet line “Look out of the window. What’s it doing?” and pick one of two side-by-side answers, “Raining” or “Not raining”, each with a round button in a thin outline. “Raining” starts chosen, outlined in blue.",
+      "B": "Two round buttons, each with a thin outline, sit side by side under the question “Look out of the window. What’s it doing?”: “Raining” (chosen first, blue outline) and “Not raining”.",
+      "C": "A quiet line, “Look out of the window. What’s it doing?”, with “Raining” (chosen) and “Not raining” side by side below, each with a round button and thin outline, blue when chosen.",
+      "D": "A quiet line asks “Look out of the window. What’s it doing?” Below, “Raining” (chosen at first) and “Not raining” stand side by side, each with a round button and thin outline: blue when chosen, tan when not."
+     }
+    },
+    {
+     "id": "dry",
+     "kind": "happens",
+     "said": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What happens when somebody chooses \"Not raining\"?",
+     "answers": {
+      "A": "Somebody picks “Not raining”.\nHeadline: “Dry, for now.”\nSecond sentence: “Keep an eye on the clouds and hope for the best.”\nSign: CLOSED.\nDog and oven line change to their dry wording.\nBlue outline moves to “Not raining”.",
+      "B": "Somebody chooses “Not raining”.\nSomebody sees the headline become “Dry, for now.”\nSomebody sees the sign say CLOSED.\nSomebody sees the intro’s second sentence, dog’s words and oven line change.\nSomebody sees the blue outline move to “Not raining”.",
+      "C": "Somebody clicks “Not raining”; it gets the blue outline.\nHeadline: “Dry, for now.”\nSubtext: “Keep an eye on the clouds…”\nSign: CLOSED.\nDog text: “…He only knows the other one.”\nOven: “Nothing yet. These go in at the first drop.”",
+      "D": "Somebody chooses “Not raining”: its outline turns blue.\nHeadline: “Dry, for now.”\nBelow: “Keep an eye on the clouds…”\nSign: CLOSED.\nDog: “…is studying the sign…”\nOven: “Nothing yet. These go in at the first drop.”\nChoosing “Raining” reverses everything."
+     }
+    },
+    {
+     "id": "bakes",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "Which three bakes are there, and what is said about each?",
+     "answers": {
+      "A": "Three bakes, side by side, names in bold: Puddle buns, “Round, with a dip in the middle for the jam.” Thunder loaf, “You can hear the crust from the street.” Drizzle cake, “Obviously.”",
+      "B": "Three bakes sit side by side: Puddle buns (“Round, with a dip in the middle for the jam.”), Thunder loaf (“You can hear the crust from the street.”) and Drizzle cake (“Obviously.”).",
+      "C": "Puddle buns: “Round, with a dip in the middle for the jam.” Thunder loaf: “You can hear the crust from the street.” Drizzle cake: “Obviously.” Side by side, names bold.",
+      "D": "Side by side, names in bold:\nPuddle buns: “Round, with a dip in the middle for the jam.”\nThunder loaf: “You can hear the crust from the street.”\nDrizzle cake: “Obviously.”"
+     }
+    },
+    {
+     "id": "drawings",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      1,
+      2,
+      0
+     ],
+     "ask": "How are the three bakes drawn?",
+     "answers": {
+      "A": "Each is a simple tan drawing with a dark outline. Puddle buns has a blue puddle in its dip. Thunder loaf has a blue lightning bolt. Drizzle cake has dripping blue icing.",
+      "B": "Each is a simple tan drawing with a dark outline and one blue weather mark: a puddle in the bun, a lightning bolt on the loaf, dripping icing on the cake.",
+      "C": "Simple tan SVG drawings with dark outlines: a round bun holding a blue puddle in its dip, a loaf with a blue lightning bolt, and a cake with blue icing dripping down.",
+      "D": "Simple tan drawings with dark brown outlines, each with one bit of weather in the sign’s blue: a puddle in the round bun’s dip, a lightning bolt on the domed loaf, and icing dripping down the cake."
+     }
+    },
+    {
+     "id": "directions",
+     "kind": "says",
+     "said": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How are people told the way to the bakery?",
+     "answers": {
+      "A": "Through four puddle drawings, one below the other, each with a joking instruction, from the first puddle to the last. The site has no address and no map.",
+      "B": "Four steps, no address or map:\nSomebody steps in the first puddle.\nSomebody follows the long one end to end.\nSomebody stops in the deep one, near the thunder loaf.\nSomebody reaches the duck and looks up.",
+      "C": "Four steps stacked under “Getting here”, puddle drawings in a left column, words aligned to the right: “The first puddle”, “The long one”, “The deep one”, “The last puddle”, each with a joking instruction. No address or map.",
+      "D": "By four steps from puddle to puddle, one below the other: “The first puddle”, “The long one”, “The deep one”, “The last puddle”. Each has a blue drawing and, beside it, a joking instruction. No address, no map."
+     }
+    },
+    {
+     "id": "duck",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the last puddle look like?",
+     "answers": {
+      "A": "The last puddle, much bigger than the others, is shaped like a duck facing left, in blue, with a cream eye and a cream line for a wing. Its line: “When you see the duck, look up. That’s us.”",
+      "B": "The last puddle is a large blue duck facing left, with a cream eye and a cream line for a wing. It is the biggest of the four puddles, at the bottom of the steps.",
+      "C": "A much larger blue puddle shaped like a duck, facing left, with a cream eye and a cream curved line for its wing.",
+      "D": "It’s a blue puddle shaped like a duck, facing left, with a cream eye and a cream line for a wing. It’s much larger than the other puddles. Beside it: “When you see the duck, look up. That’s us.”"
+     }
+    },
+    {
+     "id": "dog",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "ask": "What does the baker’s dog look like, and where is he?",
+     "answers": {
+      "A": "A small, dark, side-view dog with a blue collar and one hanging tan ear. He sits upright on his bottom, front legs straight, facing left with nose up, below the sign, right of his words.",
+      "B": "A small dark dog with a blue collar and one hanging tan ear sits upright, front legs straight, facing left with nose up, looking at the sign. He is below the sign, to the right of his words.",
+      "C": "Small, dark, blue-collared, one hanging tan ear; sitting upright, front legs straight, side-on, facing left, nose up. Below the sign, right of his words: “The baker’s dog has read the sign. It is the only word he knows.”",
+      "D": "Small and dark brown, with a hanging tan ear and blue collar. Drawn from the side, he sits upright below the sign, right of his words, front legs straight, facing left, nose up towards the sign."
+     }
+    },
+    {
+     "id": "colours",
+     "kind": "sees",
+     "said": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "ask": "Which colours does the page have?",
+     "answers": {
+      "A": "Cream page; deep grey blue with a hint of green, not teal, for the sign, puddles and the blue outline; tan for bakes, lines and the unchosen outline; dark ink for text and drawing outlines; cream letters on sign.",
+      "B": "Cream page, with cream sign letters, puddle lines and duck eye; deep grey-blue for the sign, puddles, bake weather, collar and chosen outline; tan for lines, drawings and ear; dark for text, outlines and dog.",
+      "C": "Plain cream background, dark brown-black text and outlines, deep slightly grey blue (sign, chosen outline, collar, puddles, bake weather), and tan (bakes, dog’s ear, dividing lines).",
+      "D": "Plain cream background, dark brown words and outlines, tan bakes and thin dividing lines, and one strong colour: a deep, slightly grey blue for the sign, puddles, dog’s collar, chosen answer and the bakes’ weather. The dog is dark brown."
+     }
+    },
+    {
+     "id": "letters",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "ask": "What kind of letters are the words in?",
+     "answers": {
+      "A": "One old-fashioned serif typeface (Georgia) for every word, sign included, like a printed book. Bold for the headline, both headings, and the names of bakes and puddles.",
+      "B": "One old-fashioned serif typeface, like a printed book, for everything. The headline, the two headings, and the bake and puddle names are bold. The sign letters are bold cream capitals.",
+      "C": "Georgia, one old-fashioned serif like a printed book’s, for every word, sign included. The headline, both section headings, and the bake and puddle names are bold.",
+      "D": "One old-fashioned serif typeface, like a printed book’s, for everything, including the sign. The headline, headings, sign and names of bakes and puddles are bold; all other words are regular. Nothing is in italics."
+     }
+    },
+    {
+     "id": "order",
+     "kind": "sees",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "In which order do the parts come, from top to bottom?",
+     "answers": {
+      "A": "Headline beside the sign, then the idea line, the question with its two answers, and the dog with his words below the sign, then “In the oven”, “Getting here”, and the closing line.",
+      "B": "Headline (sign beside it, dog under the sign), intro, question and choices; then “In the oven”, its quiet line and three bakes; then “Getting here”, its quiet line and four steps; last, the closing line.",
+      "C": "Headline, opening sentences and weather question, with sign and dog beside them; then “In the oven” with three bakes; then “Getting here” with four puddle steps; finally the goodbye line.",
+      "D": "1. Headline, short text and weather question, with the sign and dog beside them.\n2. “In the oven”, with three bakes.\n3. “Getting here”, with four puddles, ending at the duck.\n4. The closing line, “Come in wet. Everybody does.”"
+     }
+    },
+    {
+     "id": "puddles",
+     "kind": "sees",
+     "said": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How are the first three puddles drawn?",
+     "answers": {
+      "A": "The first three are small, uneven, blue puddles with thin cream lines on them. The long one is stretched wide; the deep one has a cream ring in it and a blue drop on each side.",
+      "B": "The first three puddles are small, uneven, blue puddles with thin cream lines on them. The deep one also has a cream ring in it and a blue drop on each side.",
+      "C": "Small, uneven blue shapes with thin cream lines: the first a rounded splash; the second long and narrow; the third with a cream ring and a blue drop on each side.",
+      "D": "Small, uneven blue shapes with thin cream lines on them. The first is a roundish blob, the long one a stretched, wavy strip, and the deep one has a cream ring in it and a blue drop on each side."
+     }
+    },
+    {
+     "id": "layout",
+     "kind": "sees",
+     "said": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "How are the parts arranged on the page?",
+     "answers": {
+      "A": "Each part’s content starts on the left edge, with a thin tan line between parts and no boxes. The sign hangs to the right of the headline, the dog to the right of his words.",
+      "B": "Text and drawings line up on one left edge, separated by thin tan lines, with no boxes. The sign sits right of the headline; the dog sits under the sign.",
+      "C": "Everything left-aligned in one column, the sign and dog to the right of the opening. Bakes sit three across; puddle steps stack. Thin tan lines separate parts, with roomy spacing and no boxes.",
+      "D": "Everything lines up on the left, with much empty space and thin tan lines between parts, no boxes. Sign beside headline; three bakes side by side; puddles in a left column, all words starting at one line beside them."
+     }
+    },
+    {
+     "id": "headings",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "ask": "What are the two section headings, and what stands below each?",
+     "answers": {
+      "A": "“In the oven” and “Getting here”, bold, 32px. Under “In the oven”: “All three are in there now, warming up the windows.” Under “Getting here”: “Go by puddle, never by map. Wear the good boots.”",
+      "B": "Headings “In the oven”, “Getting here”: bold, over half the headline’s size. Under the first: “All three are in there now, warming up the windows.” Under the second: “Go by puddle, never by map. Wear the good boots.”",
+      "C": "Large bold “In the oven”: “All three are in there now, warming up the windows.”, then the three bakes. “Getting here”: “Go by puddle, never by map. Wear the good boots.”, then four puddle steps.",
+      "D": "Both large and bold, over half the headline’s size.\n“In the oven”: “All three are in there now, warming up the windows.”, then three bakes.\n“Getting here”: “Go by puddle, never by map. Wear the good boots.”, then four puddles."
+     }
+    },
+    {
+     "id": "goodbye",
+     "kind": "says",
+     "said": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "made": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ask": "What does the line at the very end of the page say, and how does it look?",
+     "answers": {
+      "A": "The last line is “Come in wet. Everybody does.” in small, quiet type, on its own, left-aligned, with a thin tan line above it.",
+      "B": "The last line, small and quiet, reads “Come in wet. Everybody does.” It sits at the very bottom, below a thin tan line.",
+      "C": "“Come in wet. Everybody does.” A single small, quiet, regular serif line, left-aligned, below a thin tan dividing line, with empty space around it.",
+      "D": "“Come in wet. Everybody does.” It’s one small, quiet line in regular serif letters, softer brown than the main text, lined up on the left below a last thin tan line. Nothing comes after it."
+     }
+    }
+   ]
+  }
+ ]
+}

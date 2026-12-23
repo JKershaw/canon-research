@@ -58,6 +58,15 @@ We asked four others the 17 questions about the bakery's pages of rounds 1, 3 an
 
 So one can ask first, because it is cheap, and build only when asking finds nothing more.
 
+We tried to make asking find more. The four were to name everything that somebody would notice, and an answer that left something out no longer counted as the same. That cost another $1.03. A thing counts here when at least two of four differ from the original.
+
+| How they were asked | Found, of 23 real differences | False alarms |
+| --- | --- | --- |
+| In short, as before | 16 | 3 |
+| Naming everything | 20 | 15 |
+
+Four more were found, for twelve more false alarms, and each of those tempts somebody to write a line that nobody needs. We went back to asking in short.
+
 ## What this doesn't show
 
 - An AI reader decided which things count and which answers mean the same. Nobody has checked it against a person, and it did so once.
@@ -65,4 +74,4 @@ So one can ask first, because it is cheap, and build only when asking finds noth
 - Said and made were compared on one website only, by different readers, and a question can give a hint that somebody who only builds doesn't get.
 - The lines were written by somebody who saw the original. Here that is the point, but it says nothing about a description of something new.
 
-`bakery/` holds each round's page, what the reader found and what was said (`said.json`), and `pages/` the questions and all answers.
+`bakery/` holds each round's page, what the reader found and what was said (`said.json` and `said-fuller.json`), and `pages/` the questions and all answers.

@@ -30,4 +30,4 @@ It is made for Linux and Mac, and for a browser with WebContainers. Until now it
 
 Not in the first version: describing software that exists already, writing and running tests, really building a page several times to compare, renaming and deleting pages, more than one person at a time.
 
-Made with [Node](packs/node.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).
+Made with [Node](packs/node.md), [Quiet tool](packs/quiet-tool.md), [Phone](packs/phone.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).

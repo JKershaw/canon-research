@@ -31,6 +31,7 @@ We tried it with three descriptions of one sentence each, in December 2026. For 
 - [Fairground poster](packs/fairground-poster.md): huge letters and bright colours.
 - [Till receipt](packs/till-receipt.md): a narrow strip of printed paper.
 - [Clear picture](packs/clear-picture.md): a map, chart or diagram that explains itself.
+- [Quiet tool](packs/quiet-tool.md): a tool that somebody works with for hours, with one coloured margin. It brings two fonts.
 
 ## Words: how it is written
 
@@ -39,6 +40,7 @@ We tried it with three descriptions of one sentence each, in December 2026. For 
 ## Behaviours: what it does
 
 - [Static page](packs/static-page.md): a web page that needs no server.
+- [Phone](packs/phone.md): anything with a screen that people also use on a phone, which is most things.
 - [Blog](packs/blog.md): write posts and publish them.
 - [Storage](packs/storage.md): save things without losing them.
 - [Logins](packs/logins.md): accounts and passwords.

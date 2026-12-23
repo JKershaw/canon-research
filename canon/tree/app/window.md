@@ -27,17 +27,13 @@ In a folder that has software and no description, it says that first, and that n
 
 ## How it looks
 
-A quiet tool that can stay open all day. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.
+It looks as the pack [Quiet tool](../packs/quiet-tool.md) says. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.
 
-- The margin has the flat colour of the part that somebody is in, as it is in the picture, and that of sand at the whole. It changes slowly on the way from one to the other. There is no line, bar or frame around the picture.
-- On a wide screen the margin is on the left, 328 wide. From the top there is the project's name, the way back and where one is, one sentence, and the button. The buttons for finding and for the light are at the bottom, and work that is going on is in a white box above them.
-- On a phone it is the strip at the bottom. While somebody reads, it is one row: back, a short sentence and the button. Pressing the sentence opens the rest.
-- What the app itself says is in Vollkorn, 26 high, or 21 on a phone. All else is in Inter, 16 or 14. Both fonts are free and come with the app.
-- One button in view is filled with ink, the one for the next step. Others have a thin edge. All are 44 high.
-- Distances are 8, 16, 24 or 40, and corners are 9 for a button and 12 for a surface.
-- Red only means not true, or that the words and the software don't match. Yellow is what is lit up.
-- A surface slides in from the edge that it belongs to, in a third of a second.
-- It is light or dark as the computer is. Everything can be reached with the keyboard.
+- The margin has the colour of the part that somebody is in, as it is in the picture, and that of sand at the whole.
+- From the top there is the project's name, the way back and where one is, one sentence, and the button. The buttons for finding and for the light are at the bottom, and work that is going on is above them.
+- On a phone the one row that stays while somebody reads has the way back, a short sentence and the button.
+- Red means not true, or that the words and the software don't match. Yellow is what the light, or somebody's finger, has lit up.
+- When the window is low, the margin can be moved up and down, and nothing in it lies on anything else.
 
 ## Safe
 
