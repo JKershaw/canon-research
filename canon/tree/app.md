@@ -6,6 +6,7 @@ Canon on your own computer: read and write a description, have it built and chec
 - Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.
 - It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.
 - The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.
+- **[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.
 - The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI.
 - It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).
 

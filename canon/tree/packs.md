@@ -10,11 +10,20 @@ A pack is a page that many projects can reuse. It describes a programming langua
 - To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same.
 - The name of something well known also works. "Like WordPress" tells an AI a great deal.
 
+## How they work together
+
+- A pack can lead to others, with a "Made with" line of its own. Whoever takes the one gets the others as well.
+- This list goes along with every builder. The packs that a page names count like the page. Where a page names none, the builder takes those that fit, and says in its notes which it took. So the words on the page don't have to match anything, and what comes after a pack's name in this list should say when somebody would want it.
+- Naming a pack on a page keeps it. Until then the next builder may choose differently.
+- When a pack gets better, everything made with it can be built again and gets better too. What one project finds out goes into the pack, and the others have it with their next build.
+
+We tried it with three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.
+
 ## Flavours: what it is written in
 
-- [Node](packs/node.md): JavaScript.
-- [Rust](packs/rust.md)
-- [Python](packs/python.md)
+- [Node](packs/node.md): JavaScript, for servers and commands.
+- [Rust](packs/rust.md): one fast program that needs nothing else installed.
+- [Python](packs/python.md): scripts and small services.
 
 ## Looks: what it looks like
 

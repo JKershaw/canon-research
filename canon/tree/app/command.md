@@ -13,7 +13,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon open [PART]` | Starts what was made, and prints its address if it has one |
 | `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off |
 | `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
-| `canon pack [NAME]` | Copies one of Canon's own packs into the description. Without a name, lists them |
+| `canon pack [NAME]` | Shows a [pack](packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`. `--from ADDRESS` gets it from another project. `--update` takes over what has changed where it came from |
 | `canon stop` | Stops the work that is going on |
 | `canon projects` | The list of [projects](projects.md), and how each stands. `--forget NAME` takes one off |
 | `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |

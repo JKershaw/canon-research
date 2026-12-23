@@ -3,10 +3,10 @@
 Who builds and who checks. The app knows only this page about them, so that another kind can be added without changing anything else.
 
 - Work goes out as a folder and a message, and comes back as the same folder and an answer. A worker never sees the project itself. The folder is a new one somewhere else on the computer, and it is told not to look outside it. The app doesn't promise that it can't.
-- To build, the folder holds all the pages and packs in `canon/`, an empty folder `made/` for the part, and any finished code that comes with a pack.
+- To build, the folder holds all the pages and packs in `canon/`, the whole shelf of [packs](packs.md) in `shelf/`, with one list of them all in `shelf/packs.md`, an empty folder `made/` for the part, and any finished code that comes with a pack.
 - To check, it holds the pages in `canon/`, a copy of everything that is in use in `made/`, without the builders' notes, and an empty folder `tries/` for whatever the checker makes. Its message ends with the lines to try, each starting with its number and a full stop, as `12. The text`. The checker is asked to write each answer down as soon as it has it, as one line of the file `tries/answers.jsonl`: `{ "line": 12, "answer": true, "saw": "…" }`, with `null` for "can't tell". So a check that is cut off keeps what it has found. A line that isn't in the file counts as not tried. Nobody is given more than 60 lines, and a part with more is checked in several goes.
 - The messages are the ones in [What to say](../process/messages.md), with everything filled in. Whoever looks at a build can read what was said.
-- A builder is asked to say in the first line of `made/NOTES.md` how to start what it made, as `Start: COMMAND`. If it is a web page that needs no server, that line is `Start: index.html`.
+- A builder is asked to say in the first line of `made/NOTES.md` how to start what it made, as `Start: COMMAND`. If it is a web page that needs no server, that line is `Start: index.html`. The second line names the packs that it used, as `Packs: node, storage`. The app knows by itself which of them the pages name.
 
 ## Settings
 

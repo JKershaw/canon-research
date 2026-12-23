@@ -20,6 +20,7 @@ The list of projects, the copies of repositories, when somebody last looked, and
 - `meet`: the page that says how the parts meet
 - `made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.
 - `data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built.
+- `packs`: where copied packs came from, as `{ NAME: ADDRESS }`
 - `workers`: see [Workers](workers.md)
 - `limits`: `{ dollars, minutes, at_once }`. The first two are for one part, however many goes a check of it takes. Without them it is 10 dollars, 45 minutes and 3 at once.
 
@@ -40,7 +41,7 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
 
 ## What needs building and checking
 
-- A part needs building when it never was, or when its page, a page inside that one, or a pack that it is made with has changed since.
+- A part needs building when it never was, or when its page, a page inside that one, or a pack that it was made with has changed since, whether a page names it or the builder chose it.
 - When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.
 - A part needs checking when it was built and some line of its page, or of a page inside it, has no answer that counts.
 - When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.
@@ -50,7 +51,7 @@ The state of a part is the first of these that fits: `never_built`, `changed`, `
 ## In `.canon/`
 
 - `builds/NUMBER/`: one for each time a part was built or checked. A number is never used twice. In it are `job.json`, `message.md`, `answer.md`, `pages/` as they were, `notes.md`, and `made/`, which holds what was made. The last five that were finished of each part keep their `made/`. So does the one in use, and any in which there is something that the app didn't put there.
-- `job.json`: `{ number, kind, part, worker, model, started, ended, state, why, cost, dollars, minutes, in_use, page }`. `kind` is `build`, `check` or `explain`. `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence. Times are ISO texts, `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits. `in_use` is true for the build that is in use, and `page` is a mark of the text it was built from, so that somebody who has only this file can tell whether the pages have changed since.
+- `job.json`: `{ number, kind, part, worker, model, started, ended, state, why, cost, dollars, minutes, in_use, page, packs }`. `kind` is `build`, `check` or `explain`. `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence. Times are ISO texts, `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits. `in_use` is true for the build that is in use, and `page` is a mark of the text it was built from, so that somebody who has only this file can tell whether the pages have changed since. `packs` is a list of `{ name, chosen }`, where `chosen` is true if no page named it.
 - `answers.json`: an object with a list for every part, `{ page, line, answer, saw, build, check, accepted }`. `line` is the text of the line, `answer` is `true`, `false`, or `null` for "can't tell". A line that nobody has tried isn't in the list. `build` and `check` are the numbers of the build that was tried and of the check, and `accepted` is the reason, if the owner gave one.
 - `running.json`: the app that is at work here, `{ pid, address }`.
 - `.gitignore`: written by the app, so that a git repository gets `answers.json`, every `job.json` and the notes, and nothing else from here. Somebody who only looks at a project then sees how true it is and what it cost.

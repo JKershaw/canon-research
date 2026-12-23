@@ -8,13 +8,15 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 >
 > Everything the pages say counts. Where a page says that something is firm, it means it exactly, because others depend on it. Where the pages are silent, choose what a careful maker would choose for the person using it, and keep it simple. Don't change the pages. If two lines can't both be true, or something turns out to be impossible, choose what serves the person using it, and write it down.
 >
+> PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.
+>
 > Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say.
 >
 > Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.
 >
 > Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.
 >
-> While you work, keep a file NOTES.md: what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.
+> While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.
 
 Leave out what is about parts if there is only one.
 
