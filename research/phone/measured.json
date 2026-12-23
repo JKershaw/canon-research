@@ -1,0 +1,458 @@
+{
+ "hall-middle-with": {
+  "320": {
+   "wide": 0,
+   "n": 12,
+   "under44": 0,
+   "under24": 0,
+   "small": 1,
+   "fixed": 0.1
+  },
+  "390": {
+   "wide": 0,
+   "n": 12,
+   "under44": 0,
+   "under24": 0,
+   "small": 1,
+   "fixed": 0.07
+  },
+  "844": {
+   "wide": 0,
+   "n": 12,
+   "under44": 0,
+   "under24": 0,
+   "small": 1,
+   "fixed": 0.15
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 19
+  }
+ },
+ "hall-middle-without": {
+  "320": {
+   "wide": 0,
+   "n": 169,
+   "under44": 9,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.19
+  },
+  "390": {
+   "wide": 0,
+   "n": 169,
+   "under44": 2,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.13
+  },
+  "844": {
+   "wide": 0,
+   "n": 169,
+   "under44": 2,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.28
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 14
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": false,
+   "nozoom": false,
+   "back": false,
+   "kb": 17
+  }
+ },
+ "hall-small-with": {
+  "320": {
+   "wide": 0,
+   "n": 187,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.11
+  },
+  "390": {
+   "wide": 0,
+   "n": 187,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.07
+  },
+  "844": {
+   "wide": 0,
+   "n": 187,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 20
+  }
+ },
+ "hall-small-without": {
+  "320": {
+   "wide": 0,
+   "n": 59,
+   "under44": 7,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 59,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 59,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 4
+  },
+  "half": false,
+  "words": {
+   "vh": false,
+   "safe": false,
+   "nozoom": false,
+   "back": false,
+   "kb": 7
+  }
+ },
+ "list-middle-with": {
+  "320": {
+   "wide": 0,
+   "n": 3,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.11
+  },
+  "390": {
+   "wide": 0,
+   "n": 3,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.08
+  },
+  "844": {
+   "wide": 0,
+   "n": 3,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.17
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 25
+  }
+ },
+ "list-middle-without": {
+  "320": {
+   "wide": 0,
+   "n": 39,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 39,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 39,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": false,
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": false,
+   "kb": 14
+  }
+ },
+ "list-small-with": {
+  "320": {
+   "wide": 0,
+   "n": 6,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.19
+  },
+  "390": {
+   "wide": 0,
+   "n": 6,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.13
+  },
+  "844": {
+   "wide": 0,
+   "n": 6,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.15
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": true,
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 11
+  }
+ },
+ "list-small-without": {
+  "320": {
+   "wide": 0,
+   "n": 17,
+   "under44": 0,
+   "under24": 0,
+   "small": 4,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 17,
+   "under44": 0,
+   "under24": 0,
+   "small": 4,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 17,
+   "under44": 0,
+   "under24": 0,
+   "small": 4,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": false,
+  "words": {
+   "vh": false,
+   "safe": false,
+   "nozoom": false,
+   "back": false,
+   "kb": 7
+  }
+ },
+ "seats-middle-with": {
+  "320": {
+   "wide": 0,
+   "n": 74,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 74,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 74,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 23
+  }
+ },
+ "seats-middle-without": {
+  "320": {
+   "wide": 0,
+   "n": 80,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 80,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 80,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": false,
+  "words": {
+   "vh": false,
+   "safe": false,
+   "nozoom": false,
+   "back": false,
+   "kb": 18
+  }
+ },
+ "seats-small-with": {
+  "320": {
+   "wide": 0,
+   "n": 188,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.11
+  },
+  "390": {
+   "wide": 0,
+   "n": 188,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0.07
+  },
+  "844": {
+   "wide": 0,
+   "n": 188,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 1
+  },
+  "half": true,
+  "words": {
+   "vh": false,
+   "safe": true,
+   "nozoom": false,
+   "back": true,
+   "kb": 16
+  }
+ },
+ "seats-small-without": {
+  "320": {
+   "wide": 0,
+   "n": 63,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "390": {
+   "wide": 0,
+   "n": 63,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "844": {
+   "wide": 0,
+   "n": 63,
+   "under44": 0,
+   "under24": 0,
+   "small": 0,
+   "fixed": 0
+  },
+  "twice": {
+   "wide": 0,
+   "cut": 0
+  },
+  "half": "no field",
+  "words": {
+   "vh": false,
+   "safe": false,
+   "nozoom": false,
+   "back": false,
+   "kb": 8
+  }
+ }
+}
