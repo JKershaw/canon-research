@@ -52,6 +52,8 @@ We asked four others the 17 questions about the bakery's pages of rounds 1, 3 an
 
 **While words are missing, asking shows nearly the same as building.** In round 1, 14 of the 17 things that were made unlike the original were also said to be unlike it.
 
+**In between, asking missed more than half.** In round 3 ten things were made unlike the original, and only four of them were said to be. Some were slips in the making. But in others the answers were vaguer than the thing, and the reader let that pass. All four said that "the other sentences change" in dry weather, and nobody said a word about the oven, which then didn't change in any of the four websites.
+
 **Once the words are there, asking shows nothing any more, and building still does.** On the last page all four said the right thing about all 17 things, and six of them came out differently in at least one website: a dog put together from loose pieces, a blue that is too pale. The two smallest builders made nine of these ten slips. Another line would hardly mend a badly drawn dog. A better builder does, or a drawing that is kept.
 
 So one can ask first, because it is cheap, and build only when asking finds nothing more.
