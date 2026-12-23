@@ -30,6 +30,7 @@ We tried it with three descriptions of one sentence each, in December 2026. For 
 - [Calm page](packs/calm-page.md): warm, spacious and easy to read.
 - [Fairground poster](packs/fairground-poster.md): huge letters and bright colours.
 - [Till receipt](packs/till-receipt.md): a narrow strip of printed paper.
+- [Clear picture](packs/clear-picture.md): a map, chart or diagram that explains itself.
 
 ## Words: how it is written
 
