@@ -2,7 +2,7 @@
 
 More than one description in the same window: one's own to work on, and any other to look at and follow.
 
-- **The list.** The name of the project at the top opens the list of all that were opened before. Each says how it stands in a few words, and when it last changed. Taking one off the list deletes nothing. Canon itself is there from the start, from `https://github.com/JKershaw/canon-research`. Until it has been fetched once, the pages that came with the app are shown.
+- **The list.** The name of the project at the top opens the list of all that were opened before. Each says how it stands in a few words, and when it last changed. Taking one off the list deletes nothing. Canon itself is there from the start, from `https://github.com/JKershaw/canon-research`, and is fetched when somebody opens it. Until it has been fetched once, the pages that came with the app are shown.
 - **Open** takes a folder on this computer, found by looking through the folders or by typing its path, or the address of a git repository, such as `https://github.com/NAME/PROJECT` or only `NAME/PROJECT`. If there is a folder of that name here, the folder is meant.
 - **What was opened by its address is for looking.** Nothing in it can be changed, built or checked, and nothing of its own is started. It says so, and how to get a folder of one's own to work in. The newest is fetched every time it is opened, also by a command, then every five minutes while it is in view, and with a button. It shows the branch that the repository shows first, and others can be chosen.
 - If a project of somebody else's has no `.canon/`, the app says that it isn't known what was built and what is true. It doesn't say "never built".
@@ -16,17 +16,6 @@ For following a project, and for coming back to one's own after a week. It comes
 - **Since last time.** Pages and lines that are new are marked in the picture. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new. What somebody has changed themselves isn't new to them, whether they did it in the app or it has their name in git.
 - **Explain** has a worker read the pages, the answers and the latest changes, and say in at most ten sentences what this is, what has been going on, and which page to read first. It costs money, so it asks like a build does. For a project that is for looking, the worker is Claude Code or the person's own command, and never one that the project names. What it said is kept, and shown with its date.
 
-## A copy to show
-
-`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. All of this is firm.
-
-- Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the picture, the pages, the answers, what is in the [light](workbench.md) with its pictures, the changes, the notes, the cost and the last explanation.
-- What can't be done there isn't shown. One line, on every page of the copy, says that this is a copy to look at, from which day, and where to get Canon.
-- For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and a loose page on the workbench, or, if nothing has been held to the light, something that a page leaves open. It never starts by itself, and ends when somebody goes elsewhere.
-- Everything about the project is in the file `project.json` in that folder. Running the command again renews it.
-- It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.
-- It replaces only what it wrote there itself.
-
 ## Safe
 
 All of this is firm.
@@ -34,4 +23,4 @@ All of this is firm.
 - Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses. No password that is in an address is shown or kept.
 - Only `https://` and `git@` addresses are taken. A page or another website can't make the app fetch anything.
 - Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either.
-- In a browser with WebContainers there is no such `git`. There the app takes folders only, and says why.
+- Where there is no `git`, or one that can't do this, as in a browser with WebContainers, projects on GitHub are fetched as the pack [Reading from GitHub](../../packs/reading-from-github.md) says, with their history. For those from elsewhere it says that a folder works.

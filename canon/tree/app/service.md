@@ -1,0 +1,81 @@
+# Asking and doing
+
+How the parts of the [app](../app.md) meet: one list of everything that can be known about a project or done with it. The window, the commands and any other program use the same one. All of this is firm.
+
+Whoever wants something has an object with three functions. [Keeper](keeper.md) gives one for everything that needs no AI, and [Work](work.md) gives one for all of it.
+
+- `ask(name, input)` gives a promise of an answer, and changes nothing.
+- `do(name, input)` changes something, and gives a promise of what came of it.
+- `news(f)` calls `f` with a list of the names whose answers have changed, such as `["project", "status"]`, at most four times a second. It gives back a function that ends this.
+
+`input` is an object, and can be left out if nothing in it is needed. In the lists below, what stands in brackets can be left out. Times are ISO texts, and a `place` is a folder or the address of a repository.
+
+## Over the network
+
+A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. `GET /light/FILE` and `GET /seen/FILE` give a picture, with the word as `?word=`.
+
+## When it can't be done
+
+The promise is refused with `{ code, message, next }`, and over the network the answer is that object as `{ error }`, with 400. `message` is for a person, and `next` says what to do now. `code` is one of these:
+
+- `cost`, `trust`, `replace`: somebody has to agree first, to the money, to running a command that came with the project, or to replacing files that the app didn't put there. The object also holds `dollars`, `command` or `files`.
+- `changed`: somebody else has changed it in the meantime. `text` holds how it is now.
+- `budget`: it doesn't fit into what may be spent
+- `looking`: this project is only for looking
+- `worker`: this is a worker's folder
+- `not_found`, `bad_input`, `busy`, and `failed` for everything else
+
+## What can be asked
+
+| Name | Input | Answer |
+| --- | --- | --- |
+| `project` | | What [the picture](picture.md) is given, `{ name, first, pages }`, with these as well: `place`, `looking`, `as_of`, and for each page `state`, `part`, and `draft` if there is text that isn't saved |
+| `status` | | `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost, built, back }], working: [job], decide, cost, left }`. The states are in [What it knows](keeper/files.md). `lines` is a list of `{ number, page, line, answer, saw, picture, accepted }`, where `answer` is left out if nobody has tried the line. The four after it are counts, and an accepted line counts only as accepted. `decide` is how many things wait for the owner, and `left` is what may still be spent, if there is a budget. `built` is when the part in use was built, and `back` when the one before was, if it is still there |
+| `bench` | `{ page }` | What the [workbench](workbench.md) is given |
+| `decide` | `{ [old] }` | The list of [what is the owner's to decide](work/decide.md), as in `decide.json` |
+| `jobs` | | The last hundred, the newest first, as in `job.json` |
+| `job` | `{ number }` | `{ job, message, answer, notes, files: [{ name, size, when }] }` |
+| `rounds` | | As in `rounds.json` |
+| `versions` | `{ page }` | `[{ when, by, text }]`, where `by` is `app`, `git` or `elsewhere` |
+| `changes` | `{ [since], [part] }` | `[{ id, when, what, made, pages: [{ page, lines: [{ was, is }] }] }]`. `id` is `null` for what isn't in git yet, and `made` is true if what was built changed as well |
+| `packs` | `{ [name] }` | `[{ name, title, about, from, used_by, chosen, newer, made_with, text }]`. `chosen` is true if a builder chose it and no page names it. `newer` is true if it has changed where it came from. `made_with` are the packs that it leads to |
+| `projects` | | `[{ name, place, looking, when, how }]` |
+| `folders` | `{ [at] }` | `{ at, up, folders: [{ name, has }] }`, for finding a folder. `has` is true if there is a description in it |
+| `find` | `{ words }` | `[{ page, line, text }]` |
+| `explained` | | `{ when, text }`, or `null` |
+| `offer` | `{ kind, … }` | What would be done, and the most it could cost. See below |
+
+`next` is the next step, `{ text, button, to }`. `to` is `{ go: PLACE }` for a place in the picture, `{ show: NAME }` for one of the names above, `{ open: PART }`, `{ offer: { … } }`, or `null`.
+
+## What can be done
+
+| Name | Input | What it does |
+| --- | --- | --- |
+| `save` | `{ page, text, [was], [fits] }` | Saves a page, also a new one. `was` is the SHA-256 of the text that somebody began with, and if the page has another one now, it is refused as `changed`. `fits` is true if the line was only changed to say what the software does already |
+| `draft` | `{ page, text }` | Keeps text that isn't saved. `null` throws it away |
+| `move`, `remove` | `{ page, [to], [try] }` | Renames a page or moves it into another one, or throws it away. Answers `{ changed }`, the pages whose links it changed. With `try` it only says so |
+| `back` | `{ page, when }` | Puts back a version of a page |
+| `use` | `{ part, [number], [pages] }` | Puts an earlier build in use: the one that was in use before, or the one with this number. With `pages`, the pages that it was made from as well |
+| `answer` | `{ part, line, … }` | `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
+| `decide` | `{ number, answer, [changes] }` | Answers one of the things to decide |
+| `pack` | `{ name, [parts], [keep], [from], [update] }` | `keep: true` puts it on the pages of these parts and copies it here, and `false` puts it there as not wanted. `from` is the place to get it from |
+| `new` | `{ sentence }` | Makes the first page |
+| `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. Without `parts`, it answers with a suggestion and changes nothing |
+| `seen` | | Takes the marks of what is new away |
+| `budget` | `{ dollars }` | What may be spent from now on. `null` ends it |
+| `fetch` | | Gets the newest, if the project is for looking |
+| `forget` | `{ place }` | Takes a project off the list |
+| `settings` | `{ workers, messages }` | Which worker this person uses, and whether they want messages from the computer |
+| `visit` | `{ place, [branch] }` | Opens another project, and answers `{ address }` |
+| `start` | `{ offer, agreed }` | Does what was offered. `agreed` is a list with `cost`, `trust` or `replace`, whichever the offer asks for. Answers `{ jobs, round }` with their numbers |
+| `stop` | `{ [number] }` | Stops this job, or all |
+| `open`, `close` | `{ part, [number], [agreed] }` | Starts what was made, or ends it. `open` answers `{ port, address, printed }`. `address` is `null` if it has none |
+| `share` | `{ folder, [agreed] }` | Writes a [copy to show](window/copy.md) |
+
+What is in `offer`, `start`, `stop`, `open`, `close`, `share` and `visit` is Work's. All else is Keeper's.
+
+## An offer
+
+Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light` or `explain`, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`.
+
+The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes }], dollars, minutes, last, needs, says }`. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.

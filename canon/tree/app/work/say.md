@@ -2,7 +2,7 @@
 
 Somebody uses the software, notices something, and says it as they would to a friend. They don't have to know which page it belongs to.
 
-- **Say it** stands beside Find, and is always in reach. It opens one field: "What's wrong, or what would you like?" A picture can be added, also straight from the clipboard. The button names about what it costs, which is a few cents, and pressing it agrees to that.
+- **Say it** stands beside Find, and is always in reach. It opens one field: "What's wrong, or what would you like?" A picture can be added, also straight from the clipboard. The button names the most it can cost and what it cost last time, and pressing it agrees to that. For Canon's own pages it is about 40 cents, and for a small project a few.
 - An AI reads it together with the pages, and one of these comes back within a minute or two, as something [to decide](decide.md):
   - **The page says so already, and the software doesn't do it.** The line is marked as not true, with what somebody saw, and the next step is to build that part again.
   - **No page says it.** It shows the line that it would add or change, and where.

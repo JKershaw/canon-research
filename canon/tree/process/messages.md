@@ -1,6 +1,6 @@
 # What to say
 
-Messages for the AIs that do the work. Copy them, and put your own words in place of the capitals. All of them start fresh, without knowing what was said before.
+Messages for the AIs that do the work. Copy them, and put your own words in place of the capitals. If a program sends them, it adds in what form it wants the answer. All of them start fresh, without knowing what was said before.
 
 ## To a builder
 
@@ -28,7 +28,7 @@ Leave out what is about parts if there is only one.
 
 > Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.
 >
-> Go through PAGE from top to bottom. Try every line that says something about the thing, by using it as a person would. Then do the same with lines on other pages that are about it. Don't decide from reading its code, and don't change it.
+> These are the lines to try: LINES. Try every one that says something about the thing, by using it as a person would, and no others. Don't decide from reading its code, and don't change it.
 >
 > Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it "not true", and ask yourself whether your way of trying is at fault.
 >
@@ -40,9 +40,9 @@ Leave out what is about parts if there is only one.
 >
 > Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing does, and it only has to be built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.
 >
-> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. Don't change the pages.
+> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.
 
-The same message does for what somebody has [said in their own words](../app/say.md), with that alone as the findings.
+The same message does for what somebody has [said in their own words](../app/work/say.md), with that alone as the findings.
 
 ## For the light
 

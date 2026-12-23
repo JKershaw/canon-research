@@ -62,7 +62,7 @@ All of this is firm, because the [window](window.md) uses it.
 `const b = bench(element, view, { touched, chosen })`
 
 - It fills `element`, whatever its size and shape, from 320 points wide, and changes nothing outside it.
-- `view` is `{ name, lines, rounds }`. `lines` is a list of `{ number, text }`, the lines of the page. `rounds` are the rounds about this page, the oldest first, as they are in `light.json` of [What it knows](files.md), with two differences: `lines` of a thing holds numbers and not texts, and `picture` is an address that the browser can load.
+- `view` is `{ name, lines, rounds }`. `lines` is a list of `{ number, text }`, the lines of the page. `rounds` are the rounds about this page, the oldest first, as they are in `light.json` of [What it knows](keeper/files.md), with two differences: `lines` of a thing holds numbers and not texts, and `picture` is an address that the browser can load.
 - `b.update(view)` shows new information, and what somebody is looking at stays where it is.
 - `b.show({ thing })` brings the thing with that `id` into view and opens it. `b.show({ line })` lights up what the line with that number holds. `b.show()` ends both.
 - `touched({ thing, lines })` is called when somebody touches a thing, with the numbers of its lines, and with `null` and an empty list when they let go of it. When they touch a line, `thing` is `null` and `lines` holds its number.
