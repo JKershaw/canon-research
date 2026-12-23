@@ -3,6 +3,7 @@
 Canon on your own computer: read and write a description, have it built and checked, and see what isn't true yet.
 
 - Installing it gives one command, `canon`. In a folder with a description, `canon` opens a **[window](app/window.md)** in the browser.
+- The window opens on **[the picture](app/picture.md)** of the whole project. That is a part of its own, finished before the app is built. The app's package holds it unchanged, in `ui/picture/`, so that a newer one can be put in its place without building the app again.
 - Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.
 - It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.
 - The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.

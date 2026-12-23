@@ -2,38 +2,45 @@
 
 A whole project as one picture that you can fly into. It is the first thing somebody sees when they open a project.
 
-From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new.
+From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around.
 
-It is so clear and so good to use that people open it just to look around.
+## What it shows
 
-- Every page lies inside the page it belongs to, like circles in circles, and every line has its place in its page. How pages lean on each other is part of the same picture, and not a view of its own.
-- **Understanding grows as somebody comes closer.** First there are the names of the parts. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then the shape of each page can be seen, as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else.
-- At every distance there is about the same amount to take in. So somebody can understand a whole area by looking at its sentences, without going into any page. No page grows so large that it pushes aside the ones that somebody is heading for. Coming closer ends where the words are comfortable to read.
-- It is made for a finger on a phone first, and is just as good with a mouse or a keyboard on a wide screen.
-- The same pages always give the same picture, and a small change to them moves little.
+- Every page lies inside the page it belongs to, like circles in circles. A page's own words are in the middle, and the pages that belong to it stand around them, clockwise in the order in which it names them. One sees where to begin. A part with more to read is never smaller than one with less.
+- **Understanding grows as somebody comes closer.** First there are the names of the parts, with their sentences as soon as there is room. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then each page can be seen as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else. No page grows so large that it pushes aside the ones that somebody is heading for.
+- **Links are roads.** From far away they show which parts lean on each other, and a wider road means more links. What belongs together lies together and needs no road. When somebody goes to a page, its own roads stand out, and the names at their other ends are in sight and can be pressed, with the words that lead there.
+- **What needs somebody can be seen from far away**, on every circle around it: a line that isn't true, an open question, and what is new. The three look different. Red means not true, and nothing else is red. Coming closer, one reads what it is about.
+- **Every line that can be checked is a small bead**, as soon as the sheets can be seen: first on the rim around the page's words, and then at the beginning of its line. True, not true, can't tell and not tried look different, and firm lines have beads of their own shape. Pressing one says what it means and what was seen. Under a line that isn't true, or that nobody could tell, that is written without pressing.
+- It is made for a finger on a phone first, where a page is one column, read straight down. It is just as good with a mouse or a keyboard on a wide screen.
+- The same pages always give the same picture on the same screen, and a small change to them moves little.
 
 ## How it looks
 
-Like [the whole](picture/whole.jpg) and [one part](picture/part.jpg), which are from an earlier one. What counts in these two is the colours, the shapes and the calm. How much can be read in them, and what stands beside the picture, is better in the words above.
+Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [its sheets](picture/sheets.jpg), which are from an earlier one. What counts in them is the colours, the shapes, the calm, and how much one understands at each distance. Where they differ from the words above, the words win. In them, roads lead from every part to the middle, the sizes don't tell how much there is to read, and long sentences are in smaller type.
 
 - Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.
-- A page's own words are in the middle of its circle, and the pages that belong to it stand around them, like houses around a square.
-- Links are like roads. They run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page, and then its own stand out.
-- Every line of a page is a small bead on the rim around its words. As somebody comes closer, each bead slides to the beginning of its line.
-- A line that nobody has tried looks plain. True, not true, can't tell and firm each have a sign of their own. An open question can be seen from far away, and makes somebody want to go there.
-- The picture has most of the screen, also on a phone. What stands beside it is where somebody is and one sentence about it. There are no counts of pages or lines in the first view.
+- Roads run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page.
+- There are no counts of pages or lines, and no word that only insiders understand.
 
 Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).
 
-## What it is made from
+## How it is used
 
-All of this is firm.
+All of this is firm, because the [window](window.md) uses it, and anybody else can who has the same information.
 
-It is one file, `index.html`, that loads nothing else. Its information is in `<script type="application/json" id="picture">`, and whoever uses the picture puts it there, with every `<` in it written as `\u003c`. `picture.json` beside this page is an example: Canon's own description, as it was in December 2026.
+`picture.js` is a module that loads nothing else:
 
-`{ name, first, pages: [{ id, title, parent, text, links, lines, questions }] }`
+`import { picture } from './picture.js'`
 
-- `first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to.
-- `text` is the page in Markdown.
-- `lines` is a list of `{ number, row, text, firm, answer, saw }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `firm` is true if it has to come out exactly as written. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.
-- `questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if nobody has.
+`const p = picture(element, project, { buttons, press, moved })`
+
+- It fills `element`, whatever its size and shape, and changes nothing outside it. It has no bar, no menu and no text of its own beside the picture. Whoever uses it says where somebody is, and has the buttons for going back out.
+- `project` is `{ name, first, pages: [{ id, title, parent, text, links, lines, questions, new }] }`. `first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to. `text` is the page in Markdown. `new` is true for a page that is new to the person looking.
+- `lines` is a list of `{ number, row, text, firm, answer, saw, new }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.
+- `questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if it is still open.
+- A place is a text: the `id` of a page, an `id` with the number of a line, as `app/window.md:7`, or whatever `moved` has given. The empty text is the whole.
+- `p.go(place)` flies to a place, `p.closer()` and `p.back()` one step in and out. `p.update(project)` shows new information, and what somebody is looking at stays where it is. `p.show([{ page, line }])` lights up those lines, all of them in view, and dims the rest. `p.show()` ends that.
+- `moved({ place, page, reading })` is called whenever the picture has come to rest somewhere else. `page` is the `id` of the page that somebody is at, and `reading` is true when its words can be read. Going to that `place` later shows exactly the same.
+- `buttons(page, line)` gives a list of words, for the buttons of a page or, with a number, of a line. Those of a page stand at the top of its sheet, and those of a line come with what was seen. When one is pressed, `press(word, page, line)` is called. Without `buttons` there are none.
+
+Beside it lies `index.html`, which shows the example `picture.json` in this way on a whole screen, with only where somebody is, one sentence about it, and the way back. A place is the part of its address after `#`, so that the browser's Back works. The example is Canon's own description, as it was in December 2026.

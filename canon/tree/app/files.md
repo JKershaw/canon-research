@@ -16,7 +16,7 @@ The list of projects, the copies of repositories, when somebody last looked, and
 
 - `first`: the page about the whole, such as `shop.md`. If it is missing, it is the only page that lies directly in `canon/` and has a folder of its own name, or else the only page there. If that isn't clear, the app asks and writes it down, or only remembers it if the project is for looking.
 - `pages`: a folder inside `canon/`, if the pages lie there and not in `canon/` itself. Everything here that says `canon/` then means that folder, except for `canon.json`.
-- `parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole.
+- `parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another.
 - `meet`: the page that says how the parts meet
 - `made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.
 - `data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built.

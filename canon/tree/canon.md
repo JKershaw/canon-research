@@ -16,4 +16,3 @@ A way to make software by describing it in plain English and having an AI write 
 - [App](app.md): read, write, build and check a description on your own computer. The first versions are being tried.
 - [Process](process.md): how to write a description and improve it.
 - [Packs](packs.md): descriptions that many projects can reuse.
-- [Bakery](examples/bakery.md): a small example.

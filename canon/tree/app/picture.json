@@ -6,7 +6,7 @@
    "id": "canon.md",
    "title": "Canon",
    "parent": null,
-   "text": "# Canon\n\nA way to make software by describing it in plain English and having an AI write the code.\n\n- You write a description. It can be one sentence, or a folder of pages that link to each other.\n- You give it to a builder, which is usually an AI. The builder writes the software.\n- You try the result. If something is wrong or missing, you add to the description and have the software built again. Nobody edits the code by hand.\n- Whatever the description leaves out is up to the builder. If you care about a detail, write it down.\n- Some details have to come out exactly as written, such as an API that other programs call, or the form of a file that the next version has to read. We call those details firm.\n\n## Opens into\n\n- [Website](website.md): the page that introduces Canon.\n- [Readme](readme.md): the introduction for people who find the project on GitHub.\n- [Mechanics](mechanics.md): how the pages work, and the tools.\n- [App](app.md): read, write, build and check a description on your own computer. The first versions are being tried.\n- [Process](process.md): how to write a description and improve it.\n- [Packs](packs.md): descriptions that many projects can reuse.\n- [Bakery](examples/bakery.md): a small example.\n",
+   "text": "# Canon\n\nA way to make software by describing it in plain English and having an AI write the code.\n\n- You write a description. It can be one sentence, or a folder of pages that link to each other.\n- You give it to a builder, which is usually an AI. The builder writes the software.\n- You try the result. If something is wrong or missing, you add to the description and have the software built again. Nobody edits the code by hand.\n- Whatever the description leaves out is up to the builder. If you care about a detail, write it down.\n- Some details have to come out exactly as written, such as an API that other programs call, or the form of a file that the next version has to read. We call those details firm.\n\n## Opens into\n\n- [Website](website.md): the page that introduces Canon.\n- [Readme](readme.md): the introduction for people who find the project on GitHub.\n- [Mechanics](mechanics.md): how the pages work, and the tools.\n- [App](app.md): read, write, build and check a description on your own computer. The first versions are being tried.\n- [Process](process.md): how to write a description and improve it.\n- [Packs](packs.md): descriptions that many projects can reuse.\n",
    "links": [],
    "lines": [
     {
@@ -79,12 +79,6 @@
      "number": 12,
      "row": 18,
      "text": "[Packs](packs.md): descriptions that many projects can reuse.",
-     "firm": false
-    },
-    {
-     "number": 13,
-     "row": 19,
-     "text": "[Bakery](examples/bakery.md): a small example.",
      "firm": false
     }
    ],
@@ -250,7 +244,7 @@
    "id": "app.md",
    "title": "App",
    "parent": "canon.md",
-   "text": "# App\n\nCanon on your own computer: read and write a description, have it built and checked, and see what isn't true yet.\n\n- Installing it gives one command, `canon`. In a folder with a description, `canon` opens a **[window](app/window.md)** in the browser.\n- Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.\n- It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.\n- The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.\n- **[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.\n- The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI. \"Worker\" is a word of these pages. People who use the app read \"an AI\", or the name of the one they chose.\n- It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).\n\n## What it promises\n\nAll of this is firm.\n\n- Nothing that costs money starts by itself. Before it starts, the app says what will be made, about the most it can cost, and what the same thing cost last time, and somebody agrees to that.\n- A build replaces what was there only when it is finished. What was there is kept with everything in it, also what the software itself has saved there since. Getting it back is one step. A build in which something was saved is never removed by the app.\n- If there is anything in that folder that the app didn't put there, or that has changed since, it says what, and asks first.\n- What the pages say, an AI does on this computer. So before the first build in a folder, the app says that one should have read them.\n- It changes a page only when somebody presses for it or tells it to. If the page has been changed elsewhere in the meantime, neither version is lost.\n- It works without the internet and without an account, apart from whatever its worker needs and from fetching a project that somebody opens by its address. It sends nothing to anybody else.\n\n- One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.\n- A worker can't start workers. In a worker's folder, the app refuses to build or check.\n\nIt is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. Its licence is MIT, and the package has the text of it.\n\nNot in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.\n\nMade with [Node](packs/node.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).\n",
+   "text": "# App\n\nCanon on your own computer: read and write a description, have it built and checked, and see what isn't true yet.\n\n- Installing it gives one command, `canon`. In a folder with a description, `canon` opens a **[window](app/window.md)** in the browser.\n- The window opens on **[the picture](app/picture.md)** of the whole project. That is a part of its own, finished before the app is built. The app's package holds it unchanged, in `ui/picture/`, so that a newer one can be put in its place without building the app again.\n- Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.\n- It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.\n- The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.\n- **[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.\n- The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI. \"Worker\" is a word of these pages. People who use the app read \"an AI\", or the name of the one they chose.\n- It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).\n\n## What it promises\n\nAll of this is firm.\n\n- Nothing that costs money starts by itself. Before it starts, the app says what will be made, about the most it can cost, and what the same thing cost last time, and somebody agrees to that.\n- A build replaces what was there only when it is finished. What was there is kept with everything in it, also what the software itself has saved there since. Getting it back is one step. A build in which something was saved is never removed by the app.\n- If there is anything in that folder that the app didn't put there, or that has changed since, it says what, and asks first.\n- What the pages say, an AI does on this computer. So before the first build in a folder, the app says that one should have read them.\n- It changes a page only when somebody presses for it or tells it to. If the page has been changed elsewhere in the meantime, neither version is lost.\n- It works without the internet and without an account, apart from whatever its worker needs and from fetching a project that somebody opens by its address. It sends nothing to anybody else.\n\n- One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.\n- A worker can't start workers. In a worker's folder, the app refuses to build or check.\n\nIt is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. Its licence is MIT, and the package has the text of it.\n\nNot in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.\n\nMade with [Node](packs/node.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).\n",
    "links": [
     "process.md",
     "process/messages.md",
@@ -274,108 +268,114 @@
     {
      "number": 3,
      "row": 6,
-     "text": "Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.",
+     "text": "The window opens on **[the picture](app/picture.md)** of the whole project. That is a part of its own, finished before the app is built. The app's package holds it unchanged, in `ui/picture/`, so that a newer one can be put in its place without building the app again.",
      "firm": false
     },
     {
      "number": 4,
      "row": 7,
-     "text": "It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.",
+     "text": "Everything the window can do, the **[command](app/command.md)** can do too, for people who like a terminal and for AIs. Only the pages themselves are changed with any editor there. Both do it the same way, and each shows at once what the other did.",
      "firm": false
     },
     {
      "number": 5,
      "row": 8,
-     "text": "The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.",
+     "text": "It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.",
      "firm": false
     },
     {
      "number": 6,
      "row": 9,
-     "text": "**[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.",
+     "text": "The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.",
      "firm": false
     },
     {
      "number": 7,
      "row": 10,
-     "text": "The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI. \"Worker\" is a word of these pages. People who use the app read \"an AI\", or the name of the one they chose.",
+     "text": "**[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.",
      "firm": false
     },
     {
      "number": 8,
      "row": 11,
-     "text": "It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).",
+     "text": "The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI. \"Worker\" is a word of these pages. People who use the app read \"an AI\", or the name of the one they chose.",
      "firm": false
     },
     {
      "number": 9,
-     "row": 15,
-     "text": "All of this is firm.",
-     "firm": true
+     "row": 12,
+     "text": "It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).",
+     "firm": false
     },
     {
      "number": 10,
-     "row": 17,
-     "text": "Nothing that costs money starts by itself. Before it starts, the app says what will be made, about the most it can cost, and what the same thing cost last time, and somebody agrees to that.",
+     "row": 16,
+     "text": "All of this is firm.",
      "firm": true
     },
     {
      "number": 11,
      "row": 18,
-     "text": "A build replaces what was there only when it is finished. What was there is kept with everything in it, also what the software itself has saved there since. Getting it back is one step. A build in which something was saved is never removed by the app.",
+     "text": "Nothing that costs money starts by itself. Before it starts, the app says what will be made, about the most it can cost, and what the same thing cost last time, and somebody agrees to that.",
      "firm": true
     },
     {
      "number": 12,
      "row": 19,
-     "text": "If there is anything in that folder that the app didn't put there, or that has changed since, it says what, and asks first.",
+     "text": "A build replaces what was there only when it is finished. What was there is kept with everything in it, also what the software itself has saved there since. Getting it back is one step. A build in which something was saved is never removed by the app.",
      "firm": true
     },
     {
      "number": 13,
      "row": 20,
-     "text": "What the pages say, an AI does on this computer. So before the first build in a folder, the app says that one should have read them.",
+     "text": "If there is anything in that folder that the app didn't put there, or that has changed since, it says what, and asks first.",
      "firm": true
     },
     {
      "number": 14,
      "row": 21,
-     "text": "It changes a page only when somebody presses for it or tells it to. If the page has been changed elsewhere in the meantime, neither version is lost.",
+     "text": "What the pages say, an AI does on this computer. So before the first build in a folder, the app says that one should have read them.",
      "firm": true
     },
     {
      "number": 15,
      "row": 22,
-     "text": "It works without the internet and without an account, apart from whatever its worker needs and from fetching a project that somebody opens by its address. It sends nothing to anybody else.",
+     "text": "It changes a page only when somebody presses for it or tells it to. If the page has been changed elsewhere in the meantime, neither version is lost.",
      "firm": true
     },
     {
      "number": 16,
-     "row": 24,
-     "text": "One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.",
+     "row": 23,
+     "text": "It works without the internet and without an account, apart from whatever its worker needs and from fetching a project that somebody opens by its address. It sends nothing to anybody else.",
      "firm": true
     },
     {
      "number": 17,
      "row": 25,
-     "text": "A worker can't start workers. In a worker's folder, the app refuses to build or check.",
+     "text": "One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.",
      "firm": true
     },
     {
      "number": 18,
-     "row": 27,
-     "text": "It is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. Its licence is MIT, and the package has the text of it.",
+     "row": 26,
+     "text": "A worker can't start workers. In a worker's folder, the app refuses to build or check.",
      "firm": true
     },
     {
      "number": 19,
-     "row": 29,
-     "text": "Not in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.",
+     "row": 28,
+     "text": "It is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. Its licence is MIT, and the package has the text of it.",
      "firm": true
     },
     {
      "number": 20,
-     "row": 31,
+     "row": 30,
+     "text": "Not in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.",
+     "firm": true
+    },
+    {
+     "number": 21,
+     "row": 32,
      "text": "Made with [Node](packs/node.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).",
      "firm": true
     }
@@ -695,106 +695,11 @@
    "questions": []
   },
   {
-   "id": "examples/bakery.md",
-   "title": "Bakery",
-   "parent": "canon.md",
-   "text": "# Bakery\n\nA website for a bakery that only opens when it rains.\n\n- It says whether the bakery is open.\n  - In the rain, the sign says exactly OPEN. Firm.\n    - The baker's dog reads the sign. It is the only word he knows.\n  - It treats the rain as good news.\n- It shows what is in the oven.\n  - Puddle buns.\n    - Round, with a dip in the middle for the jam.\n  - Thunder loaf.\n    - You can hear the crust from the street.\n  - Drizzle cake, obviously.\n- It tells you how to get there.\n  - By puddle, never by map.\n    - The last puddle is shaped like a duck.\n",
-   "links": [],
-   "lines": [
-    {
-     "number": 1,
-     "row": 3,
-     "text": "A website for a bakery that only opens when it rains.",
-     "firm": false
-    },
-    {
-     "number": 2,
-     "row": 5,
-     "text": "It says whether the bakery is open.",
-     "firm": false
-    },
-    {
-     "number": 3,
-     "row": 6,
-     "text": "In the rain, the sign says exactly OPEN. Firm.",
-     "firm": false
-    },
-    {
-     "number": 4,
-     "row": 7,
-     "text": "The baker's dog reads the sign. It is the only word he knows.",
-     "firm": false
-    },
-    {
-     "number": 5,
-     "row": 8,
-     "text": "It treats the rain as good news.",
-     "firm": false
-    },
-    {
-     "number": 6,
-     "row": 9,
-     "text": "It shows what is in the oven.",
-     "firm": false
-    },
-    {
-     "number": 7,
-     "row": 10,
-     "text": "Puddle buns.",
-     "firm": false
-    },
-    {
-     "number": 8,
-     "row": 11,
-     "text": "Round, with a dip in the middle for the jam.",
-     "firm": false
-    },
-    {
-     "number": 9,
-     "row": 12,
-     "text": "Thunder loaf.",
-     "firm": false
-    },
-    {
-     "number": 10,
-     "row": 13,
-     "text": "You can hear the crust from the street.",
-     "firm": false
-    },
-    {
-     "number": 11,
-     "row": 14,
-     "text": "Drizzle cake, obviously.",
-     "firm": false
-    },
-    {
-     "number": 12,
-     "row": 15,
-     "text": "It tells you how to get there.",
-     "firm": false
-    },
-    {
-     "number": 13,
-     "row": 16,
-     "text": "By puddle, never by map.",
-     "firm": false
-    },
-    {
-     "number": 14,
-     "row": 17,
-     "text": "The last puddle is shaped like a duck.",
-     "firm": false
-    }
-   ],
-   "questions": []
-  },
-  {
    "id": "website/example.md",
    "title": "Example",
    "parent": "website.md",
    "text": "# Example\n\nA demonstration that needs no explaining. A description of a bakery's website is on one side and the website it produces is on the other. The visitor adds lines to the description and watches the website change.\n\n- The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.\n- Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last.\n- The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well.\n- \"Build it again\" gives something different wherever the description says nothing. Firm lines come out the same every time.\n- A short note names the things the description has not mentioned yet, so the AI would have to make them up.\n- On a phone, the first sentence can be read before anything is pressed. Nothing covers it.\n- The website never sits in a large empty box, at any point.\n\n## Wording\n\nHeading: An example\n\n> This made-up bakery's website starts as one sentence. Add lines to the description and watch the website change.\n\nLabels: \"The description\" and \"The website\".\n\nUnder the example:\n\n> To make this quick, the demonstration uses pieces prepared in advance. The three websites below were really written by an AI.\n\n## Three real websites\n\nUnder the example are three websites that a real AI wrote from the bakery's description, each used exactly as it came. They are shown as pictures, side by side where there is room, and each opens the website itself.\n\nHeading: What a real AI made\n\n> **From the first sentence only.** The description doesn't say where the bakery is. The AI put it in Bergen, Norway, and checks the real weather there to decide whether it is open.\n>\n> **From the whole description.** The description now mentions an OPEN sign, three things in the oven and directions by puddle, so the website has all of them.\n>\n> **From the whole description, in another style.** The same description, plus a few words about what an old fairground poster looks like.\n\nA builder doesn't make these three. They are in `docs/bakery/` in Canon's repository, and are put beside the page when it is published. These addresses are firm. The pages are `bakery/one-line.html`, `bakery/opened.html` and `bakery/poster.html`. Their pictures are `bakery/one-line.jpg`, `bakery/opened.jpg` and `bakery/poster.jpg`, each 1200 by 900.\n",
    "links": [
-    "examples/bakery.md",
     "packs/fairground-poster.md",
     "packs/till-receipt.md"
    ],
@@ -941,7 +846,7 @@
    "id": "website/app.md",
    "title": "The app on the website",
    "parent": "website.md",
-   "text": "# The app on the website\n\nShows what the [Canon app](../app.md) looks like, and says how to get it.\n\n- **Demo** opens the folder `demo/` next to this page. That is the app itself, as [a copy to show](../app/projects.md), with Canon's own description open in it as it was on the day the website was published.\n- What has to be typed can be copied with one press.\n\n## Wording\n\nHeading: The Canon app\n\n> The app opens a description in your browser. You read and change it there, have an AI build it and somebody else check it, and see which lines are true. It runs on your own computer, and the work is done by Claude Code.\n>\n> In the demo you can look at Canon's own description in the app. You can't change or build anything there.\n\nButton: Demo\n\n> To install it, you need [Node](https://nodejs.org) 22 or later and [Claude Code](https://code.claude.com). Type this in a terminal:\n\n```\nnpm install -g https://www.jkershaw.com/canon-research/canon-app.tgz\n```\n\n> Then make an empty folder, and type `canon` in it.\n>\n> Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet.\n",
+   "text": "# The app on the website\n\nShows what the [Canon app](../app.md) looks like, and says how to get it.\n\n- **Demo** opens the folder `demo/` next to this page. That is the app itself, as [a copy to show](../app/projects.md), with Canon's own description open in it as it was on the day the website was published.\n- There are lines with answers in it, and what was seen for each.\n- What has to be typed can be copied with one press.\n\n## Wording\n\nHeading: The Canon app\n\n> The app opens a description in your browser. You read and change it there, have an AI build it and somebody else check it, and see which lines are true. It runs on your own computer, and the work is done by Claude Code.\n>\n> In the demo you can look at Canon's own description in the app. You can't change or build anything there.\n\nButton: Demo\n\n> To install it, you need [Node](https://nodejs.org) 22 or later and [Claude Code](https://code.claude.com). Type this in a terminal:\n\n```\nnpm install -g https://www.jkershaw.com/canon-research/canon-app.tgz\n```\n\n> Then make an empty folder, and type `canon` in it.\n>\n> Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet.\n",
    "links": [
     "app.md",
     "app/projects.md"
@@ -962,18 +867,24 @@
     {
      "number": 3,
      "row": 6,
-     "text": "What has to be typed can be copied with one press.",
+     "text": "There are lines with answers in it, and what was seen for each.",
      "firm": false
     },
     {
      "number": 4,
-     "row": 10,
-     "text": "Heading: The Canon app",
+     "row": 7,
+     "text": "What has to be typed can be copied with one press.",
      "firm": false
     },
     {
      "number": 5,
-     "row": 16,
+     "row": 11,
+     "text": "Heading: The Canon app",
+     "firm": false
+    },
+    {
+     "number": 6,
+     "row": 17,
      "text": "Button: Demo",
      "firm": false
     }
@@ -1187,11 +1098,11 @@
    "id": "app/window.md",
    "title": "Window",
    "parent": "app.md",
-   "text": "# Window\n\nWhere somebody reads a description, changes it, and sees how far it is true.\n\n- **[The picture](picture.md)** comes first when a project is opened: the whole description, to go into, with the words of the page in view.\n- **How it stands** is one short sentence with it, such as \"3 of 5 parts are built, and two lines aren't true.\" It opens into the rest: each part, how many lines are true, not true and not tried, what is new since last time, and what it has cost. What is nought isn't mentioned.\n- **The next step** is always in sight, as one sentence with one button. For example: \"Two lines aren't true. Look at the first one.\", \"You changed three lines since this was built. Build it again.\" or \"Everything is true. Use it, and write down what you miss.\" In a project that is only for looking: \"Five pages are new since Monday. Read them.\"\n- **The pages are also a tree**, as a list that is one press away. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs and the words of a page always count everything below it.\n- **A page is shown as text to read**, with its links working. Each line that can be checked has its answer beside it: true, not true, can't tell, or not tried since it was changed. Opening an answer shows what was tried and what was seen, and what can be done about it: change the line, build the part again, or accept it as it is, with a reason. That is for \"can't tell\" as well.\n- **Changing a page** happens in the same place, as plain text, with **Edit** and **Save**. Adding a page is done by writing a link to it. A link to a [pack](packs.md) from the shelf that isn't in the folder yet offers to copy it there. A link that leads nowhere is marked, and opening it offers to write that page. The file is there once it has been saved.\n- **Build** and **Check** are for the page in view, if it is a part or the whole, and for everything that needs it. Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.\n- **Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.\n- **After a build**, the builder's notes are shown with its part, because most new lines for the pages come from them. **Open** starts what was made. The first time, it shows the command that the builder has named and asks, because an AI wrote it.\n- **What it has cost** is always there: each build, and all together. Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.\n\n## Starting with nothing\n\nIn an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two. That becomes the first page. The next thing to press is Build.\n\nBeside it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. An example can be opened to look at.\n\nStarted in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](projects.md) and the question which folder to use.\n\nIn a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.\n\n## How it looks\n\nA quiet tool that can stay open all day. The picture and the words come first, and everything around them is small. It is light or dark as the computer is, and works as well on a phone. Everything can be reached with the keyboard.\n\n## Safe\n\nAll of this is firm.\n\n- Only this computer can reach it. It listens on `127.0.0.1` and refuses requests whose `Host` isn't `localhost` or `127.0.0.1`. Whatever changes something or costs money also needs a secret word that only its own page was given, because other websites in the same browser can send requests to it. The word is new at every start, and isn't in a cookie. Commands find it in a file outside all projects that only this person can read.\n- What was built never runs on the app's own address, because it could press the app's buttons there. It gets a port of its own, as `PORT` in its environment. If it is only a web page, the app serves it there.\n- A page, a note or an answer is shown as text. Nothing in it can run.\n",
+   "text": "# Window\n\nWhere somebody reads a description, changes it, and sees how far it is true.\n\n- **[The picture](picture.md)** fills the window when a project is opened, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is. A description of one page opens with its words.\n- **Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.\n- **The next step** is what somebody who was away needs first: work that failed, then a line that isn't true, then what is new, then what to build or check. For example: \"Two lines in App aren't true. Look at the first one.\", \"Five pages are new since Monday. Read them.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. When nothing is left, it says \"Everything is true. Use it, and write down what you miss.\"\n- **Find** shows the lines that have certain words, and lights them up in the picture. With nothing typed it is the tree of all pages. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs always count everything below a page.\n- **The project's name** opens everything else: the parts and how many of their lines are true, [what has changed](projects.md), the [packs](packs.md), the work and what it cost, the last explanation, and the other projects. What is nought isn't mentioned.\n- **An answer** shows what was tried and what was seen, and what can be done about it: change the line, build the part again, or accept it as it is, with a reason. That is for \"can't tell\" as well.\n- **Changing a page** happens where it is read, as plain text, with **Edit** and **Save**. Adding a page is done by writing a link to it. A link to a pack from the shelf that isn't in the folder yet offers to copy it there. A link that leads nowhere is marked, and opening it offers to write that page. The file is there once it has been saved.\n- **Build** and **Check** stand where somebody is in a part, or in the whole, and name it: \"Build App\". Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.\n- **Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.\n- **After a build**, the builder's notes are shown with its part, because most new lines for the pages come from them. **Open** starts what was made. The first time, it shows the command that the builder has named and asks, because an AI wrote it.\n- Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.\n\n## Starting with nothing\n\nIn an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two, and one button. That becomes the first page. The next thing to press is Build. Lists, signs and costs appear when there is something in them.\n\nUnder it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. An example can be opened to look at.\n\nStarted in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](projects.md) and the question which folder to use.\n\nIn a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.\n\n## How it looks\n\nA quiet tool that can stay open all day. The picture and the words come first, and everything around them is small. It is light or dark as the computer is, and works as well on a phone. Everything can be reached with the keyboard.\n\n## Safe\n\nAll of this is firm.\n\n- Only this computer can reach it. It listens on `127.0.0.1` and refuses requests whose `Host` isn't `localhost` or `127.0.0.1`. Whatever changes something or costs money also needs a secret word that only its own page was given, because other websites in the same browser can send requests to it. The word is new at every start, and isn't in a cookie. Commands find it in a file outside all projects that only this person can read.\n- What was built never runs on the app's own address, because it could press the app's buttons there. It gets a port of its own, as `PORT` in its environment. If it is only a web page, the app serves it there.\n- A page, a note or an answer is shown as text. Nothing in it can run.\n",
    "links": [
     "app/picture.md",
-    "app/packs.md",
-    "app/projects.md"
+    "app/projects.md",
+    "app/packs.md"
    ],
    "lines": [
     {
@@ -1203,114 +1114,120 @@
     {
      "number": 2,
      "row": 5,
-     "text": "**[The picture](picture.md)** comes first when a project is opened: the whole description, to go into, with the words of the page in view.",
+     "text": "**[The picture](picture.md)** fills the window when a project is opened, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is. A description of one page opens with its words.",
      "firm": false
     },
     {
      "number": 3,
      "row": 6,
-     "text": "**How it stands** is one short sentence with it, such as \"3 of 5 parts are built, and two lines aren't true.\" It opens into the rest: each part, how many lines are true, not true and not tried, what is new since last time, and what it has cost. What is nought isn't mentioned.",
+     "text": "**Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.",
      "firm": false
     },
     {
      "number": 4,
      "row": 7,
-     "text": "**The next step** is always in sight, as one sentence with one button. For example: \"Two lines aren't true. Look at the first one.\", \"You changed three lines since this was built. Build it again.\" or \"Everything is true. Use it, and write down what you miss.\" In a project that is only for looking: \"Five pages are new since Monday. Read them.\"",
+     "text": "**The next step** is what somebody who was away needs first: work that failed, then a line that isn't true, then what is new, then what to build or check. For example: \"Two lines in App aren't true. Look at the first one.\", \"Five pages are new since Monday. Read them.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. When nothing is left, it says \"Everything is true. Use it, and write down what you miss.\"",
      "firm": false
     },
     {
      "number": 5,
      "row": 8,
-     "text": "**The pages are also a tree**, as a list that is one press away. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs and the words of a page always count everything below it.",
+     "text": "**Find** shows the lines that have certain words, and lights them up in the picture. With nothing typed it is the tree of all pages. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs always count everything below a page.",
      "firm": false
     },
     {
      "number": 6,
      "row": 9,
-     "text": "**A page is shown as text to read**, with its links working. Each line that can be checked has its answer beside it: true, not true, can't tell, or not tried since it was changed. Opening an answer shows what was tried and what was seen, and what can be done about it: change the line, build the part again, or accept it as it is, with a reason. That is for \"can't tell\" as well.",
+     "text": "**The project's name** opens everything else: the parts and how many of their lines are true, [what has changed](projects.md), the [packs](packs.md), the work and what it cost, the last explanation, and the other projects. What is nought isn't mentioned.",
      "firm": false
     },
     {
      "number": 7,
      "row": 10,
-     "text": "**Changing a page** happens in the same place, as plain text, with **Edit** and **Save**. Adding a page is done by writing a link to it. A link to a [pack](packs.md) from the shelf that isn't in the folder yet offers to copy it there. A link that leads nowhere is marked, and opening it offers to write that page. The file is there once it has been saved.",
+     "text": "**An answer** shows what was tried and what was seen, and what can be done about it: change the line, build the part again, or accept it as it is, with a reason. That is for \"can't tell\" as well.",
      "firm": false
     },
     {
      "number": 8,
      "row": 11,
-     "text": "**Build** and **Check** are for the page in view, if it is a part or the whole, and for everything that needs it. Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.",
+     "text": "**Changing a page** happens where it is read, as plain text, with **Edit** and **Save**. Adding a page is done by writing a link to it. A link to a pack from the shelf that isn't in the folder yet offers to copy it there. A link that leads nowhere is marked, and opening it offers to write that page. The file is there once it has been saved.",
      "firm": false
     },
     {
      "number": 9,
      "row": 12,
-     "text": "**Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.",
+     "text": "**Build** and **Check** stand where somebody is in a part, or in the whole, and name it: \"Build App\". Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.",
      "firm": false
     },
     {
      "number": 10,
      "row": 13,
-     "text": "**After a build**, the builder's notes are shown with its part, because most new lines for the pages come from them. **Open** starts what was made. The first time, it shows the command that the builder has named and asks, because an AI wrote it.",
+     "text": "**Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.",
      "firm": false
     },
     {
      "number": 11,
      "row": 14,
-     "text": "**What it has cost** is always there: each build, and all together. Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.",
+     "text": "**After a build**, the builder's notes are shown with its part, because most new lines for the pages come from them. **Open** starts what was made. The first time, it shows the command that the builder has named and asks, because an AI wrote it.",
      "firm": false
     },
     {
      "number": 12,
-     "row": 18,
-     "text": "In an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two. That becomes the first page. The next thing to press is Build.",
+     "row": 15,
+     "text": "Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.",
      "firm": false
     },
     {
      "number": 13,
-     "row": 20,
-     "text": "Beside it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. An example can be opened to look at.",
+     "row": 19,
+     "text": "In an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two, and one button. That becomes the first page. The next thing to press is Build. Lists, signs and costs appear when there is something in them.",
      "firm": false
     },
     {
      "number": 14,
-     "row": 22,
-     "text": "Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](projects.md) and the question which folder to use.",
+     "row": 21,
+     "text": "Under it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. An example can be opened to look at.",
      "firm": false
     },
     {
      "number": 15,
-     "row": 24,
-     "text": "In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.",
+     "row": 23,
+     "text": "Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](projects.md) and the question which folder to use.",
      "firm": false
     },
     {
      "number": 16,
-     "row": 28,
-     "text": "A quiet tool that can stay open all day. The picture and the words come first, and everything around them is small. It is light or dark as the computer is, and works as well on a phone. Everything can be reached with the keyboard.",
+     "row": 25,
+     "text": "In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.",
      "firm": false
     },
     {
      "number": 17,
-     "row": 32,
-     "text": "All of this is firm.",
-     "firm": true
+     "row": 29,
+     "text": "A quiet tool that can stay open all day. The picture and the words come first, and everything around them is small. It is light or dark as the computer is, and works as well on a phone. Everything can be reached with the keyboard.",
+     "firm": false
     },
     {
      "number": 18,
-     "row": 34,
-     "text": "Only this computer can reach it. It listens on `127.0.0.1` and refuses requests whose `Host` isn't `localhost` or `127.0.0.1`. Whatever changes something or costs money also needs a secret word that only its own page was given, because other websites in the same browser can send requests to it. The word is new at every start, and isn't in a cookie. Commands find it in a file outside all projects that only this person can read.",
+     "row": 33,
+     "text": "All of this is firm.",
      "firm": true
     },
     {
      "number": 19,
      "row": 35,
-     "text": "What was built never runs on the app's own address, because it could press the app's buttons there. It gets a port of its own, as `PORT` in its environment. If it is only a web page, the app serves it there.",
+     "text": "Only this computer can reach it. It listens on `127.0.0.1` and refuses requests whose `Host` isn't `localhost` or `127.0.0.1`. Whatever changes something or costs money also needs a secret word that only its own page was given, because other websites in the same browser can send requests to it. The word is new at every start, and isn't in a cookie. Commands find it in a file outside all projects that only this person can read.",
      "firm": true
     },
     {
      "number": 20,
      "row": 36,
+     "text": "What was built never runs on the app's own address, because it could press the app's buttons there. It gets a port of its own, as `PORT` in its environment. If it is only a web page, the app serves it there.",
+     "firm": true
+    },
+    {
+     "number": 21,
+     "row": 37,
      "text": "A page, a note or an answer is shown as text. Nothing in it can run.",
      "firm": true
     }
@@ -1325,6 +1242,182 @@
      "decided": "For the person."
     }
    ]
+  },
+  {
+   "id": "app/picture.md",
+   "title": "The picture",
+   "parent": "app.md",
+   "text": "# The picture\n\nA whole project as one picture that you can fly into. It is the first thing somebody sees when they open a project.\n\nFrom far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around.\n\n## What it shows\n\n- Every page lies inside the page it belongs to, like circles in circles. A page's own words are in the middle, and the pages that belong to it stand around them, clockwise in the order in which it names them. One sees where to begin. A part with more to read is never smaller than one with less.\n- **Understanding grows as somebody comes closer.** First there are the names of the parts, with their sentences as soon as there is room. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then each page can be seen as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else. No page grows so large that it pushes aside the ones that somebody is heading for.\n- **Links are roads.** From far away they show which parts lean on each other, and a wider road means more links. What belongs together lies together and needs no road. When somebody goes to a page, its own roads stand out, and the names at their other ends are in sight and can be pressed, with the words that lead there.\n- **What needs somebody can be seen from far away**, on every circle around it: a line that isn't true, an open question, and what is new. The three look different. Red means not true, and nothing else is red. Coming closer, one reads what it is about.\n- **Every line that can be checked is a small bead**, as soon as the sheets can be seen: first on the rim around the page's words, and then at the beginning of its line. True, not true, can't tell and not tried look different, and firm lines have beads of their own shape. Pressing one says what it means and what was seen. Under a line that isn't true, or that nobody could tell, that is written without pressing.\n- It is made for a finger on a phone first, where a page is one column, read straight down. It is just as good with a mouse or a keyboard on a wide screen.\n- The same pages always give the same picture on the same screen, and a small change to them moves little.\n\n## How it looks\n\nLike [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [its sheets](picture/sheets.jpg), which are from an earlier one. What counts in them is the colours, the shapes, the calm, and how much one understands at each distance. Where they differ from the words above, the words win. In them, roads lead from every part to the middle, the sizes don't tell how much there is to read, and long sentences are in smaller type.\n\n- Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.\n- Roads run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page.\n- There are no counts of pages or lines, and no word that only insiders understand.\n\nMade with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).\n\n## How it is used\n\nAll of this is firm, because the [window](window.md) uses it, and anybody else can who has the same information.\n\n`picture.js` is a module that loads nothing else:\n\n`import { picture } from './picture.js'`\n\n`const p = picture(element, project, { buttons, press, moved })`\n\n- It fills `element`, whatever its size and shape, and changes nothing outside it. It has no bar, no menu and no text of its own beside the picture. Whoever uses it says where somebody is, and has the buttons for going back out.\n- `project` is `{ name, first, pages: [{ id, title, parent, text, links, lines, questions, new }] }`. `first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to. `text` is the page in Markdown. `new` is true for a page that is new to the person looking.\n- `lines` is a list of `{ number, row, text, firm, answer, saw, new }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.\n- `questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if it is still open.\n- A place is a text: the `id` of a page, an `id` with the number of a line, as `app/window.md:7`, or whatever `moved` has given. The empty text is the whole.\n- `p.go(place)` flies to a place, `p.closer()` and `p.back()` one step in and out. `p.update(project)` shows new information, and what somebody is looking at stays where it is. `p.show([{ page, line }])` lights up those lines, all of them in view, and dims the rest. `p.show()` ends that.\n- `moved({ place, page, reading })` is called whenever the picture has come to rest somewhere else. `page` is the `id` of the page that somebody is at, and `reading` is true when its words can be read. Going to that `place` later shows exactly the same.\n- `buttons(page, line)` gives a list of words, for the buttons of a page or, with a number, of a line. Those of a page stand at the top of its sheet, and those of a line come with what was seen. When one is pressed, `press(word, page, line)` is called. Without `buttons` there are none.\n\nBeside it lies `index.html`, which shows the example `picture.json` in this way on a whole screen, with only where somebody is, one sentence about it, and the way back. A place is the part of its address after `#`, so that the browser's Back works. The example is Canon's own description, as it was in December 2026.\n",
+   "links": [
+    "packs/clear-picture.md",
+    "packs/plain-words.md",
+    "app/window.md"
+   ],
+   "lines": [
+    {
+     "number": 1,
+     "row": 3,
+     "text": "A whole project as one picture that you can fly into. It is the first thing somebody sees when they open a project.",
+     "firm": false
+    },
+    {
+     "number": 2,
+     "row": 5,
+     "text": "From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around.",
+     "firm": false
+    },
+    {
+     "number": 3,
+     "row": 9,
+     "text": "Every page lies inside the page it belongs to, like circles in circles. A page's own words are in the middle, and the pages that belong to it stand around them, clockwise in the order in which it names them. One sees where to begin. A part with more to read is never smaller than one with less.",
+     "firm": false
+    },
+    {
+     "number": 4,
+     "row": 10,
+     "text": "**Understanding grows as somebody comes closer.** First there are the names of the parts, with their sentences as soon as there is room. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then each page can be seen as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else. No page grows so large that it pushes aside the ones that somebody is heading for.",
+     "firm": false
+    },
+    {
+     "number": 5,
+     "row": 11,
+     "text": "**Links are roads.** From far away they show which parts lean on each other, and a wider road means more links. What belongs together lies together and needs no road. When somebody goes to a page, its own roads stand out, and the names at their other ends are in sight and can be pressed, with the words that lead there.",
+     "firm": false
+    },
+    {
+     "number": 6,
+     "row": 12,
+     "text": "**What needs somebody can be seen from far away**, on every circle around it: a line that isn't true, an open question, and what is new. The three look different. Red means not true, and nothing else is red. Coming closer, one reads what it is about.",
+     "firm": false
+    },
+    {
+     "number": 7,
+     "row": 13,
+     "text": "**Every line that can be checked is a small bead**, as soon as the sheets can be seen: first on the rim around the page's words, and then at the beginning of its line. True, not true, can't tell and not tried look different, and firm lines have beads of their own shape. Pressing one says what it means and what was seen. Under a line that isn't true, or that nobody could tell, that is written without pressing.",
+     "firm": false
+    },
+    {
+     "number": 8,
+     "row": 14,
+     "text": "It is made for a finger on a phone first, where a page is one column, read straight down. It is just as good with a mouse or a keyboard on a wide screen.",
+     "firm": false
+    },
+    {
+     "number": 9,
+     "row": 15,
+     "text": "The same pages always give the same picture on the same screen, and a small change to them moves little.",
+     "firm": false
+    },
+    {
+     "number": 10,
+     "row": 19,
+     "text": "Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [its sheets](picture/sheets.jpg), which are from an earlier one. What counts in them is the colours, the shapes, the calm, and how much one understands at each distance. Where they differ from the words above, the words win. In them, roads lead from every part to the middle, the sizes don't tell how much there is to read, and long sentences are in smaller type.",
+     "firm": false
+    },
+    {
+     "number": 11,
+     "row": 21,
+     "text": "Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.",
+     "firm": false
+    },
+    {
+     "number": 12,
+     "row": 22,
+     "text": "Roads run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page.",
+     "firm": false
+    },
+    {
+     "number": 13,
+     "row": 23,
+     "text": "There are no counts of pages or lines, and no word that only insiders understand.",
+     "firm": false
+    },
+    {
+     "number": 14,
+     "row": 25,
+     "text": "Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).",
+     "firm": false
+    },
+    {
+     "number": 15,
+     "row": 29,
+     "text": "All of this is firm, because the [window](window.md) uses it, and anybody else can who has the same information.",
+     "firm": true
+    },
+    {
+     "number": 16,
+     "row": 31,
+     "text": "`picture.js` is a module that loads nothing else:",
+     "firm": true
+    },
+    {
+     "number": 17,
+     "row": 33,
+     "text": "`import { picture } from './picture.js'`",
+     "firm": true
+    },
+    {
+     "number": 18,
+     "row": 35,
+     "text": "`const p = picture(element, project, { buttons, press, moved })`",
+     "firm": true
+    },
+    {
+     "number": 19,
+     "row": 37,
+     "text": "It fills `element`, whatever its size and shape, and changes nothing outside it. It has no bar, no menu and no text of its own beside the picture. Whoever uses it says where somebody is, and has the buttons for going back out.",
+     "firm": true
+    },
+    {
+     "number": 20,
+     "row": 38,
+     "text": "`project` is `{ name, first, pages: [{ id, title, parent, text, links, lines, questions, new }] }`. `first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to. `text` is the page in Markdown. `new` is true for a page that is new to the person looking.",
+     "firm": true
+    },
+    {
+     "number": 21,
+     "row": 39,
+     "text": "`lines` is a list of `{ number, row, text, firm, answer, saw, new }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.",
+     "firm": true
+    },
+    {
+     "number": 22,
+     "row": 40,
+     "text": "`questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if it is still open.",
+     "firm": true
+    },
+    {
+     "number": 23,
+     "row": 41,
+     "text": "A place is a text: the `id` of a page, an `id` with the number of a line, as `app/window.md:7`, or whatever `moved` has given. The empty text is the whole.",
+     "firm": true
+    },
+    {
+     "number": 24,
+     "row": 42,
+     "text": "`p.go(place)` flies to a place, `p.closer()` and `p.back()` one step in and out. `p.update(project)` shows new information, and what somebody is looking at stays where it is. `p.show([{ page, line }])` lights up those lines, all of them in view, and dims the rest. `p.show()` ends that.",
+     "firm": true
+    },
+    {
+     "number": 25,
+     "row": 43,
+     "text": "`moved({ place, page, reading })` is called whenever the picture has come to rest somewhere else. `page` is the `id` of the page that somebody is at, and `reading` is true when its words can be read. Going to that `place` later shows exactly the same.",
+     "firm": true
+    },
+    {
+     "number": 26,
+     "row": 44,
+     "text": "`buttons(page, line)` gives a list of words, for the buttons of a page or, with a number, of a line. Those of a page stand at the top of its sheet, and those of a line come with what was seen. When one is pressed, `press(word, page, line)` is called. Without `buttons` there are none.",
+     "firm": true
+    },
+    {
+     "number": 27,
+     "row": 46,
+     "text": "Beside it lies `index.html`, which shows the example `picture.json` in this way on a whole screen, with only where somebody is, one sentence about it, and the way back. A place is the part of its address after `#`, so that the browser's Back works. The example is Canon's own description, as it was in December 2026.",
+     "firm": true
+    }
+   ],
+   "questions": []
   },
   {
    "id": "app/command.md",
@@ -1512,7 +1605,7 @@
    "id": "app/projects.md",
    "title": "Projects",
    "parent": "app.md",
-   "text": "# Projects\n\nMore than one description in the same window: one's own to work on, and any other to look at and follow.\n\n- **The list.** The name of the project at the top opens the list of all that were opened before. Each says how it stands in a few words, and when it last changed. Taking one off the list deletes nothing. Canon itself is there from the start, from `https://github.com/JKershaw/canon-research`. Until it has been fetched once, the pages that came with the app are shown.\n- **Open** takes a folder on this computer, found by looking through the folders or by typing its path, or the address of a git repository, such as `https://github.com/NAME/PROJECT` or only `NAME/PROJECT`. If there is a folder of that name here, the folder is meant.\n- **What was opened by its address is for looking.** Nothing in it can be changed, built or checked, and nothing of its own is started. It says so, and how to get a folder of one's own to work in. The newest is fetched every time it is opened, also by a command, then every five minutes while it is in view, and with a button. It shows the branch that the repository shows first, and others can be chosen.\n- If a project of somebody else's has no `.canon/`, the app says that it isn't known what was built and what is true. It doesn't say \"never built\".\n- Several projects can be open at once, each with an address of its own in the browser. Stopping or closing one leaves the others alone.\n\n## What has changed\n\nFor following a project, and for coming back to one's own after a week. It comes from the history that git keeps. Without git there is none, and the app says that.\n\n- **Changes** lists them, the newest first: when, what somebody wrote about it, and which pages. Opening one shows the lines that came, went or are different, with the words that changed. It is about the description. Of what was built, it says only that it changed. What isn't in git yet is at the top.\n- **Since last time.** Pages with something new have a dot in the tree, and the new lines are marked on the page. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new.\n- **Explain** has a worker read the pages and the latest changes, and say in at most ten sentences what this is, what has been going on, and which page to read first. It costs money, so it asks like a build does. For a project that is for looking, the worker is Claude Code or the person's own command, and never one that the project names. What it said is kept, and shown with its date.\n\n## A copy to show\n\n`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. All of this is firm.\n\n- Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the tree, the pages, the answers, the changes, the notes, the cost and the last explanation.\n- What can't be done there isn't shown. One line, on every page of the copy, says that this is a copy to look at, from which day, and where to get Canon.\n- Everything about the project is in the file `project.json` in that folder. Running the command again renews it.\n- It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.\n- It replaces only what it wrote there itself.\n\n## Safe\n\nAll of this is firm.\n\n- Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses. No password that is in an address is shown or kept.\n- Only `https://` and `git@` addresses are taken. A page or another website can't make the app fetch anything.\n- Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either.\n- In a browser with WebContainers there is no such `git`. There the app takes folders only, and says why.\n",
+   "text": "# Projects\n\nMore than one description in the same window: one's own to work on, and any other to look at and follow.\n\n- **The list.** The name of the project at the top opens the list of all that were opened before. Each says how it stands in a few words, and when it last changed. Taking one off the list deletes nothing. Canon itself is there from the start, from `https://github.com/JKershaw/canon-research`. Until it has been fetched once, the pages that came with the app are shown.\n- **Open** takes a folder on this computer, found by looking through the folders or by typing its path, or the address of a git repository, such as `https://github.com/NAME/PROJECT` or only `NAME/PROJECT`. If there is a folder of that name here, the folder is meant.\n- **What was opened by its address is for looking.** Nothing in it can be changed, built or checked, and nothing of its own is started. It says so, and how to get a folder of one's own to work in. The newest is fetched every time it is opened, also by a command, then every five minutes while it is in view, and with a button. It shows the branch that the repository shows first, and others can be chosen.\n- If a project of somebody else's has no `.canon/`, the app says that it isn't known what was built and what is true. It doesn't say \"never built\".\n- Several projects can be open at once, each with an address of its own in the browser. Stopping or closing one leaves the others alone.\n\n## What has changed\n\nFor following a project, and for coming back to one's own after a week. It comes from the history that git keeps. Without git there is none, and the app says that.\n\n- **Changes** lists them, the newest first: when, what somebody wrote about it, and which pages. Opening one shows the lines that came, went or are different, with the words that changed. It is about the description. Of what was built, it says only that it changed. What isn't in git yet is at the top.\n- **Since last time.** Pages and lines that are new are marked in the picture. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new.\n- **Explain** has a worker read the pages and the latest changes, and say in at most ten sentences what this is, what has been going on, and which page to read first. It costs money, so it asks like a build does. For a project that is for looking, the worker is Claude Code or the person's own command, and never one that the project names. What it said is kept, and shown with its date.\n\n## A copy to show\n\n`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. All of this is firm.\n\n- Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the picture, the pages, the answers, the changes, the notes, the cost and the last explanation.\n- What can't be done there isn't shown. One line, on every page of the copy, says that this is a copy to look at, from which day, and where to get Canon.\n- For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and something that the page leaves open. It never starts by itself, and ends when somebody goes elsewhere.\n- Everything about the project is in the file `project.json` in that folder. Running the command again renews it.\n- It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.\n- It replaces only what it wrote there itself.\n\n## Safe\n\nAll of this is firm.\n\n- Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses. No password that is in an address is shown or kept.\n- Only `https://` and `git@` addresses are taken. A page or another website can't make the app fetch anything.\n- Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either.\n- In a browser with WebContainers there is no such `git`. There the app takes folders only, and says why.\n",
    "links": [],
    "lines": [
     {
@@ -1566,7 +1659,7 @@
     {
      "number": 9,
      "row": 16,
-     "text": "**Since last time.** Pages with something new have a dot in the tree, and the new lines are marked on the page. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new.",
+     "text": "**Since last time.** Pages and lines that are new are marked in the picture. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new.",
      "firm": false
     },
     {
@@ -1584,7 +1677,7 @@
     {
      "number": 12,
      "row": 23,
-     "text": "Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the tree, the pages, the answers, the changes, the notes, the cost and the last explanation.",
+     "text": "Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the picture, the pages, the answers, the changes, the notes, the cost and the last explanation.",
      "firm": false
     },
     {
@@ -1596,48 +1689,54 @@
     {
      "number": 14,
      "row": 25,
-     "text": "Everything about the project is in the file `project.json` in that folder. Running the command again renews it.",
+     "text": "For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and something that the page leaves open. It never starts by itself, and ends when somebody goes elsewhere.",
      "firm": false
     },
     {
      "number": 15,
      "row": 26,
-     "text": "It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.",
+     "text": "Everything about the project is in the file `project.json` in that folder. Running the command again renews it.",
      "firm": false
     },
     {
      "number": 16,
      "row": 27,
-     "text": "It replaces only what it wrote there itself.",
+     "text": "It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.",
      "firm": false
     },
     {
      "number": 17,
-     "row": 31,
-     "text": "All of this is firm.",
-     "firm": true
+     "row": 28,
+     "text": "It replaces only what it wrote there itself.",
+     "firm": false
     },
     {
      "number": 18,
-     "row": 33,
-     "text": "Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses. No password that is in an address is shown or kept.",
+     "row": 32,
+     "text": "All of this is firm.",
      "firm": true
     },
     {
      "number": 19,
      "row": 34,
-     "text": "Only `https://` and `git@` addresses are taken. A page or another website can't make the app fetch anything.",
+     "text": "Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses. No password that is in an address is shown or kept.",
      "firm": true
     },
     {
      "number": 20,
      "row": 35,
-     "text": "Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either.",
+     "text": "Only `https://` and `git@` addresses are taken. A page or another website can't make the app fetch anything.",
      "firm": true
     },
     {
      "number": 21,
      "row": 36,
+     "text": "Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either.",
+     "firm": true
+    },
+    {
+     "number": 22,
+     "row": 37,
      "text": "In a browser with WebContainers there is no such `git`. There the app takes folders only, and says why.",
      "firm": true
     }
@@ -1653,7 +1752,7 @@
    "id": "app/files.md",
    "title": "What it knows",
    "parent": "app.md",
-   "text": "# What it knows\n\nWhat lies in a folder that the app looks after. All of this is firm, because other tools and people read it too.\n\n| Where | What |\n| --- | --- |\n| `canon/` | The description, as [Pages](../mechanics/pages.md) says. Packs are in `canon/packs/` |\n| `canon/canon.json` | The few things that can't be read from the pages. It may be missing |\n| `made/` | What was built and is in use, unless `canon.json` names another folder |\n| `data/` | What the software that was built has saved, unless `canon.json` names another folder |\n| `.canon/` | What the app remembers |\n\nThe list of projects, the copies of repositories, when somebody last looked, and what was agreed to are kept for each person, outside all projects.\n\n`canon.json` holds, each of them optional:\n\n- `first`: the page about the whole, such as `shop.md`. If it is missing, it is the only page that lies directly in `canon/` and has a folder of its own name, or else the only page there. If that isn't clear, the app asks and writes it down, or only remembers it if the project is for looking.\n- `pages`: a folder inside `canon/`, if the pages lie there and not in `canon/` itself. Everything here that says `canon/` then means that folder, except for `canon.json`.\n- `parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole.\n- `meet`: the page that says how the parts meet\n- `made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.\n- `data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built.\n- `packs`: where copied packs came from, as `{ NAME: ADDRESS }`\n- `workers`: see [Workers](workers.md)\n- `limits`: `{ dollars, minutes, at_once }`. The first two are for one part, however many goes a check of it takes. Without them it is 10 dollars, 45 minutes and 3 at once.\n\n`canon.json` can come from somebody else, and its `workers` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.\n\n## What the software saves\n\nThe app throws away what was built, so it offers a place that it never touches.\n\n- When it starts something, it names that folder in `DATA_DIR`: `data/`, or `data/NAME/` for a part. How to use it is in the pack [Storage](../packs/storage.md), and in what form things are saved is for the project's own page to say.\n- If the software has saved something among its own files instead, the next build won't have it. The app says so before it builds again, and offers to copy the pack.\n\n## Lines\n\nA line that can be checked is one point of a list, with everything under it, one row of a table except its heading, or one paragraph, except for a page's title and lines that only name packs. The app numbers them for whoever checks: from 1, through the pages of a part, in the order they are read. The same number is shown everywhere. An answer belongs to the exact text of its line, on its page. When the text changes, the answer no longer counts, and when it is changed back, it counts again. When a part is built again, its old answers don't count any more, but the app still shows what they were. When an earlier build is put back, its answers count again.\n\nThe whole has lines too, those of the first page and of `meet`, and is checked like a part.\n\n## What needs building and checking\n\n- A part needs building when it never was, or when its page, a page inside that one, or a pack that it was made with has changed since, whether a page names it or the builder chose it.\n- When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.\n- A part needs checking when it was built and some line of its page, or of a page inside it, has no answer that counts.\n- When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.\n\nThe state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.\n\n## In `.canon/`\n\n- `builds/NUMBER/`: one for each time a part was built or checked. A number is never used twice. In it are `job.json`, `message.md`, `answer.md`, `pages/` as they were, `notes.md`, and `made/`, which holds what was made. The last five that were finished of each part keep their `made/`. So does the one in use, and any in which there is something that the app didn't put there.\n- `job.json`: `{ number, kind, part, worker, model, started, ended, state, why, cost, dollars, minutes, in_use, page, packs }`. `kind` is `build`, `check` or `explain`. `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence. Times are ISO texts, `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits. `in_use` is true for the build that is in use, and `page` is a mark of the text it was built from, so that somebody who has only this file can tell whether the pages have changed since. `packs` is a list of `{ name, chosen }`, where `chosen` is true if no page named it.\n- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, build, check, accepted }`. `line` is the text of the line, `answer` is `true`, `false`, or `null` for \"can't tell\". A line that nobody has tried isn't in the list. `build` and `check` are the numbers of the build that was tried and of the check, and `accepted` is the reason, if the owner gave one.\n- `running.json`: the app that is at work here, `{ pid, address }`.\n- `.gitignore`: written by the app, so that a git repository gets `answers.json`, every `job.json` and the notes, and nothing else from here. Somebody who only looks at a project then sees how true it is and what it cost.\n\nA build that was cut off is kept, but not put in use by itself. When the app is closed during work, it stops the workers first. When the computer goes off, the next start finds what was going on, ends whatever is left of it, and says that it was cut off.\n",
+   "text": "# What it knows\n\nWhat lies in a folder that the app looks after. All of this is firm, because other tools and people read it too.\n\n| Where | What |\n| --- | --- |\n| `canon/` | The description, as [Pages](../mechanics/pages.md) says. Packs are in `canon/packs/` |\n| `canon/canon.json` | The few things that can't be read from the pages. It may be missing |\n| `made/` | What was built and is in use, unless `canon.json` names another folder |\n| `data/` | What the software that was built has saved, unless `canon.json` names another folder |\n| `.canon/` | What the app remembers |\n\nThe list of projects, the copies of repositories, when somebody last looked, and what was agreed to are kept for each person, outside all projects.\n\n`canon.json` holds, each of them optional:\n\n- `first`: the page about the whole, such as `shop.md`. If it is missing, it is the only page that lies directly in `canon/` and has a folder of its own name, or else the only page there. If that isn't clear, the app asks and writes it down, or only remembers it if the project is for looking.\n- `pages`: a folder inside `canon/`, if the pages lie there and not in `canon/` itself. Everything here that says `canon/` then means that folder, except for `canon.json`.\n- `parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another.\n- `meet`: the page that says how the parts meet\n- `made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.\n- `data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built.\n- `packs`: where copied packs came from, as `{ NAME: ADDRESS }`\n- `workers`: see [Workers](workers.md)\n- `limits`: `{ dollars, minutes, at_once }`. The first two are for one part, however many goes a check of it takes. Without them it is 10 dollars, 45 minutes and 3 at once.\n\n`canon.json` can come from somebody else, and its `workers` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.\n\n## What the software saves\n\nThe app throws away what was built, so it offers a place that it never touches.\n\n- When it starts something, it names that folder in `DATA_DIR`: `data/`, or `data/NAME/` for a part. How to use it is in the pack [Storage](../packs/storage.md), and in what form things are saved is for the project's own page to say.\n- If the software has saved something among its own files instead, the next build won't have it. The app says so before it builds again, and offers to copy the pack.\n\n## Lines\n\nA line that can be checked is one point of a list, with everything under it, one row of a table except its heading, or one paragraph, except for a page's title and lines that only name packs. The app numbers them for whoever checks: from 1, through the pages of a part, in the order they are read. The same number is shown everywhere. An answer belongs to the exact text of its line, on its page. When the text changes, the answer no longer counts, and when it is changed back, it counts again. When a part is built again, its old answers don't count any more, but the app still shows what they were. When an earlier build is put back, its answers count again.\n\nThe whole has lines too, those of the first page and of `meet`, and is checked like a part.\n\n## What needs building and checking\n\n- A part needs building when it never was, or when its page, a page inside that one, or a pack that it was made with has changed since, whether a page names it or the builder chose it.\n- When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.\n- A part needs checking when it was built and some line of its page, or of a page inside it, has no answer that counts.\n- When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.\n\nThe state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.\n\n## In `.canon/`\n\n- `builds/NUMBER/`: one for each time a part was built or checked. A number is never used twice. In it are `job.json`, `message.md`, `answer.md`, `pages/` as they were, `notes.md`, and `made/`, which holds what was made. The last five that were finished of each part keep their `made/`. So does the one in use, and any in which there is something that the app didn't put there.\n- `job.json`: `{ number, kind, part, worker, model, started, ended, state, why, cost, dollars, minutes, in_use, page, packs }`. `kind` is `build`, `check` or `explain`. `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence. Times are ISO texts, `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits. `in_use` is true for the build that is in use, and `page` is a mark of the text it was built from, so that somebody who has only this file can tell whether the pages have changed since. `packs` is a list of `{ name, chosen }`, where `chosen` is true if no page named it.\n- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, build, check, accepted }`. `line` is the text of the line, `answer` is `true`, `false`, or `null` for \"can't tell\". A line that nobody has tried isn't in the list. `build` and `check` are the numbers of the build that was tried and of the check, and `accepted` is the reason, if the owner gave one.\n- `running.json`: the app that is at work here, `{ pid, address }`.\n- `.gitignore`: written by the app, so that a git repository gets `answers.json`, every `job.json` and the notes, and nothing else from here. Somebody who only looks at a project then sees how true it is and what it cost.\n\nA build that was cut off is kept, but not put in use by itself. When the app is closed during work, it stops the workers first. When the computer goes off, the next start finds what was going on, ends whatever is left of it, and says that it was cut off.\n",
    "links": [
     "mechanics/pages.md",
     "process/large/parts.md",
@@ -1724,7 +1823,7 @@
     {
      "number": 11,
      "row": 19,
-     "text": "`parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole.",
+     "text": "`parts`: a list of `{ name, page, folder }`, for something that is cut into [parts](../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another.",
      "firm": false
     },
     {
@@ -1952,7 +2051,7 @@
    "id": "app/workers.md",
    "title": "Workers",
    "parent": "app.md",
-   "text": "# Workers\n\nWho builds and who checks. The app knows only this page about them, so that another kind can be added without changing anything else.\n\n- Work goes out as a folder and a message, and comes back as the same folder and an answer. A worker never sees the project itself. The folder is a new one somewhere else on the computer, and it is told not to look outside it. The app doesn't promise that it can't.\n- To build, the folder holds all the pages and packs in `canon/`, the whole shelf of [packs](packs.md) in `shelf/`, with one list of them all in `shelf/packs.md`, an empty folder `made/` for the part, and any finished code that comes with a pack.\n- To check, it holds the pages in `canon/`, a copy of everything that is in use in `made/`, without the builders' notes, and an empty folder `tries/` for whatever the checker makes. Its message ends with the lines to try, each starting with its number and a full stop, as `12. The text`. The checker is asked to write each answer down as soon as it has it, as one line of the file `tries/answers.jsonl`: `{ \"line\": 12, \"answer\": true, \"saw\": \"…\" }`, with `null` for \"can't tell\". So a check that is cut off keeps what it has found. A line that isn't in the file counts as not tried. Nobody is given more than 60 lines, and a part with more is checked in several goes.\n- The messages are the ones in [What to say](../process/messages.md), with everything filled in. Whoever looks at a build can read what was said.\n- A builder is asked to say in the first line of `made/NOTES.md` how to start what it made, as `Start: COMMAND`. If it is a web page that needs no server, that line is `Start: index.html`. The second line names the packs that it used, as `Packs: node, storage`. The app knows by itself which of them the pages name.\n\n## Settings\n\n`workers` in `canon.json` holds `build` and `check`, each `{ kind, command, name, model }`, all of them optional. `kind` is `command` if it is missing. The command finds `model` in the environment, as `CANON_MODEL`. Without any setting, the app looks for Claude Code on the computer and uses that. If there is none, it says what to install, or that any other command will do.\n\n## The kind `command`\n\nAll of this is firm.\n\n- The command runs in a shell, in the folder of the work, with the message as its input. It finds the limits in the environment, as `CANON_DOLLARS` and `CANON_MINUTES`.\n- It prints its answer. If the last line is a JSON object, the answer is its `result` or `text`, and the cost in dollars is its `total_cost_usd` or `cost`. Otherwise everything it printed is the answer, and the cost isn't known. The app then says \"not known\" and never guesses.\n- It counts as finished when it ends, or when such a last line has come and ten seconds have passed, because some programs never end.\n- When the time is up, or somebody presses Stop, it is asked to end, and forced after five seconds. Whatever it started is ended too, also after it has finished well, such as a server that it forgot.\n- It failed if its last line has `is_error`, if it ended by itself with anything but 0, or if it left nothing in the folder for the part except notes. If a worker says why, the app shows that.\n\n## Adding a kind\n\nA kind is one file that can start work, stop it, and tell how it is going. It gets the folder, the message and the limits, and gives back the answer, the cost and how it ended. The next one we expect hands the work to a service on another computer, such as one with the [Dispatch API](../packs/dispatch-api.md), and gets the folder back when it is done. So nothing outside that file may count on the worker being here, or on it finishing while the app is open.\n",
+   "text": "# Workers\n\nWho builds and who checks. The app knows only this page about them, so that another kind can be added without changing anything else.\n\n- Work goes out as a folder and a message, and comes back as the same folder and an answer. A worker never sees the project itself. The folder is a new one somewhere else on the computer, and it is told not to look outside it. The app doesn't promise that it can't.\n- To build, the folder holds all the pages and packs in `canon/`, the whole shelf of [packs](packs.md) in `shelf/`, with one list of them all in `shelf/packs.md`, an empty folder `made/` for the part, a copy of each finished part that its pages lead to in `parts/NAME/`, and any finished code that comes with a pack.\n- To check, it holds the pages in `canon/`, a copy of everything that is in use in `made/`, without the builders' notes, and an empty folder `tries/` for whatever the checker makes. Its message ends with the lines to try, each starting with its number and a full stop, as `12. The text`. The checker is asked to write each answer down as soon as it has it, as one line of the file `tries/answers.jsonl`: `{ \"line\": 12, \"answer\": true, \"saw\": \"…\" }`, with `null` for \"can't tell\". So a check that is cut off keeps what it has found. A line that isn't in the file counts as not tried. Nobody is given more than 60 lines, and a part with more is checked in several goes.\n- The messages are the ones in [What to say](../process/messages.md), with everything filled in. Whoever looks at a build can read what was said.\n- A builder is asked to say in the first line of `made/NOTES.md` how to start what it made, as `Start: COMMAND`. If it is a web page that needs no server, that line is `Start: index.html`. The second line names the packs that it used, as `Packs: node, storage`. The app knows by itself which of them the pages name.\n\n## Settings\n\n`workers` in `canon.json` holds `build` and `check`, each `{ kind, command, name, model }`, all of them optional. `kind` is `command` if it is missing. The command finds `model` in the environment, as `CANON_MODEL`. Without any setting, the app looks for Claude Code on the computer and uses that. If there is none, it says what to install, or that any other command will do.\n\n## The kind `command`\n\nAll of this is firm.\n\n- The command runs in a shell, in the folder of the work, with the message as its input. It finds the limits in the environment, as `CANON_DOLLARS` and `CANON_MINUTES`.\n- It prints its answer. If the last line is a JSON object, the answer is its `result` or `text`, and the cost in dollars is its `total_cost_usd` or `cost`. Otherwise everything it printed is the answer, and the cost isn't known. The app then says \"not known\" and never guesses.\n- It counts as finished when it ends, or when such a last line has come and ten seconds have passed, because some programs never end.\n- When the time is up, or somebody presses Stop, it is asked to end, and forced after five seconds. Whatever it started is ended too, also after it has finished well, such as a server that it forgot.\n- It failed if its last line has `is_error`, if it ended by itself with anything but 0, or if it left nothing in the folder for the part except notes. If a worker says why, the app shows that.\n\n## Adding a kind\n\nA kind is one file that can start work, stop it, and tell how it is going. It gets the folder, the message and the limits, and gives back the answer, the cost and how it ended. The next one we expect hands the work to a service on another computer, such as one with the [Dispatch API](../packs/dispatch-api.md), and gets the folder back when it is done. So nothing outside that file may count on the worker being here, or on it finishing while the app is open.\n",
    "links": [
     "app/packs.md",
     "process/messages.md",
@@ -1974,7 +2073,7 @@
     {
      "number": 3,
      "row": 6,
-     "text": "To build, the folder holds all the pages and packs in `canon/`, the whole shelf of [packs](packs.md) in `shelf/`, with one list of them all in `shelf/packs.md`, an empty folder `made/` for the part, and any finished code that comes with a pack.",
+     "text": "To build, the folder holds all the pages and packs in `canon/`, the whole shelf of [packs](packs.md) in `shelf/`, with one list of them all in `shelf/packs.md`, an empty folder `made/` for the part, a copy of each finished part that its pages lead to in `parts/NAME/`, and any finished code that comes with a pack.",
      "firm": false
     },
     {
@@ -2058,157 +2157,6 @@
      "decided": "It isn't shown."
     }
    ]
-  },
-  {
-   "id": "app/picture.md",
-   "title": "The picture",
-   "parent": "app.md",
-   "text": "# The picture\n\nA whole project as one picture that you can fly into. It is the first thing somebody sees when they open a project.\n\nFrom far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new.\n\nIt is so clear and so good to use that people open it just to look around.\n\n- Every page lies inside the page it belongs to, like circles in circles, and every line has its place in its page. How pages lean on each other is part of the same picture, and not a view of its own.\n- **Understanding grows as somebody comes closer.** First there are the names of the parts. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then the shape of each page can be seen, as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else.\n- At every distance there is about the same amount to take in. So somebody can understand a whole area by looking at its sentences, without going into any page. No page grows so large that it pushes aside the ones that somebody is heading for. Coming closer ends where the words are comfortable to read.\n- It is made for a finger on a phone first, and is just as good with a mouse or a keyboard on a wide screen.\n- The same pages always give the same picture, and a small change to them moves little.\n\n## How it looks\n\nLike [the whole](picture/whole.jpg) and [one part](picture/part.jpg), which are from an earlier one. What counts in these two is the colours, the shapes and the calm. How much can be read in them, and what stands beside the picture, is better in the words above.\n\n- Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.\n- A page's own words are in the middle of its circle, and the pages that belong to it stand around them, like houses around a square.\n- Links are like roads. They run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page, and then its own stand out.\n- Every line of a page is a small bead on the rim around its words. As somebody comes closer, each bead slides to the beginning of its line.\n- A line that nobody has tried looks plain. True, not true, can't tell and firm each have a sign of their own. An open question can be seen from far away, and makes somebody want to go there.\n- The picture has most of the screen, also on a phone. What stands beside it is where somebody is and one sentence about it. There are no counts of pages or lines in the first view.\n\nMade with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).\n\n## What it is made from\n\nAll of this is firm.\n\nIt is one file, `index.html`, that loads nothing else. Its information is in `<script type=\"application/json\" id=\"picture\">`, and whoever uses the picture puts it there, with every `<` in it written as `\\u003c`. `picture.json` beside this page is an example: Canon's own description, as it was in December 2026.\n\n`{ name, first, pages: [{ id, title, parent, text, links, lines, questions }] }`\n\n- `first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to.\n- `text` is the page in Markdown.\n- `lines` is a list of `{ number, row, text, firm, answer, saw }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `firm` is true if it has to come out exactly as written. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.\n- `questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if nobody has.\n",
-   "links": [
-    "packs/clear-picture.md",
-    "packs/plain-words.md"
-   ],
-   "lines": [
-    {
-     "number": 1,
-     "row": 3,
-     "text": "A whole project as one picture that you can fly into. It is the first thing somebody sees when they open a project.",
-     "firm": false
-    },
-    {
-     "number": 2,
-     "row": 5,
-     "text": "From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new.",
-     "firm": false
-    },
-    {
-     "number": 3,
-     "row": 7,
-     "text": "It is so clear and so good to use that people open it just to look around.",
-     "firm": false
-    },
-    {
-     "number": 4,
-     "row": 9,
-     "text": "Every page lies inside the page it belongs to, like circles in circles, and every line has its place in its page. How pages lean on each other is part of the same picture, and not a view of its own.",
-     "firm": false
-    },
-    {
-     "number": 5,
-     "row": 10,
-     "text": "**Understanding grows as somebody comes closer.** First there are the names of the parts. Then a whole neighbourhood opens together: each page in it has its name and the sentence that it begins with. Then the shape of each page can be seen, as a sheet in miniature, with its headings and its lines, long and short. Then the words on that sheet can be read. It is the same sheet all the way, and nothing is exchanged for something else.",
-     "firm": false
-    },
-    {
-     "number": 6,
-     "row": 11,
-     "text": "At every distance there is about the same amount to take in. So somebody can understand a whole area by looking at its sentences, without going into any page. No page grows so large that it pushes aside the ones that somebody is heading for. Coming closer ends where the words are comfortable to read.",
-     "firm": false
-    },
-    {
-     "number": 7,
-     "row": 12,
-     "text": "It is made for a finger on a phone first, and is just as good with a mouse or a keyboard on a wide screen.",
-     "firm": false
-    },
-    {
-     "number": 8,
-     "row": 13,
-     "text": "The same pages always give the same picture, and a small change to them moves little.",
-     "firm": false
-    },
-    {
-     "number": 9,
-     "row": 17,
-     "text": "Like [the whole](picture/whole.jpg) and [one part](picture/part.jpg), which are from an earlier one. What counts in these two is the colours, the shapes and the calm. How much can be read in them, and what stands beside the picture, is better in the words above.",
-     "firm": false
-    },
-    {
-     "number": 10,
-     "row": 19,
-     "text": "Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.",
-     "firm": false
-    },
-    {
-     "number": 11,
-     "row": 20,
-     "text": "A page's own words are in the middle of its circle, and the pages that belong to it stand around them, like houses around a square.",
-     "firm": false
-    },
-    {
-     "number": 12,
-     "row": 21,
-     "text": "Links are like roads. They run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page, and then its own stand out.",
-     "firm": false
-    },
-    {
-     "number": 13,
-     "row": 22,
-     "text": "Every line of a page is a small bead on the rim around its words. As somebody comes closer, each bead slides to the beginning of its line.",
-     "firm": false
-    },
-    {
-     "number": 14,
-     "row": 23,
-     "text": "A line that nobody has tried looks plain. True, not true, can't tell and firm each have a sign of their own. An open question can be seen from far away, and makes somebody want to go there.",
-     "firm": false
-    },
-    {
-     "number": 15,
-     "row": 24,
-     "text": "The picture has most of the screen, also on a phone. What stands beside it is where somebody is and one sentence about it. There are no counts of pages or lines in the first view.",
-     "firm": false
-    },
-    {
-     "number": 16,
-     "row": 26,
-     "text": "Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).",
-     "firm": false
-    },
-    {
-     "number": 17,
-     "row": 30,
-     "text": "All of this is firm.",
-     "firm": true
-    },
-    {
-     "number": 18,
-     "row": 32,
-     "text": "It is one file, `index.html`, that loads nothing else. Its information is in `<script type=\"application/json\" id=\"picture\">`, and whoever uses the picture puts it there, with every `<` in it written as `\\u003c`. `picture.json` beside this page is an example: Canon's own description, as it was in December 2026.",
-     "firm": true
-    },
-    {
-     "number": 19,
-     "row": 34,
-     "text": "`{ name, first, pages: [{ id, title, parent, text, links, lines, questions }] }`",
-     "firm": true
-    },
-    {
-     "number": 20,
-     "row": 36,
-     "text": "`first` is the `id` of the page about the whole. `parent` is the `id` of the page that a page belongs to, and `links` are the `id`s of the others that it leads to.",
-     "firm": true
-    },
-    {
-     "number": 21,
-     "row": 37,
-     "text": "`text` is the page in Markdown.",
-     "firm": true
-    },
-    {
-     "number": 22,
-     "row": 38,
-     "text": "`lines` is a list of `{ number, row, text, firm, answer, saw }`, one for each line that can be checked. `row` is where it begins in `text`, counted from 1. `firm` is true if it has to come out exactly as written. `answer` is `true`, `not_true` or `cannot_tell`, with what was seen in `saw`, and both are left out if nobody has tried the line.",
-     "firm": true
-    },
-    {
-     "number": 23,
-     "row": 39,
-     "text": "`questions` is a list of `{ text, decided }`: what the page doesn't say, so that a builder had to decide it, and what the builder chose. `decided` is left out if nobody has.",
-     "firm": true
-    }
-   ],
-   "questions": []
   },
   {
    "id": "process/checking.md",
@@ -2588,7 +2536,7 @@
    "id": "process/messages.md",
    "title": "What to say",
    "parent": "process.md",
-   "text": "# What to say\n\nMessages for the AIs that do the work. Copy them, and put your own words in place of the capitals. All of them start fresh, without knowing what was said before.\n\n## To a builder\n\n> You are making THE PART from its description. The description is the folder of pages in PAGES. Read FIRST PAGE first, to know what the whole is. Then read the page of your part, PAGE, every page that it leads to, and every other page and pack that says something about your part. Make it in FOLDER, from nothing.\n>\n> Everything the pages say counts. Where a page says that something is firm, it means it exactly, because others depend on it. Where the pages are silent, choose what a careful maker would choose for the person using it, and keep it simple. Don't change the pages. If two lines can't both be true, or something turns out to be impossible, choose what serves the person using it, and write it down.\n>\n> PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.\n>\n> Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say.\n>\n> Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.\n>\n> Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.\n>\n> While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.\n\nLeave out what is about parts if there is only one.\n\n## To somebody who checks\n\n> Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.\n>\n> Go through PAGE from top to bottom. Try every line that says something about the thing, by using it as a person would. Then do the same with lines on other pages that are about it. Don't decide from reading its code, and don't change it.\n>\n> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too. **Can't tell**: say why. Try something again before you call it \"not true\", and ask yourself whether your way of trying is at fault.\n>\n> After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.\n\n## To somebody who explains\n\n> The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.\n\n## To somebody who writes the tests\n\n> Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.\n",
+   "text": "# What to say\n\nMessages for the AIs that do the work. Copy them, and put your own words in place of the capitals. All of them start fresh, without knowing what was said before.\n\n## To a builder\n\n> You are making THE PART from its description. The description is the folder of pages in PAGES. Read FIRST PAGE first, to know what the whole is. Then read the page of your part, PAGE, every page that it leads to, and every other page and pack that says something about your part. Make it in FOLDER, from nothing.\n>\n> Everything the pages say counts. Where a page says that something is firm, it means it exactly, because others depend on it. Where the pages are silent, choose what a careful maker would choose for the person using it, and keep it simple. Don't change the pages. If two lines can't both be true, or something turns out to be impossible, choose what serves the person using it, and write it down.\n>\n> PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.\n>\n> Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.\n>\n> Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.\n>\n> Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.\n>\n> While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.\n\nLeave out what is about parts if there is only one.\n\n## To somebody who checks\n\n> Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.\n>\n> Go through PAGE from top to bottom. Try every line that says something about the thing, by using it as a person would. Then do the same with lines on other pages that are about it. Don't decide from reading its code, and don't change it.\n>\n> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too. **Can't tell**: say why. Try something again before you call it \"not true\", and ask yourself whether your way of trying is at fault.\n>\n> After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.\n\n## To somebody who explains\n\n> The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.\n\n## To somebody who writes the tests\n\n> Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.\n",
    "links": [],
    "lines": [
     {
@@ -2933,7 +2881,7 @@
    "id": "packs/clear-picture.md",
    "title": "Clear picture",
    "parent": "packs.md",
-   "text": "# Clear picture\n\nInformation as a picture that people understand at a glance and like to explore.\n\n- First decide which question the picture answers. The answer is the first thing that anybody sees, without reading an explanation.\n- The first view has no word, number or sign that only insiders understand, and it shows by itself that there is more inside and how to get there. An example is called an example.\n- What matters most is the largest, the strongest or in the middle. Everything else steps back.\n- Place, size, colour, shape, lines and movement each say one thing, and say the same thing everywhere.\n- Names stand on or beside what they name. They don't overlap and aren't cut off. Where there is no room, there are fewer names, and not smaller ones.\n- More detail appears as somebody comes closer, as much as there is room for. Nothing jumps. What was there moves to its new place, so that the eye can follow it. Nobody ends up in an empty place, because coming closer always leads to something.\n- People can always tell where they are and how to get back. What can be pressed looks like it and answers at once.\n- Lines between things quickly become a tangle. Bundle them, keep them faint, and bring out those of the thing that somebody is looking at.\n- Only what is known is shown. What isn't known looks unknown, and not like nought.\n- Nothing is said by colour alone, and people who are colour-blind can tell the colours apart. Light and dark are each chosen by looking.\n- Everything can be reached with the keyboard, and what the picture says can also be read as text.\n- Try it with the real information, with very little and with a great deal, on a phone and on a wide screen. Look at it yourself at every step of coming closer, and also halfway through a movement.\n",
+   "text": "# Clear picture\n\nInformation as a picture that people understand at a glance and like to explore.\n\n- First decide which question the picture answers. The answer is the first thing that anybody sees, without reading an explanation.\n- The first view has no word, number or sign that only insiders understand, and it shows by itself that there is more inside and how to get there. An example is called an example.\n- What matters most is the largest, the strongest or in the middle. Everything else steps back.\n- Place, size, colour, shape, lines and movement each say one thing, and say the same thing everywhere. Size never says something that isn't so.\n- Names stand on or beside what they name. They don't overlap and aren't cut off. Words of the same kind have the same size, and it is one that people read without effort. Where there is no room there are fewer, and not smaller ones.\n- More detail appears as somebody comes closer, as much as there is room for. Nothing jumps. What was there moves to its new place, so that the eye can follow it. Every movement ends where something can be read comfortably, from its beginning.\n- People can always tell where they are. Going back leads to the very place they came from. What can be pressed looks like it and answers at once.\n- The picture takes the shape of the screen, also of a tall one.\n- Lines between things quickly become a tangle. Bundle them, keep them faint, and bring out those of the thing that somebody is looking at. One learns what a line leads to and why.\n- What is special stands out, and what is usual doesn't. If something is so nearly everywhere, it isn't marked there.\n- Only what is known is shown. What isn't known looks unknown, and not like nought.\n- Nothing is said by colour alone, and people who are colour-blind can tell the colours apart, also those of neighbours. Light and dark are each chosen by looking.\n- Everything can be reached with the keyboard, and what the picture says can also be read as text.\n- Try it with the real information, with very little and with a great deal, on a phone and on a wide screen. If what is marked is missing in the real information, try it with invented marks too. Look at it yourself at every step of coming closer, and also halfway through a movement.\n",
    "links": [],
    "lines": [
     {
@@ -2963,55 +2911,67 @@
     {
      "number": 5,
      "row": 8,
-     "text": "Place, size, colour, shape, lines and movement each say one thing, and say the same thing everywhere.",
+     "text": "Place, size, colour, shape, lines and movement each say one thing, and say the same thing everywhere. Size never says something that isn't so.",
      "firm": false
     },
     {
      "number": 6,
      "row": 9,
-     "text": "Names stand on or beside what they name. They don't overlap and aren't cut off. Where there is no room, there are fewer names, and not smaller ones.",
+     "text": "Names stand on or beside what they name. They don't overlap and aren't cut off. Words of the same kind have the same size, and it is one that people read without effort. Where there is no room there are fewer, and not smaller ones.",
      "firm": false
     },
     {
      "number": 7,
      "row": 10,
-     "text": "More detail appears as somebody comes closer, as much as there is room for. Nothing jumps. What was there moves to its new place, so that the eye can follow it. Nobody ends up in an empty place, because coming closer always leads to something.",
+     "text": "More detail appears as somebody comes closer, as much as there is room for. Nothing jumps. What was there moves to its new place, so that the eye can follow it. Every movement ends where something can be read comfortably, from its beginning.",
      "firm": false
     },
     {
      "number": 8,
      "row": 11,
-     "text": "People can always tell where they are and how to get back. What can be pressed looks like it and answers at once.",
+     "text": "People can always tell where they are. Going back leads to the very place they came from. What can be pressed looks like it and answers at once.",
      "firm": false
     },
     {
      "number": 9,
      "row": 12,
-     "text": "Lines between things quickly become a tangle. Bundle them, keep them faint, and bring out those of the thing that somebody is looking at.",
+     "text": "The picture takes the shape of the screen, also of a tall one.",
      "firm": false
     },
     {
      "number": 10,
      "row": 13,
-     "text": "Only what is known is shown. What isn't known looks unknown, and not like nought.",
+     "text": "Lines between things quickly become a tangle. Bundle them, keep them faint, and bring out those of the thing that somebody is looking at. One learns what a line leads to and why.",
      "firm": false
     },
     {
      "number": 11,
      "row": 14,
-     "text": "Nothing is said by colour alone, and people who are colour-blind can tell the colours apart. Light and dark are each chosen by looking.",
+     "text": "What is special stands out, and what is usual doesn't. If something is so nearly everywhere, it isn't marked there.",
      "firm": false
     },
     {
      "number": 12,
      "row": 15,
-     "text": "Everything can be reached with the keyboard, and what the picture says can also be read as text.",
+     "text": "Only what is known is shown. What isn't known looks unknown, and not like nought.",
      "firm": false
     },
     {
      "number": 13,
      "row": 16,
-     "text": "Try it with the real information, with very little and with a great deal, on a phone and on a wide screen. Look at it yourself at every step of coming closer, and also halfway through a movement.",
+     "text": "Nothing is said by colour alone, and people who are colour-blind can tell the colours apart, also those of neighbours. Light and dark are each chosen by looking.",
+     "firm": false
+    },
+    {
+     "number": 14,
+     "row": 17,
+     "text": "Everything can be reached with the keyboard, and what the picture says can also be read as text.",
+     "firm": false
+    },
+    {
+     "number": 15,
+     "row": 18,
+     "text": "Try it with the real information, with very little and with a great deal, on a phone and on a wide screen. If what is marked is missing in the real information, try it with invented marks too. Look at it yourself at every step of coming closer, and also halfway through a movement.",
      "firm": false
     }
    ],
@@ -3438,6 +3398,100 @@
      "number": 11,
      "row": 14,
      "text": "There is no limit on time or memory. Whoever starts it sets those.",
+     "firm": false
+    }
+   ],
+   "questions": []
+  },
+  {
+   "id": "examples/bakery.md",
+   "title": "Bakery",
+   "parent": "website/example.md",
+   "text": "# Bakery\n\nA website for a bakery that only opens when it rains.\n\n- It says whether the bakery is open.\n  - In the rain, the sign says exactly OPEN. Firm.\n    - The baker's dog reads the sign. It is the only word he knows.\n  - It treats the rain as good news.\n- It shows what is in the oven.\n  - Puddle buns.\n    - Round, with a dip in the middle for the jam.\n  - Thunder loaf.\n    - You can hear the crust from the street.\n  - Drizzle cake, obviously.\n- It tells you how to get there.\n  - By puddle, never by map.\n    - The last puddle is shaped like a duck.\n",
+   "links": [],
+   "lines": [
+    {
+     "number": 1,
+     "row": 3,
+     "text": "A website for a bakery that only opens when it rains.",
+     "firm": false
+    },
+    {
+     "number": 2,
+     "row": 5,
+     "text": "It says whether the bakery is open.",
+     "firm": false
+    },
+    {
+     "number": 3,
+     "row": 6,
+     "text": "In the rain, the sign says exactly OPEN. Firm.",
+     "firm": false
+    },
+    {
+     "number": 4,
+     "row": 7,
+     "text": "The baker's dog reads the sign. It is the only word he knows.",
+     "firm": false
+    },
+    {
+     "number": 5,
+     "row": 8,
+     "text": "It treats the rain as good news.",
+     "firm": false
+    },
+    {
+     "number": 6,
+     "row": 9,
+     "text": "It shows what is in the oven.",
+     "firm": false
+    },
+    {
+     "number": 7,
+     "row": 10,
+     "text": "Puddle buns.",
+     "firm": false
+    },
+    {
+     "number": 8,
+     "row": 11,
+     "text": "Round, with a dip in the middle for the jam.",
+     "firm": false
+    },
+    {
+     "number": 9,
+     "row": 12,
+     "text": "Thunder loaf.",
+     "firm": false
+    },
+    {
+     "number": 10,
+     "row": 13,
+     "text": "You can hear the crust from the street.",
+     "firm": false
+    },
+    {
+     "number": 11,
+     "row": 14,
+     "text": "Drizzle cake, obviously.",
+     "firm": false
+    },
+    {
+     "number": 12,
+     "row": 15,
+     "text": "It tells you how to get there.",
+     "firm": false
+    },
+    {
+     "number": 13,
+     "row": 16,
+     "text": "By puddle, never by map.",
+     "firm": false
+    },
+    {
+     "number": 14,
+     "row": 17,
+     "text": "The last puddle is shaped like a duck.",
      "firm": false
     }
    ],
@@ -3902,7 +3956,7 @@
    "id": "process/large/parts.md",
    "title": "Parts",
    "parent": "process/large.md",
-   "text": "# Parts\n\nHow to cut large software into parts that are built apart from each other.\n\n- Cut where little has to pass from one side to the other. A part is small enough when one builder can make it and try it in one go. Ours take between a few minutes and three quarters of an hour.\n- A part has pages of its own and a folder of its own. Its builder changes nothing outside that folder.\n- **One page says how the parts meet, and all of it is firm.** It names what each part offers to the others, what that is given, what it answers, and what it tells the others when something changes. Every builder gets this page. For 13 parts, ours has 1,500 words.\n- It also says which part keeps each fact. Two parts that both keep the same fact will disagree about it one day.\n- It says what happens at awkward moments: one part asks before the other is ready, two ask at the same time, or the one that asked has gone.\n- A builder tries its part beside stand-ins for the others, which it makes from that page. So whatever the page has wrong or leaves out shows only when the real parts are put together. Put the first few together as soon as they are there.\n- One of the parts starts all the others, and the page says how. Then putting them together is only laying the folders beside each other, and nobody has to write anything in between.\n- With stand-ins, all parts can be built at the same time, and the order doesn't matter.\n- When a part is built again, it may be quite different inside. If another part notices, a line is missing on the page about how they meet.\n- When that page changes, build again the parts that offer or use what changed, and check the others.\n",
+   "text": "# Parts\n\nHow to cut large software into parts that are built apart from each other.\n\n- Cut where little has to pass from one side to the other. A part is small enough when one builder can make it and try it in one go. Ours take between a few minutes and three quarters of an hour.\n- A part has pages of its own and a folder of its own. Its builder changes nothing outside that folder.\n- **One page says how the parts meet, and all of it is firm.** It names what each part offers to the others, what that is given, what it answers, and what it tells the others when something changes. Every builder gets this page. For 13 parts, ours has 1,500 words.\n- It also says which part keeps each fact. Two parts that both keep the same fact will disagree about it one day.\n- It says what happens at awkward moments: one part asks before the other is ready, two ask at the same time, or the one that asked has gone.\n- A builder tries its part beside stand-ins for the others, which it makes from that page. So whatever the page has wrong or leaves out shows only when the real parts are put together. Put the first few together as soon as they are there.\n- One of the parts starts all the others, and the page says how. Then putting them together is only laying the folders beside each other, and nobody has to write anything in between.\n- With stand-ins, all parts can be built at the same time, and the order doesn't matter.\n- A part that another one shows or works with all the time is better built first. Whoever makes the other one then gets the finished one to try with, and doesn't change it. That is worth the wait when the two have to look like one thing.\n- When a part is built again, it may be quite different inside. If another part notices, a line is missing on the page about how they meet.\n- When that page changes, build again the parts that offer or use what changed, and check the others.\n",
    "links": [],
    "lines": [
     {
@@ -3962,12 +4016,18 @@
     {
      "number": 10,
      "row": 13,
-     "text": "When a part is built again, it may be quite different inside. If another part notices, a line is missing on the page about how they meet.",
+     "text": "A part that another one shows or works with all the time is better built first. Whoever makes the other one then gets the finished one to try with, and doesn't change it. That is worth the wait when the two have to look like one thing.",
      "firm": false
     },
     {
      "number": 11,
      "row": 14,
+     "text": "When a part is built again, it may be quite different inside. If another part notices, a line is missing on the page about how they meet.",
+     "firm": false
+    },
+    {
+     "number": 12,
+     "row": 15,
      "text": "When that page changes, build again the parts that offer or use what changed, and check the others.",
      "firm": false
     }
