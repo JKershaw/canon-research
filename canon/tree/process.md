@@ -13,7 +13,8 @@ How to write a description and improve it.
 - If the same text turns up in two projects, make it a pack.
 - Take out any text that makes no difference to the result.
 - Look at what was built, and use it. It can pass every test and still be unpleasant. And try everything the software itself says it can do.
-- Have an AI use it that has never seen it, and ask where it was confused.
+- Have an AI that has never seen it try to get [something it wants](process/checking.md#somebody-with-a-wish), with only a screen, a pointer and a keyboard.
+- Somebody runs all this, a person or an AI. They write down what they did next and why, what it cost, and everything they had to do that no page told them. Each of those becomes a line on a page.
 - After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.
 
 ## Opens into
@@ -24,4 +25,5 @@ How to write a description and improve it.
 - [Faults](process/faults.md): find out what to change when something is wrong.
 - [What to say](process/messages.md): messages for a builder, for somebody who checks and for somebody who writes tests.
 - [Large software](process/large.md): build something that is too big for one answer.
+- [Letting it out](process/letting-out.md): what to look at before and after others get it.
 - [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.

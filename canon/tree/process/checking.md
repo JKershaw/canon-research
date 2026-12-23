@@ -8,7 +8,22 @@ The description is also the list of what to check. Somebody who didn't make the 
 - **Not true**: they tried it, and it isn't so. They say what they did and what they saw.
 - **Can't tell**: the line is too vague to try, or only a person can judge it.
 
+Something that was only tried with a stand-in, such as a pretend account or a pretend phone, is "can't tell" too. They say what worked with the stand-in, and what its owner has to press to see the rest.
+
 It is done when nothing is "not true" and its owner has looked at what nobody could tell. The owner can also let something that isn't true go out. Then it is written down where people will find it.
+
+## Somebody with a wish
+
+Going down the lines finds what is wrong with them. It doesn't find what nobody has written, and it doesn't show how something feels to somebody who only wants to get something done. A folder could be chosen in our app by looking through the folders, so the line was true. Its owner used it for a minute and found no way but typing.
+
+So before the lines are checked, somebody who has seen no page gets the thing as a newcomer gets it, and three to five wishes in the words its owner would use.
+
+- Getting it, coming back to it another day, and getting rid of it are always among them. So is every way in that needs an account.
+- They have only what a person has: the screen, a pointer and a keyboard. No commands made for programs, and no look at the code.
+- They write down where they looked first, what they had to guess, and where they gave up. A wish that took a guess is a fault, even if every line is true. It goes to [Faults](faults.md) like any other, and usually it is a page that has to change.
+- The [message](messages.md#to-somebody-who-has-never-seen-it) for them says no more about the thing than its name and where it is.
+
+## More about it
 
 - [Faults](faults.md) says what to do with a "not true", and [What to say](messages.md) has a message for the one who checks.
 - "Can't tell" is about the page. Say it so that somebody can try it, or leave it to the owner.

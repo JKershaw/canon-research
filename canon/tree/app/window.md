@@ -23,7 +23,7 @@ In an empty folder there is one question, "What would you like to make?", with r
 
 Under it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example.
 
-Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](keeper/projects.md) and the question which folder to use.
+Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and the question which folder to use. In a window of 640 by 480 the first three of them and **Choose a folder…** are in view without scrolling.
 
 In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.
 

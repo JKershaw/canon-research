@@ -40,6 +40,16 @@ When it answers, look whether every line has something in `seen` or `open`, and 
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
 
+## To somebody who has never seen it
+
+> You are somebody who has just heard of THE THING. All you know is this: ONE SENTENCE FROM ITS OWNER. You get it here: PLACE. You use it as a person does, with your eyes on the screen, a pointer and a keyboard: HOW. Don't read its code, don't look anything up about it, and use nothing that is made for programs.
+>
+> You want these things, one after the other: WISHES.
+>
+> Do what comes to mind first, as somebody does who has little patience and other things to do. Don't search for a way that a person wouldn't find. If you haven't found it after a minute or two, write down where you looked, and go on.
+>
+> For each wish, answer with whether you got it, each press on the way, where you looked first, and every moment in which you had to guess, were surprised or didn't know what was going on. If it stops at something that only its owner can do, such as signing in with an account, say how far you came and what the screen said. Say last what you missed that you would have expected, in at most five sentences. Don't be kind.
+
 ## To somebody who mends
 
 > Somebody has made THE THING from its description, and others have tried it. The description is in PAGES, the thing is in PLACE, and this is how to start it: HOW. These things aren't as the pages say: FINDINGS.

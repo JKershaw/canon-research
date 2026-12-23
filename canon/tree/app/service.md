@@ -42,7 +42,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `changes` | `{ [since], [part] }` | `[{ id, when, what, made, pages: [{ page, lines: [{ was, is }] }] }]`. `id` is `null` for what isn't in git yet, and `made` is true if what was built changed as well |
 | `packs` | `{ [name] }` | `[{ name, title, about, from, used_by, chosen, newer, made_with, text }]`. `chosen` is true if a builder chose it and no page names it. `newer` is true if it has changed where it came from. `made_with` are the packs that it leads to |
 | `projects` | | `[{ name, place, looking, when, how }]` |
-| `folders` | `{ [at] }` | `{ at, up, folders: [{ name, has }] }`, for finding a folder. `has` is true if there is a description in it |
+| `folders` | `{ [at] }` | `{ at, up, folders: [{ name, has }], near: [{ name, at, changed }] }`, for finding a folder. `has` is true if there is a description in it, and `near` holds the projects that the app found by itself |
 | `find` | `{ words }` | `[{ page, line, text }]` |
 | `explained` | | `{ when, text }`, or `null` |
 | `offer` | `{ kind, … }` | What would be done, and the most it could cost. See below |
