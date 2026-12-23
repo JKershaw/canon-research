@@ -3,8 +3,8 @@
 A page is a Markdown file with a title, an opening paragraph, and as many more lines as it needs, including none.
 
 - The **opening paragraph** is all that other pages rely on. The other lines give the details.
-- A line **opens into** another page when it links to it. The line should make sense to somebody who never follows the link.
+- A line **opens into** another page when it links to a page in the folder of the same name, as `website.md` does to `website/example.md`. Other links only point somewhere. The line should make sense to somebody who never follows the link.
 - "Made with" names the packs a page uses. When a page and a pack disagree, the page wins.
-- To build a page, give a builder that page and everything it opens, the pages above it, and the packs it is made with. For anything else it mentions, the opening paragraph is enough.
+- To build a page, give a builder that page and everything it opens, the pages above it, and the packs it is made with. If it is a part of something larger, also give it the page about how the parts meet. When a builder can read files by itself, give it all the pages and say which one is its own. For anything else it mentions, the opening paragraph is enough.
 - A page says so when something in it is firm.
 - A short line can hold more lines under it. It becomes a page when it gets crowded.
