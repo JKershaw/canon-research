@@ -17,8 +17,6 @@ A pack is a page that many projects can reuse. It describes a programming langua
 - Naming a pack on a page keeps it. Until then the next builder may choose differently.
 - When a pack gets better, everything made with it can be built again and gets better too. What one project finds out goes into the pack, and the others have it with their next build.
 
-We tried it with three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.
-
 ## Flavours: what it is written in
 
 - [Node](packs/node.md): JavaScript, for servers and commands.

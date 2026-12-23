@@ -19,4 +19,4 @@ How to build something that is too big for one answer from an AI.
 - Let the real thing use it once, whatever it is made for: a real phone, a real customer's file, the AI program that people have. Each has limits of its own that nobody thought of. One gave up after a minute, on a question that a person needed longer to answer.
 - When the software replaces something that is already in use, a page says what the old one leaves behind, and a test starts from there.
 
-The first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.
+Plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.

@@ -615,7 +615,7 @@
    "id": "packs.md",
    "title": "Packs",
    "parent": "canon.md",
-   "text": "# Packs\n\nA pack is a page that many projects can reuse. It describes a programming language, a style, or something that software often needs to do.\n\n- A pack can be one sentence, or a page that opens into many others.\n- For every line, ask whether it would hold for other software too. If it would, it belongs in a pack. If it is true only here, it belongs on the project's own page. How to save something safely is a pack's. That a plant has a name and a date is the project's.\n- Some packs are firm, such as an API that other programs call. Others leave most of the choices to the builder, such as a visual style.\n- A pack about software that somebody else makes says which version it was tested with, and when. When it gives a number, it says how much was tried, and what happens beyond that. The tests are kept with it, because that software will change.\n- A pack can carry finished code, for something that is hard to get right and would come out much the same every time, such as reading a file format. The page still comes first, and the code is one way of doing what it says. This is the one place where code is kept and mended. Whoever changes it changes the page first and runs the tests that come with it. The pack says where the code came from and what its licence is. A project uses it as it is, and whatever it has to change goes back into the pack.\n- To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same.\n- The name of something well known also works. \"Like WordPress\" tells an AI a great deal.\n\n## How they work together\n\n- A pack can lead to others, with a \"Made with\" line of its own. Whoever takes the one gets the others as well.\n- This list goes along with every builder. The packs that a page names count like the page. Where a page names none, the builder takes those that fit, and says in its notes which it took. So the words on the page don't have to match anything, and what comes after a pack's name in this list should say when somebody would want it.\n- Naming a pack on a page keeps it. Until then the next builder may choose differently.\n- When a pack gets better, everything made with it can be built again and gets better too. What one project finds out goes into the pack, and the others have it with their next build.\n\nWe tried it with three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.\n\n## Flavours: what it is written in\n\n- [Node](packs/node.md): JavaScript, for servers and commands.\n- [Rust](packs/rust.md): one fast program that needs nothing else installed.\n- [Python](packs/python.md): scripts and small services.\n\n## Looks: what it looks like\n\n- [Calm page](packs/calm-page.md): warm, spacious and easy to read.\n- [Fairground poster](packs/fairground-poster.md): huge letters and bright colours.\n- [Till receipt](packs/till-receipt.md): a narrow strip of printed paper.\n- [Clear picture](packs/clear-picture.md): a map, chart or diagram that explains itself.\n- [Quiet tool](packs/quiet-tool.md): a tool that somebody works with for hours, with one coloured margin. It brings two fonts.\n\n## Words: how it is written\n\n- [Plain words](packs/plain-words.md): the way you would explain something to a friend.\n\n## Behaviours: what it does\n\n- [Static page](packs/static-page.md): a web page that needs no server.\n- [Phone](packs/phone.md): anything with a screen that people also use on a phone, which is most things.\n- [Blog](packs/blog.md): write posts and publish them.\n- [Storage](packs/storage.md): save things without losing them.\n- [Logins](packs/logins.md): accounts and passwords.\n- [Background jobs](packs/background-jobs.md): work that carries on after the person has left.\n- [Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.\n- [Reading from GitHub](packs/reading-from-github.md): get the files and the history of a project there without `git`, also from a web page.\n- [Through a relay](packs/through-a-relay.md): let a web page talk to a service that refuses web pages, so that nobody in between can read it.\n- [Building agent](packs/building-agent.md): have an AI build something by itself for hours, and get what was wanted.\n- [Claude Code](packs/claude-code.md): have a coding agent on the same computer do some work.\n",
+   "text": "# Packs\n\nA pack is a page that many projects can reuse. It describes a programming language, a style, or something that software often needs to do.\n\n- A pack can be one sentence, or a page that opens into many others.\n- For every line, ask whether it would hold for other software too. If it would, it belongs in a pack. If it is true only here, it belongs on the project's own page. How to save something safely is a pack's. That a plant has a name and a date is the project's.\n- Some packs are firm, such as an API that other programs call. Others leave most of the choices to the builder, such as a visual style.\n- A pack about software that somebody else makes says which version it was tested with, and when. When it gives a number, it says how much was tried, and what happens beyond that. The tests are kept with it, because that software will change.\n- A pack can carry finished code, for something that is hard to get right and would come out much the same every time, such as reading a file format. The page still comes first, and the code is one way of doing what it says. This is the one place where code is kept and mended. Whoever changes it changes the page first and runs the tests that come with it. The pack says where the code came from and what its licence is. A project uses it as it is, and whatever it has to change goes back into the pack.\n- To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same.\n- The name of something well known also works. \"Like WordPress\" tells an AI a great deal.\n\n## How they work together\n\n- A pack can lead to others, with a \"Made with\" line of its own. Whoever takes the one gets the others as well.\n- This list goes along with every builder. The packs that a page names count like the page. Where a page names none, the builder takes those that fit, and says in its notes which it took. So the words on the page don't have to match anything, and what comes after a pack's name in this list should say when somebody would want it.\n- Naming a pack on a page keeps it. Until then the next builder may choose differently.\n- When a pack gets better, everything made with it can be built again and gets better too. What one project finds out goes into the pack, and the others have it with their next build.\n\n## Flavours: what it is written in\n\n- [Node](packs/node.md): JavaScript, for servers and commands.\n- [Rust](packs/rust.md): one fast program that needs nothing else installed.\n- [Python](packs/python.md): scripts and small services.\n\n## Looks: what it looks like\n\n- [Calm page](packs/calm-page.md): warm, spacious and easy to read.\n- [Fairground poster](packs/fairground-poster.md): huge letters and bright colours.\n- [Till receipt](packs/till-receipt.md): a narrow strip of printed paper.\n- [Clear picture](packs/clear-picture.md): a map, chart or diagram that explains itself.\n- [Quiet tool](packs/quiet-tool.md): a tool that somebody works with for hours, with one coloured margin. It brings two fonts.\n\n## Words: how it is written\n\n- [Plain words](packs/plain-words.md): the way you would explain something to a friend.\n\n## Behaviours: what it does\n\n- [Static page](packs/static-page.md): a web page that needs no server.\n- [Phone](packs/phone.md): anything with a screen that people also use on a phone, which is most things.\n- [Blog](packs/blog.md): write posts and publish them.\n- [Storage](packs/storage.md): save things without losing them.\n- [Logins](packs/logins.md): accounts and passwords.\n- [Background jobs](packs/background-jobs.md): work that carries on after the person has left.\n- [Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.\n- [Reading from GitHub](packs/reading-from-github.md): get the files and the history of a project there without `git`, also from a web page.\n- [Through a relay](packs/through-a-relay.md): let a web page talk to a service that refuses web pages, so that nobody in between can read it.\n- [Building agent](packs/building-agent.md): have an AI build something by itself for hours, and get what was wanted.\n- [Claude Code](packs/claude-code.md): have a coding agent on the same computer do some work.\n",
    "links": [],
    "lines": [
     {
@@ -692,127 +692,121 @@
     },
     {
      "number": 13,
-     "row": 20,
-     "text": "We tried it with three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.",
-     "firm": false
-    },
-    {
-     "number": 14,
-     "row": 24,
+     "row": 22,
      "text": "[Node](packs/node.md): JavaScript, for servers and commands.",
      "firm": false
     },
     {
-     "number": 15,
-     "row": 25,
+     "number": 14,
+     "row": 23,
      "text": "[Rust](packs/rust.md): one fast program that needs nothing else installed.",
      "firm": false
     },
     {
-     "number": 16,
-     "row": 26,
+     "number": 15,
+     "row": 24,
      "text": "[Python](packs/python.md): scripts and small services.",
      "firm": false
     },
     {
-     "number": 17,
-     "row": 30,
+     "number": 16,
+     "row": 28,
      "text": "[Calm page](packs/calm-page.md): warm, spacious and easy to read.",
      "firm": false
     },
     {
-     "number": 18,
-     "row": 31,
+     "number": 17,
+     "row": 29,
      "text": "[Fairground poster](packs/fairground-poster.md): huge letters and bright colours.",
      "firm": false
     },
     {
-     "number": 19,
-     "row": 32,
+     "number": 18,
+     "row": 30,
      "text": "[Till receipt](packs/till-receipt.md): a narrow strip of printed paper.",
      "firm": false
     },
     {
-     "number": 20,
-     "row": 33,
+     "number": 19,
+     "row": 31,
      "text": "[Clear picture](packs/clear-picture.md): a map, chart or diagram that explains itself.",
      "firm": false
     },
     {
-     "number": 21,
-     "row": 34,
+     "number": 20,
+     "row": 32,
      "text": "[Quiet tool](packs/quiet-tool.md): a tool that somebody works with for hours, with one coloured margin. It brings two fonts.",
      "firm": false
     },
     {
-     "number": 22,
-     "row": 38,
+     "number": 21,
+     "row": 36,
      "text": "[Plain words](packs/plain-words.md): the way you would explain something to a friend.",
      "firm": false
     },
     {
-     "number": 23,
-     "row": 42,
+     "number": 22,
+     "row": 40,
      "text": "[Static page](packs/static-page.md): a web page that needs no server.",
      "firm": false
     },
     {
-     "number": 24,
-     "row": 43,
+     "number": 23,
+     "row": 41,
      "text": "[Phone](packs/phone.md): anything with a screen that people also use on a phone, which is most things.",
      "firm": false
     },
     {
-     "number": 25,
-     "row": 44,
+     "number": 24,
+     "row": 42,
      "text": "[Blog](packs/blog.md): write posts and publish them.",
      "firm": false
     },
     {
-     "number": 26,
-     "row": 45,
+     "number": 25,
+     "row": 43,
      "text": "[Storage](packs/storage.md): save things without losing them.",
      "firm": false
     },
     {
-     "number": 27,
-     "row": 46,
+     "number": 26,
+     "row": 44,
      "text": "[Logins](packs/logins.md): accounts and passwords.",
      "firm": false
     },
     {
-     "number": 28,
-     "row": 47,
+     "number": 27,
+     "row": 45,
      "text": "[Background jobs](packs/background-jobs.md): work that carries on after the person has left.",
      "firm": false
     },
     {
-     "number": 29,
-     "row": 48,
+     "number": 28,
+     "row": 46,
      "text": "[Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.",
      "firm": false
     },
     {
-     "number": 30,
-     "row": 49,
+     "number": 29,
+     "row": 47,
      "text": "[Reading from GitHub](packs/reading-from-github.md): get the files and the history of a project there without `git`, also from a web page.",
      "firm": false
     },
     {
-     "number": 31,
-     "row": 50,
+     "number": 30,
+     "row": 48,
      "text": "[Through a relay](packs/through-a-relay.md): let a web page talk to a service that refuses web pages, so that nobody in between can read it.",
      "firm": false
     },
     {
-     "number": 32,
-     "row": 51,
+     "number": 31,
+     "row": 49,
      "text": "[Building agent](packs/building-agent.md): have an AI build something by itself for hours, and get what was wanted.",
      "firm": false
     },
     {
-     "number": 33,
-     "row": 52,
+     "number": 32,
+     "row": 50,
      "text": "[Claude Code](packs/claude-code.md): have a coding agent on the same computer do some work.",
      "firm": false
     }
@@ -2987,7 +2981,7 @@
    "id": "process/faults.md",
    "title": "Faults",
    "parent": "process.md",
-   "text": "# Faults\n\nWhat to do when something that was built is wrong.\n\nFirst find out why it came out wrong, and change what caused that. Only then is the software made to follow. A fault that is only mended in the software comes back with the next build.\n\n| What you find | What to change |\n| --- | --- |\n| The page says it clearly, and the build doesn't do it | Nothing on the page. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |\n| The page doesn't say it, or another page says something else | The page |\n| It was built as the page says, and that turns out to be a bad idea | The page |\n| Each part is right by itself, and together they are wrong | The page that says how the [parts](large/parts.md) meet |\n| Any project of this kind would have run into it | A pack |\n| The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |\n| The software is right, and the test or whoever checked it is wrong | The test |\n\n- Find out first whether the test, or whoever checked, is wrong. They often are.\n- Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.\n- If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.\n- When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.\n\n## Mended or built again\n\nWhen the pages are right, there are two ways to get software that follows them.\n\n- **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends).\n- **Built again** from nothing, as the first time.\n\nMending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.\n\nUntil December 2026 we only built again. Then we mended three things. Nothing that the hidden tests had found working before was broken by it:\n\n| | Built | Mended |\n| --- | --- | --- |\n| Canon's app | $13.12, 50 minutes | $4.28, 11 minutes. Of 164 hidden tests, 145 passed before and 156 after |\n| The picture in it | $11.50, 41 minutes | $2.69, 20 minutes |\n| A much larger project, 13 parts | about $45 | $11.67, 38 minutes, for 42 new lines |\n\nA few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Nobody knows yet how often one can mend before building it again would have been better.\n",
+   "text": "# Faults\n\nWhat to do when something that was built is wrong.\n\nFirst find out why it came out wrong, and change what caused that. Only then is the software made to follow. A fault that is only mended in the software comes back with the next build.\n\n| What you find | What to change |\n| --- | --- |\n| The page says it clearly, and the build doesn't do it | Nothing on the page. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |\n| The page doesn't say it, or another page says something else | The page |\n| It was built as the page says, and that turns out to be a bad idea | The page |\n| Each part is right by itself, and together they are wrong | The page that says how the [parts](large/parts.md) meet |\n| Any project of this kind would have run into it | A pack |\n| The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |\n| The software is right, and the test or whoever checked it is wrong | The test |\n\n- Find out first whether the test, or whoever checked, is wrong. They often are.\n- Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.\n- If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.\n- When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.\n\n## Mended or built again\n\nWhen the pages are right, there are two ways to get software that follows them.\n\n- **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends).\n- **Built again** from nothing, as the first time.\n\nMending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.\n\nMending has cost a quarter to a third of building again so far, and broke nothing that had worked. Nobody knows yet how often one can mend before building it again would have been better.\n",
    "links": [
     "process/large/parts.md",
     "process/messages.md"
@@ -3098,31 +3092,7 @@
     {
      "number": 18,
      "row": 31,
-     "text": "Until December 2026 we only built again. Then we mended three things. Nothing that the hidden tests had found working before was broken by it:",
-     "firm": false
-    },
-    {
-     "number": 19,
-     "row": 35,
-     "text": "Canon's app: $13.12, 50 minutes: $4.28, 11 minutes. Of 164 hidden tests, 145 passed before and 156 after",
-     "firm": false
-    },
-    {
-     "number": 20,
-     "row": 36,
-     "text": "The picture in it: $11.50, 41 minutes: $2.69, 20 minutes",
-     "firm": false
-    },
-    {
-     "number": 21,
-     "row": 37,
-     "text": "A much larger project, 13 parts: about $45: $11.67, 38 minutes, for 42 new lines",
-     "firm": false
-    },
-    {
-     "number": 22,
-     "row": 39,
-     "text": "A few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Nobody knows yet how often one can mend before building it again would have been better.",
+     "text": "Mending has cost a quarter to a third of building again so far, and broke nothing that had worked. Nobody knows yet how often one can mend before building it again would have been better.",
      "firm": false
     }
    ],
@@ -3368,7 +3338,7 @@
    "id": "process/large.md",
    "title": "Large software",
    "parent": "process.md",
-   "text": "# Large software\n\nHow to build something that is too big for one answer from an AI.\n\n[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. When something is wrong, the pages are improved first, and that part is [built again or mended](faults.md#mended-or-built-again).\n\n1. **Cut it into [parts](large/parts.md)**, and write down how they meet.\n2. **Give each builder a folder of its own**, with the pages, the shelf of packs and the finished parts it needs, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. The [app](../app/work/workers.md) limits time and money, and only tells it to stay in its folder. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it.\n3. **Tell every builder the same.** [What to say](messages.md) has the message. Only the name of the part and the limits differ from one builder to the next. Anything more that you want to tell one of them belongs on a page.\n4. **Ask for notes.** As it works, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet. Not only at the end, because a build can be cut off, and then its files are all there is. These notes are worth as much as the software. Nearly every line in them is a line for a page or a pack.\n5. **Don't believe the first \"finished\".** The builder has a list of all lines, and writes beside each what it saw. A program looks whether one is missing, and sends the builder back. The pack [Building agent](../packs/building-agent.md) says more about this, and when several builders are better than one.\n6. **Put the parts together and [check](checking.md) the whole.** Do it where the software will be used. A part can pass everything where it was made and still fail there. Try it on something slow as well, and with as much in it as somebody would have after a month. A download that works with one file can fail with ten thousand. Then have an AI that has never seen it try to get [something it wants](checking.md#somebody-with-a-wish).\n7. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again or mended. Not every fault has to be dealt with at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.\n\n- One builder can make a small version of the whole first. It shows where the parts are.\n- Mended software drifts away from its pages when somebody changes the software and leaves the pages as they are. What the pages leave out then stays hidden. So the page always comes first, and now and then a part is built from nothing, to see whether the pages still say everything.\n- For everything the pages say must never happen, somebody tries to make it happen another way. If an AI may not press \"Allow\" with one command, a test tries it with the others.\n- Keep some cases back until the end. The ones you have been improving against soon all pass, and say little. We polished the instructions for a small AI until it got 15 of 15 requests right. On 15 new ones it got 8.\n- Let the real thing use it once, whatever it is made for: a real phone, a real customer's file, the AI program that people have. Each has limits of its own that nobody thought of. One gave up after a minute, on a question that a person needed longer to answer.\n- When the software replaces something that is already in use, a page says what the old one leaves behind, and a test starts from there.\n\nThe first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.\n",
+   "text": "# Large software\n\nHow to build something that is too big for one answer from an AI.\n\n[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. When something is wrong, the pages are improved first, and that part is [built again or mended](faults.md#mended-or-built-again).\n\n1. **Cut it into [parts](large/parts.md)**, and write down how they meet.\n2. **Give each builder a folder of its own**, with the pages, the shelf of packs and the finished parts it needs, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. The [app](../app/work/workers.md) limits time and money, and only tells it to stay in its folder. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it.\n3. **Tell every builder the same.** [What to say](messages.md) has the message. Only the name of the part and the limits differ from one builder to the next. Anything more that you want to tell one of them belongs on a page.\n4. **Ask for notes.** As it works, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet. Not only at the end, because a build can be cut off, and then its files are all there is. These notes are worth as much as the software. Nearly every line in them is a line for a page or a pack.\n5. **Don't believe the first \"finished\".** The builder has a list of all lines, and writes beside each what it saw. A program looks whether one is missing, and sends the builder back. The pack [Building agent](../packs/building-agent.md) says more about this, and when several builders are better than one.\n6. **Put the parts together and [check](checking.md) the whole.** Do it where the software will be used. A part can pass everything where it was made and still fail there. Try it on something slow as well, and with as much in it as somebody would have after a month. A download that works with one file can fail with ten thousand. Then have an AI that has never seen it try to get [something it wants](checking.md#somebody-with-a-wish).\n7. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again or mended. Not every fault has to be dealt with at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.\n\n- One builder can make a small version of the whole first. It shows where the parts are.\n- Mended software drifts away from its pages when somebody changes the software and leaves the pages as they are. What the pages leave out then stays hidden. So the page always comes first, and now and then a part is built from nothing, to see whether the pages still say everything.\n- For everything the pages say must never happen, somebody tries to make it happen another way. If an AI may not press \"Allow\" with one command, a test tries it with the others.\n- Keep some cases back until the end. The ones you have been improving against soon all pass, and say little. We polished the instructions for a small AI until it got 15 of 15 requests right. On 15 new ones it got 8.\n- Let the real thing use it once, whatever it is made for: a real phone, a real customer's file, the AI program that people have. Each has limits of its own that nobody thought of. One gave up after a minute, on a question that a person needed longer to answer.\n- When the software replaces something that is already in use, a page says what the old one leaves behind, and a test starts from there.\n\nPlan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.\n",
    "links": [
     "mechanics/tools/build.md",
     "process/faults.md",
@@ -3471,7 +3441,7 @@
     {
      "number": 16,
      "row": 22,
-     "text": "The first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.",
+     "text": "Plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.",
      "firm": false
     }
    ],
@@ -4078,7 +4048,7 @@
    "id": "packs/phone.md",
    "title": "Phone",
    "parent": "packs.md",
-   "text": "# Phone\n\nSomething that people use on a phone, with a thumb, for a minute at a time. It is just as good on a wide screen, but the phone comes first.\n\n- The first screen holds what somebody came for. The rest is one column, read straight down.\n- The phone can be put away at any moment. Phones close pages that nobody is looking at, so whoever comes back finds the same place and the half-written text.\n- What is needed most is at the bottom, where a thumb reaches it, and clear of the phone's own bar. It covers nothing that somebody wants to read.\n- Whatever can be pressed is at least 44 by 44, with 8 to the next one. A sign may look smaller than that, but the place that takes the thumb isn't.\n- Every press shows at once that it was felt. Nothing depends on a mouse that rests on something: what it would show is there anyway, or comes with a press.\n- Whatever can be done by swiping, pinching or dragging can also be done by pressing. A picture that is moved with a finger doesn't catch somebody who only wants to scroll past.\n- The phone's own ways keep working. Back goes one step back in what somebody did, and closes what lies on top, instead of leaving. Two fingers make the page larger.\n- There is little to type, and choosing is better. The keyboard that opens is the right one for a number, an address or a date. It takes the lower half of the screen, and the field and its button stay in view above it.\n- Nothing is wider than the screen, down to 320, and nothing is cut off when somebody has set letters twice as large. A wide table becomes a list, or moves sideways in its own frame, where one can see that it goes on.\n- Held sideways, a phone is only about 350 high. What stays in place there takes a fifth of that at most.\n- It is useful before everything has arrived. Without a connection it says so, loses nothing, and goes on by itself when there is one again.\n- It asks to send messages or to know where somebody is only when they press for something that needs it.\n\nWhat builders often don't know:\n\n- An iPhone enlarges the whole page when somebody types into a field with letters under 16.\n- The browser's bar comes and goes while somebody scrolls, so \"as high as the screen\" changes. `100dvh` follows it, and `100vh` doesn't. The space for the phone's own bar is `env(safe-area-inset-bottom)`, and needs `viewport-fit=cover`.\n- On an iPhone the keyboard lies over the page and doesn't make it shorter. `visualViewport` tells how much is left.\n- Safari can delete what a page has saved when nobody has used it for seven days. Something that matters isn't kept only there.\n\nTry it at 320 by 568, 390 by 844 and 844 by 390, with touch in place of a mouse and with letters twice as large. Do the whole of what somebody came for, and don't only look at the first screen. A browser on a computer can pretend to be a phone, and finds most faults. It has no thumb, no keyboard that covers things, and isn't Safari, so let a real phone use it once.\n\nWe made three small apps with this page and without it, by two AIs. With it, all six put their most important buttons under the thumb and looked after Back, and without it none did. They cost nearly twice as much.\n\nThe four facts are from December 2026, from what others have published. We haven't tried them on a real iPhone.\n",
+   "text": "# Phone\n\nSomething that people use on a phone, with a thumb, for a minute at a time. It is just as good on a wide screen, but the phone comes first.\n\n- The first screen holds what somebody came for. The rest is one column, read straight down.\n- The phone can be put away at any moment. Phones close pages that nobody is looking at, so whoever comes back finds the same place and the half-written text.\n- What is needed most is at the bottom, where a thumb reaches it, and clear of the phone's own bar. It covers nothing that somebody wants to read.\n- Whatever can be pressed is at least 44 by 44, with 8 to the next one. A sign may look smaller than that, but the place that takes the thumb isn't.\n- Every press shows at once that it was felt. Nothing depends on a mouse that rests on something: what it would show is there anyway, or comes with a press.\n- Whatever can be done by swiping, pinching or dragging can also be done by pressing. A picture that is moved with a finger doesn't catch somebody who only wants to scroll past.\n- The phone's own ways keep working. Back goes one step back in what somebody did, and closes what lies on top, instead of leaving. Two fingers make the page larger.\n- There is little to type, and choosing is better. The keyboard that opens is the right one for a number, an address or a date. It takes the lower half of the screen, and the field and its button stay in view above it.\n- Nothing is wider than the screen, down to 320, and nothing is cut off when somebody has set letters twice as large. A wide table becomes a list, or moves sideways in its own frame, where one can see that it goes on.\n- Held sideways, a phone is only about 350 high. What stays in place there takes a fifth of that at most.\n- It is useful before everything has arrived. Without a connection it says so, loses nothing, and goes on by itself when there is one again.\n- It asks to send messages or to know where somebody is only when they press for something that needs it.\n\nWhat builders often don't know:\n\n- An iPhone enlarges the whole page when somebody types into a field with letters under 16.\n- The browser's bar comes and goes while somebody scrolls, so \"as high as the screen\" changes. `100dvh` follows it, and `100vh` doesn't. The space for the phone's own bar is `env(safe-area-inset-bottom)`, and needs `viewport-fit=cover`.\n- On an iPhone the keyboard lies over the page and doesn't make it shorter. `visualViewport` tells how much is left.\n- Safari can delete what a page has saved when nobody has used it for seven days. Something that matters isn't kept only there.\n\nTry it at 320 by 568, 390 by 844 and 844 by 390, with touch in place of a mouse and with letters twice as large. Do the whole of what somebody came for, and don't only look at the first screen. A browser on a computer can pretend to be a phone, and finds most faults. It has no thumb, no keyboard that covers things, and isn't Safari, so let a real phone use it once.\n\nThe four facts are from December 2026, from what others have published. We haven't tried them on a real iPhone.\n",
    "links": [],
    "lines": [
     {
@@ -4198,12 +4168,6 @@
     {
      "number": 20,
      "row": 27,
-     "text": "We made three small apps with this page and without it, by two AIs. With it, all six put their most important buttons under the thumb and looked after Back, and without it none did. They cost nearly twice as much.",
-     "firm": false
-    },
-    {
-     "number": 21,
-     "row": 29,
      "text": "The four facts are from December 2026, from what others have published. We haven't tried them on a real iPhone.",
      "firm": false
     }

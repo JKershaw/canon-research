@@ -24,6 +24,4 @@ What builders often don't know:
 
 Try it at 320 by 568, 390 by 844 and 844 by 390, with touch in place of a mouse and with letters twice as large. Do the whole of what somebody came for, and don't only look at the first screen. A browser on a computer can pretend to be a phone, and finds most faults. It has no thumb, no keyboard that covers things, and isn't Safari, so let a real phone use it once.
 
-We made three small apps with this page and without it, by two AIs. With it, all six put their most important buttons under the thumb and looked after Back, and without it none did. They cost nearly twice as much.
-
 The four facts are from December 2026, from what others have published. We haven't tried them on a real iPhone.

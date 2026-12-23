@@ -28,12 +28,4 @@ When the pages are right, there are two ways to get software that follows them.
 
 Mending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.
 
-Until December 2026 we only built again. Then we mended three things. Nothing that the hidden tests had found working before was broken by it:
-
-| | Built | Mended |
-| --- | --- | --- |
-| Canon's app | $13.12, 50 minutes | $4.28, 11 minutes. Of 164 hidden tests, 145 passed before and 156 after |
-| The picture in it | $11.50, 41 minutes | $2.69, 20 minutes |
-| A much larger project, 13 parts | about $45 | $11.67, 38 minutes, for 42 new lines |
-
-A few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Nobody knows yet how often one can mend before building it again would have been better.
+Mending has cost a quarter to a third of building again so far, and broke nothing that had worked. Nobody knows yet how often one can mend before building it again would have been better.
