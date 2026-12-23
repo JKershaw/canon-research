@@ -31,5 +31,6 @@ So before the lines are checked, somebody who has seen no page gets the thing as
 - Try the check itself first, on something you know is wrong.
 - The builder goes by the same lines while it works, and writes down what it saw. That doesn't replace the check by somebody else.
 - For what is firm, and for what has to go on working, write tests as well. Somebody who builds nothing writes them from the pages, before anything is built, and the builders don't see them. They cost nothing to run again.
+- If something like it exists already, such as the program that yours takes the place of, run the tests on that first. A test that fails there is wrong. If two builds that were made separately fail the same test, look at the test and the page before you look at the builds.
 - A test accepts everything that the page allows. When we first built something again from nothing, 22 of the 24 tests that failed had expected a word or a button of the earlier build.
 - One doesn't replace the other. A build of ours had passed nearly all of its several hundred tests, and going down the pages still showed that one line in thirteen wasn't true.
