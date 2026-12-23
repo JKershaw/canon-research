@@ -21,7 +21,7 @@ All of this is firm.
 - One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.
 - A worker can't start workers. In a worker's folder, the app refuses to build or check.
 
-It works on Linux and Mac, and inside a browser with WebContainers. Nobody has tried it on Windows. The package is called `canon-app`, and needs Node 22 or later.
+It works on Linux and Mac, and inside a browser with WebContainers. Nobody has tried it on Windows. In a browser its window is part of another page, so it doesn't send `Cross-Origin-Resource-Policy: same-origin`, which would leave it blank there. The package is called `canon-app`, and needs Node 22 or later. It names no licence until its owner has chosen one.
 
 Not in the first version: describing software that exists already, writing and running tests, several builds of the same page side by side, renaming and deleting pages, more than one person at a time.
 
