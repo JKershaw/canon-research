@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbench</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; background: #f1efe7; color: #2a2225; font: 16px/1.35 Georgia, "Iowan Old Style", "Palatino Linotype", "Liberation Serif", serif; }
+  header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px 4px; border-bottom: 1px solid #c9c4b6; }
+  header p { margin: 0; text-align: center; font-size: 15px; min-height: 2.7em; display: grid; place-content: center; }
+  header b { font-weight: 700; }
+  header button { all: unset; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; font-size: 26px; color: #12678b; border-radius: 6px; }
+  header button:focus-visible { outline: 3px solid #12678b; outline-offset: -3px; }
+  main { min-height: 0; min-width: 0; }
+  #note { position: fixed; left: 8px; right: 8px; top: 8px; margin: auto; max-width: 560px; background: #2a2225; color: #fffdf6; padding: 14px 18px; border-radius: 9px; box-shadow: 0 6px 30px rgba(0,0,0,.35); z-index: 9; }
+  #note[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a303a; color: #f3f3ec; } header { border-color: #3d5560; }
+    header button { color: #79cdf2; } header button:focus-visible { outline-color: #79cdf2; }
+    #note { background: #f3f3ec; color: #12222a; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <button id="back" type="button" aria-label="The example before this one">‹</button>
+  <p id="about" aria-live="polite">Examples of a workbench</p>
+  <button id="next" type="button" aria-label="The next example">›</button>
+</header>
+<main id="bench"></main>
+<div id="note" role="status" hidden></div>
+<script>
+  // A browser doesn't load modules from a file that was opened by itself.
+  if (location.protocol === 'file:') document.getElementById('bench').textContent = 'This page has to come from a web server. In this folder, run “npx serve” or “python3 -m http.server”, and open the address that it prints.';
+</script>
+<script type="module">
+  import { bench } from './bench.js';
+  const $ = id => document.getElementById(id);
+  const { examples } = await (await fetch('examples.json')).json();
+  let hideNote;
+  const say = text => { $('note').textContent = text; $('note').hidden = false; clearTimeout(hideNote); hideNote = setTimeout(() => { $('note').hidden = true; }, 5000); };
+  let at = 0;
+
+  function show(i) {
+    at = (i + examples.length) % examples.length;
+    const { about, view } = examples[at];
+    $('about').replaceChildren(Object.assign(document.createElement('span'), { textContent: `Example ${at + 1} of ${examples.length}. ${about}` }));
+    document.title = `${view.name} – Workbench`;
+    let now = view;
+    const b = bench($('bench'), view, {
+      chosen({ sentence, mend }) {
+        if (mend) return say('In the app, the next step would now be to build it again. Here nothing is built.');
+        // As the app does it: the sentence becomes a line of the page. The file stays as it is.
+        now = { ...now, lines: [...now.lines, { number: Math.max(0, ...now.lines.map(l => l.number)) + 1, text: sentence }] };
+        b.update(now);
+        say('The sentence is on the page now, as its last line. This is an example, so it is gone when you leave.');
+      },
+    });
+  }
+  const go = i => { const n = (i + examples.length) % examples.length; history.pushState(null, '', '#' + (n + 1)); show(n); };
+  const read = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= examples.length ? n - 1 : 0; };
+  $('back').onclick = () => go(at - 1);
+  $('next').onclick = () => go(at + 1);
+  addEventListener('popstate', () => show(read()));
+  show(read());
+</script>
+</body>
+</html>
