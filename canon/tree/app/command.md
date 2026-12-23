@@ -14,15 +14,17 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon status` | The next step, the parts, how each stands, what isn't true, what is being done now, and the cost |
 | `canon build [PART...]` | Builds these parts from nothing. Without a name, those that need it. `--model NAME` chooses the model and `--worker COMMAND` another worker, for this and for everything else that has work done |
 | `canon check [PART...]` | Has the lines of these parts tried that have no answer yet. `--again` tries all of them, and `--lines 12,15` only these, by somebody new. Without a name, those that need it |
-| `canon light [PAGE...]` | Asks others what they would make of these pages, for the [workbench](workbench.md), and prints what is loose and what doesn't match. Without a name, those that have changed since somebody looked. `--show` only prints what is known |
+| `canon light [PAGE...]` | Asks others what they would make of these pages, for the [workbench](workbench.md), and prints what is loose and what doesn't match. Without a name, those that nobody has looked at yet or that have changed since. `--show` only prints what is known |
 | `canon notes [PART]` | What the builder wrote down |
 | `canon open [PART]` | Starts what was made, and prints its address if it has one |
-| `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off. `--pages` puts back the pages that it was made from as well |
+| `canon close [PART]` | Ends it again |
+| `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off. `--pages` puts back the pages that it was made from as well. `--round NUMBER` does it for all builds of a round together, and with `--before` for everything that was in use before it |
 | `canon back PAGE [WHEN]` | The versions of a page that were saved, or puts back the last one of a day, or the one of a day and time |
 | `canon find WORDS` | The lines that have these words |
 | `canon pages` | The tree of all pages, each with how it stands |
-| `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
-| `canon pack [NAME]` | Shows a [pack](keeper/packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`. `--from ADDRESS` gets it from another project. `--update` takes over what has changed where it came from |
+| `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show. It prints the line that it accepted |
+| `canon answer PART LINE yes\|no\|mend ["WHAT WAS SEEN"]` | One's own answer to a line: it is so, it isn't, or it isn't and the software is wrong |
+| `canon pack [NAME]` | Shows a [pack](keeper/packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`. `--without PART` says on that page that it isn't wanted. `--from ADDRESS` gets it from another project. `--update` takes over what has changed where it came from |
 | `canon wait [NUMBER]` | Waits for the work that is going on, or for the job with this number, and says how it ended. With `--minutes` it waits no longer than that, and gives 3 if it isn't finished |
 | `canon stop` | Stops the work that is going on. `--all` ends the app for this project as well |
 | `canon budget [DOLLARS]` | What may still be spent on this project. From then on, everything that is started counts, and what doesn't fit any more is refused |
@@ -30,14 +32,15 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon projects` | The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off |
 | `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |
 | `canon explain` | Has a worker explain what this is and what has been going on |
-| `canon share FOLDER` | Writes a [copy to show](keeper/projects.md) |
+| `canon share FOLDER` | Writes a [copy to show](window/copy.md) |
+| `canon settings [NAME VALUE]` | What this person has chosen: the workers, and messages from the computer |
 | `canon guide [PAGE]` | Prints how to work with Canon, for an AI that has never heard of it. With a page, such as `process/large`, prints that page of Canon |
 
 - A folder is what the command is run in. `--in FOLDER` names another, or the address of a repository to look at, with `--branch NAME` for another branch than the usual one.
 - Every command does what it does through [Asking and doing](service.md): with the app if it is running for this project, and otherwise by itself, or by starting the app if there is work to be done. A command that waits for work tells what really came of it.
 - If it isn't clear which page is about the whole, every command names the pages to choose from, and `--first PAGE` chooses one and writes it down.
-- Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named. `--replace` agrees to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing, and the most it can cost. A person decides about money, so the guide tells an AI to ask for one amount, set it with `budget`, and work within it. A budget is an agreement: what fits into it needs no `--yes`. Without a terminal it can be made smaller, but larger only with `--yes`.
-- `--max DOLLARS` is the most that everything started by this command may cost together. If less than the limit for a part is left, what is left is its limit, as long as that is a third of it or what the same work cost last time. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.
+- Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named. `--replace` agrees to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing, and the most it can cost. A person decides about money, so the guide tells an AI to ask for one amount, set it with `budget`, and work within it. A budget is an agreement: what fits into it needs no `--yes`. Without a terminal it can only be made smaller than what is left of it, and a new or larger one needs `--yes`, because otherwise an AI could renew its own.
+- `--max DOLLARS` is the most that everything started by this command may cost together. If less than the limit for a piece of work is left, what is left is its limit, as long as that is more than the same work cost last time, or a third of its limit if there was no last time. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.
 - `--json` prints one JSON object and nothing else, also for `canon` by itself, which gives `status`. It is the answer that has the command's name in [Asking and doing](service.md). For `notes` that is `job`. Whatever has work done gives `{ jobs: [job] }` when it is finished, `round` also `round`, `read`, `say` and `check` also `decide`, as that is then, and `light` also `pages: [{ page, by, loose, red }]` and `things`. A mistake is `{ error }`, as it is there.
 - Whatever has work done stays until that is finished and says how it goes. Ctrl+C asks whether to stop the work or leave it going. If the command is ended in any other way, the work goes on. With `--no-wait` it starts the work, prints its number and ends.
 - The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true. `status` gives 0. `wait` gives 3 when the time was up first.
@@ -47,8 +50,8 @@ What `guide` prints is short enough to be read at once: what Canon is, the steps
 
 ## The package
 
-This part is also the package that people install, and it is put together from the finished parts. All of this is firm.
+This part also makes the package that people install. `node pack.js FOLDER` puts it together from the parts that lie beside this one, and stops if one is missing. It is run whenever a part has changed. All of this is firm.
 
 - `package.json` has the name `canon-app`, the licence MIT of "The Canon authors" from 2026, no dependencies, and the command `canon`, which is this part.
-- The folders `keeper/`, `work/`, `window/`, `picture/` and `workbench/` are the other parts, copied in unchanged. `canon/` holds Canon's own pages with the shelf of packs.
+- The folders `keeper/`, `work/`, `window/`, `picture/` and `workbench/` are the other parts, copied in unchanged. No part holds a copy of another before that. `canon/` holds Canon's own pages with the shelf of packs.
 - With WebContainers, `canon` stays until it is ended, as [Work](work.md) says. If there is a `PORT` in the environment, it listens there.

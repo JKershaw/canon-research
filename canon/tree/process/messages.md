@@ -12,13 +12,19 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 >
 > Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.
 >
-> Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.
+> LINES is a list of every line of your pages that can be tried, each with nothing in `seen`. If there is none, make it first. Never change a line in it, or leave one out.
 >
-> Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.
+> Write down the few decisions that everything else rests on. Then get a thin version of the whole running. After that, take one group of lines after the other. Each time, use what you made the way it will be used, and look at it. Only when you have seen that a line is true, write into its `seen` what you did and what you saw. Look whether the earlier ones still hold, and keep a copy that you can go back to. If one of your decisions turns out wrong, change it, and what was built on it. Leave nothing half made or pretended, and add nothing that the pages don't ask for.
+>
+> Nobody can answer questions. Decide, and carry on. Your limits are LIMITS. You are stopped when they are reached, finished or not. Your answer ends the work, so don't give one while there are lines with nothing in `seen` that you could still do something about. If one can't be true, write the reason into its `open`.
 >
 > While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.
 
-Leave out what is about parts if there is only one.
+Leave out what is about parts if there is only one. If one builder makes several, name them all, in the order in which they are needed.
+
+When it answers, look whether every line has something in `seen` or `open`, and whether the thing starts. If not, it goes on in the same place, twice at most:
+
+> These lines have nothing in `seen` or `open` yet: LIST. This happened when it was started: WHAT HAPPENED. Go on until the lines are true or you know why they can't be. What is left of your limits is LIMITS.
 
 ## To somebody who reads before anything is built
 

@@ -7,9 +7,9 @@
     {"name": "picture", "page": "app/picture.md", "folder": "picture"},
     {"name": "workbench", "page": "app/workbench.md", "folder": "workbench"},
     {"name": "keeper", "page": "app/keeper.md", "folder": "keeper"},
-    {"name": "work", "page": "app/work.md", "folder": "work"},
-    {"name": "window", "page": "app/window.md", "folder": "window"},
-    {"name": "command", "page": "app/command.md", "folder": "app"}
+    {"name": "work", "page": "app/work.md", "folder": "work", "needs": ["keeper"]},
+    {"name": "window", "page": "app/window.md", "folder": "window", "needs": ["picture", "workbench"]},
+    {"name": "command", "page": "app/command.md", "folder": "app", "needs": ["picture", "workbench", "keeper", "work", "window"]}
   ],
   "limits": {"dollars": 16, "minutes": 80, "at_once": 2}
 }

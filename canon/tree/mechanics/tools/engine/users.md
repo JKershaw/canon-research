@@ -1,6 +1,6 @@
 # Pretend users
 
-What the [Engine](../engine.md) tells the reader when it asks for two pretend users. These words are firm, and are sent as they are.
+What the [Engine](../engine.md) tells the reader when it asks for two pretend users. All of this is firm, and is sent as it is.
 
 > Below are a note on how a program is used from code, a description, and the real program. Other programs will be built from the description. We want to find out where they behave differently from the real one, by using them all at random in the same way and comparing what they show.
 >

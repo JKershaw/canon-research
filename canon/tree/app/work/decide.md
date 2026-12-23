@@ -14,7 +14,7 @@ The one list of what waits for the owner. Everything on it can be answered with 
 - **What needs no decision isn't on it.** Parts that only have to be built again are one sentence below, with one button for all of them.
 - An answer goes onto the page, or is remembered. The old words and the new ones stand beside each answer that would change something, so choosing it agrees to them, and they can be changed before. If the page has changed in the meantime, it shows them again. Any of them can be left for later, or thrown away.
 - Each has a number that it keeps, and its answers have letters. In a terminal, `canon decide 3 b` gives the second answer to the third thing, `later` or `drop` do as they say, and other words in quotes are an answer of one's own.
-- **A decision lasts.** Whoever has accepted a line, or has said that it is right, isn't asked again while the words are the same and what was seen is still the same. The sorter compares the two, because "not true" can be a shade of colour one time and an empty page the next. Without a sorter the answer alone decides, and the app says that it was carried over. A firm line is always shown again after a new build, with the reason that was given.
+- **A decision lasts.** Whoever has accepted a line, or has said that it is right, isn't asked again while the words are the same and what was seen is still the same. The sorter compares the two, because "not true" can be a shade of colour one time and an empty page the next. If something else was seen, or if the line is firm, it is shown again after a new build, with the reason that was given, and doesn't count as accepted until then. Without a sorter the answer alone decides, and the app says that it was carried over.
 
 ## Who makes it
 

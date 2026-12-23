@@ -4,7 +4,7 @@ Writes the description of an existing project, and spends a budget on finding ou
 
 `node canon/engine.mjs FOLDER`
 
-An AI is used to describe, to build and to explain. Finding the differences takes thousands of random tries and no AI, so it costs nothing. All of this page is firm, except how the report looks.
+An AI is used to describe, to build and to explain. Finding the differences takes thousands of random tries and no AI, so it costs nothing. All of this is firm, except how the report looks.
 
 ## The folder
 

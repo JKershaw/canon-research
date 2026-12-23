@@ -1,6 +1,6 @@
 # Explain
 
-What the [Engine](../engine.md) tells the reader when it asks what the differences mean. These words are firm, and are sent as they are.
+What the [Engine](../engine.md) tells the reader when it asks what the differences mean. All of this is firm, and is sent as it is.
 
 > Below are a description, a real program, and examples of where programs built from the description behaved differently from the real one. Change the description so that the next builders get these right.
 >

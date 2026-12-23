@@ -12,7 +12,7 @@ Whoever wants something has an object with three functions. [Keeper](keeper.md) 
 
 ## Over the network
 
-A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. `GET /light/FILE` and `GET /seen/FILE` give a picture, with the word as `?word=`.
+A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. A picture in an answer is `light/FILE` or `seen/FILE`. The window asks for it under that name, with the word as `?word=`. One that is given to `offer` is a `data:` address, and is kept in `seen/`.
 
 ## When it can't be done
 
@@ -29,10 +29,12 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 
 | Name | Input | Answer |
 | --- | --- | --- |
-| `project` | | What [the picture](picture.md) is given, `{ name, first, pages }`, with these as well: `place`, `looking`, `as_of`, and for each page `state`, `part`, and `draft` if there is text that isn't saved |
-| `status` | | `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost, built, back }], working: [job], decide, cost, left }`. The states are in [What it knows](keeper/files.md). `lines` is a list of `{ number, page, line, answer, saw, picture, accepted }`, where `answer` is left out if nobody has tried the line. The four after it are counts, and an accepted line counts only as accepted. `decide` is how many things wait for the owner, and `left` is what may still be spent, if there is a budget. `built` is when the part in use was built, and `back` when the one before was, if it is still there |
+| `project` | | What [the picture](picture.md) is given, `{ name, first, pages }`, with these as well: `place`, `looking`, `as_of`, `kind`, and for each page `state`, `part`, and `draft` if there is text that isn't saved. `kind` is `described`, `unclear` if nobody has said which page is the first, and then `choose` lists them, `empty`, `software` if there is some and no description, or `elsewhere` for a folder such as one's home |
+| `status` | `{ [page] }` | With `page`, `next` is about that page and what is in it. `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost, built, back }], working: [job], decide, cost, left }`. The states are in [What it knows](keeper/files.md). `lines` is a list of `{ number, page, line, answer, saw, picture, accepted }`, where `answer` is left out if nobody has tried the line. `answer` is `true`, `false` or `null`. Each also has `text`, `firm`, `by`, `when` and `mend`, and `before`, what was known before the last build, if it was something else. The four after it are counts, and an accepted line counts only as accepted. `decide` is how many things wait for the owner, `left` is what may still be spent, if there is a budget, and `stays` is true if the app goes on when the window is closed. `built` is when the part in use was built, and `back` when the one before was, if it is still there |
 | `bench` | `{ page }` | What the [workbench](workbench.md) is given |
-| `decide` | `{ [old] }` | The list of [what is the owner's to decide](work/decide.md), as in `decide.json` |
+| `decide` | `{ [old] }` | `{ happened, list }`: the sentences about what has happened, and the list of [what is the owner's to decide](work/decide.md), as in `decide.json` |
+| `said` | | As in `said.json` |
+| `settings` | | `{ workers, messages, found }`, where `found` is the version of Claude Code on this computer, or `null` |
 | `jobs` | | The last hundred, the newest first, as in `job.json` |
 | `job` | `{ number }` | `{ job, message, answer, notes, files: [{ name, size, when }] }` |
 | `rounds` | | As in `rounds.json` |
@@ -55,14 +57,16 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `draft` | `{ page, text }` | Keeps text that isn't saved. `null` throws it away |
 | `move`, `remove` | `{ page, [to], [try] }` | Renames a page or moves it into another one, or throws it away. Answers `{ changed }`, the pages whose links it changed. With `try` it only says so |
 | `back` | `{ page, when }` | Puts back a version of a page |
-| `use` | `{ part, [number], [pages] }` | Puts an earlier build in use: the one that was in use before, or the one with this number. With `pages`, the pages that it was made from as well |
-| `answer` | `{ part, line, … }` | `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
+| `use` | `{ [part], [number], [round], [before], [day], [pages] }` | Puts an earlier build in use: the one that was in use before, or the one with this number. With `round`, all builds of that round together, and with `before` everything that was in use before it. With `day`, everything that was in use at the end of that day. With `pages`, the pages that it was made from as well |
+| `answer` | `{ part, line, [text], … }` | If the line with this number has another text now, it is refused as `changed`. `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
 | `decide` | `{ number, answer, [changes] }` | Answers one of the things to decide |
 | `pack` | `{ name, [parts], [keep], [from], [update] }` | `keep: true` puts it on the pages of these parts and copies it here, and `false` puts it there as not wanted. `from` is the place to get it from |
 | `new` | `{ sentence }` | Makes the first page |
-| `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. Without `parts`, it answers with a suggestion and changes nothing |
+| `first` | `{ page }` | Says which page is about the whole |
+| `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. `parts` are as in `canon.json`, and are written there. Without `parts`, it answers with a suggestion and changes nothing |
 | `seen` | | Takes the marks of what is new away |
-| `budget` | `{ dollars }` | What may be spent from now on. `null` ends it |
+| `looked` | | Somebody has read what has happened. The next time it begins from here |
+| `budget` | `{ dollars, [agreed] }` | What may be spent from now on. `null` ends it. More than is left of the last one is refused as `cost`, unless `agreed` holds that |
 | `fetch` | | Gets the newest, if the project is for looking |
 | `forget` | `{ place }` | Takes a project off the list |
 | `settings` | `{ workers, messages }` | Which worker this person uses, and whether they want messages from the computer |
@@ -76,6 +80,6 @@ What is in `offer`, `start`, `stop`, `open`, `close`, `share` and `visit` is Wor
 
 ## An offer
 
-Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light` or `explain`, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`.
+Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light` or `explain`, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
 
 The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes }], dollars, minutes, last, needs, says }`. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.

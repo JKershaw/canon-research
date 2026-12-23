@@ -23,8 +23,8 @@ All of this is firm.
 
 Only [Work](work.md) uses these:
 
-- `k.begin({ kind, part, … })` gives a new number, makes its folder with `job.json`, `message.md` and `pages/`, and answers `{ number, folder }`. `k.job(number, changes)` changes what is in `job.json`.
-- `k.folder(number, kind)` puts together the folder that a worker gets, as [Workers](work/workers.md) says, and answers its path.
+- `k.begin({ kind, part, pages, lines, worker, model, dollars, minutes, round })` gives a new number, makes its folder with `job.json`, `message.md` and `pages/`, and answers `{ number, folder }`. `k.job(number, changes)` changes what is in `job.json`.
+- `k.folder(number, { builds })` puts together the folder that a worker gets, as [Workers](work/workers.md) says, and answers its path. `builds` are numbers that stand in for what is in use, as in a round. `k.whole(builds)` gives a new folder with everything that was built and these in place, for the project's tests.
 - `k.keep(number, folder)` takes over what a builder left in that folder. `k.use([numbers])` puts these builds in use, all of them together.
-- `k.tried(number, answers)` writes down what a checker found, `k.lit(round)` a round of the [light](workbench.md), `k.sorted(list)` what is to be decided, and `k.round(round)` how a round stands.
+- `k.tried(number, answers)` writes down what a checker found, `k.lit(round)` a round of the [light](workbench.md), `k.sorted({ decide, other })` what is to be decided, and the lines at which something else was seen than before, `k.said(list)` what somebody said, `k.round(round)` how a round stands, and `k.places(changes)` the ports.
 - `k.agreed(what)` says whether somebody has agreed to running this command here before, and `k.agree(what)` remembers it.
