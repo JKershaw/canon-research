@@ -1,11 +1,12 @@
 {
   "name": "canon-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read, write, build and check a description on your own computer.",
   "type": "module",
   "bin": { "canon": "bin/canon.js" },
   "files": ["bin", "lib", "ui", "canon", "LICENSE", "README.md", "NOTES.md"],
   "engines": { "node": ">=22" },
   "license": "MIT",
+  "pagesFrom": "2026-12-23",
   "repository": { "type": "git", "url": "git+https://github.com/JKershaw/canon-research.git" }
 }

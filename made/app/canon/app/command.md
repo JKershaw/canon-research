@@ -15,7 +15,8 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off |
 | `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
 | `canon pack [NAME]` | Shows a [pack](packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`. `--from ADDRESS` gets it from another project. `--update` takes over what has changed where it came from |
-| `canon stop` | Stops the work that is going on |
+| `canon stop` | Stops the work that is going on. `--everywhere` ends the app for every project. When the app is ended for one and still runs for others, it says for which |
+| `canon remove` | Takes the app off this computer. It ends it for every project, says what it has kept for itself, where, and how much room that takes, and deletes it once somebody has agreed. It names the projects that have a `.canon/` in their folder, and deletes those only if somebody says so for each. Descriptions and what was built stay. Last it prints the command that takes away the program itself |
 | `canon projects` | The list of [projects](projects.md), and how each stands. `--forget NAME` takes one off |
 | `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |
 | `canon explain` | Has a worker explain what this is and what has been going on |

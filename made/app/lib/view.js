@@ -36,9 +36,9 @@ export function view(app, { copy = false } = {}) {
   const P = app.project, s = app.load(), git = gitHere()
   const out = { mode: copy ? 'copy' : P.look ? 'look' : 'own', name: s.name || P.name, folder: P.look ? null : P.folder, place: P.look ? P.address : path.basename(P.folder), address: P.address, branch: s.src?.branch || P.branch, branches: s.src?.branches || [], shipped: !!s.src?.shipped, git, status: 'ok' }
   if (s.missing) return { ...out, status: 'missing' }
-  if (s.empty) return { ...out, status: 'empty', software: P.look ? [] : projects.software(P.folder).slice(0, 5), claude: workers.hasClaude() }
+  if (s.empty) return { ...out, status: 'empty', software: P.look ? [] : projects.software(P.folder).slice(0, 5), loose: P.look ? [] : projects.loose(P.folder), claude: workers.hasClaude() }
   if (!s.first) return { ...out, status: 'choose', choices: s.choices.map(id => ({ id, title: pages.read(s.texts.get(id)).title || id })) }
-  out.picture = pictureOf(app, s)
+  out.picture = pictureOf(app, s); if (P.look && !copy) out.about = P.about(s)
   const next = P.next(s), news = P.news(s), drafts = P.look ? {} : app.drafts()
   out.next = next; out.steps = s.steps
   out.info = Object.fromEntries(s.order.map(id => { const g = s.pages.get(id); return [id, { part: s.owner.get(id)?.name || null, sign: sign(s, id), broken: g.broken.map(b => ({ ...b, pack: pages.packName(b.to) && P.shelf(s).has(pages.packName(b.to)) ? pages.packName(b.to) : null })), pack: pages.packName(id) || null }] }))
@@ -46,7 +46,7 @@ export function view(app, { copy = false } = {}) {
     name: p.name, title: p.title, page: p.page, whole: !!p.whole, first: !!p.isWhole, state: p.state, why: p.why, true: p.true, not_true: p.not_true, cannot_tell: p.cannot_tell, accepted: p.accepted, untried: p.untried, cost: p.cost, folder: p.rel,
     changed: p.state === 'changed' ? P.howMuch(s, p) : null, touched: p.changed ? [...p.changed.own, ...p.changed.packs, ...p.changed.whole] : [],
     lines: p.lines.map(l => ({ number: l.number, page: l.page, line: l.line, ...(l.answer !== undefined ? { answer: l.answer } : {}), ...(l.saw ? { saw: l.saw } : {}), ...(l.accepted ? { accepted: l.accepted } : {}), ...(l.before ? { before: l.before } : {}), ...(l.check ? { check: l.check } : {}) })),
-    in_use: p.inUse?.number || null, number: p.number || null, built: !!(p.whole ? p.number : p.inUse && !p.gone),
+    in_use: p.inUse?.number || null, number: p.number || null, built: !!(p.before || (p.whole ? p.number : p.inUse && !p.gone)), old: !!p.old, beside: !!p.beside,
     builds: (p.builds || []).map(j => ({ ...jobView(j), there: !P.look && something(app.dir(j.number, 'made')) })).reverse(),
     notes: notesOf(app, s, p), start: startLine(notesOf(app, s, p)), packs: (p.inUse?.packs || []).map(k => ({ ...k, title: P.shelf(s).get(k.name)?.title || k.name, named: p.named.includes(k.name), refused: p.refused.includes(k.name) })), named: p.named, refused: p.refused,
     leads: s.parts.filter(q => q !== p && !q.whole && !p.whole && p.pages.some(id => s.pages.get(id).leads.some(to => s.owner.get(to) === q))).map(q => q.name),
@@ -68,11 +68,11 @@ function notesOf(app, s, p) { if (p.whole) return ''; const n = p.inUse?.number 
 function sign(s, id) {
   const seen = new Set(), all = [], walk = i => { if (seen.has(i)) return; seen.add(i); all.push(i); s.pages.get(i).kids.forEach(walk) }; walk(id)
   let worst = null
-  const ORDER = ['not_true', 'never_built', 'changed', 'perhaps_changed', 'not_checked', 'to_look_at', 'unknown', 'done'], put = x => { if (worst === null || ORDER.indexOf(x) < ORDER.indexOf(worst)) worst = x }
+  const ORDER = ['not_true', 'own', 'never_built', 'changed', 'perhaps_changed', 'not_checked', 'to_look_at', 'unknown', 'done'], put = x => { if (worst === null || ORDER.indexOf(x) < ORDER.indexOf(worst)) worst = x }
   for (const i of all) {
     const p = s.owner.get(i); if (!p) continue
-    const l = p.lines.filter(l => l.page === i && !l.accepted), built = p.whole ? p.number : p.inUse && !p.gone
-    if (!built) { put(p.state === 'unknown' ? 'unknown' : 'never_built'); continue }
+    const l = p.lines.filter(l => l.page === i && !l.accepted), built = p.before || (p.whole ? p.number : p.inUse && !p.gone)
+    if (!built) { put(p.beside ? 'own' : p.state === 'unknown' ? 'unknown' : 'never_built'); continue }
     if (l.some(x => x.answer === false)) put('not_true')
     if (p.changed?.own.includes(i) || (i === p.page && p.changed?.packs.length)) put('changed'); else if (i === p.page && p.state === 'perhaps_changed') put('perhaps_changed')
     if (l.some(x => x.answer === undefined)) put('not_checked'); if (l.some(x => x.answer === null)) put('to_look_at')

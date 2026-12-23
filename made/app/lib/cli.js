@@ -5,9 +5,9 @@ import readline from 'node:readline'
 import { spawn } from 'node:child_process'
 import { App, some } from './app.js'
 import { Problem, mine, readJson, wait } from './store.js'
-import { LIMITS, OWN, count, list, measure, money, sentence } from './project.js'
+import { LIMITS, OWN, canonPage, count, list, measure, money, sentence } from './project.js'
 import { fetch as fetchRepository, inBrowser } from './git.js'
-import { Server, ask, planOf, running } from './server.js'
+import { Server, ask, openNow, planOf, running } from './server.js'
 import { statusOf } from './view.js'
 import { WARNING, share } from './share.js'
 import * as packs from './packs.js'
@@ -15,6 +15,7 @@ import * as pages from './pages.js'
 import * as projects from './projects.js'
 import * as software from './software.js'
 import * as workers from './workers/index.js'
+import * as leave from './leave.js'
 
 const HELP = `canon                      opens the window for this folder in the browser
 canon new "SENTENCE"       makes a description out of one sentence
@@ -27,12 +28,13 @@ canon open [PART]          starts what was made
 canon use PART [NUMBER]    puts an earlier build in its place
 canon accept PART LINE "WHY"   accepts a line as it is
 canon pack [NAME]          shows a pack, or all  (--keep PART, --from ADDRESS, --update)
-canon stop                 stops the work that is going on
+canon stop                 stops the work that is going on  (--everywhere ends the app for every project)
 canon projects             the list of projects  (--forget NAME)
 canon changes [PART]       what has changed  (--since DAY, --seen)
 canon explain              has an AI explain what this is and what has been going on
 canon share FOLDER         writes a copy to show
 canon guide [PAGE]         how to work with Canon
+canon remove               takes the app off this computer, after asking
 
 For all of them:   --in FOLDER or ADDRESS, --branch NAME, --first PAGE, --json
 For work:          --yes (to the cost), --trust (a command from this folder), --replace (files),
@@ -40,7 +42,7 @@ For work:          --yes (to the cost), --trust (a command from this folder), --
 class Wrong extends Error {}
 const WORK = ['model', 'worker', 'max', 'minutes'], VALUE = new Set(['in', 'branch', 'first', 'model', 'worker', 'max', 'minutes', 'keep', 'from', 'forget', 'since'])
 const ALWAYS = ['in', 'branch', 'first', 'json', 'yes', 'trust', 'replace', 'help']
-const COMMANDS = { '': [[], 0, 0, ['child', 'no-browser']], new: [[], 1, 1], status: [[], 0, 0], build: [WORK, 0, 99], check: [[...WORK, 'again'], 0, 99], light: [[...WORK, 'show'], 0, 999], notes: [[], 0, 1], open: [[], 0, 1], use: [[], 1, 2], accept: [[], 3, 3], pack: [['keep', 'from', 'update'], 0, 1], stop: [[], 0, 0], projects: [['forget'], 0, 0], changes: [['since', 'seen'], 0, 1], explain: [WORK, 0, 0], share: [[], 1, 1], guide: [[], 0, 1] }
+const COMMANDS = { '': [[], 0, 0, ['child', 'no-browser']], new: [[], 1, 1], status: [[], 0, 0], build: [WORK, 0, 99], check: [[...WORK, 'again'], 0, 99], light: [[...WORK, 'show'], 0, 999], notes: [[], 0, 1], open: [[], 0, 1], use: [[], 1, 2], accept: [[], 3, 3], pack: [['keep', 'from', 'update'], 0, 1], stop: [['everywhere'], 0, 0], remove: [[], 0, 0], projects: [['forget'], 0, 0], changes: [['since', 'seen'], 0, 1], explain: [WORK, 0, 0], share: [[], 1, 1], guide: [[], 0, 1] }
 const NEEDS = { new: 'Say in one sentence what you want: canon new "A page that tells my neighbours when the lemons are ripe."', use: 'Say which part: canon use PART [NUMBER]', accept: 'It needs a part, the number of a line and a reason: canon accept PART LINE "WHY"', share: 'Name a folder for the copy: canon share FOLDER' }
 
 function parse(argv) {
@@ -72,6 +74,7 @@ export async function main(argv) {
   try { c = parse(argv) } catch (e) { if (!(e instanceof Wrong)) throw e; if (json) print({ error: e.message }); else process.stderr.write(e.message + ' Type “canon --help” to see all commands.\n'); return 2 }
   if (c.version) { process.stdout.write(JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version + '\n'); return 0 }
   if (c.o.help) { process.stdout.write(HELP + '\n'); return 0 }
+  leave.watchProgram()
   try { return await new Cli(c, json, print)[c.name || 'window']() } catch (e) {
     if (!(e instanceof Problem) && !(e instanceof Wrong)) { if (json) print({ error: e.message }); else console.error(e); return 1 }
     if (json) print({ error: e.message }); else process.stderr.write(e.message + '\n')
@@ -87,7 +90,8 @@ class Cli {
     const P = this.P = this.o.in ? projects.which(this.o.in, this.o.branch) : new (await import('./project.js')).Project({ folder: process.cwd() })
     if (!this.o.in && this.o.branch) throw new Problem('--branch goes together with --in and the address of a repository.')
     if (P.look && fresh) try { if (!this.json && process.stderr.isTTY) this.err(`Fetching ${P.address} ...`); await fetchRepository(P.address); this.fetched = new Date().toISOString() } catch (e) { this.trouble = e.message; if (P.load().missing || P.last.src?.shipped) { if (!P.last.src?.shipped) throw e; this.err(e.message, 'Until then, these are the pages that came with the app.') } else this.err(e.message, 'This is as it was fetched the last time.') }
-    this.app = new App(P); if (this.o.first) this.app.choose(this.o.first)
+    if (this.name !== 'stop' && (P.look || projects.described(P.folder))) projects.remember(P)
+    this.app = new App(P); if (this.o.first) this.app.choose(this.o.first); if (this.app.took) this.err('The pages are copied into canon/. From now on the ones there are the ones that count. The old ones stay where they are.')
     if (!P.look && this.name !== 'stop' && fs.existsSync(P.known('builds')) && !(await running(P)) && this.app.load().jobs.some(j => ['waiting', 'running'].includes(j.state)) && !workers.amWorker(P.folder)) await this.does('recover', {}, async () => ({})) // it went off in the middle of something
     if (list) this.s = this.ready(); return P
   }
@@ -99,7 +103,7 @@ class Cli {
   async window() {
     const cwd = process.cwd(), home = !this.o.in && projects.general(cwd)
     await this.project({ list: false }); const P = this.P
-    if (!home) { const s = this.app.load(); if (s.first) projects.remember(P, s.name); else if (s.choices) this.err(`It isn’t clear which page is about the whole. Choose one in the window, or with --first: ${s.choices.join(', ')}`) }
+    if (!home) { const s = this.app.load(); projects.remember(P, s.name); if (s.first) { /* it is clear */ } else if (s.choices) this.err(`It isn’t clear which page is about the whole. Choose one in the window, or with --first: ${s.choices.join(', ')}`) }
     let told = false
     const tell = (address, more) => { if (told) return; told = true; this.out(more ? `${more} ${address}` : address); this.print({ address, folder: P.folder, project: P.address || undefined, name: this.app.state?.name || P.name }); if (!this.json && !this.o.child && !this.o['no-browser']) show(address) }
     for (;;) {
@@ -107,7 +111,7 @@ class Cli {
       if (!other) {
         if (P.look) { sv.fetched = this.fetched || null; sv.trouble = this.trouble || null } sv.watch(); tell(sv.address, 'The window is at')
         if (!this.json && !this.o.child) this.out('Leave this running while you use it. Ctrl+C closes it.')
-        await new Promise(r => { for (const g of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(g, r) }); if (sv.app.running.size) this.err('Stopping the work first ...'); await sv.stop(); return 0
+        await new Promise(r => { for (const g of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(g, r) }); if (sv.app.running.size) this.err('Stopping the work first ...'); await sv.stop(); if (!this.o.child) await this.still(); return 0
       }
       if (other.kind !== 'command') { if (P.look && P.branch) await ask(other.address, '/api/do', { what: 'branch', branch: P.branch }, other.secret); tell(other.address, 'The window for this folder is open already:'); return 0 }
       tell(other.address, 'Another command is at work here. The window is at'); while (await running(P)) await wait(500) // then this one goes on in its place
@@ -127,7 +131,7 @@ class Cli {
   /* ---------- how it stands ---------- */
   async status() {
     await this.project(); const s = this.s; if (this.json) { this.print({ ...statusOf(this.app, s) }); return 0 }
-    this.out(this.P.next(s).text); if (this.P.look) this.out(this.P.looking())
+    if (this.P.look) this.out(this.P.about(s), this.P.looking()); this.out(this.P.next(s).text, ...(s.beside && s.parts.some(p => p.beside) ? ['How to go on from there: canon guide process/existing'] : []))
     if (s.working.length) this.out('', 'Being done now:', ...s.working.map(j => `  ${j.kind} ${j.part || (j.pages || []).join(', ')}, number ${j.number}, ${j.state === 'waiting' ? 'waiting' : 'since ' + clock(j.started)}`))
     this.out('')
     for (const p of s.parts) {
@@ -171,7 +175,7 @@ class Cli {
   nothing(o, plan) {
     const left = plan.left_out, s = this.s
     if (o.kind === 'light') return this.lights(null, [], 'No page has changed since somebody looked.')
-    this.out({ build: left.length ? `No part has to be built. But the page about the whole has changed, and you decide whether that matters for ${list(left.map(l => l.part))}: canon build ${left.map(l => `"${l.part}"`).join(' ')}` : 'Nothing has to be built.', check: s.parts.every(p => !(p.whole ? p.number : p.inUse)) ? 'Nothing is built yet, so there is nothing to check. Build it first: canon build' : 'Every line has an answer. To try all of them again, add --again.' }[o.kind])
+    this.out({ build: left.length && left.every(l => l.old) ? `No part has to be built. ${left.map(l => l.why).join(' ')} Check it with: canon check. To build it again all the same: canon build ${left.map(l => `"${l.part}"`).join(' ')}` : left.length ? `No part has to be built. But the page about the whole has changed, and you decide whether that matters for ${list(left.map(l => l.part))}: canon build ${left.map(l => `"${l.part}"`).join(' ')}` : 'Nothing has to be built.', check: s.parts.every(p => !(p.whole ? p.number : p.inUse)) ? s.beside ? 'What is checked is a second one, built from these pages. Your own stays as it is. Build it first: canon build' : 'Nothing is built yet, so there is nothing to check. Build it first: canon build' : 'Every line has an answer. To try all of them again, add --again.' }[o.kind])
     this.print({ jobs: [], ...(left.length ? { left_out: left.map(l => l.part) } : {}) })
     const looked = o.kind === 'check' ? (o.parts?.length ? o.parts.map(n => this.part(n)) : s.parts) : []
     if (o.kind === 'check' && s.parts.every(p => !(p.whole ? p.number : p.inUse))) return 1
@@ -182,7 +186,7 @@ class Cli {
     const what = { build: 'will be built from nothing', check: 'will be tried', light: 'will be read by others', explain: 'will be explained' }[kind]
     for (const i of p.items) say(`${i.part || (i.pages ? list(i.pages) : this.s.name)} ${what}${i.lines ? `: ${i.lines} ${i.lines === 1 ? 'line' : 'lines'}${i.goes > 1 ? `, in ${i.goes} goes` : ''}` : ''}. ${i.last ? `The last time it cost ${cost(i.last.cost)}.` : 'There is no earlier one to compare the cost with.'}`)
     if (plan.left_out.length) say(...plan.left_out.map(l => `Not ${l.part}: ${l.why} You decide: canon build "${l.part}"`))
-    say(`By ${workers.nameOf(w)}${w.model ? ', model ' + w.model : ''}${plan.others ? ` and ${plan.others.length} others` : ''}. At most ${money(plan.most)}${plan.items.length > 1 ? ` together, ${money(plan.dollars)} for each` : ''}, and ${plan.minutes} minutes for each.`, REPORTS_LONG)
+    say(`By ${workers.nameOf(w)}${w.model ? ', model ' + w.model : ''}${plan.others ? ` and ${plan.others.length} others` : ''}. At most ${money(plan.most)}${plan.items.length > 1 ? ` together, ${money(plan.dollars)} for each` : ''}, and ${plan.minutes} minutes for each.`, COSTS + ' ' + REPORTS_LONG)
     if (kind === 'build' && plan.first) say(`An AI does on this computer what the pages in canon/ say. So read them before the first build.`)
     for (const r of plan.replace) say(`In ${r.folder}/ there is something that the app didn’t put there, or that has changed since: ${some(r.files.map(f => f.file))}. The next build won’t have it, and it is kept with the earlier builds.${r.saved && r.storage ? ` If the software saved it, the pack Storage helps, because it tells builders to save things where they stay: canon pack storage --keep "${r.part}"` : ''}`)
   }
@@ -236,8 +240,19 @@ class Cli {
     }
     return 0
   }
+  async still() { // the app was ended here, and may run on for others
+    const l = await leave.everywhere(); if (l.length) this.out(`The app still runs for ${list(l.map(x => `${x.name} (${x.place})`))}. To end it there too, type: canon stop --everywhere`)
+  }
   async stop() {
-    await this.project({ fresh: false }); const r = await running(this.P), open = this.s.working
+    if (this.o.everywhere) {
+      const { ended, left } = await leave.end(await leave.everywhere()), names = l => list(l.map(x => `${x.name} (${x.place})`))
+      if (left.length) throw new Problem(`The app didn’t end for ${names(left)}. End it with: kill -9 ${left.map(x => x.pid).join(' ')}`)
+      this.out(ended.length ? `The app was ended for ${names(ended)}.` : 'The app isn’t open for any project.'); this.print({ ended: ended.map(({ name, place }) => ({ name, place })) }); return 0
+    }
+    await this.project({ fresh: false, list: false }); this.s = this.app.load(); const r = await running(this.P), open = this.s.working || []
+    const code = await this.halt(r, open); await this.still(); return code
+  }
+  async halt(r, open) {
     if (!r) { if (open.length) await this.does('recover', {}, async () => ({})); this.out(open.length ? 'Nothing is going on any more. What was cut off is kept.' : 'Nothing is going on.'); this.print({ jobs: [] }); return 0 }
     let jobs; try { jobs = (await ask(r.address, '/api/do', { what: 'stop' }, r.secret)).jobs } catch (e) { jobs = await this.stopped(open, e); if (!jobs.length) { this.out('Nothing is going on any more.'); this.print({ jobs }); return 0 } }
     this.out(jobs.length ? jobs.map(j => `Stopped: ${j.kind}${j.part ? ' of ' + j.part : ''}, number ${j.number}.`).join('\n') : 'Nothing is going on.'); this.print({ jobs }); return 0
@@ -245,7 +260,7 @@ class Cli {
 
   // No answer came. The other one may have ended before it could give one, so what is written in .canon/ decides.
   async stopped(open, e) {
-    const last = Math.max(0, ...this.s.jobs.map(j => j.number)), was = new Set(open.map(j => j.number))
+    const last = Math.max(0, ...(this.s.jobs || []).map(j => j.number)), was = new Set(open.map(j => j.number))
     for (const until = Date.now() + 10000; ;) {
       const jobs = this.app.load().jobs.filter(j => was.has(j.number) || j.number > last), left = jobs.filter(j => ['waiting', 'running'].includes(j.state))
       if (!left.length) return jobs.filter(j => ['stopped', 'cut_off'].includes(j.state))
@@ -292,7 +307,7 @@ class Cli {
   }
   async projects() {
     if (this.o.forget) { const e = projects.forget(this.o.forget); this.out(`${e.name} isn’t on the list any more. Nothing was deleted.`); this.print({ forgotten: e.name }); return 0 }
-    const l = projects.all(); this.print({ projects: l.map(({ colours, ...e }) => e) }); for (const e of l) this.out(`${e.name}: ${sentence(e.stands)}`, `  ${e.folder || e.address}${e.branch ? ', branch ' + e.branch : ''}`); return 0
+    const l = await Promise.all(projects.all().map(openNow)); this.print({ projects: l.map(({ colours, ...e }) => e) }); for (const e of l) this.out(`${e.name}: ${e.open ? 'Open now. ' : ''}${sentence(e.stands)}`, `  ${e.folder || e.address}${e.branch ? ', branch ' + e.branch : ''}`); return 0
   }
   async changes() {
     await this.project(); const part = this.words[0] && this.part(this.words[0]).name; let since; if (this.o.since) since = dayOf(this.o.since)
@@ -305,14 +320,31 @@ class Cli {
     return 0
   }
   async share() { await this.project(); this.err(WARNING); const r = share(this.app, this.words[0], { replace: !!this.o.replace }); this.out(`The copy is in ${r.folder}. Any web host can serve it. To renew it, run this again.`); this.print(r); return 0 }
+  async remove() { // only somebody at a terminal can agree to this
+    if (!process.stdin.isTTY || this.json) throw new Problem('Nothing was removed. “canon remove” asks before it deletes anything, so somebody has to type it in a terminal.')
+    const { ended, left } = await leave.end(await leave.everywhere()), name = x => `${x.name} (${x.place})`
+    if (left.length) throw new Problem(`The app didn’t end for ${list(left.map(name))}, so nothing was removed. End it with: kill -9 ${left.map(x => x.pid).join(' ')}  Then type canon remove again.`)
+    if (ended.length) this.out(`The app was ended for ${list(ended.map(name))}.`)
+    const had = leave.memories(), k = leave.kept()
+    if (!k.list.length) { leave.forgetAll(); this.out('The app keeps nothing for itself on this computer.') } else {
+      this.out(`For itself, the app keeps this in ${k.folder}, ${leave.room(k.size)} together:`, ...k.list.map(x => `  ${x.file}: ${x.what}, ${leave.room(x.size)}`))
+      if (!(await yes('Delete it?'))) { this.out('Nothing was deleted. To take the app off all the same, type the command below. What is named above then stays.'); this.program(); return 1 }
+      this.out(leave.forgetAll() ? 'It is deleted.' : `It is deleted. Something else is in ${k.folder}, and was left there.`)
+    }
+    if (had.length) this.out('', `${count(had.length, 'project has', 'projects have')} a folder .canon/ with what the app remembers of ${had.length === 1 ? 'it' : 'them'}: the answers, the earlier builds and what they cost.`, 'The descriptions, and what was built and is in use, stay in any case.')
+    for (const p of had) if (await yes(`Delete .canon/ of ${p.name}, in ${p.place}, ${leave.room(p.size)}? Earlier builds go with it, also what the software had saved in them.`)) { fs.rmSync(path.join(p.folder, '.canon'), { recursive: true, force: true }); this.out(`It is deleted in ${p.place}.`) } else this.out(`It stays in ${p.place}.`)
+    this.program(); return 0
+  }
+  program() { const u = leave.uninstall(); this.out('', ...(u.command ? ['Last, this takes away the program itself. Type:', `  ${u.command}`] : ['Last, the program itself is this folder. Delete it if you don’t need it:', `  ${u.folder}`])) }
   async guide() {
-    const n = this.words[0]; if (n) { const x = n.replace(/^canon\//, '').replace(/\.md$/, '') + '.md', f = path.join(OWN, x); if (x.includes('..') || !fs.existsSync(f)) throw new Problem(`Canon has no page “${n}”. Some that it has: process, process/large, process/checking, process/faults, process/messages, mechanics/pages, packs, app/command.`); const t = fs.readFileSync(f, 'utf8'); this.out(t.trim()); this.print({ page: x, text: t }); return 0 }
+    const n = this.words[0]; if (n) { const c = canonPage(n); if (!c) throw new Problem(`Canon has no page “${n}”. Some that it has: process, process/large, process/checking, process/faults, process/messages, mechanics/pages, packs, app/command.`); this.out(c.text.trim()); this.print(c); return 0 }
     const read = f => fs.readFileSync(path.join(OWN, f), 'utf8'), steps = read('process.md').split('\n').filter(l => /^\d+\. /.test(l)).map(l => l.replace(/\]\([^)]*\)/g, '').replace(/\[/g, '')), first = read('canon.md').split('\n').find(l => l.trim() && !l.startsWith('#'))
     const t = [`Canon is ${first[0].toLowerCase()}${first.slice(1)} The description is a folder of text files, canon/, whose pages link to each other. An AI builds from it into made/, and another one tries every line.`, '', 'How to work with it:', ...steps, '', 'Faults go onto the pages and not into the code. Nobody mends what is in made/ by hand, because the next build replaces it. Find the line that the fault belongs to, and say there what should be so.', 'A person decides about money and about what nobody could tell. So ask before you add --yes, --trust or --replace, and don’t accept a line in somebody’s place.', '', 'How a page is written: a title, an opening paragraph, and lines that can be tried one by one. A line that links to another page opens into it. Change pages with any editor. A page says so when something is firm, which means exactly as written.', '', 'The commands:', HELP, '', 'Begin with: canon status --json. To read more: canon guide process/large, or any other page of Canon, such as process/checking, process/faults or mechanics/pages.'].join('\n')
     this.out(t); this.print({ text: t }); return 0
   }
 }
 const REPORTS = 'as the AI reports it. With a subscription it counts towards that, and isn’t charged.'
+const COSTS = 'This costs money, or counts towards your subscription if you have one.'
 const REPORTS_LONG = 'Amounts are what the AI reports. With a subscription they count towards that, and aren’t charged.'
 const cost = n => typeof n === 'number' ? money(n) : 'not known'
 const hasMore = dir => { try { return fs.readdirSync(dir).some(f => !/^notes\.(md|txt)$/i.test(f)) } catch { return false } }

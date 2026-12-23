@@ -28,6 +28,7 @@ const colour = id => p?.colour?.(page(id) ? id : state.picture.first) || 'var(--
 const dot = id => h('span.dot', { style: 'background:' + colour(id) })
 const SIGNS = {
   not_true: ['Something isn’t true', '--red', [['circle', { cx: 10, cy: 10, r: 8.5, fill: 'currentColor', stroke: 'none' }], ['path', { d: 'M7 7l6 6M13 7l-6 6', stroke: 'var(--paper)', 'stroke-width': 2.2 }]]],
+  own: ['Your own, which was there before its description', '--soft', [['path', { d: 'M3 9.500L10 3.500l7 6M5 8.500V16.500h10V8.500' }]]],
   never_built: ['Never built', '--soft', [['circle', { cx: 10, cy: 10, r: 7.5 }]]],
   changed: ['Changed since it was built', '--ink', [['path', { d: 'M4 16l1-4 8.5-8.5 3 3L8 15z' }]]],
   perhaps_changed: ['Perhaps changed, because the page about the whole did', '--soft', [['path', { d: 'M3 11c2.3-4 4.700-4 7 0s4.700 4 7 0' }]]],
@@ -63,7 +64,7 @@ function moved(to) {
   const only = to.page === at.page && to.reading && at.reading
   if (place() !== to.place) history[only ? 'replaceState' : 'pushState']({ panel: null }, '', hash(to.place))
   if (tour && to.place !== tourAt && to.page !== tourPage) tour = 0
-  if (mode && mode.kind !== 'edit' && mode.kind !== 'start') mode = null
+  if (mode && mode.kind !== 'edit' && mode.kind !== 'start' && !(mode.kind === 'counts' && to.page === state.picture.first)) mode = null
   at = to; if (!only) open = false
   const n = Number((/:(\d+)/.exec(to.place) || [])[1]); if (bench && benchAt === to.page) bench.show(n ? { line: n } : undefined)
   if (light) benchFor()
@@ -138,16 +139,17 @@ function news(id) { const n = state.news, i = n.order.indexOf(id); if (i < 0) re
 const atWhole = () => at.place === '' || (at.page === state.picture.first && !at.reading)
 function here() { // what is said about what is in view: { say, more, one, others }
   const whole = atWhole() && !(state.picture.pages.length === 1 && light), id = at.page, q = partOf(id), l = lineAt(), out = { say: '', more: [], one: null, others: [] }, may = own()
-  if (gone) return { say: 'The app isn’t running any more.', more: [h('p', null, 'Type ', h('code', null, 'canon'), ` in the folder ${state.place} to go on. This window comes back by itself.`)], one: null, others: [] }
+  if (gone) return { say: 'The app isn’t running any more.', more: [h('p', null, 'Type ', h('code', null, state.address ? `canon --in ${state.address}` : 'canon'), `${state.address ? '' : ` in the folder ${state.folder}`} to go on. This window comes back by itself.`)], one: null, others: [] }
   if (mode) return MODES[mode.kind]()
   if (tour) return touring()
   if (light) return inLight(whole ? null : id)
   if (l) return aboutLine(l)
   if (whole) {
-    const s = state.next; out.say = s.text; out.one = step(s)
+    const s = state.next, mine_ = s.what === 'build' && part(s.part)?.beside; out.say = s.text; out.one = step(s)
     if (COPY) { if (!localStorage.getItem('canon-shown')) out.one = { label: 'Show me how it works', act: () => { tour = 1; localStorage.setItem('canon-shown', '1'); stop(1) } } }
-    out.say = COPY && ['build', 'check', 'done', 'failed', 'look', 'perhaps'].includes(s.what) ? standing() : s.text.replace(/ (Look at|Look around|Read|Say what|Build|Have).*$/, '')
-    if (state.mode === 'look') out.more.push(h('p', null, 'This project was opened by its address, so it is only for looking. To work in it, get a folder of your own. Type this in a terminal:'), h('code.code', null, cloning()))
+    out.say = COPY && ['build', 'check', 'done', 'failed', 'look', 'perhaps'].includes(s.what) ? standing() : s.text.replace(/ (Look at|Look around|Read|Say what|Build\b|Check it|Have).*$/, '')
+    if (mine_) yourOwn(out, s.part)
+    if (state.mode === 'look') { out.say = state.about.replace(/\/(?=\w)/g, '/\u200b'); if (s.what !== 'look') out.more.push(h('p', null, s.text)); out.more.push(h('p', null, 'You can read all of it, and nothing in it can be changed here. To work in it, get a folder of your own. Type this in a terminal:'), h('code.code', null, cloning())) }
     if (state.picture.pages.length > 1 && !phone()) out.more.push(h('p.small', null, 'Or press a circle and look around.'))
     if (s.what === 'new' && !COPY) out.others.push({ label: 'Seen', act: () => act('seen') })
     if (may) partButtons(out, state.parts.find(x => x.first), true)
@@ -159,11 +161,12 @@ function here() { // what is said about what is in view: { say, more, one, other
   if (nw) { out.say = nw.text; out.one = nw.next ? { label: 'Go to the next one', act: () => go(nw.next) } : may || state.mode === 'look' ? { label: 'Seen', act: () => act('seen') } : null; if (nw.next && !COPY) out.others.push({ label: 'Seen, all of them', act: () => act('seen') }); if (q && may) partButtons(out, q); fromBuilder(out, q); return out }
   if (info(id).pack) { const k = state.packs.find(k => k.name === info(id).pack); out.say = 'This is a pack. Many projects can use it.'; if (k?.parts.length) out.more.push(h('p', null, `It is used in ${list(k.parts)}.`)); if (k && may) { out.others.push({ label: 'Where it is used', act: () => show_panel({ kind: 'pack', name: k.name }) }); if (k.again) out.more.push(h('p.small', null, `After a change to it, ${count(k.again, 'part has', 'parts have').toLowerCase()} to be built again.`)) } }
   else if (!q) out.say = 'No part is made from this page. Only its words can be looked at.'
-  else if (!q.built) { out.say = q.state === 'unknown' ? 'It isn’t known what was built here, or what is true.' : q.whole ? 'None of the parts was built yet.' : `${name} was never built.`; if (may && !q.whole) out.one = { label: `Build ${name}`, act: () => begin('build', [name]) } }
+  else if (!q.built && q.beside) { yourOwn(out, name); if (may && !q.whole) out.one = { label: `Build a second ${name}`, act: () => begin('build', [name]) } }
+  else if (!q.built) { out.say = state.mode === 'look' && q.state === 'unknown' ? `This is a page of ${state.name}, which is only for looking.` : q.whole ? 'None of the parts was built yet.' : `${name} was never built.`; if (may && !q.whole) out.one = { label: `Build ${name}`, act: () => begin('build', [name]) } }
   else if (bad.length) { out.say = `${count(bad.length, 'line here isn’t', 'lines here aren’t')} true.`; out.one = { label: bad.length > 1 ? 'Look at the first one' : 'Look at it', act: () => go(`${bad[0].page}:${bad[0].number}`) } }
   else if (q.state === 'changed' && (touched || id === q.page)) { out.say = `${q.changed || q.why.replace(/ since this was built\.$/, '')} since ${name} was built.`; if (may) out.one = { label: `Build ${name} again`, act: () => begin('build', [name]) } }
   else if (q.state === 'perhaps_changed' && id === q.page) { out.say = q.why; if (may) out.one = { label: `Build ${name} again`, act: () => begin('build', [name]) } }
-  else if (open_.length) { out.say = open_.length === lines.length ? 'Nobody has tried these lines yet.' : `Nobody has tried ${open_.length === 1 ? 'one line' : open_.length + ' lines'} here yet.`; if (may) out.one = { label: `Check ${name}`, act: () => begin('check', [name]) } }
+  else if (open_.length) { out.say = open_.length === lines.length ? q.old && q.untried === q.lines.length ? `${name} is there already, and nobody has tried it yet.` : 'Nobody has tried these lines yet.' : `Nobody has tried ${open_.length === 1 ? 'one line' : open_.length + ' lines'} here yet.`; if (may) out.one = { label: `Check ${name}`, act: () => begin('check', [name]) } }
   else if (dunno.length) { out.say = `Nobody could tell whether ${dunno.length === 1 ? 'one line here is' : dunno.length + ' lines here are'} true. Look yourself.`; out.one = { label: 'Look at it', act: () => go(`${dunno[0].page}:${dunno[0].number}`) } }
   else out.say = q.lines.some(x => under.has(x.page) && x.accepted) ? 'Every line here is true or was accepted.' : 'Every line here is true.'
   if (out.one && now.working.some(j => j.part === name) && /^(Build|Check)/.test(out.one.label)) { out.one = null; out.more.push(h('p', null, 'It is being worked on just now.')) }
@@ -174,14 +177,18 @@ function here() { // what is said about what is in view: { say, more, one, other
   fromBuilder(out, q)
   return out
 }
+function yourOwn(out, name) { // software that was there before its description
+  out.say = `Your own ${name} stays as it is.`; out.more.push(h('p', null, 'Building makes a second one beside it, from these pages alone, so that you can see whether they say everything.'))
+  if (!COPY) out.others.push({ label: 'How to go on from there', act: () => show_panel({ kind: 'existing' }) })
+}
 function nowhere(out, id) { const l = info(id).broken || [], b = l[0]; if (!b) return; out.more.push(h('p', null, b.pack ? `${b.text} is a pack on your shelf, and isn’t in this folder yet.` : `“${b.text}” leads to a page that isn’t written yet.`)); for (const x of l.slice(0, 2)) out.others.push({ label: x.pack ? `Copy the pack ${x.text}` : `Write “${x.text}”`, act: () => broken(x) }) }
-function standing() { const bad = state.parts.reduce((t, q) => t + q.not_true, 0), all = state.parts.reduce((t, q) => t + q.lines.length, 0), yes_ = state.parts.reduce((t, q) => t + q.true + q.accepted, 0); return !state.parts.some(q => q.built) ? 'This is the description of software that isn’t built yet.' : bad ? `${count(bad, 'line isn’t', 'lines aren’t')} true.` : yes_ === all ? 'Everything here is true.' : 'It was built from these pages, and not every line was tried yet.' }
+function standing() { const bad = state.parts.reduce((t, q) => t + q.not_true, 0), all = state.parts.reduce((t, q) => t + q.lines.length, 0), yes_ = state.parts.reduce((t, q) => t + q.true + q.accepted, 0); return state.parts.some(q => q.beside) ? 'This is the description of software that was there before it.' : !state.parts.some(q => q.built) ? 'This is the description of software that isn’t built yet.' : bad ? `${count(bad, 'line isn’t', 'lines aren’t')} true.` : yes_ === all ? 'Everything here is true.' : state.parts.some(q => q.old) ? 'Not every line was tried yet.' : 'It was built from these pages, and not every line was tried yet.' }
 function partButtons(out, q, whole) { // Build and Check stand where somebody is in a part, and name it
   if (!q) return
   const has = l => out.one?.label.startsWith(l) || out.others.some(o => o.label.startsWith(l)), names = state.parts.filter(x => !x.whole)
   if (whole && names.length === 1) { q = names[0]; whole = false }
   const busy = k => now.working.some(j => j.kind === k && (q.whole || j.part === q.name))
-  if (!has('Build') && !busy('build')) out.others.push({ label: `Build ${q.name}${q.built && !q.whole ? ' again' : ''}`, act: () => begin('build', q.whole ? null : [q.name]) })
+  if (!has('Build') && !busy('build')) out.others.push({ label: `Build ${q.beside && !q.whole ? 'a second ' : ''}${q.name}${q.built && !q.whole ? ' again' : ''}`, act: () => begin('build', q.whole ? null : [q.name]) })
   if (q.built && !has('Check') && !busy('check')) out.others.push({ label: `Check ${q.name}`, act: () => begin('check', q.whole ? null : [q.name]) })
   const o = whole ? names.filter(x => x.built && x.start !== '') : [q]
   if (!q.whole && q.built && q.start !== '' && !has('Open')) out.others.push({ label: `Open ${q.name}`, act: () => openMade(q.name) }); else if (q.whole && o.length) out.others.push({ label: o.length === 1 ? `Open ${o[0].name}` : 'Open', act: () => o.length === 1 ? openMade(o[0].name) : show_panel({ kind: 'menu' }) })
@@ -200,7 +207,7 @@ function aboutLine(l) {
   const saw = (cls = '') => r.saw && out.more.push(h('p.saw' + cls, null, r.saw)), tried = state.jobs.find(j => j.number === r.check), when = () => tried?.ended && out.more.push(h('p.small.soft', null, `Tried ${/^\d/.test(day(tried.ended)) ? 'on ' : /day$/.test(day(tried.ended)) && !/^(to|yester)day/.test(day(tried.ended)) ? 'on ' : ''}${day(tried.ended)}.`))
   if (r.accepted) { out.say = 'This line was accepted as it is.'; out.more.push(h('p', null, r.accepted)); if (r.saw) out.more.push(h('p.saw', null, r.saw)); when() }
   else if (r.answer === true) { out.say = 'This line is true.'; saw(); when() }
-  else if (r.answer === undefined) { out.say = q.built ? 'Nobody has tried this line yet.' : 'Nothing was built from this line yet.'; if (r.before) out.more.push(h('p', null, `Before it was built again, it ${r.before.answer === true ? 'was true' : r.before.answer === false ? 'wasn’t true' : 'was one that nobody could tell'}.${r.before.saw ? ` What was seen then: ${r.before.saw}` : ''}`)); if (may) { if (q.built) out.one = { label: `Check ${q.name}`, act: () => begin('check', [q.name]) }; else if (!q.whole) out.one = { label: `Build ${q.name}`, act: () => begin('build', [q.name]) } } }
+  else if (r.answer === undefined) { out.say = q.built ? 'Nobody has tried this line yet.' : q.state === 'unknown' ? 'Nobody knows here whether this line is true.' : q.beside ? 'Nobody has tried this line.' : 'Nothing was built from this line yet.'; if (q.beside) out.more.push(h('p', null, `It can be tried with a second ${q.name}, built from these pages.`)); if (r.before) out.more.push(h('p', null, `Before it was built again, it ${r.before.answer === true ? 'was true' : r.before.answer === false ? 'wasn’t true' : 'was one that nobody could tell'}.${r.before.saw ? ` What was seen then: ${r.before.saw}` : ''}`)); if (may) { if (q.built) out.one = { label: `Check ${q.name}`, act: () => begin('check', [q.name]) }; else if (!q.whole) out.one = { label: `Build ${q.beside ? 'a second ' : ''}${q.name}`, act: () => begin('build', [q.name]) } } }
   else {
     out.say = r.answer === false ? 'This line isn’t true. Is it the words or the software?' : 'Nobody could tell whether this is true. Look yourself.'; saw(r.answer === false ? '.no' : ''); when()
     out.choices = answers(q, r)
@@ -210,6 +217,7 @@ function aboutLine(l) {
   return out
 }
 const MODES = {
+  counts: () => ({ say: 'From now on the pages in canon/ are the ones that count.', more: [h('p', null, 'The old ones stay where they are, and the app doesn’t read them any more. Change a page here, or in canon/.')], one: { label: 'Go on', act: () => { mode = null; open = false; render() } }, others: [] }),
   accept() {
     const t = h('textarea', { rows: 3, value: mode.why || '', oninput: e => { mode.why = e.target.value }, required: true })
     return { say: 'Why is it fine like this?', more: [mode.saw ? h('p.saw', null, mode.saw) : null, h('label.field', null, 'Others read this later.', t)], one: { label: 'Accept it', act: async () => { if (!t.value.trim()) { t.focus(); return toast('Say why first, in a few words.', true) } await act('accept', { part: mode.part, line: mode.line, why: t.value }); mode = null; open = false; await fresh() } }, others: [{ label: 'Leave it', act: () => { mode = null; render() } }] }
@@ -256,7 +264,7 @@ function render() {
   const small = phone() && !open && (mode ? edits : at.reading || low())
   if (phone()) {
     const one = v.choices ? { label: 'What now?', act: () => { open = true; render() } } : v.one
-    m.replaceChildren(...(small ? [h('div.one', null, at.place !== '' || light ? back() : h('span', { style: 'width:12px' }), h('button.tell', { onclick: () => { open = true; render() }, 'aria-expanded': 'false' }, h('span', { 'aria-live': 'polite' }, v.say, h('small', { id: 'working' })), icon.up()), one ? button(one.label, one.act, 'ink') : null), about]
+    m.replaceChildren(...(small ? [h('div.one', null, at.place !== '' || light ? back() : h('span', { style: 'width:12px' }), h('button.tell', { onclick: () => { open = true; render() }, 'aria-expanded': 'false' }, h('span', { 'aria-live': 'polite', style: state.mode === 'look' && atWhole() ? '-webkit-line-clamp:3' : null }, v.say, h('small', { id: 'working' })), icon.up()), one ? button(one.label, one.act, 'ink') : null), about]
       : [low() && mode ? null : h('div.bar', null, project, two), way, h('p.said', { 'aria-live': 'polite', onclick: () => { if (at.reading || edits || low() && !mode) { open = false; render() } } }, v.say), h('div.stack', null, v.more), choices ? h('div.stack', null, choices) : null, v.one ? button(v.one.label, v.one.act, 'ink') : null, v.others.length ? others(v.others) : null, v.after?.length ? h('div.stack', null, v.after) : null, waits, trouble, h('div', { id: 'work' }), about]).filter(Boolean))
     m.classList.toggle('up', open || !!mode)
     strip()
@@ -301,7 +309,7 @@ function inLight(id) {
   } else { out.say = 'Nobody has looked at this page yet.'; if (phone()) out.more.push(h('p', null, ASKS)); if (own() && phone()) out.one = { label: 'Ask others', act: () => begin('light', [id]) }; if (to) out.others.push(to) }
   return out
 }
-const ASKS = 'About four AIs get only these words and say what they would make of them, so that you see what isn’t said, and it costs cents as a rule and $4 at most.'
+const ASKS = 'About four AIs get only these words and say what they would make of them, so that you see what isn’t said, and it costs cents as a rule and $4 at most. With a subscription it counts towards that, and isn’t charged.'
 const closeBench = () => { $('bench').hidden = true; $('bench').replaceChildren(); bench = null; benchAt = null; document.body.classList.remove('lighted') }
 function benchView(id) {
   const g = page(id), num = new Map(g.lines.map(l => [l.text, l.number])), pic = x => x && x.picture ? { ...x, picture: 'light/' + x.picture } : x
@@ -335,12 +343,12 @@ function starting() {
   if (mode.problem) return { ...out, say: 'That can’t be started.', more: [h('p', null, mode.problem)] }
   if (!plan) return { ...out, say: 'One moment …' }
   const names = plan.items.map(i => i.part || (i.pages ? list(i.pages.slice(0, 3).map(title)) + (i.pages.length > 3 ? ` and ${i.pages.length - 3} more` : '') : state.name))
-  if (mode.pick) { const real = state.parts.filter(q => !q.whole); out.say = 'Which parts should be built?'; if (!mode.work.parts) mode.work.parts = plan.items.map(i => i.part); if (real.length > 1) out.more.push(h('div.stack', null, real.map(q => h('label.tick', null, h('input', { type: 'checkbox', checked: mode.work.parts.includes(q.name), onchange: e => { mode.work.parts = e.target.checked ? [...mode.work.parts, q.name] : mode.work.parts.filter(n => n !== q.name); if (mode.work.parts.length) replan(); else { mode.plan = { ...plan, items: [], most: 0, replace: [], trust: [] }; $('margin').dataset.mode = ''; render() } } }), h('span', null, h('b', null, q.name), h('span.small.soft', { style: 'display:block' }, q.why)))))) } else out.say = names.length ? `${KIND} ${list(names)}${work.kind === 'build' && plan.items.every(i => part(i.part)?.built) ? ' again' : ''}?` : work.kind === 'check' ? 'Every line here has an answer.' : 'There is nothing to do.'
+  if (mode.pick) { const real = state.parts.filter(q => !q.whole); out.say = 'Which parts should be built?'; if (!mode.work.parts) mode.work.parts = plan.items.map(i => i.part); if (real.length > 1) out.more.push(h('div.stack', null, real.map(q => h('label.tick', null, h('input', { type: 'checkbox', checked: mode.work.parts.includes(q.name), onchange: e => { mode.work.parts = e.target.checked ? [...mode.work.parts, q.name] : mode.work.parts.filter(n => n !== q.name); if (mode.work.parts.length) replan(); else { mode.plan = { ...plan, items: [], most: 0, replace: [], trust: [] }; $('margin').dataset.mode = ''; render() } } }), h('span', null, h('b', null, q.name), h('span.small.soft', { style: 'display:block' }, q.why)))))) } else out.say = names.length ? `${KIND} ${work.kind === 'build' && names.length === 1 && part(names[0])?.beside ? 'a second ' : ''}${list(names)}${work.kind === 'build' && plan.items.every(i => part(i.part)?.built) ? ' again' : ''}?` : work.kind === 'check' ? 'Every line here has an answer.' : 'There is nothing to do.'
   if (!plan.items.length) { if (work.kind === 'check') out.others.unshift({ label: 'Try all of them again', act: () => { mode.work.again = true; return replan() } }); return out }
   for (const i of plan.items) { const bits = [i.lines ? `${i.lines} ${i.lines === 1 ? 'line' : 'lines'} will be tried${i.goes > 1 ? `, in ${i.goes} goes` : ''}.` : '', i.last ? `The last time it cost ${money(i.last.cost)}.` : 'There is no earlier cost to compare with.']; out.more.push(h('p', null, plan.items.length > 1 ? h('b', null, (i.part || names[plan.items.indexOf(i)]) + ': ') : '', bits.join(' '))) }
   const w = plan.worker, kinds = state.claude ? 'Claude Code' : ''
   if (w.problem) out.more.push(h('p', { role: 'alert' }, w.problem)); else out.more.push(h('p', null, `By ${w.name}${w.model ? `, model ${w.model}` : ''}${plan.others ? `, and ${plan.others.length} others who don’t see each other` : ''}. `, h('b', null, `At most ${money(plan.most)}`), ` and ${plan.minutes} minutes${plan.items.length > 1 ? ' for each' : ''}.`))
-  out.more.push(h('p.small.soft', null, 'Amounts are what the AI reports. With a subscription they count towards that, and aren’t charged.'))
+  out.more.push(h('p.small.soft', null, h('b', null, 'This costs money, or counts towards your subscription if you have one.'), ' Amounts are what the AI reports. With a subscription they count towards that, and aren’t charged.'))
   const who = h('input', { value: mode.work.worker ?? (w.kind === 'command' ? w.command : ''), placeholder: kinds, spellcheck: false, autocapitalize: 'off' }), model = h('input', { value: mode.work.model ?? w.model ?? '', placeholder: 'the usual one', spellcheck: false, autocapitalize: 'off', list: 'models' }), change = () => { mode.work.worker = who.value.trim() || undefined; mode.work.model = model.value.trim() || undefined; if (!who.value.trim() && w.kind === 'command' && state.claude) mode.work.worker = 'Claude Code'; mode.remember = true; return replan() }
   who.addEventListener('change', change); model.addEventListener('change', change)
   out.more.push(h('details', { open: !!w.problem || !!mode.remember }, h('summary', { style: 'cursor:pointer;min-height:32px' }, 'Another AI or model'), h('div.stack', null, h('label.field', null, state.claude ? 'The command. Empty means Claude Code.' : 'The command. It reads a message and works in the folder it is started in.', who), h('label.field', null, 'The model', model), h('datalist', { id: 'models' }, ['haiku', 'sonnet', 'opus'].map(m => h('option', { value: m }))), h('p.small.soft', null, 'It is remembered for the next time.'))))
@@ -404,7 +412,7 @@ async function drawPanel() {
 }
 const item = (dot_, name, text, onclick, red) => h(onclick ? 'button.item' : 'div.item', onclick ? { onclick: trying(onclick) } : null, dot_, h('span', null, h('b', null, name), h(red ? 'span.small.red' : 'span.small.soft', null, text)))
 const said = 'As the AI reports it. With a subscription it counts towards that, and isn’t charged.'
-const howMany = q => { const n = q.lines.length; return q.state === 'unknown' ? 'Nobody knows what was built' : !q.built ? 'Never built' : q.not_true ? `${q.not_true} of ${n} lines ${q.not_true === 1 ? 'isn’t' : 'aren’t'} true` : q.state === 'changed' ? 'Changed since it was built' : q.state === 'perhaps_changed' ? 'The page about the whole has changed since' : q.untried === n ? 'Built, and nobody has tried it yet' : q.untried ? `${q.true + q.accepted} of ${n} lines are true, and ${q.untried} not tried` : q.cannot_tell ? `${q.cannot_tell} of ${n} lines to look at yourself` : n === 1 ? 'Its line is true' : `All ${n} lines are true${q.accepted ? ' or accepted' : ''}` }
+const howMany = q => { const n = q.lines.length; return q.state === 'unknown' && !q.built ? 'Nobody knows what was built' : q.beside ? 'Your own, which stays as it is' : !q.built ? 'Never built' : q.not_true ? `${q.not_true} of ${n} lines ${q.not_true === 1 ? 'isn’t' : 'aren’t'} true` : q.state === 'changed' ? 'Changed since it was built' : q.state === 'perhaps_changed' ? 'The page about the whole has changed since' : q.untried === n ? q.old ? 'There already, and nobody has tried it yet' : 'Built, and nobody has tried it yet' : q.untried ? `${q.true + q.accepted} of ${n} lines are true, and ${q.untried} not tried` : q.cannot_tell ? `${q.cannot_tell} of ${n} lines to look at yourself` : n === 1 ? 'Its line is true' : `All ${n} lines are true${q.accepted ? ' or accepted' : ''}` }
 const what = c => c.pages.length === 1 ? (c.pages[0].how === 'A' ? 'A new page' : c.pages[0].how === 'D' ? 'A page less' : title(c.pages[0].page)) : c.pages.length ? `${c.pages.length} pages` : 'What was built'
 const changes = async () => made?.mark === mark && made.v ? made.v : (made = { mark, v: COPY ? copy.changes : await get('changes') }).v
 const byItself = k => k.chosen && !k.named && !k.refused
@@ -413,22 +421,24 @@ const packRow = (q, k, of) => h('div.choice', null, h('span', null, h('b', null,
 const paid = () => state.jobs.filter(j => j.worker !== null)
 const cloning = () => `git clone ${state.address}\ncd ${state.address.replace(/\.git$/, '').split(/[/:]/).pop()}\ncanon`
 const PANELS = {
-  async menu() {
-    const c = await changes().catch(() => ({ git: false, list: [] })), others = COPY ? [] : (await get('projects')).projects, w = paid(), month = new Date().toISOString().slice(0, 7), mine_ = w.filter(j => j.started?.slice(0, 7) === month), known = l => l.filter(j => typeof j.cost === 'number'), sum = l => known(l).reduce((t, j) => t + j.cost, 0), ls = mine_.length ? mine_ : w, kinds = [['build', 'build', 'builds'], ['check', 'check', 'checks'], ['light', 'look at how clear it is', 'looks at how clear it is'], ['explain', 'explanation', 'explanations']].map(([k, a, b]) => { const n = ls.filter(j => j.kind === k).length; return n ? count(n, a, b).toLowerCase() : null }).filter(Boolean)
+  async menu(v) {
+    const c = await changes().catch(() => ({ git: false, list: [] })), w = paid(), month = new Date().toISOString().slice(0, 7), mine_ = w.filter(j => j.started?.slice(0, 7) === month), known = l => l.filter(j => typeof j.cost === 'number'), sum = l => known(l).reduce((t, j) => t + j.cost, 0), ls = mine_.length ? mine_ : w, kinds = [['build', 'build', 'builds'], ['check', 'check', 'checks'], ['light', 'look at how clear it is', 'looks at how clear it is'], ['explain', 'explanation', 'explanations']].map(([k, a, b]) => { const n = ls.filter(j => j.kind === k).length; return n ? count(n, a, b).toLowerCase() : null }).filter(Boolean)
+    const another = COPY ? null : h('div.another', null, button('Open another one', () => show_panel({ kind: 'open' })))
     const used = state.packs.filter(k => k.parts.length), newer = state.packs.filter(k => k.newer)
-    return h('div.columns', null,
+    return h('div.menu', null, another, h('div.columns', null,
       h('section', null, h('h3', null, state.parts.length === 1 ? 'How it stands' : 'The parts'), state.parts.map(q => item(dot(q.page), q.name, howMany(q), () => show_panel({ kind: 'part', name: q.name }), q.not_true > 0))),
       c.list.length || c.git === false ? h('section', null, h('h3', null, 'What has changed'), c.git === false ? h('p.soft', null, 'Git keeps no history of this folder, so nobody can say.') : [c.list.slice(0, 3).map(x => item(null, x.message.split('\n')[0] || 'Without a word about it', `${x.id === 'now' ? 'Just now' : Day(x.when)}. ${what(x)}`, () => show_panel({ kind: 'change', id: x.id }))), c.list.length > 3 ? link(`All ${c.list.length} changes`, () => show_panel({ kind: 'changes' })) : null, state.news.count && !COPY ? link('Take the marks of what is new away', async () => { await act('seen'); toast('Nothing is marked as new any more.') }) : null]) : null,
       w.length ? h('section', null, h('h3', null, 'Work and what it cost'), h('p', null, `${known(ls).length ? money(sum(ls)) : 'The cost isn’t known'}${mine_.length ? ` in ${new Date().toLocaleDateString('en-GB', { month: 'long' })}` : ''}, for ${list(kinds)}.${known(ls).length && known(ls).length < ls.length ? ` For ${count(ls.length - known(ls).length, 'of them', 'of them').toLowerCase()} the cost isn’t known.` : ''}`), h('p.small.soft', null, said), link('See each of them', () => show_panel({ kind: 'work' }))) : null,
       state.explained || !COPY ? h('section', null, h('h3', null, 'Explained in short'), state.explained ? [markdown(state.explained.text), h('p.small.soft', null, `${state.explained.by}, ${day(state.explained.when)}`)] : h('p.soft', null, 'An AI can read all of it and say in a few sentences what this is, and what has been going on.'), COPY ? null : link(state.explained ? 'Explain it again' : 'Explain it to me', () => begin('explain'))) : null,
       h('section', null, h('h3', null, 'Packs'), h('p', null, used.length ? `Made with ${list(used.map(k => k.title))}.` : 'Descriptions that many projects can use. A builder takes those that fit.'), own() && state.parts.some(q => q.packs.some(byItself)) ? [h('p.small.soft', null, 'The builder chose these by itself:'), state.parts.flatMap(q => q.packs.filter(byItself).map(k => packRow(q, k, !q.first)))] : null, newer.length ? h('p', null, `${list(newer.map(k => k.title))} ${newer.length === 1 ? 'has' : 'have'} changed where ${newer.length === 1 ? 'it' : 'they'} came from.`) : null, link('Look at the packs', () => show_panel({ kind: 'packs' }))),
       state.mode === 'look' && state.branches.length > 1 ? h('section', null, h('h3', null, 'Branch'), h('label.field', null, 'What is shown', h('select', { onchange: trying(async e => { await act('branch', { branch: e.target.value }); closePanel(); location.hash = '' }) }, state.branches.map(b => h('option', { value: b, selected: b === state.branch }, b))))) : null,
-      COPY ? null : h('section', null, h('h3', null, 'Other projects'), others.map(e => item(e.folder && /^An empty/.test(e.stands) ? badge([]) : badgeOf(e), e.name, e.stands, () => openProject(e.folder || e.address, e.branch))), h('div.row', null, link('Open another one', () => show_panel({ kind: 'open' })), others.length ? link('Tidy the list', () => show_panel({ kind: 'tidy' })) : null)))
+      COPY ? null : h('section', null, h('h3', null, 'Other projects'), await opener(v, drawPanel, null, true), v.list.opened.length ? link('Tidy the list', () => show_panel({ kind: 'tidy' })) : null),
+      COPY ? null : h('p.small.soft', null, 'To take Canon off this computer, type ', h('code', null, 'canon remove'), '.')))
   },
   async part(v) {
     const q = part(v.name), b = q.builds.filter(j => j.state === 'done' || j.there), kept = b.filter(j => !j.in_use && j.there), running = now.running?.includes(q.name)
     const note = plain((q.notes || '').split('\n').slice(0, 2).join(' '))
-    return h('div.page', null, h('h2', null, q.name), h('p', null, q.why), h('div.row', null, button('Go to its page', () => go(q.page)), own() && q.built && !q.whole && q.start !== '' ? button(`Open ${q.name}`, () => { closePanel(); return openMade(q.name) }) : null, own() && running ? button('End it', async () => { await act('quit', { part: q.name }); toast('It was ended.') }) : null, own() && !q.whole ? button(`Build ${q.name}${q.built ? ' again' : ''}`, () => begin('build', [q.name])) : null, own() && q.built ? button(`Check ${q.name}`, () => begin('check', [q.name])) : null),
+    return h('div.page', null, h('h2', null, q.name), h('p', null, q.why), h('div.row', null, button('Go to its page', () => go(q.page)), own() && q.built && !q.whole && q.start !== '' ? button(`Open ${q.name}`, () => { closePanel(); return openMade(q.name) }) : null, own() && running ? button('End it', async () => { await act('quit', { part: q.name }); toast('It was ended.') }) : null, own() && !q.whole ? button(`Build ${q.beside ? 'a second ' : ''}${q.name}${q.built ? ' again' : ''}`, () => begin('build', [q.name])) : null, own() && q.built ? button(`Check ${q.name}`, () => begin('check', [q.name])) : null),
       h('section', null, ...[['not_true', 'Not true', x => x.answer === false && !x.accepted], ['to_look_at', 'Nobody could tell', x => x.answer === null && !x.accepted], ['done', 'Accepted', x => x.accepted]].flatMap(([s, name, f]) => { const l = q.lines.filter(f); return l.length ? [h('h3', null, name), ...l.map(x => h('button.item', { onclick: () => go(`${x.page}:${x.number}`) }, h('span', { style: 'margin-top:4px' }, sign(s)), h('span', null, h('span', null, `${x.number}. ${plain(x.line)}`), h('span.small.soft', null, x.accepted || x.saw || ''))))] : [] })),
       q.packs.length ? h('section', null, h('h3', null, 'Packs it was made with'), q.packs.map(k => h('div.item', null, h('span', { style: 'flex:1' }, h('b', null, k.title), h('span.small.soft', null, k.refused ? 'The page says now that it isn’t to be used' : k.named ? 'The page names it' : 'The builder chose it by itself')), byItself(k) && own() ? keepOrNot(q, k) : null))) : null,
       q.notes ? h('section', null, h('h3', null, 'What the builder wrote down'), h('p.small.soft', null, 'Most new lines for the pages come from here. If you want to keep something, put it on the page.'), markdown(q.notes)) : null,
@@ -452,9 +462,11 @@ const PANELS = {
       h('section', null, h('h3', null, 'Who uses it'), k.pages.length || k.elsewhere.length ? [k.pages.map(g => item(dot(g.page), g.title, 'Here', () => go(g.page))), k.elsewhere.map(e => h('p', null, `${e.page} in ${e.project}`))] : h('p.soft', null, k.chosen.length ? `No page names it. The builder of ${list(k.chosen)} chose it by itself.` : 'No page names it yet.')),
       own() ? h('section', null, free.length ? h('div.row', null, free.slice(0, 6).map(q => button(`Use it for ${q.name}`, async () => { await act('keep', { pack: k.name, part: q.name }); toast(`${k.title} is on the page of ${q.name} now.`); await fresh() }))) : null, k.from === 'project' ? [k.again ? h('p', null, `If you change it, ${count(k.again, 'part has', 'parts have').toLowerCase()} to be built again.`) : null, page(`packs/${k.name}.md`) ? h('div.row', null, button('Change it', () => edit(`packs/${k.name}.md`))) : null] : null) : null)
   },
+  async existing() { return h('div.page', null, markdown((await get('canon?page=process/existing')).text)) },
   async work_in() { return h('div.page', null, h('h2', null, 'A folder of your own'), h('p', null, 'This project was opened by its address. You can read all of it, but nothing in it can be changed, built or checked here. To work in it, get a copy of your own. Type this in a terminal:'), h('span.code', null, cloning()), h('p', null, 'An AI does what the pages say. So read them before you build something from them.')) },
   async tidy() { const l = (await get('projects')).projects; return h('div.page', null, h('h2', null, 'The list of projects'), h('p', null, 'Taking one off the list deletes nothing.'), h('section', null, l.map(e => h('div.item', null, h('span', { style: 'flex:1' }, h('b', null, e.name), h('span.small.soft', null, e.folder || e.address)), button('Take it off', async () => { await act('forget', { name: e.folder || e.address }); await drawPanel() }))))) },
-  async open(v) { return h('div.page', null, h('h2', null, 'Open another project'), await chooser(v, openProject)) },
+  async open(v) { return h('div.page', null, h('h2', null, 'Open another project'), await opener(v, drawPanel, () => show_panel({ kind: 'folders' }))) },
+  async folders(v) { return h('div.page.browse', null, h('h2', null, 'Choose a folder'), await folders(v, drawPanel)) },
 }
 const STATES = { waiting: 'Waiting', running: 'Going on', done: 'Finished', failed: 'Failed', stopped: 'Stopped', cut_off: 'Cut off' }
 async function putBack(q, j, replace) {
@@ -463,28 +475,67 @@ async function putBack(q, j, replace) {
 }
 PANELS.ask = async v => h('div.page', null, h('h2', null, v.title), h('p', null, v.text), h('div.row', null, button(v.yes, v.act), button('Leave it', () => closePanel())))
 async function openProject(text, branch) { toast('Opening …'); const r = await act('open', { text, branch }); if (r.another) return toast(`${r.name} opens in another window.`, false, true); location.href = address(r.port) }
-async function chooser(v, choose, base) { // a folder, by looking through them or by its path, or an address
-  const l = await get('folders' + (v.at ? '?path=' + encodeURIComponent(v.at) : base ? '?path=' + encodeURIComponent(base) : '')), box = h('input', { value: v.typed ?? '', placeholder: state.git === 'no' ? '~/lemons' : '~/lemons or https://github.com/NAME/PROJECT', 'aria-label': state.git === 'no' ? 'A folder' : 'A folder or an address', spellcheck: false, autocapitalize: 'off', oninput: () => { v.typed = box.value } }), to = async at_ => { v.at = at_; v.typed = undefined; v.drawn = false; const n = await chooser(v, choose); out.replaceWith(n) }
-  const out = h('div.page', null, h('form', { style: 'display:contents', onsubmit: trying(async e => { e.preventDefault(); await choose(box.value) }) }, h('label.field', null, state.git === 'no' ? 'The path of a folder. A project can’t be fetched by its address here, because there is no git in a browser' : 'The path of a folder, or the address of a git repository', box), h('div.row', null, h('button.b', { type: 'submit' }, 'Open it'))),
-    h('section', null, h('h3', null, 'Or look for a folder'), h('p.small', null, h('code', null, l.path)), h('div.row', null, button(l.canon ? 'Open this folder' : 'Use this folder', () => choose(l.path)), l.up ? button('One up', () => to(l.up)) : null), l.folders.length ? l.folders.map(f => h('button.item', { onclick: trying(() => to(f.path)) }, h('span', null, h('b', null, f.name), f.canon ? h('span.small.soft', null, 'It has a description') : null))) : h('p.soft', null, 'There are no folders in it.')))
-  return out
+// Opening a project, in three ways: what is nearby, choosing a folder, and typing. `v` keeps what somebody has done so far,
+// `again` draws anew, and `browse` shows the folders here where the computer has no window for them.
+const few = () => innerHeight < 700 ? 3 : 6
+async function opener(v, again, browse, short) { // `short` is only the list
+  const l = v.list ||= await get('nearby'), now_ = e => e.open ? 'Open now. ' : '', near = l.nearby.map(e => [e, `${now_(e)}${e.place}. ${e.last}`]), before = l.opened.map(e => [e, `${now_(e)}${e.stands}. ${e.place}`]), all = [...near, ...before], n = v.all ? all.length : few(), git = state.git !== 'no'
+  // Where there isn't room for all, the one that was opened last is there too, so that somebody can go on with it.
+  const shown = all.length > n && near.length >= n && l.opened[0]?.folder ? [...near.slice(0, n - 1), before[0]] : all.slice(0, n)
+  const one = ([e, text]) => h('button.item', { title: `${e.name}: ${text}`, onclick: trying(() => openProject(e.folder || e.address, e.branch)) }, e.folder && /^An empty/.test(e.stands) ? badge([]) : badgeOf(e), h('span', null, h('b', null, e.name), h('span.small.soft', null, text)))
+  const rows = [shown.map(one), all.length > n ? link(`Show ${all.length - n} more`, () => { v.all = true; again() }) : null]
+  if (short) return h('div.opener', null, rows)
+  const choose = async () => {
+    v.waiting = true; again()
+    let got; try { got = await act('choose_folder', {}) } finally { v.waiting = false; if (!got?.none && !v.here) again() }
+    if (v.here) return; if (got.none) return browse(); if (got.closed) return toast('No folder was chosen.'); return openProject(got.folder)
+  }
+  const box = h('input', { value: v.typed ?? '', placeholder: git ? '~/lemons or https://github.com/NAME/PROJECT' : '~/lemons', 'aria-label': git ? 'A folder or an address' : 'A folder', spellcheck: false, autocapitalize: 'off', oninput: () => { v.typed = box.value } })
+  return h('div.opener', null, rows,
+    v.waiting ? h('div.stack', { role: 'status' }, h('p', null, 'Choose the folder in the window that this computer has opened.'), link('Show the folders here instead', async () => { v.here = true; v.waiting = false; browse(); await act('choose_end'); setTimeout(() => { v.here = false }, 1000) })) : button('Choose a folder…', choose),
+    h('form', { onsubmit: trying(async e => { e.preventDefault(); await openProject(box.value) }) }, h('label.field', null, git ? 'Or type the path of a folder, or the address of a git repository' : 'Or type the path of a folder. A project can’t be fetched by its address here, because there is no git in a browser', box), button('Open it', () => openProject(box.value))))
+}
+async function folders(v, again, back) { // one press goes into a folder, and the button for the one that is shown stays in sight
+  const l = await get('folders' + (v.at ? '?path=' + encodeURIComponent(v.at) : '')), to = at_ => async () => { const was = v.at; v.at = at_; try { await again() } catch (e) { v.at = was; throw e } }, name = l.trail.at(-1).name
+  const list_ = h('div.inside', { tabIndex: -1 }, l.folders.length ? l.folders.map(f => h('button.item', { onclick: trying(to(f.path)) }, f.canon ? badgeOf({ colours: 3 }) : icon.folder(), h('span', null, h('b', null, f.name), f.canon || f.pages || f.leads ? h('span.small.soft', null, f.canon ? 'It has a description' : f.pages ? 'It has pages that somebody wrote' : `It leads to ${f.leads}, which has a description`) : null))) : h('p.soft', null, 'There are no folders in it.'))
+  const name_ = h('input', { value: v.name ?? '', placeholder: 'Its name', 'aria-label': 'The name of the new folder', autocapitalize: 'off', oninput: () => { v.name = name_.value } })
+  if (v.making) setTimeout(() => name_.focus())
+  const make = trying(async () => { const r = await act('make_folder', { at: l.path, name: name_.value }); v.making = false; v.name = undefined; v.at = r.path; await again() }), making = on => () => { v.making = on; v.name = undefined; return again() }
+  return h('div.folders', null, h('nav.trail', { 'aria-label': 'Where this folder is' }, l.trail.map((t, i) => [i > 1 ? h('span', { 'aria-hidden': 'true' }, '/') : null, i < l.trail.length - 1 ? h('button', { type: 'button', onclick: trying(to(t.path)) }, t.name) : h('b', { 'aria-current': 'true' }, t.name)])), list_,
+    h('p.small', null, l.canon ? `${name} has a description.` : l.pages ? `${name} has pages that somebody wrote.` : l.general ? 'This folder is for everything. Press the one that you want.' : `${name} has no description yet. You can begin one there.`), v.making ? h('form.row', { onsubmit: e => { e.preventDefault(); make() } }, name_, h('button.b', { type: 'submit' }, 'Make it'), button('Leave it', making(false))) : null,
+    h('div.row', null, button('Open this one', () => openProject(l.path), 'ink', { title: l.path }), v.making ? null : button('New folder', making(true)), back ? button('Back', back) : null))
+}
+// The same on the whole page: what can be opened, or the folders.
+function opening(f, brand, say, more, back) {
+  const v = {}, put = (e, cls) => { f.replaceChildren(brand, h('div.simple' + cls, null, e)); f.scrollTop = 0 }
+  const show = async () => { const o = await opener(v, () => show().catch(e => toast(e.message, true)), look); put([h('p.said', null, say), more, o, back ? h('div', null, button('Back', back)) : null], '.open') }
+  const look = async () => put([h('p.said', null, 'Choose a folder'), await folders(v, look, () => show())], '.browse')
+  return show()
 }
 
 /* ---------- starting with nothing ---------- */
+let anew = false // somebody has said that the pages here aren't the description
 function beginning() {
   const f = $('full'), typed = f.querySelector('textarea')?.value; f.hidden = false; document.title = 'Canon'
   const brand = t => h('div.brand', null, badge([]), h('span', null, h('b', null, 'Canon'), h('span', { style: 'font-size:14px' }, t)))
   if (state.status === 'missing') return f.replaceChildren(brand(''), h('div.simple', null, h('p.said', null, `${state.name} hasn’t been fetched yet.`), h('p', null, state.trouble || 'It is a project of somebody else’s, and is opened by its address.'), h('div', null, button('Fetch it', async () => { toast('Fetching …'); await act('fetch'); await fresh() }, 'ink'))))
   if (state.status === 'choose') return f.replaceChildren(brand(` in ${state.place}`), h('div.simple', null, h('p.said', null, 'Which page is about the whole?'), h('p', null, 'It is the one that somebody should read first. The app writes your answer down.'), h('div.stack', null, state.choices.map(c => button(c.title, () => act('choose', { first: c.id }).then(fresh))))))
-  if (state.status === 'home') { const v = {}; chooser(v, openProject, state.folder).then(c => f.replaceChildren(brand(''), h('div.simple', null, h('p.said', null, 'Which folder do you want to work in?'), h('p', null, 'Every project has a folder of its own. This one is for everything, so choose another, or go on with one of these.'), h('div.stack', null, state.projects.map(e => item(badgeOf(e), e.name, e.stands, () => openProject(e.folder || e.address, e.branch)))), c))).catch(e => toast(e.message, true)); return }
-  const area = h('textarea', { placeholder: 'A page that tells my neighbours when the lemons are ripe, and how many are left.', 'aria-labelledby': 'ask', value: typed || '' }), hue = ['#a7d0ff', '#f9bc66', '#dbf4b7']
-  const write = trying(async () => { if (!area.value.trim()) { area.focus(); return toast('Say in a sentence what you would like to make.', true) } await act('begin', { text: area.value }); await fresh() })
+  if (state.status === 'home') { opening(f, brand(''), 'Which folder do you want to work in?', h('p.lead', null, 'Every project has a folder of its own. Choose one of these, or another.')).catch(e => toast(e.message, true)); return }
+  const loose = state.loose, soft = !loose.length && state.software.length, open_ = button('Open a project', () => opening(f, brand(''), 'Open a project', null, beginning))
+  const area = h('textarea', { placeholder: soft ? 'It tells my neighbours when the lemons are ripe, and how many are left.' : 'A page that tells my neighbours when the lemons are ripe, and how many are left.', 'aria-labelledby': 'ask', value: typed || '' }), hue = ['#a7d0ff', '#f9bc66', '#dbf4b7']
+  const write = trying(async () => { if (!area.value.trim()) { area.focus(); return toast(soft ? 'Say in a sentence what it is for.' : 'Say in a sentence what you would like to make.', true) } await act('begin', { text: area.value }); await fresh() })
   area.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); write() } })
-  const say = (i, a, b) => h('p.say', null, h('i', { style: `background:${hue[i]}` }), h('span', null, h('b', null, a), ' ', b))
-  f.replaceChildren(brand(` in ${state.place}, ${state.software.length ? 'a folder with software' : 'an empty folder'}`), h('div.begin', null,
-    h('div.big', null, state.software.length ? h('p.note', null, `There is software here already, but no description. Nothing that is there will be touched.`) : null, h('p.said', { id: 'ask' }, 'What would you like to make?'), h('form', { onsubmit: e => { e.preventDefault(); write() } }, area, h('button.b.ink', { type: 'submit' }, 'Write the first page'))),
+  const say = (i, a, b) => h('p.say', null, h('i', { style: `background:${hue[i]}` }), h('span', null, h('b', null, a), ' ', b)), names = loose.map(x => x.title)
+  const found = loose.length > 0 && !anew
+  const reading = async () => { const c = await get('canon?page=process/existing'); f.replaceChildren(brand(''), h('div.simple.open', null, h('div', null, button('Back', beginning)), markdown(c.text), h('div', null, button('Back', beginning)))); f.scrollTop = 0 }
+  f.replaceChildren(brand(` in ${state.place}${loose.length ? '' : soft ? ', a folder with software' : ', an empty folder'}`), h('div.begin', null,
+    found ? h('div.big', null, h('p.said', null, `There ${loose.length === 1 ? 'is a page' : 'are pages'} here: ${names.length > 5 ? names.slice(0, 4).join(', ') + ` and ${names.length - 4} more` : list(names)}. ${loose.length === 1 ? 'Is it' : 'Are they'} your description?`), button(loose.length === 1 ? 'Use it' : 'Use them', async () => { await act('take'); await fresh(); mode = { kind: 'counts' }; open = true; render() }, 'ink'), h('p.note', null, `${loose.length === 1 ? 'It is' : 'They are'} copied into canon/, and the old ${loose.length === 1 ? 'one stays where it is' : 'ones stay where they are'}.`), link('No, write a new first page', () => { anew = true; beginning() }))
+      : h('div.big', null, soft ? h('p.note', null, `There is software here already, but no description. Nothing that is there will be touched.`) : null, h('p.said', { id: 'ask' }, soft ? 'What is this software for?' : 'What would you like to make?'), h('form', { onsubmit: e => { e.preventDefault(); write() } }, area, h('button.b.ink', { type: 'submit' }, 'Write the first page'))),
+    soft ? h('div.more', null, h('p', null, 'One sentence is enough to begin with. '), button('How to go on from there', reading)) : null,
+    h('div.more', null, open_),
     h('div.says', null, say(0, 'You write down', 'what you want.'), say(1, 'An AI builds it', 'on this computer.'), say(2, 'Every line then shows', 'whether it is true.'), h('p', null, 'If something isn’t as you like it, you change the words and not the code.')),
-    h('div.more', null, button('Look at an example', () => openProject('https://github.com/JKershaw/canon-research')))))
+    h('div.more', null, button('Look at Canon’s own description', () => openProject('https://github.com/JKershaw/canon-research')))))
+  if (found) return
   area.focus({ preventScroll: true })
 }
 

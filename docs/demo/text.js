@@ -6,7 +6,7 @@ export function h(tag, props, ...kids) {
 }
 export function svg(size, inner, label) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); for (const [k, v] of Object.entries({ width: size, height: size, viewBox: '0 0 20 20', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) e.setAttribute(k, v); if (label) { e.setAttribute('role', 'img'); e.setAttribute('aria-label', label) } else e.setAttribute('aria-hidden', 'true'); for (const [n, a] of inner) { const c = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) c.setAttribute(k, a[k]); e.append(c) } return e }
 const P = d => ['path', { d }]
-export const icon = { back: () => svg(20, [P('M17 10H3M9 4l-6 6 6 6')]), close: () => svg(20, [P('M4 4l12 12M16 4L4 16')]), down: () => svg(16, [P('M4 7l6 6 6-6')]), up: () => svg(16, [P('M4 13l6-6 6 6')]) }
+export const icon = { back: () => svg(20, [P('M17 10H3M9 4l-6 6 6 6')]), close: () => svg(20, [P('M4 4l12 12M16 4L4 16')]), down: () => svg(16, [P('M4 7l6 6 6-6')]), up: () => svg(16, [P('M4 13l6-6 6 6')]), folder: () => svg(30, [P('M3 5.500h5l1.500 2H17v8H3z')]) }
 export const LINK = /!?\[((?:[^[\]\\]|\\.|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+["'][^)]*)?\)/
 export const plain = s => String(s || '').replace(new RegExp(LINK, 'g'), '$1').replace(/(\*\*|__)(\S[\s\S]*?\S|\S)\1/g, '$2').replace(/(^|[^\w*])\*(\S[^*]*?)\*(?!\w)/g, '$1$2').replace(/`/g, '').replace(/\s+/g, ' ').trim()
 function inline(s) {
@@ -33,6 +33,7 @@ export function markdown(text) {
     if ((m = /^\s*>\s?(.*)$/.exec(s))) { stack.length = 1; const q = []; for (; i < rows.length && /^\s*>/.test(rows[i]); i++) q.push(rows[i].replace(/^\s*>\s?/, '')); i--; const b = h('blockquote'); b.append(...markdown(q.join('\n')).childNodes); box.append(b); continue }
     if ((m = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(s))) {
       const at = m[1].length; while (stack.at(-1).at > at) stack.pop()
+      if (stack.at(-1).at === at && (stack.at(-1).e.tagName === 'OL') !== /\d/.test(m[2])) stack.pop() // another kind of list
       if (stack.at(-1).at < at) { const l = h(/\d/.test(m[2]) ? 'ol' : 'ul'); if (/\d/.test(m[2])) l.start = parseInt(m[2]); (stack.at(-1).li || stack.at(-1).e).append(l); stack.push({ at, e: l }) }
       const li = h('li', null, inline(m[3])); stack.at(-1).e.append(li); stack.at(-1).li = li; continue
     }

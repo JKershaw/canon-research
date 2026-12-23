@@ -1,12 +1,13 @@
 // The app at work in one folder: building, checking, asking, and putting what was made in its place.
 import fs from 'node:fs'
 import path from 'node:path'
-import { Problem, alive, copy, empty, files, inside, manifest, mine, readJson, sha, short, write, writeJson } from './store.js'
+import { Problem, alive, copy, empty, files, inside, manifest, mine, readJson, sha, short, slashes, write, writeJson } from './store.js'
 import { LIGHT, LIMITS, OWN, count, foreign, list, measure, money, sentence } from './project.js'
 import * as pages from './pages.js'
 import * as say from './messages.js'
 import * as workers from './workers/index.js'
 import { blobs, log } from './git.js'
+import { loose, software } from './projects.js'
 
 const now = () => new Date().toISOString()
 const MOST = 60 // lines for one who checks
@@ -31,23 +32,38 @@ export class App {
   }
   ready(s = this.load()) {
     if (s.missing) throw new Problem('This project hasn’t been fetched yet.')
+    const l = s.empty && !this.project.look ? loose(this.project.folder) : []
+    if (l.length) throw new Problem(`There are pages here that aren’t in canon/ yet: ${some(l.map(x => x.id))}. If they are your description, type: canon --first ${l[0].id}  It copies them into canon/ and leaves the old ones where they are.`, { empty: true })
     if (s.empty) throw new Problem('There is no description here yet. Write one with: canon new "WHAT YOU WANT"', { empty: true })
     if (!s.first) throw new Problem(`${s.wrong ? `canon/canon.json names ${s.wrong} as the first page, and there is no such page. ` : ''}It isn’t clear which page is about the whole. Choose one with --first: ${s.choices.join(', ')}`, { choices: s.choices })
     return s
   }
   choose(first) {
-    const s = this.load(), id = [first, first + '.md', String(first).replace(/^canon\//, '')].find(x => s.texts.has(x))
+    let s = this.load(); const named = s2 => [first, first + '.md', String(first).replace(/^canon\//, ''), path.posix.normalize(slashes(first))].find(x => s2.texts.has(x))
+    if (s.empty && !this.project.look && loose(this.project.folder).some(x => [x.id, x.id.slice(0, -3)].includes(path.posix.normalize(slashes(first))))) { this.take(); s = this.load() } // somebody has said that these are the pages
+    const id = named(s)
     if (!id) throw new Problem(`There is no page “${first}”. ${s.texts.size ? 'There are: ' + [...s.texts.keys()].slice(0, 30).join(', ') : 'There are no pages here yet.'}`)
     if (this.project.look) { const f = this.project.own('settings.json'); writeJson(f, { ...readJson(f, {}), first: id }) } else this.config(c => { c.first = id })
     return this.load()
   }
   config(change) { this.project.must(); const f = this.project.path('canon', 'canon.json'), c = readJson(f, {}); change(c); write(f, JSON.stringify(c, null, 2) + '\n') }
+  take() { // pages that lie loose become the description. The old ones stay where they are.
+    this.project.must(); const s = this.load(), dir = this.project.folder, l = loose(dir), done = []
+    if (!s.empty) throw new Problem('There is a description here already, in canon/.'); if (!l.length) throw new Problem('There are no pages here any more.')
+    const put = id => { const to = this.project.path(s.dir, id); if (!fs.existsSync(to)) { write(to, fs.readFileSync(path.join(dir, id))); done.push(id) } }
+    for (const { id } of l) {
+      put(id)
+      for (const m of fs.readFileSync(path.join(dir, id), 'utf8').matchAll(/\]\(\s*<?([^)\s>]+\.(?:png|jpe?g|webp|gif|svg))>?/gi)) { const p = pages.resolve(id, m[1]); if (p && fs.existsSync(path.join(dir, p)) && fs.statSync(path.join(dir, p)).isFile()) put(p) } // the pictures that they show
+    }
+    this.project.prepare(); this.took = true; return done
+  }
   begin(sentence_, title) { // a description out of one sentence
     this.project.must()
     const text = String(sentence_ || '').trim(), s = this.load()
     if (!text) throw new Problem('Say in a sentence what you would like to make.')
     if (!s.empty) throw new Problem('There is a description here already. Change it in canon/ instead, or make a new folder for something else.')
     const base = path.basename(this.project.folder).replace(/[-_]+/g, ' ').trim(), name = title || (/[\p{L}]/u.test(base) ? base[0].toUpperCase() + base.slice(1) : 'My project'), id = (pages.slug(name) || 'project') + '.md'
+    if (software(this.project.folder).length && !loose(this.project.folder).length) { const f = this.project.own('settings.json'); writeJson(f, { ...readJson(f, {}), beside: true }) }
     write(this.project.path(s.dir, id), `# ${name}\n\n${text}\n`)
     this.project.prepare()
     return id
@@ -76,18 +92,19 @@ export class App {
     if (kind === 'build') {
       const named = (o.parts || []).map(n => this.part(s, n)), real = s.parts.filter(p => !p.whole)
       for (const p of named) if (p.whole) throw new Problem(`${p.name} is made of parts, and only those are built: ${list(real.map(p => p.name))}.`)
-      const chosen = named.length ? [...new Set(named)] : real.filter(p => ['never_built', 'changed', 'unknown'].includes(p.state))
-      if (!named.length) out.left_out = real.filter(p => p.state === 'perhaps_changed').map(p => ({ part: p.name, why: p.why }))
+      const chosen = named.length ? [...new Set(named)] : real.filter(p => !p.old && ['never_built', 'changed'].includes(p.state))
+      if (!named.length) out.left_out = real.filter(p => p.old || p.state === 'perhaps_changed').map(p => ({ part: p.name, why: p.old ? `${p.name} was there before the app, so it is checked and not built.` : p.why, old: p.old }))
       for (const p of chosen) {
         const f = foreign(P, p); out.items.push({ part: p.name, last: last(j => j.part === p.name) })
-        if (f.length) out.replace.push({ part: p.name, folder: p.rel, files: f, saved: !!p.inUse, storage: !p.named.includes('storage') })
+        if (f.length) out.replace.push({ part: p.name, folder: p.rel, files: f, saved: !!p.inUse && !p.old, storage: !p.named.includes('storage') })
       }
       out.first = !s.jobs.some(j => j.kind === 'build' && j.worker !== null)
     } else if (kind === 'check') {
       const named = (o.parts || []).map(n => this.part(s, n))
-      const chosen = named.length ? [...new Set(named)] : s.parts.filter(p => (p.whole ? p.number : p.inUse && !p.gone) && (p.untried || o.again))
+      const chosen = named.length ? [...new Set(named)] : s.parts.filter(p => there(p) && (p.untried || o.again))
       for (const p of chosen) {
-        if (!(p.whole ? p.number : p.inUse && !p.gone)) throw new Problem(`${p.name} isn’t built, or nobody knows who built what is there, so it can’t be checked. Build it first: canon build${s.single ? '' : ` "${p.name}"`}`)
+        if (!there(p) && p.beside) throw new Problem(`What is checked is a second ${p.name}, built from these pages. Your own stays as it is. Build it first: canon build${s.single ? '' : ` "${p.name}"`}`)
+        if (!there(p)) throw new Problem(`${p.name} isn’t built, so it can’t be checked. Build it first: canon build${s.single ? '' : ` "${p.name}"`}`)
         const lines = p.lines.filter(l => o.again || l.answer === undefined)
         if (lines.length) out.items.push({ part: p.name, lines: lines.length, goes: Math.ceil(lines.length / MOST), numbers: lines.map(l => l.number), last: last(j => j.part === p.name) })
       }
@@ -120,6 +137,7 @@ export class App {
     if (this.closed) throw new Problem('The app is closing.')
     for (const c of plan.trust) this.agree(c)
     if (!this.project.look) this.project.prepare()
+    if (o.kind === 'check') this.know()
     const s = this.state, batch = { max: o.max || Infinity, spent: 0, reserved: 0 }, jobs = []
     for (const i of plan.items) {
       // What is being done already is joined, so that nothing is paid for twice.
@@ -132,6 +150,13 @@ export class App {
     }
     this.pump()
     return jobs
+  }
+  // Software that was there before the app gets a number when it is checked, so that the answers belong to something. The app
+  // didn't put its files there, so files.json is empty, and nobody knows from which pages it was made.
+  know() {
+    const l = this.state.parts.filter(p => !p.whole && p.before); if (!l.length) return
+    for (const p of l) { const n = this.number(); writeJson(this.dir(n, 'files.json'), {}); writeJson(this.dir(n, 'job.json'), wasThere(n, p.name, { in_use: true })) }
+    this.load()
   }
   dir(n, ...more) { return path.join(this.project.look ? this.project.own('builds') : this.project.known('builds'), String(n), ...more) }
   keep(job) { writeJson(this.dir(job.number, 'job.json'), job); this.version = (this.version || 0) + 1 }
@@ -194,7 +219,7 @@ export class App {
   async buildIt(r) {
     const s = this.state, P = this.project, job = r.job, p = this.part(s, job.part), room = this.room(r), made = path.join(room.folder, 'made')
     this.pagesInto(path.join(room.folder, 'canon')); const code = this.shelfInto(path.join(room.folder, 'shelf')); fs.mkdirSync(made); this.keepPages(job.number)
-    const leads = new Set(p.pages.flatMap(id => s.pages.get(id).leads.map(to => s.owner.get(to)))), finished = s.parts.filter(q => q !== p && !q.whole && leads.has(q) && q.inUse && q.there)
+    const leads = new Set(p.pages.flatMap(id => s.pages.get(id).leads.map(to => s.owner.get(to)))), finished = s.parts.filter(q => q !== p && !q.whole && leads.has(q) && q.there)
     fs.mkdirSync(path.join(room.folder, 'parts')); for (const q of finished) copy(P.path(q.rel), path.join(room.folder, 'parts', q.name), q.skip)
     job.made_from = {}; for (const id of new Set([...p.pages, s.first, ...(s.meet ? [s.meet] : [])])) job.made_from[id] = sha(s.bytes.get(id))
     const shelf = P.shelf(s), use = (name, chosen) => { const k = shelf.get(name); if (k && !job.packs.some(x => x.name === name)) { job.packs.push({ name, chosen }); job.made_from['packs/' + name + '.md'] = sha(k.bytes) } }
@@ -228,7 +253,7 @@ export class App {
   place(p, job, before) { // puts a build in its place, and keeps what was there with everything in it
     const P = this.project, target = P.path(p.rel), there = !empty(target, p.skip)
     let old = p.inUse?.number ?? null
-    if (there && old === null) { old = before || this.number(); writeJson(this.dir(old, 'files.json'), {}); writeJson(this.dir(old, 'job.json'), { number: old, kind: 'build', part: p.name, worker: null, model: null, started: now(), ended: now(), state: 'done', why: 'This was in the folder before the app built anything there.', cost: null, dollars: 0, minutes: 0, in_use: false }) }
+    if (there && old === null) { old = before || this.number(); writeJson(this.dir(old, 'files.json'), {}); writeJson(this.dir(old, 'job.json'), wasThere(old, p.name)) }
     const stage = P.known('swap', 'new'); fs.rmSync(P.known('swap'), { recursive: true, force: true }); copy(this.dir(job.number, 'made'), stage)
     writeJson(P.known('swap.json'), { part: p.name, rel: p.rel, skip: p.skip, number: job.number, old: there ? old : null, off: old })
     this.swap()
@@ -293,7 +318,7 @@ export class App {
       const left = goes.length - i, dollars = cents((job.dollars - known - unknown) / left), minutes = Math.max(.05, (job.minutes - (Date.now() - began) / 60000) / left)
       const room = this.room(r, goes.length > 1 ? String(i + 1) : ''), made = path.join(room.folder, 'made'), tries = path.join(room.folder, 'tries')
       this.pagesInto(path.join(room.folder, 'canon')); if (fs.existsSync(P.path(s.places.made))) copy(P.path(s.places.made), made); else fs.mkdirSync(made); fs.mkdirSync(tries)
-      for (const f of files(made)) if (/(^|\/)NOTES\.md$/i.test(f) && (f.split('/').length === 1 || s.parts.some(q => q.folder && f === q.folder + '/' + path.basename(f)))) fs.rmSync(path.join(made, f))
+      for (const f of files(made)) if (/(^|\/)NOTES\.md$/i.test(f) && s.parts.some(q => !q.whole && !q.old && f === (q.folder ? q.folder + '/' : '') + path.basename(f))) fs.rmSync(path.join(made, f)) // only what a builder wrote
       const message = say.check({ part: p.name, page: p.page, whole: p.whole, how: this.how(s, p, how), lines, dollars, minutes: goes.length > 1 ? Math.round(minutes * 10) / 10 : job.minutes })
       asked.push(message); write(this.dir(job.number, 'message.md'), asked.join('\n\n---\n\n'))
       const got = new Set(), take = () => { // what has been found so far is kept at once
@@ -338,7 +363,7 @@ export class App {
   /* ---------- the light ---------- */
   async lightIt(r) {
     const s = this.state, P = this.project, job = r.job, todo = job.pages.filter(id => s.pages.has(id)), began = Date.now(); this.keepPages(job.number); for (const id of todo) job.made_from[id] = sha(s.bytes.get(id))
-    const about = [...new Set(todo.map(id => s.owner.get(id)).filter(Boolean))], built = about.some(p => p.whole ? p.number : p.inUse && p.there)
+    const about = [...new Set(todo.map(id => s.owner.get(id)).filter(Boolean))], built = about.some(there)
     let known = 0, unknown = false, spent = 0; const asked = [], said = []
     const step = async (worker, room, message, share) => {
       const dollars = cents(Math.max(.01, share)), left = Math.max(.05, job.minutes - (Date.now() - began) / 60000)
@@ -471,6 +496,8 @@ export class App {
     return out
   }
 }
+const there = p => p.before || (p.whole ? p.number : p.inUse && !p.gone) // whether there is something to try
+const wasThere = (number, part, more = {}) => ({ number, kind: 'build', part, worker: null, model: null, started: now(), ended: now(), state: 'done', why: 'This was in the folder before the app built anything there.', cost: null, dollars: 0, minutes: 0, in_use: false, made_from: {}, packs: [], ...more })
 const cents = n => Math.max(.01, Math.floor(n * 100 + 1e-6) / 100)
 const readText = f => { try { return f ? fs.readFileSync(f, 'utf8') : '' } catch { return '' } }
 export const some = l => l.length <= 5 ? list(l) : l.slice(0, 4).join(', ') + ` and ${l.length - 4} more`

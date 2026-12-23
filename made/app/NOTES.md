@@ -28,6 +28,19 @@ The pages name Node, Plain words and Claude Code (and Clear picture for the pict
 - **Open questions in the picture** are links that lead nowhere, and things that no line decides, from the light.
 - **Below 900 wide** the window has the layout of a phone, because the workbench needs 320 beside the picture.
 - **Another window with WebContainers**: the window opens nothing by itself for an address that is new. That holds for another project and for software that **Open** starts. The message about a project stays until somebody closes it or another one comes.
+- **Pages that lie loose** are found six folders deep, but not in hidden folders, `node_modules`, or a folder that has a description of its own. The pictures that they show are copied too, and nothing in `canon/` is written over. In a terminal, `canon --first PAGE` with such a page does the same as "Use them".
+- **Which pages count** is said once after "Use them", in place of the next step, until somebody presses "Go on" or goes elsewhere. In a terminal it is one line.
+- **Software that was there before its description** is any file beside `canon/` that isn't a page, a text, a picture, a PDF, a readme or a licence, as long as nothing was built from the pages. That is looked at in a project of one part. With several parts it counts only if the first page was written in this app in a folder with software. The `state` in `--json` is still `never_built`, because that word is firm, and `why` has the new sentence.
+- **On the list** is every folder in which the window was opened, and every one with pages in which a command was used. A command in any other folder doesn't put it there.
+- **The day of a project for looking** is that of its newest commit. For the pages that came with the app it is `pagesFrom` in `package.json`, which has to be changed together with `canon/`.
+- **`canon stop`** and Ctrl+C in a window say for which projects the app still runs. Ending it is a signal to each process, which stops its work first.
+- **`canon remove`** needs somebody at a terminal, because no option agrees to it. It deletes only what the app itself keeps in its folder. If somebody says no to that, the app is ended everywhere and nothing is deleted.
+- **A process whose program is gone** looks every three seconds, and ends when it was gone twice, because an update takes it away for a moment.
+- **A new folder** is made only by the list of folders in the app. One name at a time, without slashes.
+- **Opening a project**: if not all fit, the one that was opened last stands there too. As many as three are shown at once in a window less than 700 high, otherwise six, and one press shows the rest. So "Choose a folder…" stays in view. Hidden folders, links and `node_modules` aren't looked through, nor `Library` on a Mac, and the search ends after one and a half seconds.
+- **The computer's own window** is the first of `osascript`, `zenity`, `kdialog` and, on Windows, PowerShell that is there and can open one. One that can't, for example without a screen, counts as none. While it is open, "Show the folders here instead" closes it.
+- **A folder that holds only folders, and a project right in it**, has nothing to do with software itself, like a home folder. If somebody chooses the home folder all the same, it is opened.
+- **Software that was there before the app** counts as such as long as the app has put nothing in its place. When a check starts, it gets a build number with `worker: null`, and in use, so that the answers belong to something. Its `made_from` is empty, because nobody made it from these pages. So a changed page doesn't ask for a build: only the lines that nobody has tried ask for a check. `build` without a name leaves it out and names it. The checker gets its `NOTES.md` too, because no builder of the app wrote it.
 - **The colour of a part** comes only from `p.colour(page)`. The small circles of other projects are grey, because the picture that is open doesn't know their colours. A page that isn't written yet has the colour of the whole.
 - **A low window** is one of at most 520. Below 900 wide the strip is one row there, also from far away, and pressing the sentence opens the rest, in at most 48 of 100 parts of the height. The picture always ends where the strip begins. What doesn't fit is reached by scrolling in the strip. From 900 wide the margin stays on the left, and "Find" and "Is it clear?" stand at its end instead of staying at the bottom.
 - **A check of several goes** shares the limit of the part evenly among them.
@@ -79,8 +92,25 @@ All of it was tried on Linux with a pretend worker, in a real terminal and in Ch
 - With WebContainers, a project or software that was opened for the first time was shown twice, because the window went to the new address too.
 - A program that ended broke off the answers that it still owed, so `canon stop` could end with an error of the network although the work was stopped. It gives them first now, and waits at most three seconds for that. If `canon stop` gets no answer all the same, what is written in `.canon/` decides, and if the work isn't stopped after ten seconds, it says so and ends with 1.
 - With WebContainers, no place in the window offers an address any more, neither for a project nor for a pack.
-- `canon/` in this package has the pages that changed: `app/files.md`, `app/picture.md` and `app/projects.md`.
+- The folders could be looked through only below the field for typing, where the owner never saw them.
+- For software that was there before, the app offered to build, and refused to check.
+- Pages that weren't in `canon/` weren't seen at all, and a project was on the list only once it had a description.
+- After "Use them" nothing said which copy counts, and of software that somebody had already, the app said that it was never built.
+- The question before every kind of work says first that it costs money or counts towards a subscription.
+- An app that was closed in one place ran on for other projects, and nobody was told. Nothing took away what it keeps.
+- After Ctrl+C the window names the whole path of the folder, and in a shown page a list with points after one with numbers isn't numbered any more.
+- `canon/` in this package has the pages that changed: `app/command.md`, `app/files.md`, `app/picture.md`, `app/projects.md` and `app/window.md`.
 - `window.md` doesn't say yet that nothing lies on anything else in a low window. It was made as it was asked for.
+
+## Where somebody new still has to guess
+
+I went through it once as somebody who wants to open a project of theirs. This is what the pages don't settle, so it wasn't changed.
+
+- "It has a description" is the first time that this word comes up in the list of folders. Nothing there says what it is.
+- In a low window, or on a phone while reading, the project's name is behind the sentence at the bottom. So nothing in view says how to get to another project.
+- Without a terminal nobody can start the app, go on with it or remove it.
+
+`osascript` and `zenity` were tried with stand-ins, `kdialog` and PowerShell not at all. Nobody has seen any of the real windows yet.
 
 ## Fonts
 

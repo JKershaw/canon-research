@@ -7,12 +7,13 @@ import { fileURLToPath } from 'node:url'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { App } from './app.js'
 import { Problem, alive, inside, mine, readJson, short, wait, write, writeJson } from './store.js'
-import { Project, money } from './project.js'
+import { Project, canonPage, money } from './project.js'
 import { TYPES, open as openMade, how as howMade } from './software.js'
 import { fetch as fetchRepository, inBrowser } from './git.js'
 import { gitHere, pictureOf, view } from './view.js'
 import * as packs from './packs.js'
 import * as projects from './projects.js'
+import * as dialog from './dialog.js'
 import * as workers from './workers/index.js'
 
 export const UI = fileURLToPath(new URL('../ui/', import.meta.url)), BIN = fileURLToPath(new URL('../bin/canon.js', import.meta.url))
@@ -69,7 +70,7 @@ export class Server {
     for (const until = Date.now() + 3000; this.asked.size && Date.now() < until;) await wait(20)
     this.http.closeAllConnections?.(); await over
   }
-  async stop() { await this.app.close(); release(this.project); try { if (readJson(secretFile(this.project), {}).pid === process.pid) fs.rmSync(secretFile(this.project), { force: true }) } catch { /* another one's */ } await this.shut() }
+  async stop() { dialog.end(); await this.app.close(); release(this.project); try { if (readJson(secretFile(this.project), {}).pid === process.pid) fs.rmSync(secretFile(this.project), { force: true }) } catch { /* another one's */ } await this.shut() }
 
   fail(a, e) { if (!(e instanceof Problem)) console.error(e); if (a.headersSent) return a.end(); const { missing, plan, damaged, look, no_worker, command, files } = e; this.json(a, { error: e.message, more: { missing, plan, damaged, look, no_worker, command, files } }, e instanceof Problem ? 409 : 500) }
   json(a, v, code = 200) { a.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); a.end(JSON.stringify(v)) }
@@ -87,9 +88,11 @@ export class Server {
       const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'" + (inBrowser ? '' : "; frame-ancestors 'self'")
       a.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-store', 'content-security-policy': csp, 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' }); a.end(fs.readFileSync(path.join(UI, 'index.html'), 'utf8').replace('{"copy":true}', () => boot)); return
     }
-    if (p === '/api/now') { if (get('window')) { this.idle = 0; if (get('window') === '1') this.seen = Date.now() } return this.json(a, { app: 'canon', key: P.key, pid: process.pid, kind: this.kind, boot: this.boot, mark: this.home ? 'home' : P.mark() + (app.version || 0) + (this.trouble || '') + (this.fetched || ''), working: app.progress(), running: [...app.software.values()].filter(x => !x.ended).map(x => x.part) }) }
+    if (p === '/api/now') { if (get('window')) { this.idle = 0; if (get('window') === '1') this.seen = Date.now() } return this.json(a, { app: 'canon', where: P.folder || P.address, key: P.key, pid: process.pid, kind: this.kind, boot: this.boot, mark: this.home ? 'home' : P.mark() + (app.version || 0) + (this.trouble || '') + (this.fetched || ''), working: app.progress(), running: [...app.software.values()].filter(x => !x.ended).map(x => x.part) }) }
     if (p === '/api/state') return this.json(a, this.home ? { mode: 'home', status: 'home', git: gitHere(), folder: P.folder, name: 'Canon', projects: projects.all() } : { ...view(app), trouble: this.trouble || null, fetched: this.fetched })
     if (p === '/api/projects') return this.json(a, { projects: projects.all(P) })
+    if (p === '/api/nearby') { const l = projects.nearby(P, P.look ? undefined : P.folder); await Promise.all([...l.nearby, ...l.opened].map(openNow)); return this.json(a, l) }
+    if (p === '/api/canon') { const c = canonPage(get('page') || ''); if (!c) throw new Problem('Canon has no such page.'); return this.json(a, c) }
     if (p === '/api/folders') return this.json(a, projects.folders(get('path')))
     if (p === '/api/changes') return this.json(a, app.changes({ part: get('part') }))
     if (p === '/api/change') return this.json(a, app.change(get('id')))
@@ -121,8 +124,11 @@ export class Server {
     this.timer.unref?.()
   }
 }
+// Marks a project on the list that is open now.
+export async function openNow(e) { try { if (await running(new Project(e.folder ? { folder: e.folder } : { address: e.address }))) e.open = true } catch { /* it can't be */ } return e }
 const answersAs = async (r, P) => { try { return (await ask(r.address, '/api/now')).key === P.key } catch { return false } }
 
+const begun = (app, project) => { claim(project, readJson(project.own('running.json'), null) || {}); projects.remember(project, app.load().name) } // from now on others find it in .canon/
 const agreed = b => ({ yes: b.yes === true, trust: b.trust === true, replace: b.replace === true })
 const plain = p => ({ ...p, worker: p.worker.problem ? { problem: p.worker.problem } : { name: workers.nameOf(p.worker), kind: p.worker.kind, command: p.worker.command, model: p.worker.model || null, from: p.worker.from }, others: p.others?.map(w => w.problem ? { problem: w.problem } : { name: workers.nameOf(w), model: w.model || null }), replace: p.replace.map(r => ({ ...r, files: r.files.slice(0, 50).map(f => ({ file: f.file, how: f.how })), count: r.files.length })) })
 export const planOf = (app, b) => plain(app.plan(b))
@@ -139,7 +145,9 @@ const DO = {
     return { jobs }
   },
   async stop({ app }, b) { return { jobs: await app.stop(b.numbers) } },
-  begin({ app, project }, b) { const page = app.begin(b.text); claim(project, readJson(project.own('running.json'), null) || {}); projects.remember(project, app.load().name); return { page } },
+  begin({ app, project }, b) { const page = app.begin(b.text); begun(app, project); return { page } },
+  take({ app, project }) { const l = app.take(); begun(app, project); return { copied: l } },
+  make_folder: (_, b) => projects.makeFolder(b.at, b.name),
   choose({ app }, b) { app.choose(b.first); return {} },
   save: ({ app }, b) => app.savePage(b.page, String(b.text), b.base),
   draft({ app }, b) { app.draft(String(b.page), b.text === null || b.text === undefined ? null : { text: String(b.text), base: b.base ?? null, when: new Date().toISOString() }); return {} },
@@ -155,9 +163,13 @@ const DO = {
   async made({ app }, b) { const one = howMade(app, b.part); if (!one.known && !b.trust) return { ask: one.command, part: one.part }; const x = await openMade(app, b.part, { trust: true }); return { part: x.part, address: x.address, port: x.address ? +new URL(x.address).port : null, said: x.said, ended: x.ended, problem: x.problem || null, command: x.command } },
   async quit({ app }, b) { await app.quit(b.part); return {} },
   async fetch(server) { server.project.look && await server.newest(); return {} },
+  choose_folder: (_, b) => dialog.choose(b.at && String(b.at)),
+  choose_end() { dialog.end(); return {} },
   forget(_, b) { const e = projects.forget(b.name); return { forgotten: e.name } },
   async open(server, b) { // another project, with an address of its own
-    const P = projects.which(b.text, b.branch, server.project.look ? undefined : server.project.folder), was = await running(P)
+    const P = projects.which(b.text, b.branch, server.project.look ? undefined : server.project.folder)
+    if (server.home && P.key === server.project.key) { server.home = false; projects.remember(P); return { address: server.address, port: server.port, name: P.name } } // somebody wants to work in this folder all the same
+    const was = await running(P)
     if (was) { if (P.look && P.branch) await ask(was.address, '/api/do', { what: 'branch', branch: P.branch }, was.secret); return { address: was.address, port: +new URL(was.address).port, name: P.name } }
     if (P.look && !b.anyway) { try { await fetchRepository(P.address) } catch (e) { if (!fs.existsSync(P.own()) && P.load().missing) throw e } }
     const log = mine('last-start.txt'), out = fs.openSync(log, 'w', 0o600), child = spawn(process.execPath, [BIN, '--in', P.look ? P.address : P.folder, ...(P.branch ? ['--branch', P.branch] : []), '--child'], { detached: true, stdio: ['ignore', out, out], cwd: P.look ? mine() : P.folder }); child.unref(); fs.closeSync(out); let ended = false; child.on('exit', () => { ended = true })

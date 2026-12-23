@@ -7,6 +7,7 @@ import { Problem, copy, empty, files, fingerprint, inside, manifest, mine, readJ
 import * as pages from './pages.js'
 import * as git from './git.js'
 
+export const canonPage = n => { const x = String(n).replace(/^canon\//, '').replace(/\.md$/, '') + '.md', f = path.join(OWN, x); if (x.includes('..') || !fs.existsSync(f)) return null; return { page: x, text: fs.readFileSync(f, 'utf8') } }
 export const OWN = fileURLToPath(new URL('../canon/', import.meta.url)) // Canon's own pages, as they came with the app
 export const CANON = 'https://github.com/JKershaw/canon-research'
 export const LIMITS = { dollars: 10, minutes: 45, at_once: 3 }
@@ -70,6 +71,11 @@ export class Project {
   own(...p) { return path.join(this.outside, ...p) }
   known(...p) { return path.join(this.memory, ...p) }
   looking() { return `${this.name} was opened by its address, so it is only for looking. To work in it, get a folder of your own: git clone ${this.address}, and then type canon in that folder.` }
+  about(s) { // the first sentence about somebody else's project
+    let when; if (s.src?.shipped) when = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).pagesFrom; else try { when = git.log(s.src.dir, s.src.commit, [], 1)[0]?.when } catch { /* it isn't known */ }
+    const d = when && new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    return `This is ${s.name || this.name}, from ${this.address.replace(/^https:\/\//, '')}${d ? `, as it was on ${d}` : ''}${s.src?.shipped ? ', when it came with the app' : ''}. It is only for looking.`
+  }
   must() { if (this.look) throw new Problem(this.looking(), { look: true }) }
 
   source() {
@@ -183,12 +189,23 @@ export class Project {
     if (s.meet) s.owner.set(s.meet, w)
     if (w.whole) s.owner.set(s.first, w)
     const shelf = this.shelf(s)
+    s.beside = this.beside(s)
     for (const p of s.parts) this.stand(s, p, shelf)
     for (const p of s.parts) if (p.whole) this.standWhole(s, p)
     const now = s.jobs.filter(j => ['waiting', 'running'].includes(j.state))
     s.working = now
     s.cost = total(s.jobs)
     s.others = []
+  }
+  // Whether software lies beside canon/ that was there before its description: any file that isn't a page, a picture, a
+  // readme or a licence, and that neither the app nor what it built has put there.
+  beside(s) {
+    if (this.look || (!s.single && !readJson(this.own('settings.json'), {}).beside)) return false
+    const skip = ['canon', s.places.made, s.places.data]; let n = 0
+    const walk = (rel, deep) => { let l; try { l = fs.readdirSync(this.path(rel), { withFileTypes: true }) } catch { return false }
+      if (rel && l.some(e => e.name === 'project.json') && l.some(e => e.name === 'picture') && l.some(e => e.name === 'workbench')) return false // a copy to show
+      return l.some(e => { const p = rel ? rel + '/' + e.name : e.name; if (n++ > 3000 || e.name.startsWith('.') || e.name === 'node_modules' || skip.includes(p)) return false; return e.isDirectory() ? deep < 4 && walk(p, deep + 1) : !/\.(md|txt|png|jpe?g|webp|gif|svg|pdf)$/i.test(e.name) && !/^(readme|licen[cs]e)\b/i.test(e.name) }) }
+    return walk('', 0)
   }
   /* ---------- how a part stands ---------- */
   stand(s, p, shelf) {
@@ -204,8 +221,11 @@ export class Project {
     if (p.whole) return
     p.there = this.look ? s.src.has(p.rel) : !empty(this.path(p.rel), p.skip)
     if (p.inUse && !this.look && !p.there) p.gone = true
+    p.before = !this.look && p.there && !p.inUse // software that somebody made another way, and that the app hasn't tried yet
+    p.old = p.before || (!!p.inUse && !p.gone && p.inUse.worker === null) // it was there before the app, so nobody built it from these pages
     this.answer(s, p, p.inUse?.number)
-    p.changed = p.inUse ? this.changes(s, p, shelf) : null
+    p.beside = s.beside && !p.there && !p.builds.some(j => j.state === 'done') // somebody has their own, and nothing was built from these pages
+    p.changed = p.old ? { own: [], whole: [], packs: [] } : p.inUse ? this.changes(s, p, shelf) : null
     this.state(s, p)
   }
   answer(s, p, build) {
@@ -247,8 +267,8 @@ export class Project {
     const set = (state, why) => { p.state = state; p.why = why }
     if (!p.inUse || p.gone) {
       if (p.gone) return set('never_built', 'What was built isn’t in its folder any more. Build it again, or put an earlier build back.')
-      if (this.look ? !s.hasMemory || !s.jobs.length : p.there && !p.builds.length) return set('unknown', this.look ? 'It isn’t known what was built here, or what is true.' : `There is something in ${p.rel}/, and the app doesn’t know who made it.`)
-      return set('never_built', p.builds.length ? 'It was built, but none of the builds is in use.' : 'It was never built.')
+      if (this.look ? !s.hasMemory || !s.jobs.length : p.before) return set('unknown', this.look ? 'It isn’t known what was built here, or what is true.' : already(p.name))
+      return set('never_built', p.beside ? yours(p.name) : p.builds.length ? 'It was built, but none of the builds is in use.' : 'It was never built.')
     }
     if (c.own.length || c.packs.length) { const n = names([...c.own, ...c.packs]); return set('changed', `${list(n)} ${n.length === 1 ? 'has' : 'have'} changed since this was built.`) }
     if (c.unknown) return set('perhaps_changed', 'Nobody can tell whether the pages have changed since this was built.')
@@ -258,14 +278,15 @@ export class Project {
   truth(p) {
     const n = p.lines.length
     if (p.not_true) { p.state = 'not_true'; p.why = `${count(p.not_true, 'line isn’t', 'lines aren’t')} true.` }
-    else if (p.untried) { p.state = 'not_checked'; p.why = p.untried === n ? 'It was built, and nobody has tried it yet.' : `Nobody has tried ${p.untried} of its ${n} lines yet.` }
+    else if (p.untried) { p.state = 'not_checked'; p.why = p.untried === n ? p.old ? already(p.name) : 'It was built, and nobody has tried it yet.' : `Nobody has tried ${p.untried} of its ${n} lines yet.` }
     else if (p.cannot_tell) { p.state = 'to_look_at'; p.why = `${count(p.cannot_tell, 'line needs', 'lines need')} somebody to look, because nobody could tell.` }
     else { p.state = 'done'; p.why = p.accepted ? 'Every line is true or was accepted.' : 'Every line is true.' }
   }
   standWhole(s, p) { // the whole is checked like a part, and is as old as the newest build in it
     const built = s.parts.filter(q => q.inUse && !q.gone), n = Math.max(0, ...built.map(q => q.inUse.number))
     p.number = n || null; this.answer(s, p, n || null)
-    if (!n) { const u = s.parts.some(q => !q.whole && q.state === 'unknown'); p.state = u ? 'unknown' : 'never_built'; p.why = u ? 'It isn’t known what was built here, or what is true.' : 'None of its parts was built yet.' } else this.truth(p)
+    p.beside = !n && s.parts.some(q => q.beside); p.before = !n && s.parts.some(q => q.before); const all = s.parts.filter(q => !q.whole && (q.before || (q.inUse && !q.gone))); p.old = !!all.length && all.every(q => q.old)
+    if (p.before) { p.state = 'unknown'; p.why = already(p.name) } else if (!n) { const u = s.parts.some(q => !q.whole && q.state === 'unknown'); p.state = u ? 'unknown' : 'never_built'; p.why = u ? 'It isn’t known what was built here, or what is true.' : p.beside ? yours(p.name) : 'None of its parts was built yet.' } else this.truth(p)
   }
   /* ---------- packs ---------- */
   // Every pack this person has. Of two with the same name the project's own counts.
@@ -346,9 +367,9 @@ export class Project {
     if (n.count) { const id = s.order.find(i => n.pages.has(i) || n.lines.has(i)); const np = n.pages.size, nl = [...n.lines.values()].reduce((t, l) => t + l.size, 0); list_.push(say('new', `${np && nl ? `${count(np, 'page', 'pages')} and ${count(nl, 'line', 'lines').toLowerCase()}` : np ? count(np, 'page', 'pages') : count(nl, 'line', 'lines')} ${np + nl === 1 ? 'is' : 'are'} new since ${day(n.since)}. Read ${np + nl === 1 ? 'it' : 'them'}.`, 'Read the first one', { page: id })) }
     const busy = p => s.working.some(j => j.part === p.name)
     if (!this.look) {
-      const b = real.filter(p => !p.whole && ['never_built', 'changed', 'unknown'].includes(p.state))
-      for (const p of b) list_.push(say('build', p.state === 'changed' ? `${this.howMuch(s, p)} since ${p.name} was built. Build it again.` : p.state === 'unknown' ? `There is something in ${p.rel}/ that the app didn’t make. Build ${p.name} to begin.` : p.builds.length ? `${p.name} isn’t in use yet. Build it.` : `${p.name} was never built. Build it.`, `Build ${p.name}`, { part: p.name, busy: busy(p) }))
-      for (const p of real) if (p.untried && p.state !== 'never_built' && p.state !== 'unknown' && !b.includes(p)) list_.push(say('check', p.untried === p.lines.length ? `${p.whole ? 'The whole' : p.name} was built, and nobody has tried it yet. Have it checked.` : `Nobody has tried ${p.untried === 1 ? 'one line' : p.untried + ' lines'} in ${p.name} yet. Have ${p.untried === 1 ? 'it' : 'them'} checked.`, `Check ${p.name}`, { part: p.name, busy: busy(p) }))
+      const b = real.filter(p => !p.whole && !p.old && ['never_built', 'changed'].includes(p.state))
+      for (const p of b) list_.push(say('build', p.beside ? yours(p.name) : p.state === 'changed' ? `${this.howMuch(s, p)} since ${p.name} was built. Build it again.` : p.builds.length ? `${p.name} isn’t in use yet. Build it.` : `${p.name} was never built. Build it.`, `Build ${p.beside ? 'a second ' : ''}${p.name}`, { part: p.name, busy: busy(p) }))
+      for (const p of real) if (p.untried && p.state !== 'never_built' && (p.before || p.state !== 'unknown') && !b.includes(p)) list_.push(say('check', p.untried === p.lines.length && p.old ? `${already(p.name)} Check it.` : p.untried === p.lines.length ? `${p.whole ? 'The whole' : p.name} was built, and nobody has tried it yet. Have it checked.` : `Nobody has tried ${p.untried === 1 ? 'one line' : p.untried + ' lines'} in ${p.name} yet. Have ${p.untried === 1 ? 'it' : 'them'} checked.`, `Check ${p.name}`, { part: p.name, busy: busy(p) }))
       const h = real.filter(p => p.state === 'perhaps_changed'); if (h.length) list_.push(say('perhaps', `${h[0].why} Decide whether to build ${h.length === 1 ? h[0].name : 'them'} again.`, 'Look at it', { part: h[0].name, page: h[0].page, busy: busy(h[0]) }))
     }
     for (const p of real) { const l = p.lines.find(l => l.answer === null && !l.accepted); if (l) list_.push(say('to_look_at', `Nobody could tell whether ${p.cannot_tell === 1 ? 'one line' : p.cannot_tell + ' lines'} in ${p.name} ${p.cannot_tell === 1 ? 'is' : 'are'} true. Look yourself.`, 'Look at it', { part: p.name, page: l.page, line: l.number })) }
@@ -358,7 +379,7 @@ export class Project {
     const free = s.working.length ? list_.filter(x => !x.busy && x.what !== 'build') : list_
     if (free.length) return free[0]
     if (s.working.length) return say('wait', `${s.working.map(j => ({ build: 'Building', check: 'Checking', light: 'Asking about', explain: 'Explaining' }[j.kind]) + ' ' + (j.part || s.name)).join(', ')}. Nothing else has to be done until then.`, null)
-    if (this.look || s.parts.some(p => p.state === 'unknown')) return say('look', real.every(p => p.state === 'unknown') ? 'It isn’t known what was built here, or what is true. Look around.' : 'There is nothing new. Look around.', null)
+    if (this.look || s.parts.some(p => p.state === 'unknown')) return say('look', real.every(p => p.state === 'unknown') ? 'Look around.' : 'There is nothing new. Look around.', null)
     return say('done', 'Everything is true. Use it, and write down what you miss.', 'Open it', { part: real.find(p => !p.whole)?.name })
   }
   howMuch(s, p) { // "You changed three lines"
@@ -397,6 +418,8 @@ export function measure(round, things) { // how loose and how red
   const all = things.map(one).filter(Boolean), reds = all.filter(x => x.red !== undefined), avg = (l, k) => l.reduce((t, x) => t + x[k], 0) / l.length, r3 = n => Math.round(n * 1000) / 1000
   return { by: round.by, loose: all.length ? r3(avg(all, 'loose')) : 0, ...(reds.length ? { red: r3(avg(reds, 'red')) } : {}) }
 }
+export const yours = name => `Your own ${name} stays as it is. Building makes a second one beside it, from these pages alone, so that you can see whether they say everything.`
+export const already = name => `${name} is there already, and nobody has tried it yet.`
 const shortPack = id => { const m = /^packs\/(.+)\.md$/.exec(id); return m ? 'the pack ' + m[1] : id }
 export const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1)
 export const sentence = s => { s = String(s || '').trim(); return !s || /[.!?”"]$/.test(s) ? s : s + '.' }
