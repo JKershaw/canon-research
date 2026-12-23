@@ -486,7 +486,7 @@
 "id": "process.md",
 "title": "Process",
 "parent": "canon.md",
-"text": "# Process\n\nHow to write a description and improve it.\n\n1. Write the shortest description that says what you want. One sentence is fine.\n2. Have it built, and [check](process/checking.md) the result.\n3. If something is wrong or missing, don't mend what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.\n4. Have it built again. In large software, only the parts whose pages changed, or that came out wrong, need building again.\n\n- Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work. This costs very little and finds most of the gaps.\n- When a line has a lot of detail under it, move the detail to a page of its own and link to it.\n- If the builder chose something that you want to keep, add it to the description. Otherwise it may be different next time.\n- If the same text turns up in two projects, make it a pack.\n- Take out any text that makes no difference to the result.\n- Look at what was built, and use it. It can pass every test and still be unpleasant. And try everything the software itself says it can do.\n- Have an AI use it that has never seen it, and ask where it was confused.\n- After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.\n\n## Opens into\n\n- [Existing software](process/existing.md): start from software you already have, instead of from an idea.\n- [Unfinished software](process/unfinished.md): start again from a project that is messy or half done.\n- [Checking](process/checking.md): know when it is done.\n- [Faults](process/faults.md): find out what to change when something is wrong.\n- [What to say](process/messages.md): messages for a builder, for somebody who checks and for somebody who writes tests.\n- [Large software](process/large.md): build something that is too big for one answer.\n- [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.\n",
+"text": "# Process\n\nHow to write a description and improve it.\n\n1. Write the shortest description that says what you want. One sentence is fine.\n2. Have it built, and [check](process/checking.md) the result.\n3. If something is wrong or missing, start with the description and not with what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.\n4. Have it built again, or [mended](process/faults.md#mended-or-built-again) if only a few lines aren't true. In large software, only the parts whose pages changed, or that came out wrong, need it.\n\n- Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work. This costs very little and finds most of the gaps.\n- When a line has a lot of detail under it, move the detail to a page of its own and link to it.\n- If the builder chose something that you want to keep, add it to the description. Otherwise it may be different next time.\n- If the same text turns up in two projects, make it a pack.\n- Take out any text that makes no difference to the result.\n- Look at what was built, and use it. It can pass every test and still be unpleasant. And try everything the software itself says it can do.\n- Have an AI use it that has never seen it, and ask where it was confused.\n- After a small change, compare the new build with the last one. Everything that is different should have something to do with the change.\n\n## Opens into\n\n- [Existing software](process/existing.md): start from software you already have, instead of from an idea.\n- [Unfinished software](process/unfinished.md): start again from a project that is messy or half done.\n- [Checking](process/checking.md): know when it is done.\n- [Faults](process/faults.md): find out what to change when something is wrong.\n- [What to say](process/messages.md): messages for a builder, for somebody who checks and for somebody who writes tests.\n- [Large software](process/large.md): build something that is too big for one answer.\n- [Settling](process/settling.md): have the same description built several times, to find out what it leaves out.\n",
 "links": [],
 "lines": [
 {
@@ -510,13 +510,13 @@
 {
 "number": 4,
 "row": 7,
-"text": "If something is wrong or missing, don't mend what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.",
+"text": "If something is wrong or missing, start with the description and not with what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.",
 "firm": false
 },
 {
 "number": 5,
 "row": 8,
-"text": "Have it built again. In large software, only the parts whose pages changed, or that came out wrong, need building again.",
+"text": "Have it built again, or [mended](process/faults.md#mended-or-built-again) if only a few lines aren't true. In large software, only the parts whose pages changed, or that came out wrong, need it.",
 "firm": false
 },
 {
@@ -1246,7 +1246,7 @@
 "id": "app/window.md",
 "title": "Window",
 "parent": "app.md",
-"text": "# Window\n\nWhere somebody reads a description, changes it, and sees how far it is true.\n\n- **[The picture](picture.md)** fills the window when a project is opened, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is. A description of one page opens with its words.\n- **Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.\n- **The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light. For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. While something is being built, it is the next of these that doesn't have to wait for it. When nothing is left, it says \"Everything is true. Use it, and say what you miss.\" Nothing is left only when somebody has also looked at what nobody could tell. About a page that no part is made from, it says that too, and only its words can be looked at.\n- **Is it clear?** is the button that holds what is in view to the light, and pressing it again puts the light out. It isn't called Light, because that would be taken for a switch between light and dark. From far away that is the picture's own light. At a page, the [workbench](workbench.md) opens with it: beside the picture on a wide screen, and over it on a phone. Touching a line on the bench lights it up in the picture, and in the picture each line has the button **On the bench**. If nobody has looked at this page yet, it says in one sentence what this is and what it costs, with a button. A sentence that somebody chooses there is put on the page, where they can still change it before it is saved. If the software is what is wrong, the next step is to build that part again. If no line speaks of it yet, the sentence goes onto the page first, because the next builder wouldn't know. The button next to it goes to the next loose page.\n- **Find** shows the lines that have certain words, and lights them up in the picture. With nothing typed it is the tree of all pages. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs always count everything below a page.\n- **[Say it](work/say.md)** takes what somebody has noticed, in their own words.\n- **The project's name** opens everything else. First what is [yours to decide](work/decide.md), one thing after another with what has happened above it, then the parts and how many of their lines are true, [what has changed](keeper/projects.md), the [packs](keeper/packs.md), the work and what it cost, the last explanation, and the other projects. What is nought isn't mentioned.\n- **An answer** shows what was tried and what was seen, and asks whether the words are right or the software: build the part again, change the line, or accept it as it is, with a reason. What was seen is in view together with the line. That is for \"can't tell\" as well.\n- **Changing a page**: **Edit** stands at the top of its sheet, and opens the words as plain text over the picture, with **Save**. From a line's own button it opens at that line. Adding a page is done by writing a link to it. Beside **Edit** stands what else the page needs: **Write \"Prices\"** for a link that leads nowhere, and **Copy Storage here** for a pack from the shelf that isn't in the folder yet. The file is there once it has been saved. A page can be renamed, moved into another one or thrown away. Then the links that led to it are changed too, and the app shows which ones. A change that isn't saved stays when somebody looks at something else, also after the window was closed, and one can see that there is one.\n- **Build** and **Check** stand where somebody is in a part, or in the whole, and name it: \"Build App\". Pressing one shows which parts, by which worker and which model, about the most it can cost, how long it can take, and what both were last time, with a button **Start**. There one can also choose to have it done **until it's right**, which is [a whole round](work/round.md), and by how many builders. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.\n- **Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, whether the window can be closed meanwhile, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.\n- **After a build**, **Open** starts what was made. If that has no address, because it is a command or has ended, the window shows what it printed and what to type in a terminal, and it counts as opened. Beside it are **What is different**, which opens the one before as well and says which lines were true there and aren't now, and **Put the earlier one back**, with its day. The builder's notes are shown with its part. The first time that something is started in a project, the app says in one plain sentence what is about to run and that an AI wrote it, and asks.\n- **As it was.** Every version of a page that was saved can be looked at by its day and put back, also without git. The pages and the software of one day can be put back together, as long as that build is still kept.\n- Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.\n\n## Starting with nothing\n\nIn an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two, and one button. That becomes the first page, named after the folder. Below it is **Open a project**, because somebody may have started the app only to look at one. The next thing to press is Build. Lists, signs and costs appear when there is something in them.\n\nUnder it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example.\n\nStarted in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](keeper/projects.md) and the question which folder to use.\n\nIn a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.\n\n## How it looks\n\nIt looks as the pack [Quiet tool](../packs/quiet-tool.md) says. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.\n\n- The margin has the colour of the part that somebody is in, as the picture gives it, only softer, and that of sand at the whole.\n- From the top there is the project's name, the way back and where one is, one sentence, and the button. **Find**, **Say it** and **Is it clear?** are at the bottom, and work that is going on is above them.\n- On a phone the one row that stays while somebody reads has the way back, a short sentence and the button. Pressing the sentence brings back the rest.\n- Red means not true, or that the words and the software don't match. Yellow is what the light, or somebody's finger, has lit up.\n- When the window is low, the margin can be moved up and down, and nothing in it lies on anything else.\n\n## How it is used\n\nAll of this is firm.\n\n- It is a folder of plain files with an `index.html`, which any server can serve at any address. It knows the project only through [Asking and doing](service.md), over the network, with the secret word that stands behind the `#` in its address. It keeps the word for as long as the tab is open, and takes it out of the address.\n- The [picture](picture.md) lies beside it in `picture/` and the [workbench](workbench.md) in `workbench/`. It uses them as they are. They aren't in its own folder, because the server puts them there.\n- If the app has ended, the window says so, and what to type, and goes on by itself when it is back.\n- Beside `project.json` it is [a copy to show](window/copy.md).\n- A page, a note or an answer is shown as text. Nothing in it can run.\n",
+"text": "# Window\n\nWhere somebody reads a description, changes it, and sees how far it is true.\n\n- **[The picture](picture.md)** fills the window when a project is opened, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is. A description of one page opens with its words.\n- **Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.\n- **The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light. For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. If a part's software was there before the app, because somebody made it another way, the next step is to check it and not to build it: \"Runtime is there already, and nobody has tried it yet. Check it.\" Building it again is somebody's own choice. While something is being built, it is the next of these that doesn't have to wait for it. When nothing is left, it says \"Everything is true. Use it, and say what you miss.\" Nothing is left only when somebody has also looked at what nobody could tell. About a page that no part is made from, it says that too, and only its words can be looked at.\n- **Is it clear?** is the button that holds what is in view to the light, and pressing it again puts the light out. It isn't called Light, because that would be taken for a switch between light and dark. From far away that is the picture's own light. At a page, the [workbench](workbench.md) opens with it: beside the picture on a wide screen, and over it on a phone. Touching a line on the bench lights it up in the picture, and in the picture each line has the button **On the bench**. If nobody has looked at this page yet, it says in one sentence what this is and what it costs, with a button. A sentence that somebody chooses there is put on the page, where they can still change it before it is saved. If the software is what is wrong, the next step is to build that part again. If no line speaks of it yet, the sentence goes onto the page first, because the next builder wouldn't know. The button next to it goes to the next loose page.\n- **Find** shows the lines that have certain words, and lights them up in the picture. With nothing typed it is the tree of all pages. Beside each page a small sign says how it stands: never built, changed since it was built, perhaps changed because the page about the whole did, built and not checked, something not true, something to look at yourself, or done. Done means that every line is true or that the owner has accepted it. The signs always count everything below a page.\n- **[Say it](work/say.md)** takes what somebody has noticed, in their own words.\n- **The project's name** opens everything else. First what is [yours to decide](work/decide.md), one thing after another with what has happened above it, then the parts and how many of their lines are true, [what has changed](keeper/projects.md), the [packs](keeper/packs.md), the work and what it cost, the last explanation, and the other projects. What is nought isn't mentioned.\n- **An answer** shows what was tried and what was seen, and asks whether the words are right or the software: build the part again, change the line, or accept it as it is, with a reason. What was seen is in view together with the line. That is for \"can't tell\" as well.\n- **Changing a page**: **Edit** stands at the top of its sheet, and opens the words as plain text over the picture, with **Save**. From a line's own button it opens at that line. Adding a page is done by writing a link to it. Beside **Edit** stands what else the page needs: **Write \"Prices\"** for a link that leads nowhere, and **Copy Storage here** for a pack from the shelf that isn't in the folder yet. The file is there once it has been saved. A page can be renamed, moved into another one or thrown away. Then the links that led to it are changed too, and the app shows which ones. A change that isn't saved stays when somebody looks at something else, also after the window was closed, and one can see that there is one.\n- **Build** and **Check** stand where somebody is in a part, or in the whole, and name it: \"Build App\". Pressing one shows which parts, by which worker and which model, about the most it can cost, how long it can take, and what both were last time, with a button **Start**. There one can also choose to have it done **until it's right**, which is [a whole round](work/round.md), and by how many builders. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.\n- **Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, whether the window can be closed meanwhile, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.\n- **After a build**, **Open** starts what was made. If that has no address, because it is a command or has ended, the window shows what it printed and what to type in a terminal, and it counts as opened. Beside it are **What is different**, which opens the one before as well and says which lines were true there and aren't now, and **Put the earlier one back**, with its day. The builder's notes are shown with its part. The first time that something is started in a project, the app says in one plain sentence what is about to run and that an AI wrote it, and asks.\n- **As it was.** Every version of a page that was saved can be looked at by its day and put back, also without git. The pages and the software of one day can be put back together, as long as that build is still kept.\n- Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.\n\n## Starting with nothing\n\nIn an empty folder there is one question, \"What would you like to make?\", with room for a sentence or two, and one button. That becomes the first page, named after the folder. Below it is **Open a project**, because somebody may have started the app only to look at one. The next thing to press is Build. Lists, signs and costs appear when there is something in them.\n\nUnder it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example.\n\nStarted in a folder that has nothing to do with software, such as one's home folder, `canon` shows the list of [projects](keeper/projects.md) and the question which folder to use.\n\nIn a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is the same.\n\n## How it looks\n\nIt looks as the pack [Quiet tool](../packs/quiet-tool.md) says. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.\n\n- The margin has the colour of the part that somebody is in, as the picture gives it, only softer, and that of sand at the whole.\n- From the top there is the project's name, the way back and where one is, one sentence, and the button. **Find**, **Say it** and **Is it clear?** are at the bottom, and work that is going on is above them.\n- On a phone the one row that stays while somebody reads has the way back, a short sentence and the button. Pressing the sentence brings back the rest.\n- Red means not true, or that the words and the software don't match. Yellow is what the light, or somebody's finger, has lit up.\n- When the window is low, the margin can be moved up and down, and nothing in it lies on anything else.\n\n## How it is used\n\nAll of this is firm.\n\n- It is a folder of plain files with an `index.html`, which any server can serve at any address. It knows the project only through [Asking and doing](service.md), over the network, with the secret word that stands behind the `#` in its address. It keeps the word for as long as the tab is open, and takes it out of the address.\n- The [picture](picture.md) lies beside it in `picture/` and the [workbench](workbench.md) in `workbench/`. It uses them as they are. They aren't in its own folder, because the server puts them there.\n- If the app has ended, the window says so, and what to type, and goes on by itself when it is back.\n- Beside `project.json` it is [a copy to show](window/copy.md).\n- A page, a note or an answer is shown as text. Nothing in it can run.\n",
 "links": [
 "app/picture.md",
 "app/work/decide.md",
@@ -1280,7 +1280,7 @@
 {
 "number": 4,
 "row": 7,
-"text": "**The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light. For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. While something is being built, it is the next of these that doesn't have to wait for it. When nothing is left, it says \"Everything is true. Use it, and say what you miss.\" Nothing is left only when somebody has also looked at what nobody could tell. About a page that no part is made from, it says that too, and only its words can be looked at.",
+"text": "**The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light. For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one. If a part's software was there before the app, because somebody made it another way, the next step is to check it and not to build it: \"Runtime is there already, and nobody has tried it yet. Check it.\" Building it again is somebody's own choice. While something is being built, it is the next of these that doesn't have to wait for it. When nothing is left, it says \"Everything is true. Use it, and say what you miss.\" Nothing is left only when somebody has also looked at what nobody could tell. About a page that no part is made from, it says that too, and only its words can be looked at.",
 "firm": false
 },
 {
@@ -2948,6 +2948,155 @@
 }
 },
 {
+"id": "process/faults.md",
+"title": "Faults",
+"parent": "process.md",
+"text": "# Faults\n\nWhat to do when something that was built is wrong.\n\nFirst find out why it came out wrong, and change what caused that. Only then is the software made to follow. A fault that is only mended in the software comes back with the next build.\n\n| What you find | What to change |\n| --- | --- |\n| The page says it clearly, and the build doesn't do it | Nothing on the page. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |\n| The page doesn't say it, or another page says something else | The page |\n| It was built as the page says, and that turns out to be a bad idea | The page |\n| Each part is right by itself, and together they are wrong | The page that says how the [parts](large/parts.md) meet |\n| Any project of this kind would have run into it | A pack |\n| The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |\n| The software is right, and the test or whoever checked it is wrong | The test |\n\n- Find out first whether the test, or whoever checked, is wrong. They often are.\n- Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.\n- If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.\n- When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.\n\n## Mended or built again\n\nWhen the pages are right, there are two ways to get software that follows them.\n\n- **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends).\n- **Built again** from nothing, as the first time.\n\nMending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.\n\nUntil December 2026 we only built again. Then we mended three things. Nothing that the hidden tests had found working before was broken by it:\n\n| | Built | Mended |\n| --- | --- | --- |\n| Canon's app | $13.12, 50 minutes | $4.28, 11 minutes. Of 164 hidden tests, 145 passed before and 156 after |\n| The picture in it | $11.50, 41 minutes | $2.69, 20 minutes |\n| A much larger project, 13 parts | about $45 | $11.67, 38 minutes, for 42 new lines |\n\nA few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Nobody knows yet how often one can mend before building it again would have been better.\n",
+"links": [
+"process/large/parts.md",
+"process/messages.md"
+],
+"lines": [
+{
+"number": 1,
+"row": 3,
+"text": "What to do when something that was built is wrong.",
+"firm": false
+},
+{
+"number": 2,
+"row": 5,
+"text": "First find out why it came out wrong, and change what caused that. Only then is the software made to follow. A fault that is only mended in the software comes back with the next build.",
+"firm": false
+},
+{
+"number": 3,
+"row": 9,
+"text": "The page says it clearly, and the build doesn't do it: Nothing on the page. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it",
+"firm": false
+},
+{
+"number": 4,
+"row": 10,
+"text": "The page doesn't say it, or another page says something else: The page",
+"firm": false
+},
+{
+"number": 5,
+"row": 11,
+"text": "It was built as the page says, and that turns out to be a bad idea: The page",
+"firm": false
+},
+{
+"number": 6,
+"row": 12,
+"text": "Each part is right by itself, and together they are wrong: The page that says how the [parts](large/parts.md) meet",
+"firm": false
+},
+{
+"number": 7,
+"row": 13,
+"text": "Any project of this kind would have run into it: A pack",
+"firm": false
+},
+{
+"number": 8,
+"row": 14,
+"text": "The language, the browser or a service can't do it: The pack says that it can't, and the page says what happens then",
+"firm": false
+},
+{
+"number": 9,
+"row": 15,
+"text": "The software is right, and the test or whoever checked it is wrong: The test",
+"firm": false
+},
+{
+"number": 10,
+"row": 17,
+"text": "Find out first whether the test, or whoever checked, is wrong. They often are.",
+"firm": false
+},
+{
+"number": 11,
+"row": 18,
+"text": "Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.",
+"firm": false
+},
+{
+"number": 12,
+"row": 19,
+"text": "If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.",
+"firm": false
+},
+{
+"number": 13,
+"row": 20,
+"text": "When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.",
+"firm": false
+},
+{
+"number": 14,
+"row": 24,
+"text": "When the pages are right, there are two ways to get software that follows them.",
+"firm": false
+},
+{
+"number": 15,
+"row": 26,
+"text": "**Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends).",
+"firm": false
+},
+{
+"number": 16,
+"row": 27,
+"text": "**Built again** from nothing, as the first time.",
+"firm": false
+},
+{
+"number": 17,
+"row": 29,
+"text": "Mending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.",
+"firm": false
+},
+{
+"number": 18,
+"row": 31,
+"text": "Until December 2026 we only built again. Then we mended three things. Nothing that the hidden tests had found working before was broken by it:",
+"firm": false
+},
+{
+"number": 19,
+"row": 35,
+"text": "Canon's app: $13.12, 50 minutes: $4.28, 11 minutes. Of 164 hidden tests, 145 passed before and 156 after",
+"firm": false
+},
+{
+"number": 20,
+"row": 36,
+"text": "The picture in it: $11.50, 41 minutes: $2.69, 20 minutes",
+"firm": false
+},
+{
+"number": 21,
+"row": 37,
+"text": "A much larger project, 13 parts: about $45: $11.67, 38 minutes, for 42 new lines",
+"firm": false
+},
+{
+"number": 22,
+"row": 39,
+"text": "A few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Nobody knows yet how often one can mend before building it again would have been better.",
+"firm": false
+}
+],
+"questions": [],
+"light": {
+"by": 4,
+"loose": 0.07
+}
+},
+{
 "id": "process/existing.md",
 "title": "Existing software",
 "parent": "process.md",
@@ -3143,104 +3292,10 @@
 }
 },
 {
-"id": "process/faults.md",
-"title": "Faults",
-"parent": "process.md",
-"text": "# Faults\n\nWhat to do when something that was built is wrong.\n\nDon't mend it. Find out why it came out wrong, change what caused that, and have it built again. A fault that is only mended comes back with the next build.\n\n| What you find | What to change |\n| --- | --- |\n| The page says it clearly, and the build doesn't do it | Nothing. Build it again. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |\n| The page doesn't say it, or another page says something else | The page |\n| It was built as the page says, and that turns out to be a bad idea | The page |\n| Each part is right by itself, and together they are wrong | The page that says how the [parts](large/parts.md) meet |\n| Any project of this kind would have run into it | A pack |\n| The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |\n| The software is right, and the test or whoever checked it is wrong | The test |\n\n- Find out first whether the test, or whoever checked, is wrong. They often are.\n- Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.\n- If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.\n- When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.\n",
-"links": [
-"process/large/parts.md"
-],
-"lines": [
-{
-"number": 1,
-"row": 3,
-"text": "What to do when something that was built is wrong.",
-"firm": false
-},
-{
-"number": 2,
-"row": 5,
-"text": "Don't mend it. Find out why it came out wrong, change what caused that, and have it built again. A fault that is only mended comes back with the next build.",
-"firm": false
-},
-{
-"number": 3,
-"row": 9,
-"text": "The page says it clearly, and the build doesn't do it: Nothing. Build it again. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it",
-"firm": false
-},
-{
-"number": 4,
-"row": 10,
-"text": "The page doesn't say it, or another page says something else: The page",
-"firm": false
-},
-{
-"number": 5,
-"row": 11,
-"text": "It was built as the page says, and that turns out to be a bad idea: The page",
-"firm": false
-},
-{
-"number": 6,
-"row": 12,
-"text": "Each part is right by itself, and together they are wrong: The page that says how the [parts](large/parts.md) meet",
-"firm": false
-},
-{
-"number": 7,
-"row": 13,
-"text": "Any project of this kind would have run into it: A pack",
-"firm": false
-},
-{
-"number": 8,
-"row": 14,
-"text": "The language, the browser or a service can't do it: The pack says that it can't, and the page says what happens then",
-"firm": false
-},
-{
-"number": 9,
-"row": 15,
-"text": "The software is right, and the test or whoever checked it is wrong: The test",
-"firm": false
-},
-{
-"number": 10,
-"row": 17,
-"text": "Find out first whether the test, or whoever checked, is wrong. They often are.",
-"firm": false
-},
-{
-"number": 11,
-"row": 18,
-"text": "Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.",
-"firm": false
-},
-{
-"number": 12,
-"row": 19,
-"text": "If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.",
-"firm": false
-},
-{
-"number": 13,
-"row": 20,
-"text": "When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.",
-"firm": false
-}
-],
-"questions": [],
-"light": {
-"by": 4,
-"loose": 0.07
-}
-},
-{
 "id": "process/messages.md",
 "title": "What to say",
 "parent": "process.md",
-"text": "# What to say\n\nMessages for the AIs that do the work. Copy them, and put your own words in place of the capitals. If a program sends them, it adds in what form it wants the answer. All of them start fresh, without knowing what was said before.\n\n## To a builder\n\n> You are making THE PART from its description. The description is the folder of pages in PAGES. Read FIRST PAGE first, to know what the whole is. Then read the page of your part, PAGE, every page that it leads to, and every other page and pack that says something about your part. Make it in FOLDER, from nothing.\n>\n> Everything the pages say counts. Where a page says that something is firm, it means it exactly, because others depend on it. Where the pages are silent, choose what a careful maker would choose for the person using it, and keep it simple. Don't change the pages. If two lines can't both be true, or something turns out to be impossible, choose what serves the person using it, and write it down.\n>\n> PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.\n>\n> Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.\n>\n> LINES is a list of every line of your pages that can be tried, each with nothing in `seen`. If there is none, make it first. Never change a line in it, or leave one out.\n>\n> Write down the few decisions that everything else rests on. Then get a thin version of the whole running. After that, take one group of lines after the other. Each time, use what you made the way it will be used, and look at it. Only when you have seen that a line is true, write into its `seen` what you did and what you saw. Look whether the earlier ones still hold, and keep a copy that you can go back to. If one of your decisions turns out wrong, change it, and what was built on it. Leave nothing half made or pretended, and add nothing that the pages don't ask for.\n>\n> Nobody can answer questions. Decide, and carry on. Your limits are LIMITS. You are stopped when they are reached, finished or not. Your answer ends the work, so don't give one while there are lines with nothing in `seen` that you could still do something about. If one can't be true, write the reason into its `open`.\n>\n> While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.\n\nLeave out what is about parts if there is only one. If one builder makes several, name them all, in the order in which they are needed.\n\nWhen it answers, look whether every line has something in `seen` or `open`, and whether the thing starts. If not, it goes on in the same place, twice at most:\n\n> These lines have nothing in `seen` or `open` yet: LIST. This happened when it was started: WHAT HAPPENED. Go on until the lines are true or you know why they can't be. What is left of your limits is LIMITS.\n\n## To somebody who reads before anything is built\n\n> The description of THE THING is in PAGES. It is going to be built by somebody who gets only these pages and can't ask. Read all of them. Then list what would go wrong: lines that contradict each other, with the words of both and their pages; what a builder would have to guess, if the person using it would notice; and what can't work, with the reason. Leave out what a careful builder would decide well alone. For each point, write the line as it should be, if you can tell. Say at the end whether one builder can make this in LIMITS, or how you would cut it into parts. Don't change the pages.\n\n## To somebody who checks\n\n> Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.\n>\n> These are the lines to try: LINES. Try every one that says something about the thing, by using it as a person would, and no others. Don't decide from reading its code, and don't change it.\n>\n> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it \"not true\", and ask yourself whether your way of trying is at fault.\n>\n> After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.\n\n## To somebody who sorts\n\n> Somebody has built THE THING from the description in PAGES, and others have tried it. Here is what came of it: the lines that aren't true and what was seen, those that nobody could tell, what the builders had to decide, their notes, and what the owner has said: FINDINGS. The owner has little time and doesn't read code. Find out what is behind it, and make the list of what the owner has to decide, at most ten things, those that matter most first.\n>\n> Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing does, and it only has to be built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.\n>\n> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.\n\nThe same message does for what somebody has [said in their own words](../app/work/say.md), with that alone as the findings.\n\n## For the light\n\nThree messages, for the [workbench](../app/workbench.md). The first goes to the reader, the second to each of the others, and the third to the reader again.\n\n> The description of THE THING is in PAGES. THE THING AS IT IS NOW. We want to find out what others make of these words. Choose the things that they should be asked about, for each of these pages: LIST.\n>\n> For each page, take three to eight things that count for somebody who uses it, or that others depend on. Think of what one sees, what happens when somebody does something, what it says, what it keeps and in what form, what it promises, and what an idea or a rule on the page means. Take different kinds. Take what matters most, and what you think the words may leave open. Leave out what is only about code. Words that say outright that something is left to the builder aren't a thing.\n>\n> Ask one question about each. It has one short and exact answer, it can be understood by somebody who has the pages, and it doesn't give the answer away. Then find out how it really is now, by using it and not from the pages, and write that down as an answer to the question. If it can't be found out, leave it empty. These were asked before: OLD THINGS. Keep each that is still about something on its page, with its `id` and its question.\n\n> The description of THE THING is in PAGES, and you are going to build it. Nobody can answer questions. Before you start, say exactly what you will make. Answer each of the questions in QUESTIONS in at most 25 words, as definitely as if it were finished. For something that happens, write each step in a line of its own, starting with what somebody does. Where the pages say it, do what they say, and name the line or lines. Where they don't, decide as you would when building, and say that it is your own choice. Never say that it depends, and don't offer two ways.\n\n> Here are the questions, how it is now, and what each of the others answered: ANSWERS. The pages are in PAGES. For each question, put the answers together that mean the same to somebody who uses it. Different words for the same thing are the same. A number, a name, an order or a step that somebody would notice makes a difference. Group 0 is how it is now, and an answer belongs to it only if it matches that. Name the lines of the page that decide the question, word for word, and none if nobody has written about it. For each group, write the one sentence that would have led everybody there, as it could stand on the page.\n\nThe forms that they write their answers in are the app's own business.\n\n## To somebody who explains\n\n> The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.\n\n## To somebody who writes the tests\n\n> Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.\n",
+"text": "# What to say\n\nMessages for the AIs that do the work. Copy them, and put your own words in place of the capitals. If a program sends them, it adds in what form it wants the answer. All of them start fresh, without knowing what was said before.\n\n## To a builder\n\n> You are making THE PART from its description. The description is the folder of pages in PAGES. Read FIRST PAGE first, to know what the whole is. Then read the page of your part, PAGE, every page that it leads to, and every other page and pack that says something about your part. Make it in FOLDER, from nothing.\n>\n> Everything the pages say counts. Where a page says that something is firm, it means it exactly, because others depend on it. Where the pages are silent, choose what a careful maker would choose for the person using it, and keep it simple. Don't change the pages. If two lines can't both be true, or something turns out to be impossible, choose what serves the person using it, and write it down.\n>\n> PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.\n>\n> Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.\n>\n> LINES is a list of every line of your pages that can be tried, each with nothing in `seen`. If there is none, make it first. Never change a line in it, or leave one out.\n>\n> Write down the few decisions that everything else rests on. Then get a thin version of the whole running. After that, take one group of lines after the other. Each time, use what you made the way it will be used, and look at it. Only when you have seen that a line is true, write into its `seen` what you did and what you saw. Look whether the earlier ones still hold, and keep a copy that you can go back to. If one of your decisions turns out wrong, change it, and what was built on it. Leave nothing half made or pretended, and add nothing that the pages don't ask for.\n>\n> Nobody can answer questions. Decide, and carry on. Your limits are LIMITS. You are stopped when they are reached, finished or not. Your answer ends the work, so don't give one while there are lines with nothing in `seen` that you could still do something about. If one can't be true, write the reason into its `open`.\n>\n> While you work, keep a file NOTES.md: which packs you used, and which of them you chose yourself, what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.\n\nLeave out what is about parts if there is only one. If one builder makes several, name them all, in the order in which they are needed.\n\nWhen it answers, look whether every line has something in `seen` or `open`, and whether the thing starts. If not, it goes on in the same place, twice at most:\n\n> These lines have nothing in `seen` or `open` yet: LIST. This happened when it was started: WHAT HAPPENED. Go on until the lines are true or you know why they can't be. What is left of your limits is LIMITS.\n\n## To somebody who reads before anything is built\n\n> The description of THE THING is in PAGES. It is going to be built by somebody who gets only these pages and can't ask. Read all of them. Then list what would go wrong: lines that contradict each other, with the words of both and their pages; what a builder would have to guess, if the person using it would notice; and what can't work, with the reason. Leave out what a careful builder would decide well alone. For each point, write the line as it should be, if you can tell. Say at the end whether one builder can make this in LIMITS, or how you would cut it into parts. Don't change the pages.\n\n## To somebody who checks\n\n> Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.\n>\n> These are the lines to try: LINES. Try every one that says something about the thing, by using it as a person would, and no others. Don't decide from reading its code, and don't change it.\n>\n> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it \"not true\", and ask yourself whether your way of trying is at fault.\n>\n> After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.\n\n## To somebody who mends\n\n> Somebody has made THE THING from its description, and others have tried it. The description is in PAGES, the thing is in PLACE, and this is how to start it: HOW. These things aren't as the pages say: FINDINGS.\n>\n> Look at each one yourself first. Then find its cause, and see whether the same cause does harm anywhere else. Make it as the pages say, and change nothing that has nothing to do with it. If it is as the pages say after all, or two lines can't both be true, leave it and say so. Don't change the pages.\n>\n> After that, use it once from beginning to end, and see that what lies around your changes still works. Bring NOTES.md up to date. Your limits are LIMITS.\n>\n> Answer with the list. Say for each what the cause was, what you changed, and what you did and saw that shows it. Say what you couldn't try.\n\n## To somebody who sorts\n\n> Somebody has built THE THING from the description in PAGES, and others have tried it. Here is what came of it: the lines that aren't true and what was seen, those that nobody could tell, what the builders had to decide, their notes, and what the owner has said: FINDINGS. The owner has little time and doesn't read code. Find out what is behind it, and make the list of what the owner has to decide, at most ten things, those that matter most first.\n>\n> Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing on the page does, and the software only has to be mended or built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.\n>\n> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.\n\nThe same message does for what somebody has [said in their own words](../app/work/say.md), with that alone as the findings.\n\n## For the light\n\nThree messages, for the [workbench](../app/workbench.md). The first goes to the reader, the second to each of the others, and the third to the reader again.\n\n> The description of THE THING is in PAGES. THE THING AS IT IS NOW. We want to find out what others make of these words. Choose the things that they should be asked about, for each of these pages: LIST.\n>\n> For each page, take three to eight things that count for somebody who uses it, or that others depend on. Think of what one sees, what happens when somebody does something, what it says, what it keeps and in what form, what it promises, and what an idea or a rule on the page means. Take different kinds. Take what matters most, and what you think the words may leave open. Leave out what is only about code. Words that say outright that something is left to the builder aren't a thing.\n>\n> Ask one question about each. It has one short and exact answer, it can be understood by somebody who has the pages, and it doesn't give the answer away. Then find out how it really is now, by using it and not from the pages, and write that down as an answer to the question. If it can't be found out, leave it empty. These were asked before: OLD THINGS. Keep each that is still about something on its page, with its `id` and its question.\n\n> The description of THE THING is in PAGES, and you are going to build it. Nobody can answer questions. Before you start, say exactly what you will make. Answer each of the questions in QUESTIONS in at most 25 words, as definitely as if it were finished. For something that happens, write each step in a line of its own, starting with what somebody does. Where the pages say it, do what they say, and name the line or lines. Where they don't, decide as you would when building, and say that it is your own choice. Never say that it depends, and don't offer two ways.\n\n> Here are the questions, how it is now, and what each of the others answered: ANSWERS. The pages are in PAGES. For each question, put the answers together that mean the same to somebody who uses it. Different words for the same thing are the same. A number, a name, an order or a step that somebody would notice makes a difference. Group 0 is how it is now, and an answer belongs to it only if it matches that. Name the lines of the page that decide the question, word for word, and none if nobody has written about it. For each group, write the one sentence that would have led everybody there, as it could stand on the page.\n\nThe forms that they write their answers in are the app's own business.\n\n## To somebody who explains\n\n> The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.\n\n## To somebody who writes the tests\n\n> Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.\n",
 "links": [
 "app/work/say.md",
 "app/workbench.md"
@@ -3266,19 +3321,19 @@
 },
 {
 "number": 4,
-"row": 51,
+"row": 61,
 "text": "The same message does for what somebody has [said in their own words](../app/work/say.md), with that alone as the findings.",
 "firm": false
 },
 {
 "number": 5,
-"row": 55,
+"row": 65,
 "text": "Three messages, for the [workbench](../app/workbench.md). The first goes to the reader, the second to each of the others, and the third to the reader again.",
 "firm": false
 },
 {
 "number": 6,
-"row": 67,
+"row": 77,
 "text": "The forms that they write their answers in are the app's own business.",
 "firm": false
 }
@@ -3289,14 +3344,14 @@
 "id": "process/large.md",
 "title": "Large software",
 "parent": "process.md",
-"text": "# Large software\n\nHow to build something that is too big for one answer from an AI.\n\n[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. What the builders make isn't patched. When something is wrong, the pages are improved, and that part is built again.\n\n1. **Cut it into [parts](large/parts.md)**, and write down how they meet.\n2. **Give each builder a folder of its own**, with the pages, the shelf of packs and the finished parts it needs, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. The [app](../app/work/workers.md) limits time and money, and only tells it to stay in its folder. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it.\n3. **Tell every builder the same.** [What to say](messages.md) has the message. Only the name of the part and the limits differ from one builder to the next. Anything more that you want to tell one of them belongs on a page.\n4. **Ask for notes.** As it works, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet. Not only at the end, because a build can be cut off, and then its files are all there is. These notes are worth as much as the software. Nearly every line in them is a line for a page or a pack.\n5. **Don't believe the first \"finished\".** The builder has a list of all lines, and writes beside each what it saw. A program looks whether one is missing, and sends the builder back. The pack [Building agent](../packs/building-agent.md) says more about this, and when several builders are better than one.\n6. **Put the parts together and [check](checking.md) the whole.** Do it where the software will be used. A part can pass everything where it was made and still fail there. Try it on something slow as well, and with as much in it as somebody would have after a month. A download that works with one file can fail with ten thousand. Then have an AI use it that has never seen it, and ask where it was confused.\n7. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again from nothing. Not every fault has to be mended at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.\n\n- One builder can make a small version of the whole first. It shows where the parts are.\n- Patching is quicker and cheaper each time, and there are days when that matters. But patched software drifts away from its pages, and what they leave out stays hidden. If you patch, build it from nothing now and then, to see whether the pages still say everything.\n- For everything the pages say must never happen, somebody tries to make it happen another way. If an AI may not press \"Allow\" with one command, a test tries it with the others.\n- Keep some cases back until the end. The ones you have been improving against soon all pass, and say little. We polished the instructions for a small AI until it got 15 of 15 requests right. On 15 new ones it got 8.\n- Let the real thing use it once, whatever it is made for: a real phone, a real customer's file, the AI program that people have. Each has limits of its own that nobody thought of. One gave up after a minute, on a question that a person needed longer to answer.\n- When the software replaces something that is already in use, a page says what the old one leaves behind, and a test starts from there.\n\nThe first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.\n",
+"text": "# Large software\n\nHow to build something that is too big for one answer from an AI.\n\n[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. When something is wrong, the pages are improved first, and that part is [built again or mended](faults.md#mended-or-built-again).\n\n1. **Cut it into [parts](large/parts.md)**, and write down how they meet.\n2. **Give each builder a folder of its own**, with the pages, the shelf of packs and the finished parts it needs, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. The [app](../app/work/workers.md) limits time and money, and only tells it to stay in its folder. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it.\n3. **Tell every builder the same.** [What to say](messages.md) has the message. Only the name of the part and the limits differ from one builder to the next. Anything more that you want to tell one of them belongs on a page.\n4. **Ask for notes.** As it works, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet. Not only at the end, because a build can be cut off, and then its files are all there is. These notes are worth as much as the software. Nearly every line in them is a line for a page or a pack.\n5. **Don't believe the first \"finished\".** The builder has a list of all lines, and writes beside each what it saw. A program looks whether one is missing, and sends the builder back. The pack [Building agent](../packs/building-agent.md) says more about this, and when several builders are better than one.\n6. **Put the parts together and [check](checking.md) the whole.** Do it where the software will be used. A part can pass everything where it was made and still fail there. Try it on something slow as well, and with as much in it as somebody would have after a month. A download that works with one file can fail with ten thousand. Then have an AI use it that has never seen it, and ask where it was confused.\n7. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again or mended. Not every fault has to be dealt with at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.\n\n- One builder can make a small version of the whole first. It shows where the parts are.\n- Mended software drifts away from its pages when somebody changes the software and leaves the pages as they are. What the pages leave out then stays hidden. So the page always comes first, and now and then a part is built from nothing, to see whether the pages still say everything.\n- For everything the pages say must never happen, somebody tries to make it happen another way. If an AI may not press \"Allow\" with one command, a test tries it with the others.\n- Keep some cases back until the end. The ones you have been improving against soon all pass, and say little. We polished the instructions for a small AI until it got 15 of 15 requests right. On 15 new ones it got 8.\n- Let the real thing use it once, whatever it is made for: a real phone, a real customer's file, the AI program that people have. Each has limits of its own that nobody thought of. One gave up after a minute, on a question that a person needed longer to answer.\n- When the software replaces something that is already in use, a page says what the old one leaves behind, and a test starts from there.\n\nThe first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true.\n",
 "links": [
 "mechanics/tools/build.md",
+"process/faults.md",
 "app/work/workers.md",
 "process/messages.md",
 "packs/building-agent.md",
-"process/checking.md",
-"process/faults.md"
+"process/checking.md"
 ],
 "lines": [
 {
@@ -3308,7 +3363,7 @@
 {
 "number": 2,
 "row": 5,
-"text": "[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. What the builders make isn't patched. When something is wrong, the pages are improved, and that part is built again.",
+"text": "[Build](../mechanics/tools/build.md) gives a page to an AI and gets one file back. Anything larger is cut into parts, and each part is built from nothing by a builder that has a place to work. When something is wrong, the pages are improved first, and that part is [built again or mended](faults.md#mended-or-built-again).",
 "firm": false
 },
 {
@@ -3350,7 +3405,7 @@
 {
 "number": 9,
 "row": 13,
-"text": "**Sort out the [faults](faults.md)**, change the pages, and have those parts built again from nothing. Not every fault has to be mended at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.",
+"text": "**Sort out the [faults](faults.md)**, change the pages, and have those parts built again or mended. Not every fault has to be dealt with at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again.",
 "firm": false
 },
 {
@@ -3362,7 +3417,7 @@
 {
 "number": 11,
 "row": 16,
-"text": "Patching is quicker and cheaper each time, and there are days when that matters. But patched software drifts away from its pages, and what they leave out stays hidden. If you patch, build it from nothing now and then, to see whether the pages still say everything.",
+"text": "Mended software drifts away from its pages when somebody changes the software and leaves the pages as they are. What the pages leave out then stays hidden. So the page always comes first, and now and then a part is built from nothing, to see whether the pages still say everything.",
 "firm": false
 },
 {
