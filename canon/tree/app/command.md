@@ -4,18 +4,29 @@ The same app in a terminal. All of this is firm, except for the wording.
 
 | Command | What it does |
 | --- | --- |
-| `canon` | Opens the window for this folder, and prints its address. If one is open already, that one is shown |
+| `canon` | Opens the window for this folder, and prints its address. If one is open already, that one is shown. Under the address it says: "If you are an AI, or want to stay in the terminal: `canon guide`". Without a terminal it opens no browser |
+| `canon help` | These commands. So do `--help`, and a mistake |
 | `canon new "SENTENCE"` | Makes a description out of one sentence. It starts no worker |
+| `canon round [PART...]` | Has [a whole round](round.md) done. `--max DOLLARS` is what all of it may cost. `--everything` builds what needs no building as well, and `--builders NUMBER` has each part made by so many |
+| `canon read` | Has somebody only read the pages, and list what contradicts itself, what would have to be guessed and what can't work |
+| `canon decide [NUMBER ANSWER]` | What is [the owner's to decide](decide.md), or an answer to one of these. With `--old` also those that are settled |
+| `canon say "TEXT"` | Takes what somebody has noticed, [in their own words](say.md). `--picture FILE` adds a picture |
 | `canon status` | The next step, the parts, how each stands, what isn't true, what is being done now, and the cost |
 | `canon build [PART...]` | Builds these parts from nothing. Without a name, those that need it. `--model NAME` chooses the model and `--worker COMMAND` another worker, here and for `check`, `light` and `explain` |
-| `canon check [PART...]` | Has the lines of these parts tried that have no answer yet. `--again` tries all of them. Without a name, those that need it |
+| `canon check [PART...]` | Has the lines of these parts tried that have no answer yet. `--again` tries all of them, and `--lines 12,15` only these, by somebody new. Without a name, those that need it |
 | `canon light [PAGE...]` | Asks others what they would make of these pages, for the [workbench](workbench.md), and prints what is loose and what doesn't match. Without a name, those that have changed since somebody looked. `--show` only prints what is known |
 | `canon notes [PART]` | What the builder wrote down |
 | `canon open [PART]` | Starts what was made, and prints its address if it has one |
-| `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off |
+| `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off. `--pages` puts back the pages that it was made from as well |
+| `canon back PAGE [DAY]` | The versions of a page that were saved, or puts back the one of this day |
+| `canon find WORDS` | The lines that have these words |
+| `canon pages` | The tree of all pages, each with how it stands |
 | `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
 | `canon pack [NAME]` | Shows a [pack](packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`. `--from ADDRESS` gets it from another project. `--update` takes over what has changed where it came from |
+| `canon wait [NUMBER]` | Waits for the work that is going on, or for the job with this number, and says how it ended. With `--minutes` it waits no longer than that, and gives 3 if it isn't finished |
 | `canon stop` | Stops the work that is going on |
+| `canon budget [DOLLARS]` | What may still be spent on this project. From then on, everything that is started counts, and what doesn't fit any more is refused |
+| `canon adopt [PART...]` | Says that what is there already was built from the pages as they are now, so that it can be checked and compared. If the parts aren't known yet, it suggests them from the pages and folders, and asks |
 | `canon projects` | The list of [projects](projects.md), and how each stands. `--forget NAME` takes one off |
 | `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |
 | `canon explain` | Has a worker explain what this is and what has been going on |
@@ -25,10 +36,10 @@ The same app in a terminal. All of this is firm, except for the wording.
 - A folder is what the command is run in. `--in FOLDER` names another, or the address of a repository to look at, with `--branch NAME` for another branch than the usual one.
 - A command that waits for work tells what really came of it, also when the work was done by another `canon` that has ended since. What is written in `.canon/` decides.
 - If it isn't clear which page is about the whole, every command names the pages to choose from, and `--first PAGE` chooses one and writes it down.
-- `build`, `check`, `light` and `explain` say what they will do and the most it can cost, and ask. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named. `--replace` agrees to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing.
+- Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named. `--replace` agrees to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing, and the most it can cost. A person decides about money, so the guide tells an AI to ask for one amount, set it with `budget`, and work within it.
 - `--max DOLLARS` is the most that everything started by this command may cost together. If that is less than the limit for one part, it is the limit for the part as well. Otherwise a part starts only if its whole limit still fits. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.
-- `--json` prints one JSON object and nothing else, also for `canon` by itself. For `status` it is `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost }], working: [job], cost }`. `state` is one of those in [What it knows](files.md), `lines` is a list of `{ number, page, line, answer, saw, accepted }`, where `answer` is left out if nobody has tried the line. The four after it are counts, and an accepted line counts only as accepted. A job is what is in `job.json` of [What it knows](files.md). For `build` and `check` it is `{ jobs: [job] }`, and for `light` `{ jobs: [job], pages: [{ page, by, loose, red }], things }`, with the things of the last round about each of these pages. After a mistake it is `{ error }`.
-- `build` and `check` stay until the work is done and say how it goes. Ctrl+C stops the work.
+- `--json` prints one JSON object and nothing else, also for `canon` by itself. For `status` it is `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost }], working: [job], cost }`. `state` is one of those in [What it knows](files.md), `lines` is a list of `{ number, page, line, answer, saw, accepted }`, where `answer` is left out if nobody has tried the line. The four after it are counts, and an accepted line counts only as accepted. A job is what is in `job.json` of [What it knows](files.md). For `build` and `check` it is `{ jobs: [job] }`, and for `light` `{ jobs: [job], pages: [{ page, by, loose, red }], things }`, with the things of the last round about each of these pages. For `round` it is `{ round, jobs, decide }`, for `decide`, `read` and `say` `{ decide: [{ number, kind, about, text, seen, picture, changes: [{ page, old, new }], answers }] }`, and `status` has `decide` too, and `left` if there is a budget. If something is refused because nobody agreed to its cost, it is `{ error, dollars }`. After any other mistake it is `{ error }`.
+- Whatever has work done stays until that is finished and says how it goes. Ctrl+C asks whether to stop the work or leave it going. If the command is ended in any other way, the work goes on. With `--no-wait` it starts the work, prints its number and ends.
 - The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true. `status` gives 0.
 - A message about something that went wrong says what to do next.
 

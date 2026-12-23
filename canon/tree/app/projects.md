@@ -10,11 +10,11 @@ More than one description in the same window: one's own to work on, and any othe
 
 ## What has changed
 
-For following a project, and for coming back to one's own after a week. It comes from the history that git keeps. Without git there is none, and the app says that.
+For following a project, and for coming back to one's own after a week. It comes from the history that git keeps, or, without git, from what the app has saved itself.
 
 - **Changes** lists them, the newest first: when, what somebody wrote about it, and which pages. Opening one shows the lines that came, went or are different, with the words that changed. It is about the description. Of what was built, it says only that it changed. What isn't in git yet is at the top.
-- **Since last time.** Pages and lines that are new are marked in the picture. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new.
-- **Explain** has a worker read the pages and the latest changes, and say in at most ten sentences what this is, what has been going on, and which page to read first. It costs money, so it asks like a build does. For a project that is for looking, the worker is Claude Code or the person's own command, and never one that the project names. What it said is kept, and shown with its date.
+- **Since last time.** Pages and lines that are new are marked in the picture. The app says how many there are and goes from one to the next. Only **Seen** takes the marks away. When a project is opened for the first time, nothing is new. What somebody has changed themselves isn't new to them, whether they did it in the app or it has their name in git.
+- **Explain** has a worker read the pages, the answers and the latest changes, and say in at most ten sentences what this is, what has been going on, and which page to read first. It costs money, so it asks like a build does. For a project that is for looking, the worker is Claude Code or the person's own command, and never one that the project names. What it said is kept, and shown with its date.
 
 ## A copy to show
 

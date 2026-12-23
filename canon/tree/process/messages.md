@@ -20,15 +20,29 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 
 Leave out what is about parts if there is only one.
 
+## To somebody who reads before anything is built
+
+> The description of THE THING is in PAGES. It is going to be built by somebody who gets only these pages and can't ask. Read all of them. Then list what would go wrong: lines that contradict each other, with the words of both and their pages; what a builder would have to guess, if the person using it would notice; and what can't work, with the reason. Leave out what a careful builder would decide well alone. For each point, write the line as it should be, if you can tell. Say at the end whether one builder can make this in LIMITS, or how you would cut it into parts. Don't change the pages.
+
 ## To somebody who checks
 
 > Somebody has made THE THING from its description, and you say whether it is what the description says. You didn't make it, and you don't have to be kind. The description is in PAGES, and the thing is in PLACE. This is how to start it: HOW.
 >
 > Go through PAGE from top to bottom. Try every line that says something about the thing, by using it as a person would. Then do the same with lines on other pages that are about it. Don't decide from reading its code, and don't change it.
 >
-> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too. **Can't tell**: say why. Try something again before you call it "not true", and ask yourself whether your way of trying is at fault.
+> Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it "not true", and ask yourself whether your way of trying is at fault.
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
+
+## To somebody who sorts
+
+> Somebody has built THE THING from the description in PAGES, and others have tried it. Here is what came of it: the lines that aren't true and what was seen, those that nobody could tell, what the builders had to decide, their notes, and what the owner has said: FINDINGS. The owner has little time and doesn't read code. Find out what is behind it, and make the list of what the owner has to decide, at most ten things, those that matter most first.
+>
+> Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing does, and it only has to be built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.
+>
+> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. Don't change the pages.
+
+The same message does for what somebody has [said in their own words](../app/say.md), with that alone as the findings.
 
 ## For the light
 
