@@ -49,7 +49,7 @@ One reader and about four others, who can't see each other's work. What each is 
 2. The others get only the pages and the questions. Each answers as the one who is going to build it, and says which lines it followed or that it chose for itself.
 3. The reader puts answers that mean the same together, and writes the sentence that would lead to each.
 
-This takes a few minutes and costs cents, so it can be done for every page. The other way is to have them really build it, and then compare what they made. That costs more, and shows what one sees much better. Both come in the same form, and [Settling](../process/settling.md) says how to go on from there.
+This takes a few minutes and costs cents, so it can be done for every page. The other way is to have them really build it, and then compare what they made. That costs more, and also shows what was understood and still came out wrong. Both come in the same form, and [Settling](../process/settling.md) says how to go on from there.
 
 ## How it is used
 

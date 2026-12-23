@@ -40,11 +40,27 @@ For 16 of Canon's own pages, a reader wrote 102 questions with short, exact answ
 
 It found places in pages that people had read many times: whether finished code may ever be edited by hand, when a description counts as settled, and what a builder finds in its folder. We have changed four of those lines.
 
+## Is saying the same as making?
+
+We asked four others the 17 questions about the bakery's pages of rounds 1, 3 and 7, and compared their answers with the websites that had really been built from the same pages. That cost $0.82.
+
+| Page of round | Words | Unlike the original, said | Unlike the original, made | Disagree, said | Disagree, made |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 123 | 76% | 79% | 28% | 26% |
+| 3 | 410 | 25% | 35% | 9% | 16% |
+| 7 | 765 | 0% | 15% | 0% | 13% |
+
+**While words are missing, asking shows nearly the same as building.** In round 1, 14 of the 17 things that were made unlike the original were also said to be unlike it.
+
+**Once the words are there, asking shows nothing any more, and building still does.** On the last page all four said the right thing about all 17 things, and six of them came out differently in at least one website: a dog put together from loose pieces, a blue that is too pale. The two smallest builders made nine of these ten slips. Another line would hardly mend a badly drawn dog. A better builder does, or a drawing that is kept.
+
+So one can ask first, because it is cheap, and build only when asking finds nothing more.
+
 ## What this doesn't show
 
 - An AI reader decided which things count and which answers mean the same. Nobody has checked it against a person, and it did so once.
 - Four builders of one family of models, one small page, and an original that was itself built from a description.
-- Saying what one would make isn't making it. We haven't compared the two on the same page yet.
+- Said and made were compared on one website only, by different readers, and a question can give a hint that somebody who only builds doesn't get.
 - The lines were written by somebody who saw the original. Here that is the point, but it says nothing about a description of something new.
 
-`bakery/` holds each round's page and what the reader found, and `pages/` the questions and all answers.
+`bakery/` holds each round's page, what the reader found and what was said (`said.json`), and `pages/` the questions and all answers.
