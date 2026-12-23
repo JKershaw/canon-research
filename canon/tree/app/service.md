@@ -55,7 +55,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | --- | --- | --- |
 | `save` | `{ page, text, [was], [fits] }` | Saves a page, also a new one. `was` is the SHA-256 of the text that somebody began with, and if the page has another one now, it is refused as `changed`. `fits` is true if the line was only changed to say what the software does already |
 | `draft` | `{ page, text }` | Keeps text that isn't saved. `null` throws it away |
-| `move`, `remove` | `{ page, [to], [try] }` | Renames a page or moves it into another one, or throws it away. Answers `{ changed }`, the pages whose links it changed. With `try` it only says so |
+| `move`, `remove` | `{ page, [to], [try] }` | Renames a page or moves it into another one, or throws it away. Answers `{ changed }`, the pages whose links it changed. With `try` it only says so. The first page, and one that `canon.json` names for a part, can't be thrown away: that is refused as `bad_input`, and it says why |
 | `back` | `{ page, when }` | Puts back a version of a page |
 | `use` | `{ [part], [number], [round], [before], [day], [pages] }` | Puts an earlier build in use: the one that was in use before, or the one with this number. With `round`, all builds of that round together, and with `before` everything that was in use before it. With `day`, everything that was in use at the end of that day. With `pages`, the pages that it was made from as well |
 | `answer` | `{ part, line, [text], … }` | If the line with this number has another text now, it is refused as `changed`. `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
