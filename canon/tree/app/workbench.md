@@ -21,18 +21,23 @@ It isn't only for screens. Whatever one can ask about a project can lie on it:
 
 ## What one can rely on
 
-- **Nothing is there for decoration.** A thing sways as much as the builders differ about it, and only between versions that a builder really gave. Red is where they and the original don't match. What only the original has is blue.
+- **Nothing is there for decoration.** A thing sways as much as the builders differ about it, and only between versions that a builder really gave. Red is where they and the original don't match, and what only the original has is blue.
 - **Every line is a pin.** Touch one, and the things that it holds light up. Touch a thing, and its lines do. A thing that no line holds says so, also when all the builders did the same with it: that isn't agreement about the words. It is something that nobody has said.
 - **The versions come into one's hand like cards**, with the original among them, each with the sentence that would lead to it. Choosing one, or saying something of one's own, puts the sentence on the page.
 - **The rounds are a wave** that gets flatter. A finger can slide along it, back to the first and forward to today, and the sheets move with it.
 - **When a thing is still and red, it asks who is right.** Either the words need to say it, or the software needs to be built again. The bench can't know.
-- Sheets can be pulled off, one or all, to see only the original, and laid on again.
+- Sheets can be pulled off, one or all, to see only the original, and laid on again. Whoever shakes them feels what is loose.
 
 It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest.
 
 ## How it looks
 
-A calm, dark bench and warm light, like a printer's light table. The original is in its own colours. The builders' sheets are thin and transparent, so that several in the same place become one full picture, and a loose place shimmers without hurting the eyes. In the dark it glows, and in a light window it doesn't look foreign.
+Like [ink on a light table](workbench/ink.jpg) and [sheets under one's hands](workbench/hands.jpg), which are from two sketches with invented data. Where they differ from the words here, the words win.
+
+- The original is printed in blue and each builder's sheet in red, in transparent ink. So where they agree it turns dark and sharp by itself, and no difference has to be painted in. Blue that stays alone is something only the original has. Several reds beside each other are the builders not agreeing. A single strong red is all of them agreeing on something else.
+- What has come to rest, and is as it really is, gets its own colours back. So a page that is quite clear looks just like the original.
+- The same ink writes the words of things that one can't see.
+- It is light and quiet around it, or dark if the window is, where the sheets glow instead. Nothing flickers, and somebody whose computer asks for less movement gets still sheets.
 
 Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).
 
@@ -63,4 +68,4 @@ All of this is firm, because the [window](window.md) uses it.
 - `touched({ thing, lines })` is called when somebody touches a thing, with the numbers of its lines, and with `null` and an empty list when they let go of it.
 - `chosen({ thing, group, sentence })` is called when somebody has decided that a sentence should be on the page. `group` is `null` if it is one of their own. `chosen({ thing, mend: true })` is called when they say that the words are right and the software isn't. Without `chosen`, nothing can be decided, only looked at.
 
-Beside it lies `index.html`, which shows the examples in `examples.json` on a whole screen, with a way from one to the other. `examples.json` is `{ examples: [{ about, view }] }`, where `about` is one sentence about it.
+Beside it lies `index.html`, which shows the examples in [examples.json](workbench/examples.json) on a whole screen, with a way from one to the other. That file and the folder `examples/` with its pictures are copied beside it unchanged. It is `{ examples: [{ about, view }] }`, where `about` is one sentence about it. They are real: builders made or said all of it, in December 2026.

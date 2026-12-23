@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canon</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23b19ddf'/><circle cx='16' cy='17' r='6' fill='%23fffef9'/><circle cx='16' cy='6' r='3.5' fill='%23fffef9'/></svg>">
+<style>
+  :root { color-scheme: light dark; --bg: #f3eee8; --bar: #fffdfb; --ink: #211d2b; --soft: #5b5566; --edge: rgba(60,45,40,.2) }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131217; --bar: #1d1b22; --ink: #f3f0f7; --soft: #b9b3c4; --edge: rgba(255,255,255,.16) } }
+  html, body { height: 100%; margin: 0 }
+  body { display: flex; flex-direction: column; height: 100dvh; background: var(--bg); color: var(--ink); font: 15px/1.35 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none }
+  #picture { flex: 1; min-height: 0 }
+  footer { flex: none; box-sizing: border-box; height: calc(56px + env(safe-area-inset-bottom)); padding: 0 14px env(safe-area-inset-bottom); display: flex; align-items: center; gap: 14px; background: var(--bar); border-top: 1px solid var(--edge) }
+  footer p { margin: 0; min-width: 0 }
+  footer b { margin-right: .5em }
+  footer span { color: var(--soft) }
+  button { flex: none; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 22px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer }
+  button i { font-style: normal }
+  button:hover { background: var(--ink); color: var(--bar) }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+  [hidden] { display: none }
+  @media (max-width: 700px) { footer { height: calc(84px + env(safe-area-inset-bottom)); font-size: 13px; line-height: 1.3 } footer b { display: block; font-size: 15px } button i { display: none } }
+</style>
+<div id="picture"></div>
+<footer>
+  <button id="back" type="button" hidden></button>
+  <p aria-live="polite"><b id="where"></b><span id="about">This page needs a small web server, because a browser doesn’t load the example from a file. In this folder, type: npx http-server</span></p>
+</footer>
+<script type="module">
+  import { picture } from './picture.js'
+  const project = await (await fetch('./picture.json')).json()
+  const pages = new Map(project.pages.map(p => [p.id, p])), $ = id => document.getElementById(id)
+  const plain = s => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '')
+  const sentence = p => { const s = plain((p.text.split(/\n\s*\n/).find(b => b.trim() && !/^\s*#/.test(b)) || '').replace(/\s*\n\s*/g, ' ')); return (/^.{8,}?[.!?](?=\s|$)/.exec(s) || [s])[0] }
+  const hash = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return '' } }
+  const link = place => place ? '#' + encodeURI(place).replace(/#/g, '%23') : location.pathname + location.search
+  let at = { place: '', page: project.first, reading: false }
+  const tell = () => {
+    const page = pages.get(at.page), whole = at.place === ''
+    $('where').textContent = page.title; $('about').textContent = sentence(page)
+    $('back').hidden = whole
+    // One step out: from the words of a part to the part, and from there to what it belongs to.
+    const inWords = at.reading && project.pages.some(p => p.parent === page.id)
+    const up = inWords ? page : pages.get(page.parent)
+    const more = document.createElement('i'); more.textContent = !up || up.id === project.first ? ' to the whole' : ' to ' + up.title
+    $('back').replaceChildren('Back', more)
+    document.title = whole ? project.name : page.title + ' · ' + project.name
+  }
+  const p = picture($('picture'), project, {
+    moved(to) {
+      const only = to.reading && at.reading && to.page === at.page // further down the same page isn't a new place to come back to
+      if (hash() !== to.place) history[only ? 'replaceState' : 'pushState'](null, '', link(to.place))
+      at = to; tell()
+    },
+  })
+  $('back').onclick = () => p.back()
+  addEventListener('popstate', () => p.go(hash()))
+  tell()
+  if (hash()) p.go(hash())
+</script>
+</html>

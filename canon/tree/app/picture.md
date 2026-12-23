@@ -17,10 +17,11 @@ From far away it is one calm, colourful shape, and you understand at a glance wh
 
 ## How it looks
 
-Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [its sheets](picture/sheets.jpg), which are from an earlier one. What counts in them is the colours, the shapes, the calm, and how much one understands at each distance. Where they differ from the words above, the words win. In them, roads lead from every part to the middle, the sizes don't tell how much there is to read, and long sentences are in smaller type.
+Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [a page](picture/sheets.jpg), each wide and on a phone, from the one before this. It is what we want: the colours, the shapes, the calm, how much one understands at each distance, and how a page can be read. Where it differs from the words above, the words win. It couldn't be held to the light yet.
 
 - Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.
 - Roads run around the words and never across them, and those that go the same way run side by side. They are quiet until somebody goes to a page.
+- While somebody reads, the page is one column of a comfortable width, and the names at the other ends of its roads stand beside it, or above it on a phone, with the words that lead there.
 - There are no counts of pages or lines, and no word that only insiders understand.
 
 Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/plain-words.md).
