@@ -20,9 +20,9 @@ For following a project, and for coming back to one's own after a week. It comes
 
 `canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. All of this is firm.
 
-- Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the picture, the pages, the answers, the changes, the notes, the cost and the last explanation.
+- Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the picture, the pages, the answers, what is in the [light](workbench.md) with its pictures, the changes, the notes, the cost and the last explanation.
 - What can't be done there isn't shown. One line, on every page of the copy, says that this is a copy to look at, from which day, and where to get Canon.
-- For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and something that the page leaves open. It never starts by itself, and ends when somebody goes elsewhere.
+- For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and a loose page on the workbench, or, if nothing has been held to the light, something that a page leaves open. It never starts by itself, and ends when somebody goes elsewhere.
 - Everything about the project is in the file `project.json` in that folder. Running the command again renews it.
 - It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.
 - It replaces only what it wrote there itself.
