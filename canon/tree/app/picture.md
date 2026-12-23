@@ -16,7 +16,7 @@ Made with [Clear picture](../packs/clear-picture.md) and [Plain words](../packs/
 
 All of this is firm.
 
-It is one file, `index.html`, that loads nothing else. Its information is in `<script type="application/json" id="picture">`, and whoever uses the picture puts it there. `picture.json` beside this page is an example: Canon's own description, as it was in December 2026.
+It is one file, `index.html`, that loads nothing else. Its information is in `<script type="application/json" id="picture">`, and whoever uses the picture puts it there, with every `<` in it written as `\u003c`. `picture.json` beside this page is an example: Canon's own description, as it was in December 2026.
 
 `{ name, first, pages: [{ id, title, parent, text, links, lines, questions }] }`
 
