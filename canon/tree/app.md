@@ -7,7 +7,7 @@ Canon on your own computer: read and write a description, have it built and chec
 - It can show **[more than one project](app/projects.md)**, also somebody else's, and what has changed in it.
 - The description stays a folder of plain text files, which people can also change with anything else. The app keeps **[what it knows](app/files.md)** in files beside it. Deleting the folder `.canon/` loses the history, and with it the answers and the earlier builds. The description and what is in use stay as they are.
 - **[Packs](app/packs.md)** that fit are found for a project, and shown, and stay up to date.
-- The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI.
+- The app doesn't write software or judge it. It hands that to a **[worker](app/workers.md)**, which is usually an AI. "Worker" is a word of these pages. People who use the app read "an AI", or the name of the one they chose.
 - It follows [Process](process.md), and says to its workers what is in [What to say](process/messages.md).
 
 ## What it promises
