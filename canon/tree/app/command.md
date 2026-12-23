@@ -22,6 +22,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon guide [PAGE]` | Prints how to work with Canon, for an AI that has never heard of it. With a page, such as `process/large`, prints that page of Canon |
 
 - A folder is what the command is run in. `--in FOLDER` names another, or the address of a repository to look at, with `--branch NAME` for another branch than the usual one.
+- A command that waits for work tells what really came of it, also when the work was done by another `canon` that has ended since. What is written in `.canon/` decides.
 - If it isn't clear which page is about the whole, every command names the pages to choose from, and `--first PAGE` chooses one and writes it down.
 - `build`, `check` and `explain` say what they will do and the most it can cost, and ask. `--yes` agrees to the cost beforehand, and to nothing else. `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named. `--replace` agrees to replacing files that the app didn't put there. Without a terminal, whatever wasn't agreed to beforehand is refused, and it says which of these is missing.
 - `--max DOLLARS` is the most that everything started by this command may cost together. If that is less than the limit for one part, it is the limit for the part as well. Otherwise a part starts only if its whole limit still fits. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.

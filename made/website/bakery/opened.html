@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gutter Street Bakery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f1e3;color:#2c2620;font:19px/1.6 Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:32px 28px 70px}
+h1{font-size:30px;margin:0;font-weight:600}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top label{font-size:16px;display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:#1f5f74}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;margin:20px 0 64px}
+.hero h2{font-size:clamp(36px,5vw,54px);line-height:1.1;margin:0 0 16px;color:#1f5f74;font-weight:600}
+svg{display:block;width:100%;height:auto}
+h3{font-size:30px;color:#1f5f74;margin:0 0 20px;font-weight:600}
+.oven{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:72px}.oven h4{margin:12px 0 2px;font-size:22px}.oven p{margin:0}
+ol{padding-left:1.3em}li{margin:.5em 0}
+.dry .wet,.isdry{display:none}.dry .isdry{display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.oven{grid-template-columns:1fr}.oven svg{max-width:260px}}
+</style></head><body>
+<main>
+<div class="top"><h1>The Gutter Street Bakery</h1><label><input type="checkbox" id="rain" checked> It is raining where I am</label></div>
+<section class="hero" aria-live="polite">
+<div class="wet"><h2>Wonderful, it's raining.</h2><p>So we are open. Shake your umbrella at the door and come in to the warm. The buns are nearly ready.</p><p>The baker's dog has read the sign. It is the only word he knows, and he is very pleased with it.</p></div>
+<div class="isdry"><h2>Dry, I'm afraid.</h2><p>We are closed until it rains. The dog is looking at an empty hook where the sign should be. Come back with the clouds.</p></div>
+<svg viewBox="0 0 480 400" role="img" aria-label="A sign hanging above the baker's dog">
+<rect width="480" height="400" rx="14" fill="#d8e4e4"/>
+<g class="wet" stroke="#6c9aa8" stroke-width="3.5" stroke-linecap="round" id="drops"></g>
+<path d="M0 330h480v56a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14Z" fill="#c4b79f"/>
+<path d="M60 20V340" stroke="#4a3b2c" stroke-width="12"/><path d="M54 46H380" stroke="#4a3b2c" stroke-width="10"/>
+<g class="wet"><path d="M150 50v34M340 50v34" stroke="#4a3b2c" stroke-width="4"/><rect x="112" y="84" width="266" height="106" rx="8" fill="#fffaf0" stroke="#a23b1c" stroke-width="8"/><text x="245" y="161" text-anchor="middle" textLength="214" font-family="Georgia,serif" font-weight="700" font-size="72" fill="#a23b1c">OPEN</text></g>
+<g class="isdry"><path d="M245 50v14q0 14-12 12" stroke="#4a3b2c" stroke-width="5" fill="none"/></g>
+<g fill="#7fb0bf"><ellipse class="wet" cx="150" cy="362" rx="80" ry="13"/><ellipse class="wet" cx="410" cy="372" rx="46" ry="9"/></g>
+<g stroke="#2c2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M352 334q36-2 34-34" fill="none" stroke-width="9"/><path d="M276 344q-6-66 16-86h34q34 32 28 86Z" fill="#c98f4e"/><path d="M294 344v-36M330 344v-28" fill="none"/><path d="M252 232q4-24 40-26 42 0 46 32-2 32-34 38-20 0-26-16l-24-6q-12-10-2-22Z" fill="#c98f4e"/><path d="M308 214q36 4 32 52-20 4-28-20Z" fill="#7a4c23"/></g>
+<circle cx="250" cy="240" r="7" fill="#2c2620"/><circle cx="286" cy="230" r="5" fill="#2c2620"/></svg>
+</section>
+<h3>In the oven</h3>
+<section class="oven">
+<div><svg viewBox="0 0 280 150" aria-hidden="true"><rect width="280" height="150" rx="10" fill="#efe0c4"/><g stroke="#2c2620" stroke-width="3"><g fill="#d9994a"><circle cx="82" cy="78" r="46"/><circle cx="198" cy="78" r="46"/></g><g fill="#9c2438"><circle cx="82" cy="78" r="20"/><circle cx="198" cy="78" r="20"/></g></g><path d="M72 70q6-8 14-6M188 70q6-8 14-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h4>Puddle buns</h4><p>Round, with a dip in the middle for the jam.</p></div>
+<div><svg viewBox="0 0 280 150" aria-hidden="true"><rect width="280" height="150" rx="10" fill="#d5dcdc"/><path d="M62 124V72q-14-40 78-40t78 40v52Z" fill="#a9632b" stroke="#2c2620" stroke-width="3"/><path d="M152 40l-34 40h24l-16 34 46-46h-24l20-28Z" fill="#f7d774" stroke="#2c2620" stroke-width="2.5"/><path d="M42 56 22 44M38 86H16M238 56l20-12M242 86h22" stroke="#2c2620" stroke-width="5" stroke-linecap="round"/></svg><h4>Thunder loaf</h4><p>You can hear the crust from the street.</p></div>
+<div><svg viewBox="0 0 280 150" aria-hidden="true"><rect width="280" height="150" rx="10" fill="#e9dcd6"/><path d="M50 50h180v78H50Z" fill="#e8bd62" stroke="#2c2620" stroke-width="3"/><path d="M46 34h188v28q-10 20-20 0-8 34-22 0-12 18-22 0-10 42-24 0-10 16-22 0-10 30-22 0-10 18-22 0-10 26-22 0-12 14-22 0Z" fill="#fffdf6" stroke="#2c2620" stroke-width="3" stroke-linejoin="round"/></svg><h4>Drizzle cake</h4><p>Obviously.</p></div>
+</section>
+<h3>How to get here</h3>
+<p>We go by puddle, never by map.</p>
+<svg viewBox="0 0 920 150" role="img" aria-label="A trail of puddles, the last one shaped like a duck"><g fill="#7fb0bf" stroke="#1f5f74" stroke-width="3" stroke-linejoin="round"><ellipse cx="60" cy="50" rx="46" ry="15"/><path d="M190 96q30-22 70-8 34 12 8 28-60 18-84 4-12-12 6-24Z"/><ellipse cx="400" cy="52" rx="66" ry="19"/><ellipse cx="560" cy="108" rx="52" ry="16"/><path d="M700 84q-16-28 4-40 20 24 52 20 12 0 20-6-16-40 24-52 40-6 46 28l34 8q-4 18-32 16-2 14-12 22 12 44-48 48-72 6-88-44Z"/></g><circle cx="816" cy="32" r="5" fill="#1f5f74"/></svg>
+<ol><li>Start at the long puddle outside the post office.</li><li>Cross the crooked one. It is deeper than it looks.</li><li>Go round the big one by the school, or through it.</li><li>The last puddle is shaped like a duck. We are the door behind it.</li></ol>
+</main>
+<script>
+let d="";for(let i=0;i<46;i++)d+=`<path d="M${i*97%470+8} ${i*71%310}l-6 20"/>`;document.getElementById("drops").innerHTML=d;
+const r=document.getElementById("rain"),f=()=>document.body.classList.toggle("dry",!r.checked);r.onchange=f;f();
+</script></body></html>

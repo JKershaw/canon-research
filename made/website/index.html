@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon</title>
+<meta name="description" content="Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23963a12'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf5ec;--band:#f3eadb;--card:#fffdf8;--ink:#2a211a;--soft:#5f5145;--line:#d9cbb6;--edge:#8f7d69;--accent:#963a12;--on:#fff;--new:#ffe3a3;--nav:49px;--serif:Georgia,"Iowan Old Style","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1713;--band:#251f19;--card:#2b241d;--ink:#f4ebdf;--soft:#c9b9a6;--line:#4a3f34;--edge:#92806c;--accent:#f3a679;--on:#24150c;--new:#66481a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav) + 8px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .6em;font-weight:600}
+h1{font-size:60px;margin:0 0 .3em;letter-spacing:-.02em}
+h2{font-size:34px}
+h3{font-size:25px}
+p{margin:0 0 1em}
+a{color:var(--accent);text-underline-offset:.18em}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+button,.button{font:inherit;font-size:16px;line-height:1.25;min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover,.button:hover{border-color:var(--accent)}
+.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+button[aria-disabled=true]{background:transparent;color:var(--soft);border-style:dashed;border-color:var(--edge);cursor:default;font-weight:400}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;z-index:20}.skip:focus{top:4px}
+
+#nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);height:var(--nav)}
+#nav ul{list-style:none;display:flex;gap:4px;margin:0 auto;padding:0 20px;max-width:1360px;height:48px}
+#nav a{display:flex;align-items:center;height:48px;padding:0 12px;font-size:16px;color:var(--ink);text-decoration:none}
+#nav a:hover{color:var(--accent);text-decoration:underline}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.text{max-width:680px}
+.part{padding:104px 0;border-top:1px solid var(--line)}
+.band{background:var(--band)}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* introduction and example */
+.top{display:grid;gap:64px;padding-top:40px;padding-bottom:72px}
+#example>h2{font-size:28px;margin-bottom:.25em}
+#example .lead{margin-bottom:12px;font-size:17px;line-height:1.45}
+.bench{display:grid;gap:0 24px;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:start}
+.label{font-size:15px;font-weight:600;color:var(--soft);line-height:22px;margin:0 0 6px;font-family:inherit}
+.desc{position:relative}
+.web{grid-column:2;grid-row:1/3}#note{grid-column:1;grid-row:2}
+
+#lines{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15.5px;line-height:1.36;height:clamp(150px,calc(100svh - 412px),412px);overflow:auto;position:relative}
+#lines p{margin:0 0 6px}
+#lines ul{margin:0;padding-left:18px}
+#lines li{margin:3px 0}
+#lines li::marker{color:var(--soft)}
+#lines .t{border-radius:3px}
+#lines .new{background:var(--new);box-shadow:0 0 0 3px var(--new)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1 1 0;padding:8px 8px}
+#add{flex:1.35 1 0}
+#menu{position:absolute;left:0;right:0;z-index:5;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:6px;box-shadow:0 8px 28px #0004;overflow:auto}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;font-size:16px;padding:10px}
+#menu button:hover,#menu button:focus-visible{background:var(--band)}
+#note{font-size:15px;line-height:1.42;color:var(--soft);margin:10px 0 0}
+#frame{position:relative;overflow:auto;max-height:max(230px,calc(100svh - 316px));border-radius:8px;border:1px solid var(--line)}
+#frame.receipt{border:0;border-radius:0}
+.tune{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+#styles{display:grid;grid-template-columns:repeat(3,auto);flex:1;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:0;padding:0;min-width:0}
+#styles label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.15;min-height:42px;padding:4px 6px;cursor:pointer;background:var(--card)}
+#styles label+label{border-left:1px solid var(--edge)}
+#styles input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#styles label:has(:checked){background:var(--ink);color:var(--bg)}
+#styles label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:-4px}
+.after{font-size:16px;color:var(--soft);margin:14px 0 0}
+.again{display:flex;justify-content:flex-end}
+@media (min-width:1180px){
+ .top{grid-template-columns:minmax(290px,320px) minmax(0,1fr);gap:48px;padding-top:22px;padding-bottom:88px}
+ #intro{padding-top:14px}
+}
+@media (max-width:1179px){#intro{max-width:680px}}
+/* side by side, but the bench alone fills the window */
+@media (max-width:1179px) and (min-width:641px){
+ #lines{height:clamp(110px,calc(100svh - 290px),412px)}
+ #frame{max-height:max(180px,calc(100svh - 170px))}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ h1{font-size:48px}h2{font-size:29px}
+ .part{padding:76px 0}
+ #nav ul{padding:0 6px;gap:0;justify-content:space-between}
+ #nav a{padding:0 7px;font-size:15px}
+ .top{padding-top:24px;gap:72px}
+ .bench{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}
+ .web,#note{grid-column:1;grid-row:auto}#note{margin:0}
+ #lines{height:auto;max-height:clamp(92px,23svh,220px);padding:9px 12px}
+ #frame{max-height:max(150px,calc(100svh - var(--nav) - 24px - clamp(92px,23svh,220px) - 134px))}
+ .desc .row{margin-top:8px}
+ .label{margin-bottom:3px}
+ .tune{flex-direction:column}
+ #styles{grid-template-columns:repeat(3,1fr)}
+}
+
+/* the made-up bakery's website */
+.site{position:relative;container-type:inline-size;background:var(--p);color:var(--i);line-height:1.3;font-size:15px}
+.site *{margin:0}
+.site .in{padding:12px 16px 14px;display:grid;gap:8px}
+.site svg{display:block;width:100%;height:auto}
+.site .name{font-size:30px;line-height:1.08}
+.site .where,.site .goods{display:grid;gap:4px}
+.site .sub{font-size:18px}
+.site .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.site .items.n1,.site .items.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .item{display:grid;gap:1px;align-content:start}
+.site .item svg{max-width:112px}
+.site .item b{font-size:15px}
+.site .item span{font-size:13px}
+.site .item .pr{font-variant-numeric:tabular-nums}
+.site .says{display:grid;gap:2px}
+.halo{position:absolute;border:3px solid #d02c00;border-radius:8px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none;z-index:2}
+.calm{font-family:var(--serif)}
+.calm .name,.calm .sub{font-weight:600;color:var(--a)}
+.calm .goods,.calm .where{border-top:1px solid color-mix(in srgb,var(--a) 35%,var(--p));padding-top:8px}
+.calm .scene svg{border-radius:8px}
+.poster{font-family:Impact,Haettenschweiler,"Franklin Gothic Heavy","Arial Narrow Bold","Arial Black","Liberation Sans Narrow",sans-serif;border:8px solid var(--i);text-align:center}
+.poster .in{padding:10px 12px 12px;border:4px solid var(--a);gap:7px}
+.poster .name{font-size:clamp(36px,12.4cqw,76px);line-height:.92;text-transform:uppercase;font-weight:900;color:var(--a);letter-spacing:-.01em}
+.poster .sub{font-size:27px;line-height:1;text-transform:uppercase;font-weight:900;background:var(--a);color:var(--p);padding:5px}
+.poster .tag,.poster .news,.poster .status{font-size:18px;text-transform:uppercase;font-weight:700}
+.poster .scene svg{border:5px solid var(--i)}
+.poster .item{justify-items:center}
+.poster .item b{font-size:18px;line-height:1;text-transform:uppercase}
+.poster .item span,.poster .dogsays,.poster .way{font-family:"Arial Narrow",Arial,sans-serif;font-weight:700}
+.receipt.site{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:13px;max-width:330px;margin:0 auto;border-left:1px solid #cfcabd;border-right:1px solid #cfcabd}
+.receipt .in{gap:6px;padding:14px 16px}
+.receipt .in>*+*,.receipt .item+.item{border-top:1px dashed #6d6a63;padding-top:6px}
+.receipt .name{font-size:19px;text-align:center;text-transform:uppercase;font-weight:700}
+.receipt .tag{text-align:center}
+.receipt .sub{font-size:14px;text-transform:uppercase;font-weight:700}
+.receipt .items,.receipt .items.n1,.receipt .items.n2{grid-template-columns:1fr;gap:6px}
+.receipt .item{grid-template-columns:58px 1fr auto;column-gap:8px;align-items:center}
+.receipt .item svg{grid-row:1/3}
+.receipt .item b{font-size:13px;grid-column:2}.receipt .item .pr{grid-column:3;grid-row:1}
+.receipt .item .d{grid-column:2/4;font-size:12px}
+@container (max-width:370px){.site .name{font-size:26px}.calm .items,.poster .items{grid-template-columns:1fr!important;gap:6px;text-align:left}.calm .item,.poster .item{grid-template-columns:84px 1fr auto;column-gap:10px;align-items:center;justify-items:start}.site .item svg{grid-row:1/3}.site .item b{font-size:15px;grid-column:2}.site .item .pr{grid-column:3;grid-row:1}.site .item .d{grid-column:2/4}}
+
+/* three websites */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0 0 88px}
+.three figure{margin:0}
+.three img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.three a:hover img{border-color:var(--accent)}
+.three figcaption{margin-top:12px;font-size:17px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+@media (max-width:860px){.three{grid-template-columns:minmax(0,520px);gap:40px}.two{grid-template-columns:minmax(0,680px);gap:56px}}
+
+/* try it and the app */
+.steps{padding-left:1.4em;margin:0}
+.steps>li{margin-bottom:26px;padding-left:.2em}
+.steps p{margin-bottom:.6em}
+textarea{font:inherit;width:100%;min-height:92px;padding:12px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical;display:block}
+.small{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;white-space:pre-wrap;margin:0 0 10px;overflow-wrap:anywhere}
+.cmd{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 10px 10px 16px;margin:0 0 1.2em}
+.cmd pre{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.copyline{margin:-.4em 0 1.4em}
+
+/* explorer */
+.tree{margin:28px 0 48px;font-size:15px;line-height:20px}
+.tree ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.tree a{display:inline-block;padding:2px 5px;font-size:15px;line-height:20px;color:var(--ink);text-decoration:none;border-radius:4px;margin-left:-1px}
+.tree a:hover{text-decoration:underline;color:var(--accent)}
+.tree a[aria-current]{background:var(--accent);color:var(--on);font-weight:600}
+.tree .path{font-weight:700;color:var(--accent)}
+.tree .limbs{columns:5 190px;column-gap:20px;padding:0;border:0;margin-top:6px}
+.tree .limbs>li{break-inside:avoid;padding-bottom:12px}
+.tree .limbs>li>a{font-weight:600}
+#below{min-height:calc(100svh - var(--nav))}
+#where{position:sticky;top:var(--nav);z-index:4;background:var(--band);border-bottom:1px solid var(--line);padding:7px 0;font-size:16px;line-height:1.4;display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between}
+#where ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+#where a,#where [aria-current]{display:inline-block;padding:3px 0}
+#where li+li::before{content:"›";padding:0 8px;color:var(--soft)}
+#where .go{display:flex;gap:18px}
+#page{padding:30px 0 72px;max-width:720px;min-height:240px}
+#page h3{font-size:34px}#page h4{font-family:var(--serif);font-size:23px;line-height:1.25;margin:1.7em 0 .5em}#page h5,#page h6{font-size:18px;margin:1.4em 0 .4em}
+#page ul,#page ol{padding-left:1.4em;margin:0 0 1em}#page li{margin:.35em 0}#page li>ul,#page li>ol{margin:.35em 0}#page li>p{margin:0 0 .5em}
+#page blockquote{margin:0 0 1.2em;padding:2px 0 2px 18px;border-left:3px solid var(--accent)}
+#page blockquote>:last-child{margin-bottom:0}
+#page code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+#page pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-wrap}#page pre code{border:0;padding:0}
+#page table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 1.2em}
+#page th,#page td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;color:var(--soft);margin:0 0 22px}
+.addr button{min-height:32px;padding:3px 10px;font-size:15px}
+#shelf{padding-top:56px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nav) + 50px)}
+#tree{scroll-margin-top:calc(var(--nav) + 12px)}
+#shelf h4{font-family:var(--serif);font-size:20px;margin:36px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.45;display:block}
+.card b{display:block;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;margin-bottom:3px;font-size:17px}
+.card:hover{border-color:var(--accent)}
+@media (max-width:640px){
+ .tree .limbs{columns:2;column-gap:10px}
+ .tree ul{padding-left:8px}
+ .tree a{font-size:14px;line-height:18px;padding:3px 3px}
+ #page table{font-size:15px}#page th,#page td{padding:6px 7px}
+ #page td code{font-size:.8em}
+ #where{font-size:15px}
+}
+</style>
+</head>
+<body>
+<a class="button skip" href="#example">Skip to the example</a>
+<nav id="nav" aria-label="Parts of this page"><ul>
+<li><a href="#intro">Canon</a></li><li><a href="#example">Example</a></li><li><a href="#try-it">Try it</a></li><li><a href="#app">App</a></li><li><a href="#explorer">Explorer</a></li>
+</ul></nav>
+<main>
+<div class="wrap top">
+<section id="intro">
+<h1>Canon</h1>
+<p>Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.</p>
+<p>You save the description. When you want to change the software, you edit the description and the AI writes all the code again.</p>
+<p>You need some text files and an AI that can write code. There is also an app that makes it easier.</p>
+<div class="buttons"><a class="button main" data-demo href="demo/">Demo</a><a class="button" href="#app">Get the app</a></div>
+</section>
+<section id="example">
+<h2>An example</h2>
+<p class="lead">This made-up bakery's website starts as one sentence. Add lines to the description and watch the website change.</p>
+<div class="bench" id="bench">
+<div class="desc">
+<h3 class="label" id="l1">The description</h3>
+<div id="lines" tabindex="0" role="region" aria-labelledby="l1"><p>A website for a bakery that only opens when it rains.</p></div>
+<div class="row"><button class="main" id="add" type="button">Add the next line</button><button id="choose" type="button" aria-expanded="false" aria-controls="menu">Choose a line</button></div>
+<div id="menu" hidden></div>
+</div>
+<div class="web">
+<h3 class="label" id="l2">The website</h3>
+<div id="frame" tabindex="0" role="region" aria-labelledby="l2"></div>
+<div class="tune"><fieldset id="styles"><legend class="sr">Style</legend>
+<label><input type="radio" name="style" value="calm" checked>Calm page</label><label><input type="radio" name="style" value="poster">Fairground poster</label><label><input type="radio" name="style" value="receipt">Till receipt</label></fieldset>
+<button id="again" type="button">Build it again</button><button id="reset" type="button">Start again</button></div>
+</div>
+<p id="note"></p>
+</div>
+<p class="after">To make this quick, the demonstration uses pieces prepared in advance. The three websites below were really written by an AI.</p>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div>
+
+<div class="part band"><div class="wrap">
+<h2>What a real AI made</h2>
+<div class="three">
+<figure><a href="bakery/one-line.html"><img src="bakery/one-line.jpg" width="1200" height="900" alt="Open the website made from the first sentence only"></a><figcaption><strong>From the first sentence only.</strong> The description doesn't say where the bakery is. The AI put it in Bergen, Norway, and checks the real weather there to decide whether it is open.</figcaption></figure>
+<figure><a href="bakery/opened.html"><img src="bakery/opened.jpg" width="1200" height="900" alt="Open the website made from the whole description"></a><figcaption><strong>From the whole description.</strong> The description now mentions an OPEN sign, three things in the oven and directions by puddle, so the website has all of them.</figcaption></figure>
+<figure><a href="bakery/poster.html"><img src="bakery/poster.jpg" width="1200" height="900" alt="Open the website made from the whole description as a fairground poster"></a><figcaption><strong>From the whole description, in another style.</strong> The same description, plus a few words about what an old fairground poster looks like.</figcaption></figure>
+</div>
+<div class="two">
+<div><h2>Why work this way?</h2>
+<p>A description is much shorter than the code. We described a small web server in about 520 words. An AI turned that into 478 lines of JavaScript, 480 lines of Python and 1,374 lines of Rust. All three passed the same tests.</p>
+<p>You also don't need to know how to program to read a description, spot a mistake in it or suggest a change.</p>
+<p>At its smallest, this is the same as saving a prompt. The difference comes when the description grows. You can split it into pages, reuse a page in another project, or swap the page about Python for one about Rust.</p></div>
+<div><h2>What goes wrong?</h2>
+<p>The AI has to guess anything you leave out, and it guesses differently each time. Some of its guesses are bad. A detail you liked can also change the next time the code is written, unless you add it to the description. To find those details, we have the same description built several times and compare the results.</p>
+<p>This is an experiment. We have used it on small projects like the ones on this page, and we don't know yet how well it works on large ones. The code and all the results are on <a href="https://github.com/JKershaw/canon-research">GitHub</a>.</p></div>
+</div>
+</div></div>
+
+<section class="part" id="try-it"><div class="wrap"><div class="text">
+<h2>Try it yourself</h2>
+<p>You need an AI assistant that can write code, such as Claude or ChatGPT.</p>
+<ol class="steps">
+<li><p><strong>Describe something small.</strong> One sentence is enough.</p>
+<label class="small" for="idea">Your description</label>
+<textarea id="idea" rows="3">A web page that tells me which of my houseplants needs watering today.</textarea></li>
+<li><p><strong>Copy this message and send it to the AI.</strong></p>
+<div class="paper" id="message">Please build this:
+
+A web page that tells me which of my houseplants needs watering today.
+
+If I haven't mentioned something, decide for yourself. Give me one HTML file that I can open in a browser.</div>
+<button class="main" type="button" data-copy="message">Copy the message</button></li>
+<li><p><strong>Look at what it made.</strong> If something isn't what you wanted, add a line to your description that says what you did want. Then send the whole message again in a new chat.</p></li>
+</ol>
+</div></div></section>
+
+<section class="part band" id="app"><div class="wrap"><div class="text">
+<h2>The Canon app</h2>
+<p>The app opens a description in your browser. You read and change it there, have an AI build it and somebody else check it, and see which lines are true. It runs on your own computer, and the work is done by Claude Code.</p>
+<p>In the demo you can look at Canon's own description in the app. You can't change or build anything there.</p>
+<p><a class="button main" data-demo href="demo/">Demo</a></p>
+<p style="margin-top:2em">To install it, you need <a href="https://nodejs.org">Node</a> 22 or later and <a href="https://code.claude.com">Claude Code</a>. Type this in a terminal:</p>
+<div class="cmd"><pre id="install">npm install -g https://www.jkershaw.com/canon-research/canon-app.tgz</pre><button type="button" data-copy="install" aria-label="Copy the install command">Copy</button></div>
+<p>Then make an empty folder, and type <code id="run">canon</code> in it.</p>
+<p class="copyline"><button type="button" data-copy="run">Copy “canon”</button></p>
+<p>Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet.</p>
+</div></div></section>
+
+<section class="part" id="explorer" style="--band:var(--bg)"><div class="wrap">
+<div class="text"><h2>Canon's own description</h2>
+<p>We wrote a description of Canon too, and an AI built this website from it. A bigger description like this one is a set of pages that link to each other. You can read all of them here.</p></div>
+<nav class="tree" id="tree" aria-label="All the pages" tabindex="-1"></nav>
+<div id="below">
+<div id="where"></div>
+<article id="page" tabindex="-1"><p>The pages are put in when this website is published. This copy doesn't have them yet.</p></article>
+<div id="shelf" tabindex="-1"><div class="text"><h3>Packs</h3>
+<p>A pack is a page that many projects can reuse. Some describe a programming language, some describe a style, and some describe a feature such as signing in.</p></div>
+<div id="groups"></div></div>
+</div>
+</div></section>
+</main>
+<script type="application/json" id="pages">{}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,props,...kids)=>{const e=document.createElement(tag);for(const k in props||{}){if(k==="class")e.className=props[k];else if(props[k]!=null)e.setAttribute(k,props[k])}e.append(...kids);return e};
+if(location.protocol==="file:")for(const a of document.querySelectorAll("[data-demo]"))a.href="demo/index.html";
+
+/* ---------- copying ---------- */
+async function copy(text,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch{
+    const t=el("textarea",{style:"position:fixed;top:0;left:0;opacity:0"});t.value=text;document.body.append(t);t.select();
+    try{ok=document.execCommand("copy")}catch{}t.remove();btn.focus({preventScroll:true});
+  }
+  say(btn,ok?"Copied":"Couldn't copy. Select the text instead.");
+}
+function say(btn,msg){
+  btn._was??=btn.textContent;btn.textContent=msg;$("live").textContent=msg;clearTimeout(btn._t);
+  btn._t=setTimeout(()=>{btn.textContent=btn._was},2200);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  if(b.dataset.copy==="message"&&!$("idea").value.trim())return say(b,"Write a description first");
+  copy($(b.dataset.copy).textContent,b);
+});
+/* ---------- try it ---------- */
+const message=()=>{$("message").textContent="Please build this:\n\n"+($("idea").value.trim()||"[your description]")+"\n\nIf I haven't mentioned something, decide for yourself. Give me one HTML file that I can open in a browser."};
+$("idea").addEventListener("input",message);message();
+
+/* ---------- the example ---------- */
+// [id, parent, the line as it is written on the Bakery page]
+const LINES=[
+ ["open",null,"It says whether the bakery is open."],
+ ["sign","open","In the rain, the sign says exactly OPEN. Firm."],
+ ["dog","sign","The baker's dog reads the sign. It is the only word he knows."],
+ ["news","open","It treats the rain as good news."],
+ ["oven",null,"It shows what is in the oven."],
+ ["buns","oven","Puddle buns."],
+ ["dip","buns","Round, with a dip in the middle for the jam."],
+ ["loaf","oven","Thunder loaf."],
+ ["crust","loaf","You can hear the crust from the street."],
+ ["cake","oven","Drizzle cake, obviously."],
+ ["way",null,"It tells you how to get there."],
+ ["puddle","way","By puddle, never by map."],
+ ["duck","puddle","The last puddle is shaped like a duck."]];
+let has=new Set(),build=0,style="calm",haloTimer;
+// What the description leaves open. Each build picks the next of each, so no two builds in a row agree.
+const GUESS={
+ name:["The Wet Loaf","Bluebell Bakery","Crumb & Cloud","Mabel's Bakes","The Corner Oven"],
+ tag:["We open only when it rains.","A bakery for rainy days. Closed when it's dry.","No rain, no bread.","Open on rainy days, and only then."],
+ weather:["Sorry about the rain.","Wet again today, I'm afraid.","Rain is forecast until six."],
+ good:["Good news: it's raining!","It's raining. What a lovely day!","Rain at last. Hooray!"],
+ sign:["Come in","We bake!","Hello"],
+ status:["We are open now.","The door is open today.","Yes, we are open."],
+ oven:["In the oven","Baking now","What's in the oven"],
+ goods:[["Rye bread","rye"],["Cheese rolls","rolls"],["Plaited loaf","plait"]],
+ way:["How to get here","Finding us","Where we are"],
+ place:["12 Mill Lane, next to the chemist.","Take the number 9 bus to the bridge.","Follow the signpost from the station."],
+ follow:["Follow the puddles from the square. We have no map.","Step from puddle to puddle. We don't use a map.","Turn left at the first puddle, then keep to the puddles. No map needed."],
+ duck:["The last one is shaped like a duck.","Stop at the puddle that looks like a duck.","You've arrived when the puddle is a duck."]};
+const INK={ // paper, ink, main colour, second colour, sky, water
+ calm:[["#fdf6e9","#33261b","#8d3d17","#e3a857","#dde6e6","#5d8ea6"],["#f7f4ea","#243029","#2f6246","#e0b45c","#dbe7df","#5c93a0"],["#fbf2ee","#36232b","#8a2f4e","#e6a48e","#e6e1e8","#6f87ae"],["#f8f3e6","#22293a","#2f4f86","#dfa650","#d9e3ee","#4d83b4"]],
+ poster:[["#ffe9ad","#1d1a3a","#cf1f1f","#ffb400","#8fd3e8","#1767b3"],["#fff0c9","#2b1130","#a3127a","#ffc21a","#ffb199","#1b6fb0"],["#fdeeb5","#10231f","#00695c","#ff8a1f","#ffd84a","#1c62c4"],["#ffe3c2","#2a1206","#c43b00","#ffd02e","#a9dfc4","#134fa3"]],
+ receipt:[["#fffef9","#23221f","#23221f","#d8d5cb","#f1efe8","#8d8a82"],["#fdfcf8","#1e2430","#1e2430","#cfd3da","#eceef1","#818897"],["#fffdf6","#33231c","#33231c","#dccfc6","#f4ede6","#988578"],["#fcfdf9","#1f2c22","#1f2c22","#cdd8cf","#ebf0ea","#7f8f82"]]};
+const pick=k=>GUESS[k][build%GUESS[k].length];
+const part=(k,s)=>`<g data-part="${k}">${s}</g>`;
+
+function scene(){
+  const shape=build%3,flip=build%2;let rain="";
+  for(let i=0;i<46;i++){const x=(i*83+build*29)%480,y=(i*47+build*13)%150;rain+=`M${x} ${y}l-4 13`}
+  const roof=[`<path d="M128 74 232 22 336 74Z" fill="var(--a)"/>`,`<path d="M134 44H330V74H134Z" fill="var(--a)"/><path d="M126 38H338V48H126Z" fill="var(--i)"/>`,`<path d="M134 74C134 14 330 14 330 74Z" fill="var(--a)"/><circle cx="232" cy="52" r="9" fill="var(--e)"/>`][shape];
+  let awn="";for(let i=0;i<8;i++)awn+=`<path d="M${142+i*22.5} 78h22.5v15a11.25 9 0 0 1-22.5 0Z" fill="${i%2?"var(--p)":"var(--e)"}" stroke="var(--i)" stroke-width="1.5"/>`;
+  const door=flip?156:268,win=flip?210:156;
+  let s=`<rect width="480" height="190" fill="var(--s)"/><path d="${rain}" stroke="var(--w)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+<path d="M22 44a17 17 0 0 1 24-19 23 23 0 0 1 42 3 16 16 0 0 1 4 31H33a15 15 0 0 1-11-15Z" fill="var(--p)" stroke="var(--i)" stroke-width="2.5"/>
+<rect y="164" width="480" height="26" fill="var(--e)"/><path d="M0 164H480" stroke="var(--i)" stroke-width="2.5"/>
+${roof}<rect x="142" y="74" width="180" height="90" fill="var(--p)" stroke="var(--i)" stroke-width="2.5"/>
+<rect x="${door}" y="100" width="40" height="64" fill="var(--a)" stroke="var(--i)" stroke-width="2.5"/><circle cx="${door+32}" cy="134" r="3" fill="var(--p)"/>
+<rect x="${win}" y="102" width="98" height="40" fill="var(--s)" stroke="var(--i)" stroke-width="2.5"/><path d="M${win+8} 142q0-17 18-17t18 17ZM${win+52} 142q0-14 19-14t19 14Z" fill="var(--e)" stroke="var(--i)" stroke-width="2"/>${awn}
+<g fill="var(--w)" stroke="var(--i)" stroke-width="1.5"><ellipse cx="${60+build%3*14}" cy="177" rx="44" ry="7"/><ellipse cx="232" cy="180" rx="24" ry="5"/><ellipse cx="452" cy="181" rx="22" ry="5"/></g>`;
+  if(has.has("sign"))s+=part("sign",`<path d="M376 58V166" stroke="var(--i)" stroke-width="6"/><rect x="338" y="24" width="134" height="52" rx="5" fill="var(--p)" stroke="var(--i)" stroke-width="5"/><text x="405" y="64" text-anchor="middle" textLength="112" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38" fill="var(--i)">OPEN</text>`);
+  else if(has.has("open"))s+=part("open",`<path d="M376 56V166" stroke="var(--i)" stroke-width="4"/><rect x="342" y="32" width="124" height="36" rx="${[18,3,9][shape]}" fill="var(--e)" stroke="var(--i)" stroke-width="2.5"/><text x="404" y="57" text-anchor="middle" font-size="23" fill="var(--i)">${pick("sign")}</text>`);
+  if(has.has("dog"))s+=part("dog",`<g stroke="var(--i)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M446 152q18-3 15-20" fill="none" stroke-width="5"/><path d="M412 166q-2-34 8-42l18 2q16 18 12 40Z" fill="var(--e)"/><path d="M420 166v-20" fill="none"/><path d="M402 94l10-7q22-1 26 16 1 19-15 24-11 0-14-10l-13-5q-3-9 6-13Z" fill="var(--e)"/><path d="M428 92q17 3 14 27-10 2-14-10Z" fill="var(--a)"/></g><circle cx="415" cy="99" r="3" fill="var(--i)"/><circle cx="397" cy="105" r="4" fill="var(--i)"/>`);
+  return `<div class="scene"><svg viewBox="0 0 480 190" role="img" aria-label="The bakery in the rain">${s}</svg></div>`;
+}
+const DRAW={
+ rye:`<path d="M12 52Q8 20 50 20t38 32Z" fill="var(--a)" stroke="var(--i)" stroke-width="2.5"/><path d="M34 26l6 14M50 24l6 14M66 26l5 13" stroke="var(--p)" stroke-width="3"/>`,
+ rolls:`<g fill="var(--e)" stroke="var(--i)" stroke-width="2.5"><circle cx="30" cy="40" r="15"/><circle cx="70" cy="40" r="15"/><circle cx="50" cy="29" r="15"/></g>`,
+ plait:`<g fill="var(--e)" stroke="var(--i)" stroke-width="2.5"><ellipse cx="24" cy="38" rx="17" ry="12" transform="rotate(28 24 38)"/><ellipse cx="42" cy="38" rx="17" ry="14" transform="rotate(-28 42 38)"/><ellipse cx="60" cy="38" rx="17" ry="14" transform="rotate(28 60 38)"/><ellipse cx="78" cy="38" rx="15" ry="11" transform="rotate(-28 78 38)"/></g>`,
+ bun0:`<g fill="var(--e)" stroke="var(--i)" stroke-width="2.5"><rect x="10" y="22" width="36" height="30" rx="4"/><rect x="54" y="22" width="36" height="30" rx="4"/></g><path d="M20 30h16M64 30h16" stroke="var(--p)" stroke-width="4"/>`,
+ bun1:`<g fill="var(--e)" stroke="var(--i)" stroke-width="2.5"><path d="M8 52 28 16 48 52ZM52 52 72 16 92 52Z" stroke-linejoin="round"/></g>`,
+ bun2:`<g fill="var(--e)" stroke="var(--i)" stroke-width="2.5"><rect x="8" y="18" width="84" height="14" rx="7"/><rect x="8" y="38" width="84" height="14" rx="7"/></g>`,
+ dip:`<g stroke="var(--i)" stroke-width="2.5"><circle cx="27" cy="36" r="20" fill="var(--e)"/><circle cx="73" cy="36" r="20" fill="var(--e)"/><circle cx="27" cy="36" r="9" fill="var(--a)"/><circle cx="73" cy="36" r="9" fill="var(--a)"/></g><path d="M22 33q3-3 6-3M68 33q3-3 6-3" stroke="var(--p)" stroke-width="2.5" fill="none"/>`,
+ loaf:`<path d="M20 54V34Q16 16 50 16t30 18V54Z" fill="var(--e)" stroke="var(--i)" stroke-width="2.5"/><path d="M54 19 40 37h11l-6 14 17-19H51l9-13Z" fill="var(--a)" stroke="var(--i)" stroke-width="1.5"/>`,
+ cake:`<path d="M14 26H86V56H14Z" fill="var(--e)" stroke="var(--i)" stroke-width="2.5"/><path d="M12 16H88V30q-5 9-9 0-5 16-11 0-5 8-10 0-5 18-11 0-5 8-10 0-5 14-11 0-5 8-9 0-4 5-7 0Z" fill="var(--p)" stroke="var(--i)" stroke-width="2.5" stroke-linejoin="round"/>`,
+ crust:`<g data-part="crust"><path d="M10 24 2 18M9 36H0M10 48 2 54M90 24l8-6M91 36h9M90 48l8 6" stroke="var(--i)" stroke-width="3.5" stroke-linecap="round"/><text x="50" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="var(--i)">CRACKLE!</text></g>`};
+function item(k,name,art,price,detail,dk){
+  return `<div class="item" data-part="${k}"><svg viewBox="0 0 100 60" aria-hidden="true">${art}</svg><b>${name}</b><span class="pr">£${price}</span>${detail?`<span class="d" ${dk?`data-part="${dk}"`:""}>${detail}</span>`:""}</div>`;
+}
+function oven(){
+  if(!has.has("oven"))return"";
+  const p=i=>(1.4+((build*37+i*55)%210)/100).toFixed(2),list=[];
+  if(has.has("buns"))list.push(item("buns","Puddle buns",has.has("dip")?`<g data-part="dip">${DRAW.dip}</g>`:DRAW["bun"+build%3],p(0),has.has("dip")&&"Round, with a dip in the middle for the jam.","dip"));
+  if(has.has("loaf"))list.push(item("loaf","Thunder loaf",DRAW.loaf+(has.has("crust")?DRAW.crust:""),p(1),has.has("crust")&&"You can hear the crust from the street.","crust"));
+  if(has.has("cake"))list.push(item("cake","Drizzle cake",DRAW.cake,p(2),"Obviously."));
+  if(!list.length)for(const i of [0,1]){const[n,a]=GUESS.goods[(build+i)%3];list.push(item("x",n,DRAW[a],p(i)))}
+  return `<div class="goods" data-part="oven"><p class="sub">${pick("oven")}</p><div class="items n${list.length}">${list.join("")}</div></div>`;
+}
+function way(){
+  if(!has.has("way"))return"";
+  let art,text;
+  if(has.has("puddle")){
+    const xs=[34,112,200,300],flip=build%2;
+    art=xs.map((x,i)=>`<ellipse cx="${x}" cy="${(i+flip)%2?48:28}" rx="${22+i*5}" ry="${8+i*1.5}"/>`).join("");
+    art+=has.has("duck")?part("duck",`<path d="M372 44q-8-14 2-20 10 12 26 10 6 0 10-3-8-20 12-26 20-3 23 14l17 4q-2 9-16 8-1 7-6 11 6 22-24 24-36 3-44-22Z"/><circle cx="430" cy="17" r="2.6" fill="var(--i)"/>`):`<ellipse cx="412" cy="42" rx="46" ry="15"/>`;
+    art=`<rect width="480" height="72" fill="var(--e)" opacity=".45"/><g fill="var(--w)" stroke="var(--i)" stroke-width="2.5" stroke-linejoin="round">${art}</g>`;
+    text=pick("follow")+(has.has("duck")?` <span data-part="duck" style="display:block;width:fit-content;${style==="poster"?"margin:0 auto":""}">${pick("duck")}</span>`:"");
+  }else{
+    art=[`<rect width="480" height="72" fill="var(--s)"/><path d="M0 24H480M0 56H300M90 0V72M210 0V72M330 0V56L480 66" stroke="var(--p)" stroke-width="9"/><path d="M270 44c-18-18-13-34 0-34s18 16 0 34Z" fill="var(--a)" stroke="var(--i)" stroke-width="2"/>`,
+     `<rect width="480" height="72" fill="var(--s)"/><path d="M0 64H480" stroke="var(--i)" stroke-width="3"/><rect x="150" y="12" width="170" height="44" rx="8" fill="var(--a)" stroke="var(--i)" stroke-width="2.5"/><path d="M162 20h30v16h-30ZM200 20h30v16h-30ZM238 20h30v16h-30ZM276 20h30v16h-30Z" fill="var(--p)"/><circle cx="188" cy="57" r="9" fill="var(--i)"/><circle cx="284" cy="57" r="9" fill="var(--i)"/>`,
+     `<rect width="480" height="72" fill="var(--s)"/><path d="M0 68H480M240 10V68" stroke="var(--i)" stroke-width="5"/><path d="M176 12H300l18 13-18 13H176Z" fill="var(--e)" stroke="var(--i)" stroke-width="2.5"/><text x="238" y="32" text-anchor="middle" font-size="19" fill="var(--i)">Bakery</text>`][build%3];
+    text=pick("place");
+  }
+  return `<div class="where" data-part="way"><p class="sub">${pick("way")}</p><div data-part="puddle"><svg viewBox="0 0 480 72" aria-hidden="true">${art}</svg><p class="way" style="margin-top:4px">${text}</p></div></div>`;
+}
+function draw(){
+  const c=INK[style][build%4],flip=build%2;
+  const head=`<div><p class="name">${pick("name").replace("&","&amp;")}</p></div>`,tag=`<p class="tag">${pick("tag")}</p>`;
+  const says=`<div class="says">${has.has("open")?`<p class="status" data-part="open">${pick("status")}</p>`:""}${has.has("dog")?`<p class="dogsays" data-part="dog">The baker's dog is reading the sign. OPEN is the only word he knows.</p>`:""}<p class="news" data-part="news">${pick(has.has("news")?"good":"weather")}</p></div>`;
+  const f=$("frame");f.className=style;
+  f.innerHTML=`<div class="site ${style}" style="--p:${c[0]};--i:${c[1]};--a:${c[2]};--e:${c[3]};--s:${c[4]};--w:${c[5]}"><div class="in">${flip?scene()+says+head+tag:head+tag+scene()+says}${build%4>1?way()+oven():oven()+way()}</div></div>`;
+}
+function describe(fresh){
+  const box=$("lines"),old=box.querySelector("ul");old?.remove();
+  const uls={};
+  for(const[id,up,text]of LINES){
+    if(!has.has(id))continue;
+    const key=up||"";
+    if(!uls[key]){uls[key]=el("ul");(up?box.querySelector(`[data-line=${up}]`):box).append(uls[key])}
+    uls[key].append(el("li",{"data-line":id},el("span",{class:"t"+(id===fresh?" new":"")},text)));
+  }
+}
+const free=()=>LINES.filter(([id,up])=>!has.has(id)&&(!up||has.has(up)));
+function gaps(){
+  const g=["the bakery's name"],h=k=>has.has(k);
+  if(!h("open"))g.push("how you can tell whether it is open");else if(!h("sign"))g.push("what the sign says");
+  if(!h("oven"))g.push("what it bakes");else if(!h("buns")&&!h("loaf")&&!h("cake"))g.push("what is in the oven");else if(h("buns")&&!h("dip"))g.push("the shape of the buns");
+  if(!h("way"))g.push("where it is");else if(!h("puddle"))g.push("the way there");
+  if(h("oven"))g.push("the prices");else g.push("who runs it");
+  $("note").textContent="Not mentioned yet: "+g.slice(0,-1).join(", ")+" and "+g.at(-1)+". The AI would have to make these up.";
+}
+function buttons(){
+  const done=!free().length;
+  for(const b of[$("add"),$("choose")])b.setAttribute("aria-disabled",done);
+  $("add").textContent=done?"Every line is added":"Add the next line";
+}
+function clearHalo(){clearTimeout(haloTimer);document.querySelectorAll(".halo").forEach(h=>h.remove());document.querySelectorAll("#lines .new").forEach(h=>h.classList.remove("new"))}
+function add(id){
+  const btn=$("add"),before=btn.getBoundingClientRect().top,stacked=matchMedia("(max-width:640px)").matches;
+  clearHalo();has.add(id);describe(id);draw();gaps();buttons();
+  // inside the two panels
+  const f=$("frame"),site=f.firstElementChild,line=$("lines").querySelector(".new"),box=$("lines");
+  const within=(p,top,bottom)=>{const r=p.getBoundingClientRect(),h=p.clientHeight,t=top-r.top+p.scrollTop,b=bottom-r.top+p.scrollTop;p.scrollTop=b-t+16>h?t-8:Math.max(0,(t+b-h)/2)};
+  const lr=line.getBoundingClientRect();within(box,lr.top,lr.bottom);
+  const o=site.getBoundingClientRect(),rs=[...site.querySelectorAll(`[data-part="${id}"]`)].map(e=>e.getBoundingClientRect());
+  for(const r of rs)site.append(el("div",{class:"halo",style:`left:${Math.max(1,r.left-o.left-5-site.clientLeft)}px;top:${Math.max(1,r.top-o.top-5-site.clientTop)}px;width:${Math.min(r.width+10,o.width-Math.max(1,r.left-o.left-5)-3)}px;height:${r.height+10}px`}));
+  within(f,Math.min(...rs.map(r=>r.top)),Math.max(...rs.map(r=>r.bottom)));
+  // and the page itself: keep the button where the finger is, then make sure both panels are in the window
+  if(stacked)scrollBy({top:btn.getBoundingClientRect().top-before,behavior:"instant"});
+  const top=line.getBoundingClientRect().top-34,hs=[...site.querySelectorAll(".halo")].map(h=>h.getBoundingClientRect().bottom);
+  const bottom=Math.max(line.getBoundingClientRect().bottom,Math.min(f.getBoundingClientRect().bottom,Math.max(...hs)))+8,nav=$("nav").getBoundingClientRect().bottom;
+  if(bottom>innerHeight)scrollBy({top:Math.min(bottom-innerHeight,top+28-nav),behavior:"instant"});
+  else if(top<nav)scrollBy({top:top-nav,behavior:"instant"});
+  haloTimer=setTimeout(clearHalo,2600);
+  $("live").textContent="Added: "+LINES.find(l=>l[0]===id)[2];
+}
+const menu=$("menu");
+function closeMenu(back){if(menu.hidden)return;menu.hidden=true;$("choose").setAttribute("aria-expanded","false");if(back)$("choose").focus({preventScroll:true})}
+$("add").onclick=()=>{closeMenu();const n=LINES.find(l=>!has.has(l[0])&&(!l[1]||has.has(l[1])));if(n)add(n[0])};
+$("choose").onclick=()=>{
+  if(!menu.hidden)return closeMenu();
+  const list=free();if(!list.length)return;
+  menu.replaceChildren(...list.map(([id,,text])=>{const b=el("button",{type:"button"},text);b.onclick=()=>{closeMenu(true);add(id)};return b}));
+  const row=$("choose").parentElement,r=row.getBoundingClientRect(),nav=$("nav").getBoundingClientRect().bottom;
+  menu.hidden=false;$("choose").setAttribute("aria-expanded","true");
+  const under=innerHeight-r.bottom-12,over=r.top-nav-12,down=under>=Math.min(menu.scrollHeight+4,over);
+  menu.style.maxHeight=Math.max(120,down?under:over)+"px";
+  menu.style.top=down?row.offsetTop+row.offsetHeight+6+"px":"auto";
+  menu.style.bottom=down?"auto":row.parentElement.offsetHeight-row.offsetTop+6+"px";
+  menu.querySelector("button").focus({preventScroll:true});
+};
+document.addEventListener("keydown",e=>{
+  if(menu.hidden)return;
+  if(e.key==="Escape")closeMenu(true);
+  const b=[...menu.children],i=b.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];
+  if(d&&i>=0){e.preventDefault();b[(i+d+b.length)%b.length].focus()}
+});
+document.addEventListener("click",e=>{if(!e.target.closest("#menu,#choose"))closeMenu()});
+document.addEventListener("focusin",e=>{if(!e.target.closest("#menu,#choose"))closeMenu()});
+$("again").onclick=()=>{build++;clearHalo();draw();$("frame").scrollTop=0;$("live").textContent="Built again."};
+$("reset").onclick=()=>{has=new Set();clearHalo();describe();draw();gaps();buttons();$("frame").scrollTop=0;if($("lines").getBoundingClientRect().top<60)$("bench").scrollIntoView();$("live").textContent="Back to the first sentence."};
+$("styles").addEventListener("change",e=>{style=e.target.value;clearHalo();draw();$("frame").scrollTop=0});
+addEventListener("resize",()=>{document.querySelectorAll(".halo").forEach(h=>h.remove())});
+draw();gaps();buttons();
+
+/* ---------- the explorer ---------- */
+const PAGES=new Map(Object.entries(JSON.parse($("pages").textContent)));
+const TOP="canon.md",GIT="https://github.com/JKershaw/canon-research/blob/main/canon/tree/";
+const folder=p=>p.slice(0,p.lastIndexOf("/")+1);
+const address=p=>"#/"+p.split("/").map(encodeURIComponent).join("/");
+function resolve(from,link){ // the page a relative link means, or null
+  let path=link.replace(/[?#].*$/,"");try{path=decodeURIComponent(path)}catch{}
+  const out=path.startsWith("/")?[]:folder(from).split("/").filter(Boolean);
+  for(const s of path.split("/")){if(s==="..")  {if(!out.length)return null;out.pop()}else if(s&&s!==".")out.push(s)}
+  const p=out.join("/");return PAGES.has(p)?p:null;
+}
+const hasScheme=u=>/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u);
+function inline(text,from){
+  const out=document.createDocumentFragment();let plain="";
+  const flush=()=>{if(plain){out.append(plain);plain=""}};
+  for(let i=0;i<text.length;){
+    const rest=text.slice(i);let m;
+    if(m=rest.match(/^(`+)([\s\S]*?[^`])\1(?!`)/)){flush();out.append(el("code",null,m[2].replace(/^ (.*\S.*) $/,"$1")))}
+    else if(m=rest.match(/^\\([\\`*_{}\[\]()#+\-.!|<>])/)){plain+=m[1]}
+    else if(m=rest.match(/^\[((?:`[^`]*`|[^\[\]`])*)\]\(<?((?:[^()\s<>]|\([^()\s]*\))*)>?(?:\s+"[^"]*")?\)/)){
+      flush();const url=m[2],kids=inline(m[1],from);
+      if(hasScheme(url)){if(/^(https?:|mailto:|\/\/)/i.test(url))out.append(el("a",{href:url},kids));else out.append(kids)}
+      else{const p=url.startsWith("#")?from:resolve(from,url);out.append(el("a",{href:p?address(p):GIT+folder(from)+url},kids))}
+    }
+    else if(m=rest.match(/^\*\*(?=\S)((?:`[^`]*`|[\s\S])+?\S|\S)\*\*(?!\*)/)){flush();out.append(el("strong",null,inline(m[1],from)))}
+    else if(m=rest.match(/^\*(?=[^\s*])((?:`[^`]*`|\*\*[^*]+\*\*|[^*`])*[^\s*]|[^\s*])\*/)){flush();out.append(el("em",null,inline(m[1],from)))}
+    else if((i===0||/[^\p{L}\p{N}_]/u.test(text[i-1]))&&(m=rest.match(/^_(?=[^\s_])((?:`[^`]*`|[^_`])*[^\s_]|[^\s_])_(?![\p{L}\p{N}_])/u))){flush();out.append(el("em",null,inline(m[1],from)))}
+    else{plain+=text[i];i++;continue}
+    i+=m[0].length;
+  }
+  flush();return out;
+}
+const BULLET=/^( {0,3})([-*+]|\d{1,9}[.)])( +)(?=\S)/,FENCE=/^ {0,3}(```+|~~~+)/;
+const starts=(l,next)=>/^#{1,6} /.test(l)||/^ {0,3}>/.test(l)||BULLET.test(l)||FENCE.test(l)||(l.includes("|")&&next!=null&&isRule(next));
+const isRule=l=>l.includes("|")&&/^[\s|:-]+$/.test(l)&&l.includes("-");
+const cells=l=>{const c=[];let cur="",code=false;l=l.trim().replace(/^\|/,"");for(let i=0;i<l.length;i++){if(l[i]==="\\"&&l[i+1]==="|"){cur+="|";i++}else if(l[i]==="`"){code=!code;cur+="`"}else if(l[i]==="|"&&!code){c.push(cur.trim());cur=""}else cur+=l[i]}if(cur.trim())c.push(cur.trim());return c};
+function blocks(lines,from,tight){
+  const out=document.createDocumentFragment();
+  for(let i=0;i<lines.length;){
+    const l=lines[i];let m;
+    if(!l.trim()){i++;continue}
+    if(m=l.match(FENCE)){const body=[];i++;while(i<lines.length&&!lines[i].trim().startsWith(m[1]))body.push(lines[i++]);i++;out.append(el("pre",null,el("code",null,body.join("\n"))));continue}
+    if(m=l.match(/^(#{1,6}) +(.*?)(?: +#+)?$/)){out.append(el("h"+Math.min(6,m[1].length+2),null,inline(m[2],from)));i++;continue}
+    if(/^ {0,3}>/.test(l)){const body=[];while(i<lines.length&&/^ {0,3}>/.test(lines[i]))body.push(lines[i++].replace(/^ {0,3}> ?/,""));out.append(el("blockquote",null,blocks(body,from)));continue}
+    if(l.includes("|")&&lines[i+1]!=null&&isRule(lines[i+1])){
+      const head=cells(l);i+=2;const body=el("tbody");
+      while(i<lines.length&&lines[i].includes("|")){const c=cells(lines[i++]);body.append(el("tr",null,...head.map((_,n)=>el("td",null,inline(c[n]||"",from)))))}
+      out.append(el("table",null,el("thead",null,el("tr",null,...head.map(h=>el("th",{scope:"col"},inline(h,from))))),body));continue}
+    if(m=l.match(BULLET)){
+      const num=/\d/.test(m[2]),base=m[1].length,items=[];let loose=false,blank=false;
+      while(i<lines.length){
+        const x=lines[i],b=x.match(BULLET),ind=x.match(/^ */)[0].length,cur=items.at(-1);
+        if(!x.trim()){blank=true;if(cur)cur.push("");i++;continue}
+        if(b&&b[1].length<base+2&&/\d/.test(b[2])===num&&!(cur&&ind>base)){if(blank)loose=true;items.push([x.slice(b[0].length)]);blank=false;i++;continue}
+        if(cur&&ind>base){const w=Math.min(ind,num?3:2);if(blank&&!BULLET.test(x.slice(w)))loose=true;cur.push(x.slice(base+w>ind?ind:base+w));blank=false;i++;continue}
+        if(blank||starts(x,lines[i+1]))break;
+        cur.push(x);i++;
+      }
+      const list=el(num?"ol":"ul",num&&parseInt(m[2])!==1?{start:parseInt(m[2])}:null);
+      for(const it of items)list.append(el("li",null,blocks(it,from,!loose)));
+      out.append(list);continue}
+    const body=[l.trim()];i++;
+    while(i<lines.length&&lines[i].trim()&&!starts(lines[i],lines[i+1]))body.push(lines[i++].trim());
+    const f=inline(body.join(" "),from);out.append(tight?f:el("p",null,f));
+  }
+  return out;
+}
+const render=p=>blocks(PAGES.get(p).replace(/\r\n?/g,"\n").split("\n"),p);
+const INFO=new Map();
+for(const p of PAGES.keys()){const d=el("div");d.append(render(p));INFO.set(p,{title:d.querySelector("h3")?.textContent||p,opening:d.querySelector("h3~p")?.textContent||"",links:[...d.querySelectorAll("a")].map(a=>a.getAttribute("href")).filter(h=>h.startsWith("#/")).map(h=>decodeURIComponent(h.slice(2)))})}
+// A page belongs to the first page found to link to it, from the top page outwards, one level at a time.
+const PARENT=new Map(),KIDS=new Map();
+if(PAGES.has(TOP)){
+  PARENT.set(TOP,null);
+  for(const q=[TOP];q.length;){const p=q.shift();for(const k of INFO.get(p).links)if(!PARENT.has(k)){PARENT.set(k,p);KIDS.set(p,[...(KIDS.get(p)||[]),k]);q.push(k)}}
+}
+const trail=p=>{const t=[];for(let x=p;x!=null;x=PARENT.get(x))t.unshift(x);return t};
+const link=(p,extra)=>el("a",{href:address(p),"data-page":p,...extra},INFO.get(p).title);
+if(PAGES.size){
+  const branch=(p,first)=>{const li=el("li",null,link(p)),k=KIDS.get(p);if(k)li.append(el("ul",null,...k.map(x=>branch(x))));return li};
+  if(PAGES.has(TOP))$("tree").append(link(TOP),el("ul",{class:"limbs"},...(KIDS.get(TOP)||[]).map(p=>branch(p))));
+  const lost=[...PAGES.keys()].filter(p=>!PARENT.has(p));
+  if(lost.length)$("tree").append(el("p",{class:"small",style:"margin:16px 0 0"},"No page links to these"),el("ul",{class:"limbs"},...lost.map(p=>el("li",null,link(p)))));
+  // the shelf: groups and order from packs.md
+  if(PAGES.has("packs.md")){
+    let title=null,cards=null;const seen=new Set(),box=el("div");box.append(render("packs.md"));
+    for(const n of box.querySelectorAll("h4,h5,h6,a")){
+      if(n.tagName!=="A"){title=n.textContent;cards=null;continue}
+      const h=n.getAttribute("href"),p=h.startsWith("#/")?decodeURIComponent(h.slice(2)):null;
+      if(!title||!p||seen.has(p))continue;seen.add(p);
+      if(!cards){cards=el("div",{class:"cards"});$("groups").append(el("h4",null,title),cards)}
+      cards.append(el("a",{class:"card",href:address(p)},el("b",null,INFO.get(p).title),INFO.get(p).opening));
+    }
+  }
+}else{$("shelf").hidden=true;$("where").hidden=true;$("tree").hidden=true}
+
+function show(){
+  if(!PAGES.size)return;
+  const raw=location.hash.startsWith("#/")?location.hash.slice(2):"";let p=raw||TOP;try{p=decodeURIComponent(p)}catch{}
+  const art=$("page"),known=PAGES.has(p);
+  for(const a of $("tree").querySelectorAll("a")){a.removeAttribute("aria-current");a.className=known&&a.dataset.page!==p&&trail(p).includes(a.dataset.page)?"path":"";if(a.dataset.page===p)a.setAttribute("aria-current","page")}
+  const crumbs=el("ol");
+  if(known){for(const x of trail(p))crumbs.append(el("li",null,x===p?el("span",{"aria-current":"page"},INFO.get(x).title):link(x)))}
+  else crumbs.append(el("li",null,"No such page"));
+  const up=known&&PARENT.get(p);
+  $("where").replaceChildren(el("nav",{"aria-label":"Where you are in the tree"},crumbs),el("div",{class:"go"},...(up?[el("a",{href:address(up)},"Go up")]:[]),el("a",{href:"#tree","data-jump":"tree"},"Whole tree"),el("a",{href:"#shelf","data-jump":"shelf"},"Packs")));
+  if(known){
+    const b=el("button",{type:"button"},"Copy link");b.onclick=()=>copy(location.href.replace(/#.*/,"")+address(p),b);
+    art.replaceChildren(render(p));(art.querySelector("h3")||art.firstChild)?.after(el("div",{class:"addr"},el("span",null,p),b));
+  }else art.replaceChildren(el("h3",null,"There is no page here"),el("p",null,"No page has the address ",el("code",null,"#/"+p),"."),el("p",null,PAGES.has(TOP)?el("a",{class:"button",href:address(TOP)},"Open the top page"):""));
+  document.title=raw?(known?INFO.get(p).title:"No such page")+" · Canon":"Canon";
+}
+function toPage(){const y=$("where").getBoundingClientRect().top+scrollY;const b=$("below").getBoundingClientRect().top+scrollY-$("nav").offsetHeight;scrollTo({top:b,behavior:"instant"});$("page").focus({preventScroll:true})}
+let shown=null;
+function route(){
+  const isPage=location.hash.startsWith("#/");
+  // Jumping to another part of the website leaves the open page as it is.
+  if(isPage||shown===null||!location.hash){show();shown=location.hash}
+  if(isPage){toPage();requestAnimationFrame(()=>requestAnimationFrame(toPage))}
+}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){e.preventDefault();$(j.dataset.jump).scrollIntoView();$(j.dataset.jump).focus({preventScroll:true});return}
+  const a=e.target.closest('a[href^="#/"]');if(a&&a.getAttribute("href")===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();toPage()}
+});
+route();
+if(location.hash.startsWith("#/"))addEventListener("load",()=>toPage());
+</script>
+</body>
+</html>

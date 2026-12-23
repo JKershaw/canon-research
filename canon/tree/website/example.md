@@ -34,4 +34,4 @@ Heading: What a real AI made
 >
 > **From the whole description, in another style.** The same description, plus a few words about what an old fairground poster looks like.
 
-These addresses are firm. The pages are `bakery/one-line.html`, `bakery/opened.html` and `bakery/poster.html`. Their pictures are `bakery/one-line.jpg`, `bakery/opened.jpg` and `bakery/poster.jpg`, each 1200 by 900.
+A builder doesn't make these three. They are in `docs/bakery/` in Canon's repository, and are put beside the page when it is published. These addresses are firm. The pages are `bakery/one-line.html`, `bakery/opened.html` and `bakery/poster.html`. Their pictures are `bakery/one-line.jpg`, `bakery/opened.jpg` and `bakery/poster.jpg`, each 1200 by 900.

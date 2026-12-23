@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regn &amp; Rug, a bakery in Bergen that opens when it rains</title>
+<style>
+:root{--bg:#1f3a44;--ink:#f2efe6;--dim:#b9cbcc;--gold:#f0b95a;--deep:#162b33}
+body.dry{--bg:#f1e2bd;--ink:#33291a;--dim:#6b5a3d;--gold:#a3480f;--deep:#e6d09c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;transition:background .6s}
+main{max-width:1000px;margin:0 auto;padding:44px 28px 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--dim);padding-bottom:14px}
+header b{font-size:22px;letter-spacing:.02em}header span{color:var(--dim)}
+h1{font:600 clamp(54px,12vw,124px)/1 Georgia,serif;margin:52px 0 16px;letter-spacing:-.03em;color:var(--gold)}
+.why{font-size:23px;max-width:32em;margin:0 0 8px}.src{color:var(--dim);font-size:16px;margin:0}
+.src a{color:inherit}
+button{font:inherit;font-size:16px;margin-top:18px;padding:10px 18px;border-radius:99px;border:1px solid var(--dim);background:none;color:inherit;cursor:pointer}
+svg{display:block;width:100%;height:auto;margin:32px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+h2{font:600 24px Georgia,serif;margin:0 0 8px;color:var(--gold)}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--dim);padding:5px 0}li span+span{white-space:nowrap}p{margin:0 0 .8em}
+.rain{display:none}.wet .rain{display:block}.sun{display:none}.dry .sun{display:block}
+</style></head><body>
+<main>
+<header><b>Regn &amp; Rug</b><span>Rain and rye, in Bergen, Norway</span></header>
+<h1 id="state">One moment</h1>
+<p class="why" id="why">Looking at the sky over Bergen.</p>
+<p class="src" id="src">We open only when it rains.</p>
+<button id="look">Look again</button>
+<svg viewBox="0 0 1000 250" role="img" aria-label="A row of wooden houses by the harbour, with the bakery in the middle">
+<circle class="sun" cx="880" cy="52" r="36" fill="var(--gold)"/>
+<g fill="var(--deep)"><path d="M0 220V150l150-90 130 80 120-60 180 90 170-110 250 120v40Z"/></g>
+<g stroke="var(--bg)" stroke-width="3">
+<path d="M170 220V120l50-46 50 46v100Z" fill="#b5492f"/><path d="M270 220V104l55-50 55 50v116Z" fill="#e2c98f"/><path d="M380 220V88l70-60 70 60v132Z" fill="#f2efe6"/><path d="M520 220V108l52-48 52 48v112Z" fill="#6f8f74"/><path d="M624 220V120l50-46 50 46v100Z" fill="#c9802f"/></g>
+<g fill="#28424c"><path d="M198 130h16v24h-16ZM226 130h16v24h-16ZM300 118h18v26h-18ZM332 118h18v26h-18ZM548 124h16v24h-16ZM580 124h16v24h-16ZM652 130h16v24h-16ZM680 130h16v24h-16ZM204 180h30v40h-30ZM310 176h30v44h-30ZM556 178h30v42h-30ZM660 180h30v40h-30Z"/><path d="M462 160h34v60h-34Z"/></g>
+<path d="M398 160h50v36h-50Z" fill="#f0b95a"/><path d="M392 150h116l8 14H384Z" fill="#b5492f"/><path d="M428 92h44v26h-44Z" fill="#28424c"/>
+<path d="M0 220h1000v30H0Z" fill="#4f7f8c"/>
+<g class="rain" stroke="#cfe0e2" stroke-width="2.5" stroke-linecap="round" opacity=".7" id="drops"></g></svg>
+<div class="cols">
+<div><h2>On the shelf</h2><ul><li><span>Dark rye, a day old and better for it</span><span>62 kr</span></li><li><span>Cinnamon knots</span><span>38 kr</span></li><li><span>Cardamom buns</span><span>36 kr</span></li></ul></div>
+<div><h2>Hours</h2><p>From the first drop until the last. If it stops while you are in the queue, you will still be served.</p></div>
+<div><h2>When it's dry</h2><p>We sleep, mend the oven and watch the clouds. In Bergen that is rarely for long.</p></div>
+</div></main>
+<script>
+let d="";for(let i=0;i<80;i++)d+=`<path d="M${i*137%1000} ${i*61%210}l-5 17"/>`;document.getElementById("drops").innerHTML=d;
+const $=i=>document.getElementById(i);
+async function look(){
+ $("look").disabled=true;
+ try{
+  const r=await fetch("https://api.met.no/weatherapi/nowcast/2.0/complete?lat=60.39&lon=5.32",{signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw 0;
+  const all=(await r.json()).properties.timeseries,first=all[0].data,now=first.instant.details,deg=Math.round(now.air_temperature),wet=now.precipitation_rate>0&&!/snow/.test(first.next_1_hours?.summary.symbol_code||"");
+  document.body.className=wet?"wet":"dry";
+  $("state").textContent=wet?"We're open":"We're closed";
+  $("why").textContent=wet?`It is raining in Bergen, and ${deg} degrees. The oven is on.`:`It isn't raining in Bergen. It is ${deg} degrees, and the oven is off.`;
+  $("src").innerHTML=`Weather from <a href="https://www.met.no/en">MET Norway</a> for ${new Date(all[0].time).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Oslo"})}, Bergen time.`;
+ }catch{
+  document.body.className="";$("state").textContent="Look outside";
+  $("why").textContent="We couldn't reach the weather service, so we can't say whether it is raining in Bergen.";
+  $("src").textContent="If it is raining there, we are open.";
+ }
+ $("look").disabled=false;
+}
+$("look").onclick=look;look();
+</script></body></html>
