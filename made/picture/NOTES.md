@@ -1,53 +1,50 @@
-Start: index.html
-Packs: clear-picture, plain-words
+# Notes on the picture
 
-# Notes
-
-`picture.js` is the module, `index.html` shows `picture.json` with it. `picture.json` is an unchanged copy of `app/picture.json`. There is no build step and nothing else is loaded.
-
-`index.html` needs a web server, however simple (`npx http-server` in this folder), because browsers don't load a module or the example from a file. Opened as a file, it says so.
+What is here: `picture.js` (the module), `index.html` (shows the example), `picture.json` (copied unchanged), `inter.woff2` with `inter-licence.txt`. The page has to come from a web server, for example `npx serve`. Opened as a file, it says so.
 
 ## Packs
 
-- Clear picture and Plain words, both named by the page. I chose no others. Static page would nearly fit `index.html`, but its first line (works when somebody opens the file) can't be true together with the firm module and `picture.json`.
+- Named by the page: Clear picture, Plain words.
+- Chosen by me: Phone and Static page, for `index.html` and for everything a finger does. From Quiet tool only the font Inter, which the drawings show too. The font belongs to `index.html`. `picture.js` takes the letters of the element it is put in.
 
 ## What the pages left open, and what I decided
 
-- **Sizes.** "To read" is the number of letters on a page and on everything inside it. No page is smaller than one with less, anywhere in the picture. The disc in the middle of a page isn't sized by that alone: it also has room for the name and the sentence.
-- **The shape.** Only the whole takes the shape of the screen. Everything inside it is round. More than 16 pages in one page stand in several rings, still clockwise from the top.
-- **Where one begins** is a small hand in the middle disc that points to the first page, which is at the top or near it.
-- **Places.** `app.md` is a page with others around it, seen whole. A page with nothing inside it opens at its words. `app.md~words` are the words of such a larger page, and `canon.md` (the first page) those of the whole. `~words~12+34` is further down, counted from a row of the text, and `~at~x,y,size` a free view. A place that doesn't exist leads to its page, or else to the whole.
-- `moved` isn't called at the start, because nothing has moved. The exception is a project with one page: it opens with its words, and `moved` says so.
-- `closer()` goes back to where somebody has just come out of, and otherwise to the words in the middle.
-- **The sheet** in miniature is folded into columns. Coming closer, these slide under each other into one column, and only the sheet in the middle of the view opens. While reading, the text moves and the picture around it stays.
-- **Names at the other ends** stand beside the page, or above and below it on a tall screen. They cover both directions; "It says" means that the other page leads here.
-- **Wheel and keys.** The wheel comes closer and goes back, and over a sheet that is being read it moves the text. Pressing beside the sheet or Escape goes out. Arrows go from circle to circle, Enter closer.
-- **Beads.** True is full with a tick, not true is a red cross, can't tell is half full, not tried is empty. Firm lines are square. Open questions are read under the first paragraph, and what a builder decided at the end of the sheet.
-- It is light or dark as the computer is, as the window's page says.
-- Colours come from the name of a part, so adding a part rarely changes the others. The start value of that was picked so that Canon's own parts get the colours of the example pictures.
+- **Going to a page that has others inside** shows its circle with all of them. Pressing the middle opens its words. A page with none inside opens with its words. `closer()` goes circle, sheet in miniature, words. At the whole it goes to the first page.
+- **Places** that `moved` can give besides an `id` and `id:7`: `id@words`, `id@sheet`, `id@open` (its open question), `id@4.250000` (how far somebody has read) and `id@x,y,size` (moved by hand). An unknown place is the whole.
+- **How loose a circle is**: as the loosest page inside it, and as red as the reddest, so that the way can be followed. An average would hide one loose page among twenty.
+- **Sizes** are compared among the pages that lie in the same circle, not across the whole project. If a circle is made larger so that its sentence fits, the ones with more to read grow too.
+- **New** is a blue star and not a yellow one as in the window's drawing, because yellow means lit up.
+- **Firm lines** have a bead with corners. Can't tell is half filled, not tried is empty.
+- **The signs of one circle** that needs somebody lead to the place itself. They stand again at the top of the sheet.
+- **While reading**, the wheel and one finger move the sheet. The wheel upwards at its beginning leads back out. Two fingers make it larger.
+- After a movement by hand, the picture goes on to the nearest view that can be read, if one is near.
+- Dark follows the computer, or `color-scheme` of the element.
+- Decided questions stand at the end of the sheet, without a sign from afar.
+- With letters twice as large, the words of a page are twice as large and the names in the picture one and a half times.
 
-## In the pages
+## What was wrong, missing or impossible in the pages
 
-- **Two lines that don't quite fit together:** a whole neighbourhood opens with name *and* sentence of each page, and words are never made smaller. On a phone there isn't room for eight sentences in one circle. There, all names that fit come first, and the sentences a little closer. I kept the words large.
-- "A page's own words are in the middle": beside something much larger (Tools in Mechanics) the middle disc stands to one side, or everything else would become tiny.
-- The page doesn't say whether going to a page with others inside it shows that neighbourhood or its words. A line about that would help the window's builder.
-- The page doesn't say what `moved` does at the start.
+- "Never smaller, and much larger" and "the sentence as soon as there is room for all of them" pull against each other. I let sizes win: small circles grow for their sentence only while one with five times as much to read still has about half as much area again.
+- The drawings show edges and roads across words, and much empty paper. The words on the page won.
+- The page doesn't say what `go` with an `id` shows for a page with others inside, or how a link that leads nowhere should tell the window. Such a link is underlined in grey and can't be pressed.
 - The example has no answers and nothing new, so I tried those with invented ones.
 
-## Not true, or only partly
+## Lines that aren't quite true
 
-- "Each page in it has its name and the sentence": not on a phone at first (see above), and on a wide screen not for a small page beside large ones, such as Packs in the app. Very small circles may have no name until one comes closer.
-- "Roads never cross words": true for Canon's pages. With about ten parts or more at the top, some roads pass behind other circles. They are drawn underneath, so no words are crossed, but the road can't be followed there.
-- "With the words that lead there": on a short phone screen (580 high) a page with others inside it shows only the names of up to six other ends. The words come when its text is read.
-- In a window as small as 320 by 300, the names at the other ends aren't shown around a page with others inside it, only while reading.
+- **"All but the smallest have their sentence, on a phone too"** holds at 390 by 844 and 412 wide. It doesn't on smaller ones: at 360 by 740 one more is without, at 375 by 667 and on a phone held sideways two more, at 320 by 568 three more. Smaller letters would be the only way.
+- **Sentences in a neighbourhood** come at once on a wide screen for most, but not for App (11 pages) and Packs (17), and on a phone only after coming closer.
+- **"With the words that lead there"**: on a phone, eight roads leave one short line for each. With nine to about twelve only the names are there, and with more they move sideways, so not all are in sight at once.
+- **44 by 44 for whatever can be pressed**: beads on the rim lie closer together. The nearest one is taken, and arrows lead to the next. In very short lines a bead's place is less high.
+- Names can lie on the edge of their own circle where it is small. The edge is left out behind them.
+
+## What I tried
+
+In Chromium only: 320 by 568 to 1920 by 1080, light and dark, touch, mouse and keyboard, less movement, letters twice as large, inside a longer page, one page, two pages, none, and 339 pages. Every bead of the 57 pages stands at its line. No names lie on each other in any circle of the example at 14 sizes. The parts cover 50 to 58 % of the whole picture, and 43 % on a phone held sideways. Of 19 small changes, none moved anything by more than 5 points. About 300 random presses, movements, updates and changes of size caused no error.
 
 ## What doesn't work yet
 
-- Words on a sheet can't be selected or searched with the browser, because they are drawn. Screen readers get them as text.
-- There is no way to take the picture out of its element again; removing the element leaves two small listeners behind.
-
-## How it was tried
-
-Chromium only, at 320×300, 390×664 to 390×844, 768 to 1440 wide, and a phone on its side; light and dark; mouse, wheel, touch and keyboard; with Canon's 51 pages, 1 page, 152 pages, and a page with 100 pages in it. Not tried: Safari, Firefox, a real phone, a real screen reader. A frame took 1 to 5 ms of work in flight. Adding one line to any page moved nothing by more than 1 % of the picture.
-
-My scripts and screenshots for this are in `/work/tries`. Nothing here needs them.
+- Nobody has tried it on a real phone, in Safari or Firefox, or with a screen reader.
+- With 28 pages with long names in one circle, names overlap on a phone.
+- On a computer slowed down four times and without a graphics chip, movements stutter (7 to 15 pictures a second). My own part of that is about 8 ms for each picture.
+- Pictures inside a page are shown as their description. Markdown that is rarer than lists, tables, quotations and code isn't understood.
+- While words change their lines in flight, they pass over each other for a moment.

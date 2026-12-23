@@ -1,1878 +1,2289 @@
-// The picture: a whole project as circles in circles that you can fly into.
-// One module, no dependencies. See NOTES.md for what was decided and why.
+// The picture: a whole project as one picture that you can fly into.
+// One canvas draws everything that is seen. Over it lies plain HTML, so that everything can also be
+// pressed, reached with the keyboard, selected, and read by a machine. It loads nothing else.
 
-/* ---------- small helpers ---------- */
 const TAU = Math.PI * 2
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const lerp = (a, b, t) => a + (b - a) * t
-const smooth = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
-const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'
-const MONO = 'ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
+const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296 }
+const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(lerp(v, y[i], clamp(t, 0, 1))).toString(16).padStart(2, '0')).join('') }
+const fade = (h, a) => `rgba(${rgb(h).join(',')},${clamp(a, 0, 1).toFixed(3)})`
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 
-/* ---------- colours ---------- */
-// Lightness, strength and hue of each part. Neighbours differ in lightness too, for the colour-blind.
+// ---------------------------------------------------------------- how it looks
+
+// One soft, flat colour for each part, and the strong tone that what lies deeper in it goes towards.
+// Neighbours differ in lightness too, so that nobody needs to tell the hues apart.
 const HUES = [
-  [.845, .080, 252], [.835, .125, 74], [.765, .062, 190], [.915, .048, 345], [.735, .090, 293],
-  [.935, .085, 126], [.790, .075, 225], [.900, .070, 95], [.760, .085, 145], [.880, .050, 310],
+  ['#a9d1ff', '#5c9bea'], ['#f8bd6a', '#dd8d1f'], ['#86c2bd', '#2f918a'], ['#fbd6ea', '#e48fc0'],
+  ['#ab9fdf', '#7a68c4'], ['#dbf4b6', '#9ccb5b'], ['#8db7d6', '#4c86b0'], ['#f3d9bd', '#d2a071'],
+  ['#a5d6ae', '#57a868'], ['#dccdf5', '#a489d8'], ['#cdbb98', '#9c8453'], ['#c5eef0', '#6bbfc6'],
 ]
-function oklch(L, C, h, alpha = 1) {
-  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180)
-  const l = (L + .3963377774 * a + .2158037573 * b) ** 3
-  const m = (L - .1055613458 * a - .0638541728 * b) ** 3
-  const s = (L - .0894841775 * a - 1.291485548 * b) ** 3
-  const f = v => Math.round(255 * clamp(v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055, 0, 1))
-  return `rgba(${f(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s)},${f(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s)},${f(-.0041960863 * l - .7034186147 * m + 1.707614701 * s)},${alpha})`
-}
+const SAND = ['#eee6d9', '#c9b690']
 const LIGHT = {
-  dark: false, bg: '#f3eee8', whole: '#fffef9', edge: 'rgba(60,45,40,.20)', ink: '#211d2b', soft: '#5b5566', mid: '#efe8da',
-  paper: '#fffdfb', line: 'rgba(33,29,43,.50)', red: '#c0211a', ask: '#2b2547', fresh: '#1559b7', lit: '#ffe27a', link: '#1a4fa0', code: 'rgba(60,45,90,.08)', halo: '#fffdfb',
+  dark: false, around: '#f3eee8', ground: '#fffef9', edge: '#d9d2c8', ink: '#211c2b', soft: '#5f586b', sheet: '#fffefb',
+  bar: '#211c2b', road: '#5b4e6b', link: '#1a55a3', red: '#bf2318', redSoft: '#fdeae6', lit: '#ffe58a', litEdge: '#b98a00',
+  green: '#1c6e52', ask: '#28243f', fresh: '#1d5fc4', code: '#f2eee7', line: '#d8d3ca', onSign: '#ffffff', unknown: '#6b6478',
 }
 const DARK = {
-  dark: true, bg: '#131217', whole: '#1c1a21', edge: 'rgba(255,255,255,.16)', ink: '#f3f0f7', soft: '#b9b3c4', mid: '#35312b',
-  paper: '#1d1b22', line: 'rgba(243,240,247,.48)', red: '#e5483d', ask: '#ded6ff', fresh: '#7db4ff', lit: '#6b5710', link: '#9cc4ff', code: 'rgba(255,255,255,.10)', halo: '#1d1b22',
+  dark: true, around: '#131118', ground: '#1d1a24', edge: '#3a3545', ink: '#f3eef6', soft: '#b7afc4', sheet: '#24202c',
+  bar: '#f3eef6', road: '#c3b8d6', link: '#9cc4ff', red: '#ff7a6b', redSoft: '#47221f', lit: '#6b5510', litEdge: '#ffd84d',
+  green: '#6fd0a8', ask: '#efe9ff', fresh: '#8fbaff', code: '#322d3c', line: '#443e50', onSign: '#17141d', unknown: '#a79fb6',
 }
-function tone(theme, hue, depth, alpha = 1) {
-  if (!hue) return theme.mid
-  const [L, C, h] = hue
-  const d = Math.min(depth - 1, 5)
-  return theme.dark ? oklch(.32 + (L - .73) * .42 + d * .045, C * .85 + d * .006, h, alpha)
-    : oklch(L - d * .040 - (d ? .008 : 0), C + d * .016, h, alpha)
-}
-function deep(theme, hue, alpha = 1) {
-  const h = hue || [.8, .03, 80]
-  return theme.dark ? oklch(.80, Math.min(h[1], .10), h[2], alpha) : oklch(.42, Math.min(h[1] + .01, .10), h[2], alpha)
-}
-function hash(s) { let h = 4287695 ^ s.length; for (const c of s) { h = Math.imul(h ^ c.codePointAt(0), 16777619); h ^= h >>> 13 } return (h ^ h >>> 16) >>> 0 }
 
-/* ---------- Markdown, as blocks that know their row ---------- */
-function inline(src, base = {}) {
+const SAYS = {
+  true: ['True.', 'Somebody tried this, and it is so.'],
+  not_true: ['Not true.', 'Somebody tried this, and it isn’t so.'],
+  cannot_tell: ['Can’t tell.', 'Somebody tried this, and couldn’t say whether it is so.'],
+  none: ['Not tried.', 'Nobody has tried this line yet.'],
+}
+const FIRM = 'It is firm: it has to be exactly as it is written, because others depend on it.'
+
+// ---------------------------------------------------------------- reading Markdown
+
+// Words are pieces { t, s, href, gap }: the text, its style, where it leads, and whether a space comes before it.
+function inline(src) {
   const out = []
-  let buf = ''
-  const push = () => { if (buf) out.push({ ...base, text: buf }); buf = '' }
-  for (let i = 0; i < src.length;) {
-    const rest = src.slice(i)
-    let m
-    if ((m = /^\\([\\`*_{}[\]()#+\-.!|<>~])/.exec(rest))) { buf += m[1]; i += 2; continue }
-    if ((m = /^(`+)([\s\S]*?[^`])\1(?!`)/.exec(rest))) { push(); out.push({ ...base, code: true, text: m[2].trim() || m[2] }); i += m[0].length; continue }
-    if ((m = /^!?\[((?:[^[\]\\]|\\.|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+["'][^)]*)?\)/.exec(rest))) {
-      push(); const img = m[0][0] === '!'
-      out.push(...inline(m[1] || m[2], img ? { ...base } : { ...base, href: m[2] })); i += m[0].length; continue
+  let gap = false
+  const put = (text, s, href) => {
+    for (const bit of text.split(/(\s+)/)) {
+      if (!bit) continue
+      if (/^\s+$/.test(bit)) { gap = true; continue }
+      out.push({ t: bit, s, href, gap: gap && out.length > 0 }); gap = false
     }
-    if ((m = /^<(https?:[^>\s]+)>/.exec(rest))) { push(); out.push({ ...base, href: m[1], text: m[1] }); i += m[0].length; continue }
-    if ((m = /^(\*\*|__)(?=\S)([\s\S]*?\S)\1/.exec(rest)) && (rest[0] === '*' || !/\w/.test(src[i - 1] || ' '))) { push(); out.push(...inline(m[2], { ...base, bold: true })); i += m[0].length; continue }
-    if ((m = /^([*_])(?=[^\s*_])([\s\S]*?[^\s*_])\1(?![\w*])/.exec(rest)) && !/\w/.test(src[i - 1] || ' ')) { push(); out.push(...inline(m[2], { ...base, italic: true })); i += m[0].length; continue }
-    buf += src[i++]
   }
-  push()
+  const walk = (str, s, href) => {
+    let plain = ''
+    const flush = () => { if (plain) put(plain, s, href); plain = '' }
+    for (let i = 0; i < str.length;) {
+      const rest = str.slice(i)
+      let m
+      if ((m = /^\\([\\`*_{}\[\]()#+\-.!|<>~])/.exec(rest))) { plain += m[1]; i += 2; continue }
+      if ((m = /^(`+)([\s\S]*?[^`])\1(?!`)/.exec(rest))) { flush(); put(m[2].trim(), s | 4, href); i += m[0].length; continue }
+      if ((m = /^!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/.exec(rest))) { flush(); put(m[1] || 'picture', s | 2, href); i += m[0].length; continue }
+      if ((m = /^\[((?:[^\[\]]|\[[^\]]*\])*)\]\(<?((?:[^()\s<>]|\([^()\s]*\))+)>?(?:\s+"[^"]*")?\)/.exec(rest))) { flush(); walk(m[1], s, m[2]); i += m[0].length; continue }
+      if ((m = /^<(https?:\/\/[^>\s]+)>/.exec(rest))) { flush(); put(m[1], s, m[1]); i += m[0].length; continue }
+      if ((m = /^(\*\*|__)(?=\S)([\s\S]*?\S)\1/.exec(rest))) { flush(); walk(m[2], s | 1, href); i += m[0].length; continue }
+      if ((m = /^\*(?=[^\s*])([^*]*?[^\s*])\*(?!\*)/.exec(rest)) || (!/\w$/.test(str.slice(0, i)) && (m = /^_(?=[^\s_])([^_]*?[^\s_])_(?!\w)/.exec(rest)))) { flush(); walk(m[1], s | 2, href); i += m[0].length; continue }
+      plain += str[i++]
+    }
+    flush()
+  }
+  walk(src, 0, null)
   return out
 }
-const plain = runs => runs.map(r => r.text).join('')
+const plainOf = (words) => words.map((w, i) => (w.gap && i ? ' ' : '') + w.t).join('')
 
-function parse(text) {
-  const blocks = []
-  let top = 0
-  const START = /^\s*(#{1,6}\s|```|~~~|>|([-*+]|\d+[.)])\s+\S)/
-  const cells = s => s.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(c => inline(c.trim()))
-  function walk(rows, indent, quote, marker) {
-    const add = b => { if (marker) { b.marker = marker; marker = null } blocks.push({ indent, quote, top, ...b }) }
-    for (let i = 0; i < rows.length;) {
-      const { s, row } = rows[i]
-      if (!indent && !quote) top++
-      let m
-      if (!s.trim()) { i++; continue }
-      if ((m = /^\s*(```+|~~~+)/.exec(s))) {
-        const code = []; const lead = /^\s*/.exec(s)[0].length
-        for (i++; i < rows.length && !rows[i].s.trim().startsWith(m[1]); i++) code.push(rows[i].s.slice(Math.min(lead, /^\s*/.exec(rows[i].s)[0].length)))
-        i++; add({ type: 'code', code, row }); continue
-      }
-      if ((m = /^\s*(#{1,6})\s+(.*?)\s*#*\s*$/.exec(s))) { add({ type: 'h', level: m[1].length, runs: inline(m[2]), row }); i++; continue }
-      if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(s)) { i++; continue }
-      if (/^\s*>/.test(s)) {
-        const inner = []
-        for (; i < rows.length && /^\s*>/.test(rows[i].s); i++) inner.push({ s: rows[i].s.replace(/^\s*> ?/, ''), row: rows[i].row })
-        walk(inner, indent, quote + 1); continue
-      }
-      if ((m = /^(\s*)([-*+]|\d+[.)])(\s+)(\S.*)$/.exec(s))) {
-        const width = m[1].length + m[2].length + Math.min(m[3].length, 4)
-        const inner = [{ s: m[4], row }]
-        for (i++; i < rows.length; i++) {
-          const n = rows[i].s, lead = /^\s*/.exec(n)[0].length
-          if (!n.trim()) { const next = rows.slice(i).find(r => r.s.trim()); if (!next || /^\s*/.exec(next.s)[0].length <= m[1].length) break; inner.push({ s: '', row: rows[i].row }); continue }
-          if (lead > m[1].length) { inner.push({ s: n.slice(Math.min(lead, width)), row: rows[i].row }); continue }
-          if (START.test(n) || /^\s*\|/.test(n)) break
-          inner.push({ s: n.trim(), row: rows[i].row })
-        }
-        walk(inner, indent + 1, quote, /\d/.test(m[2]) ? m[2].replace(')', '.') : '•'); continue
-      }
-      if (/^\s*\|/.test(s) && rows[i + 1] && /^\s*\|?[\s:|-]+$/.test(rows[i + 1].s) && rows[i + 1].s.includes('-')) {
-        add({ type: 'tr', head: true, cells: cells(s), row })
-        for (i += 2; i < rows.length && /^\s*\|/.test(rows[i].s); i++) { if (!indent && !quote) top++; add({ type: 'tr', cells: cells(rows[i].s), row: rows[i].row }) }
-        continue
-      }
-      const para = [s.trim()]
-      for (i++; i < rows.length && rows[i].s.trim() && !START.test(rows[i].s); i++) para.push(rows[i].s.trim())
-      add({ type: 'p', runs: inline(para.join(' ')), row })
+// A page becomes blocks { kind, words, row, depth, mark }, in the order they are read. Rows count from 1.
+function blocksOf(text) {
+  const rows = String(text || '').replace(/\r\n?/g, '\n').split('\n')
+  const out = []
+  let para = null, lists = []
+  const end = () => { if (para) { para.words = inline(para.src); out.push(para); para = null } }
+  for (let i = 0; i < rows.length; i++) {
+    const raw = rows[i], row = i + 1, line = raw.trim()
+    let m
+    if (!line) { end(); continue }
+    if ((m = /^\s*(```+|~~~+)/.exec(raw))) {
+      end(); const code = []
+      for (i++; i < rows.length && !rows[i].trim().startsWith(m[1]); i++) code.push(rows[i])
+      out.push({ kind: 'code', code, row, depth: lists.length }); continue
     }
+    if ((m = /^(#{1,6})\s+(.*?)\s*#*$/.exec(line)) && !/^\s{4}/.test(raw)) { end(); lists = []; out.push({ kind: 'head', level: m[1].length, words: inline(m[2]), row, depth: 0 }); continue }
+    if (/^([-*_])(\s*\1){2,}$/.test(line)) { end(); lists = []; out.push({ kind: 'rule', row, depth: 0 }); continue }
+    if (line.startsWith('|') || (/\|/.test(line) && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(rows[i + 1] || ''))) {
+      end(); lists = []
+      const cells = (s) => s.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(c => inline(c.trim().replace(/\\\|/g, '|')))
+      const head = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(rows[i + 1] || '') ? cells(line) : null
+      const table = { kind: 'table', head, rows: [], row, depth: 0 }
+      if (head) i += 2
+      for (; i < rows.length && rows[i].includes('|') && rows[i].trim(); i++) table.rows.push({ row: i + 1, cells: cells(rows[i]) })
+      i--; out.push(table); continue
+    }
+    if ((m = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(raw))) {
+      end(); const ind = m[1].replace(/\t/g, '    ').length
+      while (lists.length && lists[lists.length - 1] > ind) lists.pop()
+      if (!lists.length || lists[lists.length - 1] < ind) lists.push(ind)
+      para = { kind: 'item', mark: /\d/.test(m[2]) ? m[2] : '•', src: m[3], row, depth: lists.length }; continue
+    }
+    if (/^>/.test(line)) {
+      const t = line.replace(/^>\s?/, ''), item = /^([-*+]|\d+[.)])\s+(.*)$/.exec(t)
+      if (!t) { end(); continue }
+      if (para && para.kind === 'quote' && !item) { para.src += ' ' + t; continue }
+      end(); para = { kind: 'quote', mark: item ? (/\d/.test(item[1]) ? item[1] : '•') : null, src: item ? item[2] : t, row, depth: 1 }; continue
+    }
+    if (para) { para.src += (/ {2}$/.test(rows[i - 1]) ? ' ' : ' ') + line; continue }
+    if (!/^\s/.test(raw)) lists = []
+    para = { kind: 'para', src: line, row, depth: lists.length }
   }
-  walk(String(text || '').replace(/\r/g, '').split('\n').map((s, i) => ({ s, row: i + 1 })), 0, 0)
-  return blocks
-}
-// The first sentence of a paragraph, as a number of letters.
-function sentenceEnd(s) {
-  const re = /[.!?]["”’)]?(?=\s|$)/g
-  let m
-  while ((m = re.exec(s))) if (m.index > 7 && !/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Dr|No|St)$/.test(s.slice(0, m.index))) return m.index + m[0].length
-  return s.length
-}
-function splitRuns(runs, at) {
-  const a = [], b = []
-  let n = 0
-  for (const r of runs) {
-    if (n + r.text.length <= at) a.push(r)
-    else if (n >= at) b.push(r)
-    else { a.push({ ...r, text: r.text.slice(0, at - n) }); b.push({ ...r, text: r.text.slice(at - n) }) }
-    n += r.text.length
-  }
-  return [a, b]
+  end()
+  return out
 }
 
-/* ---------- where circles stand ---------- */
-// Smallest circle around circles, found by walking towards the farthest one.
-function around(cs) {
-  let x = 0, y = 0, w = 0
-  for (const c of cs) { x += c.x * c.r; y += c.y * c.r; w += c.r }
-  x /= w; y /= w
-  let step = .5
-  for (let i = 0; i < 160; i++) {
-    let far = null, d = -1
-    for (const c of cs) { const e = Math.hypot(c.x - x, c.y - y) + c.r; if (e > d) { d = e; far = c } }
-    const l = Math.hypot(far.x - x, far.y - y) || 1
-    x += (far.x - x) / l * step * d * .1; y += (far.y - y) / l * step * d * .1; step *= .94
+// How many of the words belong to the first sentence.
+function sentence(words) {
+  let chars = 0
+  for (let i = 0; i < words.length; i++) {
+    chars += words[i].t.length + 1
+    const next = words[i + 1]
+    if (/[.!?…]["”’')\]]*$/.test(words[i].t) && (!next || next.gap) && !/^(e\.g|i\.e|etc|vs|Dr|Mr|Mrs|St|No)\.$/i.test(words[i].t)) return i + 1
+    if (chars > 170 && /[,;:]$/.test(words[i].t)) return i + 1
+    if (chars > 230) return i + 1
   }
-  let r = 0
-  for (const c of cs) r = Math.max(r, Math.hypot(c.x - x, c.y - y) + c.r)
-  return { x, y, r }
-}
-// One ring: each circle hugs an oval around the middle, clockwise from the top.
-function ring(inner, rs, oval, own) {
-  const n = rs.length
-  const e = a => 1 / Math.hypot(Math.cos(a) / oval, Math.sin(a) * oval)
-  const at = (a, r, rc) => { const d = Math.max(inner, rc * e(a)) + r; return { x: Math.cos(a) * d, y: Math.sin(a) * d, r } }
-  const place = rc => {
-    const as = [-Math.PI / 2], cs = [at(as[0], rs[0], rc)]
-    const free = (c, k) => { for (let j = 0; j < k; j++) if (Math.hypot(c.x - cs[j].x, c.y - cs[j].y) < c.r + cs[j].r - 1e-9) return false; return true }
-    for (let i = 1; i < n; i++) {
-      let a = as[i - 1], hop = .05
-      while (hop > 1e-5) { if (free(at(a + hop, rs[i], rc), i)) hop /= 2; else a += hop; if (a > 6) return null }
-      a += 2e-5; as.push(a); cs.push(at(a, rs[i], rc))
-    }
-    // How far everything may still turn before the last meets the first.
-    let slack = 0, hop = .1
-    const ok = s => { for (let i = 1; i < n; i++) { const c = at(as[i] + s, rs[i], rc); for (let j = 0; j < i; j++) { if (s && as[i] + s + Math.PI / 2 > TAU) return false; if (as[i] + s - as[j] > Math.PI && Math.hypot(c.x - cs[j].x, c.y - cs[j].y) < c.r + cs[j].r - 1e-9) return false } } return true }
-    if (n > 1 && (as[n - 1] + Math.PI / 2 > TAU || !ok(0))) return null
-    if (n > 1) while (hop > 1e-4) { if (ok(slack + hop) && slack < TAU) slack += hop; else hop /= 2 }
-    return { as, slack }
-  }
-  let lo = inner, hi = inner, got = place(lo)
-  if (!got) {
-    while (!got) { lo = hi; hi *= 1.3; got = place(hi) }
-    for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2, g = place(mid); if (g) { hi = mid; got = g } else lo = mid }
-  }
-  const set = part => { const add = n > 1 ? got.slack / n * part : 0; return { rc: hi, cs: got.as.map((a, i) => ({ ...at(a + add * i, rs[i], hi), a: a + add * i, ring: 1 })) } }
-  if (!own || n < 2) return set(1)
-  // Evenly spread is calm, but beside something large that wastes much room. This weighs the two.
-  let best = null
-  for (let part = 1; part >= -.001; part -= n < 5 ? .1 : .25) { const g = set(part), all = around([{ x: 0, y: 0, r: own }, ...g.cs]), cost = all.r + Math.hypot(all.x, all.y) * .42; if (!best || cost < best.cost * .985) best = { g, cost } }
-  return best.g
-}
-// Presses circles together until they fill a shape as wide and as high as the screen, and keeps their order.
-function press(start, inner, aspect) {
-  const all = [{ x: 0, y: 0, r: inner }, ...start.map(c => ({ ...c }))], n = all.length
-  const apart = share => {
-    let moved = 0
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-      const a = all[i], b = all[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6, over = a.r + b.r - d
-      if (over > 0) { const f = over / d * share, w = b.r * b.r / (a.r * a.r + b.r * b.r); a.x -= dx * f * w; a.y -= dy * f * w; b.x += dx * f * (1 - w); b.y += dy * f * (1 - w); moved = Math.max(moved, over) }
-    }
-    return moved
-  }
-  const inOrder = () => { // each a little further round than the one before
-    let moved = false
-    if (n > 3) for (let i = 1; i < n; i++) {
-      const a = all[i], b = all[i + 1 < n ? i + 1 : 1], m = all[0], e = Math.atan2(a.y - m.y, a.x - m.x), f = Math.atan2(b.y - m.y, b.x - m.x), d = norm(f - e)
-      if (d > .06 || d < -2.4) continue
-      const t = (.08 - d) / 2; moved = true
-      for (const [c, v, s] of [[a, e, -t], [b, f, t]]) { const l = Math.hypot(c.x - m.x, c.y - m.y); c.x = m.x + Math.cos(v + s) * l; c.y = m.y + Math.sin(v + s) * l }
-    }
-    return moved
-  }
-  const size = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const c of all) { x0 = Math.min(x0, c.x - c.r); x1 = Math.max(x1, c.x + c.r); y0 = Math.min(y0, c.y - c.r); y1 = Math.max(y1, c.y + c.r) } return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 } }
-  const steps = 420
-  for (let s = 0; s < steps; s++) {
-    const b = size(), wide = b.w / b.h / aspect, pull = .03 * (1 - s / steps)
-    const px = pull * clamp(wide ** 2, .1, 1.6), py = pull * clamp(wide ** -2, .1, 1.6)
-    for (const c of all) { c.x -= (c.x - b.x) * px; c.y -= (c.y - b.y) * py }
-    for (let i = 0; i < 4; i++) apart(1)
-    inOrder()
-  }
-  for (let i = 0; i < 400; i++) { const o = inOrder(); if (apart(1.02) < 1e-4 && !o) break }
-  const m = { ...all[0] }, b = size()
-  for (const c of all) { c.x -= m.x; c.y -= m.y }
-  const cs = all.slice(1)
-  // Clockwise, from the top, with a free way from each to the middle: whatever breaks that counts against it.
-  let bad = 0, turn = 0
-  cs.forEach((c, i) => {
-    const e = cs[(i + 1) % cs.length], a = Math.atan2(c.y, c.x), d = Math.atan2(e.y, e.x) - a, step = d < 0 ? d + TAU : d
-    turn += step
-    for (const o of cs) if (o !== c) { const l = Math.hypot(c.x, c.y), t = clamp((o.x * c.x + o.y * c.y) / l, 0, l), gap = Math.hypot(o.x - c.x / l * t, o.y - c.y / l * t) - o.r * .97; if (t > 0 && t < l && gap < 0) bad += .35 }
-  })
-  if (turn > TAU * 1.01) bad += 1
-  bad += .3 * Math.max(0, Math.abs(Math.atan2(cs[0].x, -cs[0].y)) - .3)
-  b.x -= m.x; b.y -= m.y
-  return { cs, box: b, bad }
-}
-// Many circles: several rings, filled in order from the inside.
-function rings(inner, rs, corridor) {
-  const cs = []
-  let from = 0, base = inner, k = 1
-  while (from < rs.length) {
-    const left = rs.length - from, big = Math.max(...rs.slice(from))
-    let count = 0, sum = 0
-    const d = base + big
-    while (from + count < rs.length) { const w = 2 * Math.asin(Math.min(1, rs[from + count] / d)); if (sum + w > TAU) break; sum += w; count++ }
-    if (left - count > 0 && left - count < 4 && count > 6) count = Math.ceil(left / 2)
-    let dist = d
-    const need = q => { let s = 0; for (let i = 0; i < count; i++) s += 2 * Math.asin(Math.min(1, rs[from + i] / q)); return s }
-    while (need(dist) > TAU) dist *= 1.02
-    const gap = (TAU - need(dist)) / count
-    let a = -Math.PI / 2 - Math.asin(rs[from] / dist)
-    for (let i = 0; i < count; i++) {
-      const h = Math.asin(rs[from + i] / dist); a += h
-      cs.push({ x: Math.cos(a) * dist, y: Math.sin(a) * dist, r: rs[from + i], a, ring: k }); a += h + gap
-    }
-    from += count; base = dist + big + corridor; k++
-  }
-  return cs
+  return words.length
 }
 
-/* ---------- the flight from one view to another (van Wijk and Nuij) ---------- */
-function flight(a, b, size) {
-  const w0 = size / a.k, w1 = size / b.k, dx = b.x - a.x, dy = b.y - a.y, u1 = Math.hypot(dx, dy), P = 1.25
-  if (u1 < 1e-6 * Math.min(w0, w1) + 1e-12) {
-    const S = Math.abs(Math.log(w1 / w0)) / P
-    return { S, at: t => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), k: a.k * (b.k / a.k) ** t }) }
-  }
-  const p2 = P * P, b0 = (w1 * w1 - w0 * w0 + p2 * p2 * u1 * u1) / (2 * w0 * p2 * u1), b1 = (w1 * w1 - w0 * w0 - p2 * p2 * u1 * u1) / (2 * w1 * p2 * u1)
-  const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (r1 - r0) / P
-  return {
-    S, at: t => {
-      if (t >= 1) return { x: b.x, y: b.y, k: b.k }
-      const s = t * S, u = w0 / p2 * (Math.cosh(r0) * Math.tanh(P * s + r0) - Math.sinh(r0)) / u1, w = w0 * Math.cosh(r0) / Math.cosh(P * s + r0)
-      return { x: a.x + u * dx, y: a.y + u * dy, k: size / w }
-    },
-  }
-}
-
-/* ---------- the project, made ready to draw ---------- */
 const resolve = (from, href) => {
-  const clean = decodeURIComponentSafe(String(href || '').split(/[?#]/)[0])
-  if (!clean || /^[a-z][a-z\d+.-]*:/i.test(clean)) return null
-  const parts = clean.startsWith('/') ? [] : from.split('/').slice(0, -1)
-  for (const p of clean.split('/')) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p) }
-  return parts.join('/')
+  const clean = href.replace(/[#?].*$/, '')
+  if (!clean || /^[a-z][a-z0-9+.-]*:/i.test(clean)) return null
+  const at = clean.startsWith('/') ? [] : from.split('/').slice(0, -1)
+  for (const p of clean.split('/')) { if (p === '..') at.pop(); else if (p && p !== '.') at.push(p) }
+  try { return decodeURIComponent(at.join('/')) } catch { return at.join('/') }
 }
-function decodeURIComponentSafe(s) { try { return decodeURIComponent(s) } catch { return s } }
 
-function read(project) {
-  const src = (project && Array.isArray(project.pages) ? project.pages : []).filter(p => p && p.id != null)
-  const pages = new Map()
-  for (const p of src) {
-    pages.set(p.id, {
-      id: p.id, text: String(p.text || ''), want: p.parent, links: p.links || [], fresh: !!p.new,
-      lines: (p.lines || []).map(l => ({ ...l })), questions: p.questions || [], title: String(p.title || p.id), kids: [], depth: 0,
+// ---------------------------------------------------------------- what belongs where
+
+function understand(project) {
+  const list = (project && project.pages) || []
+  const nodes = new Map()
+  for (const page of list) if (!nodes.has(page.id)) nodes.set(page.id, { id: page.id, page, kids: [], parent: null, blocks: blocksOf(page.text), lines: page.lines || [], questions: page.questions || [] })
+  const root = nodes.get(project && project.first) || nodes.values().next().value
+  if (!root) return null
+  // An address that names a page, however it is written.
+  const find = (from, href) => { const id = resolve(from, href); return id && (nodes.has(id) ? id : nodes.has(id + '.md') ? id + '.md' : null) }
+  for (const n of nodes.values()) {
+    if (n === root) continue
+    let up = nodes.get(n.page.parent) || root
+    for (let a = up, i = 0; a; a = a.parent, i++) if (a === n || i > 200) { up = root; break }
+    n.parent = up
+  }
+  const order = new Map([...nodes.keys()].map((id, i) => [id, i]))
+  for (const n of nodes.values()) if (n.parent) n.parent.kids.push(n)
+  for (const n of nodes.values()) {
+    n.names = new Map() // the pages that this one leads to, with the block where it does
+    const see = (words, b) => words && words.forEach((w, i) => { if (!w.href) return; const id = find(n.id, w.href); if (!id && !/^(https?:|mailto:)/i.test(w.href)) { w.href = null; w.s |= 8 } if (id && !n.names.has(id)) n.names.set(id, { words, at: i, block: b }) })
+    for (const b of n.blocks) { see(b.words, b); if (b.kind === 'table') { b.head && b.head.forEach(c => see(c, b)); b.rows.forEach(r => r.cells.forEach(c => see(c, b))) } }
+    const named = [...n.names.keys()]
+    n.kids.sort((a, b) => {
+      const x = named.indexOf(a.id), y = named.indexOf(b.id)
+      return (x < 0 ? 1e6 + order.get(a.id) : x) - (y < 0 ? 1e6 + order.get(b.id) : y)
     })
   }
-  if (!pages.size) pages.set('', { id: '', text: '', links: [], lines: [], questions: [], title: String(project && project.name || ''), kids: [], depth: 0 })
-  const root = pages.get(project && project.first) || [...pages.values()].find(p => p.want == null) || [...pages.values()][0]
-  for (const p of pages.values()) {
-    if (p === root) continue
-    p.parent = pages.get(p.want) || root
-    // A page that would end up inside itself goes to the whole.
-    for (let q = p.parent, n = 0; q && q !== root; q = pages.get(q.want) || root) if (q === p || n++ > 999) { p.parent = root; break }
-    p.parent.kids.push(p)
+  const walk = (n, depth, top) => {
+    n.depth = depth; n.top = top
+    n.own = Math.max(1, String(n.page.text || '').length)
+    n.total = n.own
+    n.kids.forEach((k, i) => { walk(k, depth + 1, depth === 0 ? i : top); n.total += k.total })
+    const marks = { not_true: null, ask: null, fresh: null }
+    const bad = n.lines.find(l => l.answer === 'not_true'), ask = n.questions.find(q => q.decided == null)
+    if (bad) marks.not_true = { id: n.id, line: bad.number }
+    if (ask) marks.ask = { id: n.id, ask: n.questions.indexOf(ask) }
+    if (n.page.new) marks.fresh = { id: n.id }
+    else { const l = n.lines.find(l => l.new); if (l) marks.fresh = { id: n.id, line: l.number } }
+    n.ownMarks = marks; n.marks = { ...marks }
+    const li = n.page.light
+    n.light = li ? { by: Math.max(1, Math.round(li.by || 1)), loose: +li.loose || 0, red: li.red == null ? null : +li.red } : null
+    n.allLight = n.light && { ...n.light }
+    for (const k of n.kids) {
+      for (const m in marks) if (!n.marks[m]) n.marks[m] = k.marks[m]
+      // As loose as the loosest thing inside, so that the way there can be followed from afar.
+      if (k.allLight) n.allLight = !n.allLight ? { ...k.allLight } : {
+        by: Math.max(n.allLight.by, k.allLight.by), loose: Math.max(n.allLight.loose, k.allLight.loose),
+        red: n.allLight.red == null ? k.allLight.red : k.allLight.red == null ? n.allLight.red : Math.max(n.allLight.red, k.allLight.red),
+      }
+    }
+    // The name, and the sentence that the page begins with.
+    n.title = String(n.page.title || n.id)
+    n.nameAll = n.name = inline(n.title.replace(/([\\`*_\[\]<])/g, '\\$1'))
+    const first = n.blocks[0], hasTitle = first && first.kind === 'head' && first.level === 1
+    n.body = hasTitle ? n.blocks.slice(1) : n.blocks.slice()
+    const open = n.body.find(b => b.words && b.kind !== 'head')
+    n.openInline = !!open && open === n.body[0] && open.kind === 'para'
+    n.openingAll = n.opening = open ? open.words : []
+    n.openBlock = n.openInline ? n.body.shift() : null
+    n.says = sentence(n.opening)
   }
-  for (const p of pages.values()) {
-    p.blocks = parse(p.text)
-    const order = new Map()
-    const see = runs => { for (const r of runs || []) if (r.href) { const id = resolve(p.id, r.href); if (pages.has(id) && !order.has(id)) order.set(id, order.size) } }
-    for (const b of p.blocks) { see(b.runs); for (const c of b.cells || []) see(c) }
-    p.order = order
-    p.kids = p.kids.map((k, i) => [k, order.has(k.id) ? order.get(k.id) : 1e6 + i]).sort((a, b) => a[1] - b[1]).map(e => e[0])
-    let i = p.blocks.findIndex(b => b.type === 'h')
-    if (i !== 0) i = -1
-    p.head = i === 0 ? p.blocks[0] : null
-    const first = p.blocks[i + 1]
-    p.lead = first && first.type === 'p' && !first.marker && !first.quote ? first : null
-    p.sentence = p.lead ? plain(p.lead.runs).slice(0, p.leadEnd = sentenceEnd(plain(p.lead.runs))) : ''
+  walk(root, 0, 0)
+  // Roads: which pages lead to each other, once for each two.
+  const roads = new Map()
+  for (const n of nodes.values()) for (const id of new Set(n.page.links || [])) {
+    const to = nodes.get(id)
+    if (!to || to === n) continue
+    const key = [n.id, id].sort().join('\n')
+    if (!roads.has(key)) roads.set(key, { a: nodes.get(key.split('\n')[0]), b: nodes.get(key.split('\n')[1]), n: 0, out: new Set() })
+    const r = roads.get(key); r.n++; r.out.add(n.id)
   }
-  // Depth, colour, and how much there is to read.
-  const taken = new Set()
-  root.kids.forEach((k, i) => {
-    let h = hash(k.id) % HUES.length
-    if (taken.size >= HUES.length) taken.clear()
-    // Neighbours differ in lightness or between yellow and blue, which nearly everybody can see.
-    const by = [root.kids[i - 1], i === root.kids.length - 1 && i > 1 && root.kids[0]].filter(Boolean).map(k => HUES[k.hueIndex])
-    const alike = ([L, C, a]) => by.some(([M, D, b]) => Math.hypot((L - M) * 3, (C * Math.sin(a * Math.PI / 180) - D * Math.sin(b * Math.PI / 180)) * 2.5) < .2)
-    for (let n = 0; n < HUES.length && (taken.has(h) || alike(HUES[h])); n++) h = (h + 1) % HUES.length
-    taken.add(h); k.hueIndex = h
-  })
-  const list = []
-  const walk = (p, depth, hue) => {
-    p.depth = depth; p.hue = hue; list.push(p); p.amount = p.text.length
-    for (const k of p.kids) { walk(k, depth + 1, depth ? hue : HUES[k.hueIndex]); p.amount += k.amount }
-  }
-  walk(root, 0, null)
-  for (const p of list) {
-    p.wrong = p.lines.filter(l => l.answer === 'not_true'); p.open = p.questions.filter(q => q.decided == null)
-    p.newLines = p.lines.filter(l => l.new)
-  }
-  const sum = p => {
-    p.marks = { wrong: p.wrong.length > 0, ask: p.open.length > 0, fresh: p.fresh || p.newLines.length > 0 }
-    p.own = { ...p.marks }
-    for (const k of p.kids) { sum(k); for (const m in p.marks) p.marks[m] ||= k.marks[m] }
-  }
-  sum(root)
-  // Links in both directions, without those between a page and what lies directly around it.
-  for (const p of list) { p.out = new Set(); p.in = new Set() }
-  for (const p of list) for (const id of p.links) { const q = pages.get(id); if (q && q !== p && q.parent !== p && p.parent !== q) { p.out.add(q); q.in.add(p) } }
-  return { pages, root, list, name: String(project && project.name || root.title) }
-}
-const chain = p => { const c = []; for (; p; p = p.parent) c.unshift(p); return c }
-
-// Which roads run between the parts inside each page.
-function roadsInside(project) {
-  for (const p of project.list) p.pairs = new Map()
-  for (const p of project.list) for (const q of p.out) {
-    const a = chain(p), b = chain(q)
+  const up = (n) => { const a = []; for (; n; n = n.parent) a.unshift(n); return a }
+  for (const n of nodes.values()) { n.roads = []; n.pairs = new Map() }
+  for (const r of roads.values()) {
+    r.a.roads.push({ road: r, to: r.b, out: r.out.has(r.a.id) }); r.b.roads.push({ road: r, to: r.a, out: r.out.has(r.b.id) })
+    const pa = up(r.a), pb = up(r.b)
     let i = 0
-    while (a[i] && a[i] === b[i]) i++
-    if (!a[i] || !b[i]) continue // one lies inside the other, and that needs no road
-    const home = a[i - 1], x = home.kids.indexOf(a[i]), y = home.kids.indexOf(b[i])
-    const key = x < y ? x + ' ' + y : y + ' ' + x
-    home.pairs.set(key, (home.pairs.get(key) || 0) + 1)
+    while (pa[i] && pa[i] === pb[i]) i++
+    if (!pa[i] || !pb[i]) continue // one lies inside the other, and that needs no road
+    const at = pa[i - 1], x = at.kids.indexOf(pa[i]), y = at.kids.indexOf(pb[i]), k = Math.min(x, y) + '-' + Math.max(x, y)
+    if (!at.pairs.has(k)) at.pairs.set(k, { x: Math.min(x, y), y: Math.max(x, y), n: 0, ids: new Set() })
+    const p = at.pairs.get(k); p.n += r.n; p.ids.add(r.a.id + '\n' + r.b.id)
   }
+  for (const n of nodes.values()) n.roads.sort((a, b) => (b.out - a.out) || order.get(a.to.id) - order.get(b.to.id))
+  return { name: (project && project.name) || root.title, root, nodes, find }
 }
 
-/* Sizes. A page that has more to read, with everything inside it, is never smaller than one that has less.
-   Going from the least to the most, each page gets at least the size of the one before it. */
-const isEnd = p => !p.kids.length
-function arrange(project, aspect, type, label) {
-  const { list, root } = project
-  if (!project.sized) { project.sized = true; sizes(project) }
-  whole(project, aspect, type, label)
-}
-function sizes(project) { // of everything inside the whole; these are the same on every screen
-  const { list, root } = project
-  const rank = [...list].sort((a, b) => a.amount - b.amount || b.depth - a.depth)
-  const inside = p => {
-    const rs = p.kids.map(k => k.R), mean = rs.reduce((s, r) => s + r, 0) / rs.length
-    const gap = .055 * mean, corridor = (p.pairs.size ? .18 + .014 * Math.min(10, p.pairs.size) : .06) * mean + .06
-    const own = p.r0 = Math.max(.9 * base(p.text.length), .62 * Math.exp(rs.reduce((s, r) => s + Math.log(r), 0) / rs.length))
-    const space = rs.map(r => r + gap)
-    let got
-    p.single = rs.length <= 16
-    if (!p.single) { got = { cs: rings(own + corridor, space, corridor) }; p.corridor = [own, own + corridor] }
-    else {
-      got = ring(own + corridor, space, 1, own); p.corridor = [own, got.rc]
-      if (got.rc > own + corridor) p.r0 = Math.max(own, Math.min(got.rc - corridor, 1.15 * mean))
-      p.corridor[0] = p.r0
-    }
-    p.gap = gap; p.lane = corridor; p.spots = got.cs
-    const all = around([{ x: 0, y: 0, r: p.r0 + corridor * .5 }, ...got.cs])
-    p.ox = -all.x; p.oy = -all.y
-    return all.r + gap * 1.5
+// The words that lead from one page to another: as much of the sentence around them as `ok` finds room for.
+function leading(from, to, ok = (t) => t.length < 100) {
+  const hit = from.names.get(to.id)
+  if (!hit) return ''
+  const w = hit.words, ends = (t) => /[.!?]["”’')]*$/.test(t)
+  let a = hit.at, b = hit.at, s0 = a, s1 = b
+  while (w[b + 1] && w[b + 1].href === w[hit.at].href) b++
+  while (s0 > 0 && !ends(w[s0 - 1].t)) s0--
+  s1 = b; while (s1 + 1 < w.length && !ends(w[s1].t)) s1++
+  const text = (x, y) => (x > s0 ? '… ' : '') + plainOf(w.slice(x, y + 1)).trim().replace(x > s0 ? /^[,;:.)\]]+\s*/ : /^$/, '').replace(/[,;:]$/, '') + (y < s1 ? ' …' : '')
+  if (ok(text(s0, s1))) return text(s0, s1)
+  if (ok(text(s0, b))) { while (b < s1 && ok(text(s0, b + 1))) b++; return text(s0, b) }
+  for (let grew = true; grew;) {
+    grew = false
+    if (a > s0 && ok(text(a - 1, b))) { a--; grew = true }
+    if (b < s1 && ok(text(a, b + 1))) { b++; grew = true }
   }
-  // A page with nearly as much to read as a larger one is nearly as large, so that a small change to a page
-  // changes its size a little. And where a page has room to spare, the pages in it grow.
-  const more = new Map(list.map(p => [p, 1])), ends = rank.filter(isEnd), above = new Map(ends.map(p => [p, new Set(chain(p))]))
-  for (let round = 0; round < 8; round++) {
-    let least = 0
-    for (const p of rank) if (p !== root) { p.need = p.kids.length ? inside(p) : base(p.amount) * more.get(p); p.R = least = Math.max(least, p.need) }
-    for (const p of ends) if (p !== root) {
-      let want = p.R / base(p.amount) * (p.parent === root ? 1 : Math.min(1.12, p.parent.R / (p.parent.need || p.parent.R)) ** .5)
-      for (const q of rank) if (q !== root && q.amount > p.amount && !above.get(p).has(q)) want = Math.max(want, q.R * (p.amount / q.amount) ** .55 / base(p.amount))
-      more.set(p, lerp(more.get(p), Math.min(want, 2.4), .5))
-    }
-  }
-  let least = 0
-  for (const p of rank) {
-    if (p === root) continue
-    const need = p.kids.length ? inside(p) : (p.r0 = 0, base(p.amount) * more.get(p))
-    p.R = least = Math.max(least, need)
-    if (!p.kids.length) p.r0 = p.R
-    else { // room that is left over goes to the words in the middle and to the space between
-      const grow = Math.min(p.R / need, 1.6)
-      if (grow > 1) { for (const c of p.spots) { c.x *= grow; c.y *= grow } p.ox *= grow; p.oy *= grow; p.corridor = [p.r0 * Math.min(grow, 1.25), p.corridor[1] * grow]; p.r0 *= Math.min(grow, 1.25) }
-    }
-  }
-}
-const base = t => .98 * (1 + t / 1500) ** .22 // the size of a page by itself, by the letters on it
-function whole(project, aspect, type, label) {
-  const { list, root } = project
-  if (root.kids.length) {
-    // A part that is too small for its name has it underneath or above, and room is kept for both.
-    const p = root, rs = p.kids.map(k => k.R), mean = rs.reduce((s, r) => s + r, 0) / rs.length
-    const gap = .055 * mean, corridor = (p.pairs.size ? .18 + .014 * Math.min(10, p.pairs.size) : .06) * mean + .06
-    const own = p.r0 = Math.max(.9 * base(p.text.length), .72 * mean, type.k ? Math.min(1.6 * mean, (label(p).full || label(p).bare).need * 1.13 / type.k) : 0, type.k ? Math.min(label(p).bare.need, type.area * .42) / type.k : 0)
-    const drop = p.kids.map((c, i) => { const l = type.k && label(c).bare; return l && rs[i] * type.k < l.need ? { r: Math.max(l.w / 2 + 6, rs[i] * type.k + l.h / 2 + 4) / type.k, up: (l.h / 2 + 2) / type.k } : null })
-    const space = rs.map((r, i) => (drop[i] ? Math.max(r, drop[i].r) : r) + gap)
-    let best = null
-    for (let i = 0; i < 7; i++) {
-      const oval = aspect ** (-.25 + i * .25), g = press(ring(own + corridor, space, oval).cs, own + corridor, aspect)
-      const k = Math.min(aspect / g.box.w, 1 / g.box.h) * (1 - Math.min(.9, g.bad))
-      if (!best || k > best.k * 1.01) best = { k, g }
-    }
-    p.box = best.g.box; p.spots = best.g.cs; p.corridor = [own, own + corridor]; p.single = true; p.gap = gap; p.lane = corridor
-    drop.forEach((d, i) => { p.kids[i].perch = null; if (d) {
-      const c = p.spots[i], l = label(p.kids[i]).bare, w = l.w / 2 / type.k, h = l.h / 2 / type.k
-      const clear = over => p.spots.every((o, j) => { // no road runs through it
-        const y = c.y - d.up * over + over * (p.kids[i].R + h + 2 / type.k)
-        for (let t = 0; t <= 1; t += .02) if (Math.abs(o.x * t - c.x) < w && Math.abs((j === i ? o.y - d.up * over : o.y) * t - y) < h) return false
-        return true
-      })
-      const first = c.y < 0 ? -1 : 1, over = clear(first) || !clear(-first) ? first : -first
-      p.spots[i].y -= d.up * over; p.kids[i].perch = [0, over]
-    } })
-    const b = root.box, pad = .035 * Math.min(b.w, b.h)
-    root.box = { x: 0, y: 0, w: b.w + pad * 2, h: b.h + pad * 2 }
-    // As round as it can be with every part inside.
-    let corner = Math.min(root.box.w, root.box.h) / 2
-    const fits = q => root.spots.every((c, i) => { const x = Math.abs(c.x - b.x), y = Math.abs(c.y - b.y), ix = root.box.w / 2 - q, iy = root.box.h / 2 - q; return x < ix || y < iy || Math.hypot(x - ix, y - iy) + root.kids[i].R < q - pad * .4 })
-    while (corner > pad && !fits(corner)) corner *= .97
-    root.box.corner = corner
-    root.ox = -b.x; root.oy = -b.y; root.R = Math.min(root.box.w, root.box.h) / 2
-  } else { root.R = root.r0 = 1; root.box = { x: 0, y: 0, w: 2, h: 2 }; root.ox = root.oy = 0 }
-  root.x = root.y = 0
-  for (const p of list) {
-    p.cx = p.kids.length ? p.x + p.ox : p.x; p.cy = p.kids.length ? p.y + p.oy : p.y // the middle, where its words are
-    p.kids.forEach((k, i) => { const c = p.spots[i]; k.x = p.cx + c.x; k.y = p.cy + c.y; k.spot = { a: Math.atan2(c.y, c.x), d: Math.hypot(c.x, c.y), ring: c.ring || 1 }; k.near = Math.max(0, c.r - k.R) })
-  }
-  project.box = root.box
-  if (type.k) for (const p of list) if (p !== root && p.kids.length) perches(p, type, label)
-}
-// A name that doesn't fit into its circle, when its neighbourhood opens, may stand beside it: where no other circle,
-// no other name and no road is in the way. Otherwise it waits until there is room.
-function perches(p, type, label) {
-  const k = type.area / p.R, taken = [], sx = p.cx, sy = p.cy
-  const way = [], out = p.out.size + p.in.size && p.parent ? leave(p, null, { x: p.parent.cx, y: p.parent.cy }).pts : []
-  for (let i = 1; i < out.length; i++) for (let t = 0; t <= 1; t += .04) way.push({ x: (lerp(out[i - 1].x, out[i].x, t) - sx) * k, y: (lerp(out[i - 1].y, out[i].y, t) - sy) * k })
-  for (const c of p.kids) {
-    c.perch = null
-    const l = label(c).bare, R = c.R * k
-    if (R >= l.need) continue
-    const x = (c.x - sx) * k, y = (c.y - sy) * k, w = l.w / 2 + 2, h = l.h / 2
-    const free = (dx, dy) => {
-      const bx = x + dx, by = y + dy
-      const near = (cx, cy, r) => Math.hypot(Math.max(0, Math.abs(cx - bx) - w), Math.max(0, Math.abs(cy - by) - h)) < r
-      if (near(0, 0, p.r0 * k + 4) || taken.some(t => Math.abs(t.x - bx) < t.w + w + 3 && Math.abs(t.y - by) < t.h + h + 2)) return false
-      if (way.some(q => near(q.x, q.y, 7))) return false
-      for (const o of p.kids) if (o !== c && near((o.x - sx) * k, (o.y - sy) * k, o.R * k + 2)) return false
-      for (const cx of [-w, w]) for (const cy of [-h, h]) if (Math.hypot(bx + cx + (sx - p.x) * k, by + cy + (sy - p.y) * k) > p.R * k - 4) return false
-      const d = [...p.pairs.keys()].some(e => e.split(' ').some(i => p.kids[i] === c)) ? Math.hypot(x, y) : 0 // the road from here to the middle
-      for (let t = R + 1; t < d; t += 4) if (near(x - x / d * t, y - y / d * t, 2)) return false
-      return true
-    }
-    for (const perch of [[0, 0], [0, y < 0 ? -1 : 1], [x < 0 ? -1 : 1, 0], [0, y < 0 ? 1 : -1], [x < 0 ? 1 : -1, 0]]) {
-      const dx = perch[0] * (R + w + 3), dy = perch[1] * (R + h + 2)
-      if (free(dx, dy)) { c.perch = perch; taken.push({ x: x + dx, y: y + dy, w, h }); break }
-    }
-  }
+  return text(a, b)
 }
 
-/* Roads, as lines of points. Around the middle they run in the corridor between it and the pages that stand
-   around it, and they leave through the gaps between those. So they never cross words. */
-const norm = a => { a %= TAU; return a > Math.PI ? a - TAU : a <= -Math.PI ? a + TAU : a }
-function polar(cx, cy, nodes) { // nodes of [angle, distance]; neighbours differ in one of the two
-  const pts = []
-  const at = (a, d) => ({ x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d })
-  nodes.forEach(([a, d], i) => {
-    if (!i) { pts.push(at(a, d)); return }
-    const [a0, d0] = nodes[i - 1], turn = a - a0
-    if (Math.abs(turn) < 1e-9) pts.push(at(a, d))
-    else { const n = Math.max(2, Math.ceil(Math.abs(turn) / .07)); for (let j = 1; j <= n; j++) pts.push(at(a0 + turn * j / n, lerp(d0, d, j / n))) }
-  })
-  return pts
-}
-function soften(pts, size) { // rounds the corners, by about this size
-  const all = [pts[0]], step = size / 5
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i], n = Math.min(200, Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / step)))
-    for (let j = 1; j <= n; j++) all.push({ x: lerp(a.x, b.x, j / n), y: lerp(a.y, b.y, j / n) })
-  }
-  const sx = [0], sy = [0]
-  for (const p of all) { sx.push(sx[sx.length - 1] + p.x); sy.push(sy[sy.length - 1] + p.y) }
-  return all.map((p, i) => { const w = Math.min(4, i, all.length - 1 - i), n = 2 * w + 1; return { x: (sx[i + w + 1] - sx[i - w]) / n, y: (sy[i + w + 1] - sy[i - w]) / n } })
-}
-function gapNear(p, ringNo, a) { // the middle of the gap between two pages of a ring that is nearest to an angle
-  const ks = p.kids.filter(k => k.spot.ring === ringNo).map(k => ({ a: norm(k.spot.a), h: Math.asin(Math.min(1, k.R / k.spot.d)) })).sort((x, y) => x.a - y.a)
-  let best = a, d = 9
-  ks.forEach((k, i) => {
-    const n = ks[(i + 1) % ks.length], from = k.a + k.h, to = n.a - n.h + (i + 1 === ks.length ? TAU : 0)
-    const g = (from + to) / 2, room = to - from
-    const edge = Math.min(room / 2, .26), rest = norm(a - from - edge), near = from + edge + clamp(rest, 0, room - edge * 2)
-    for (const c of [g, near]) { const e = Math.abs(norm(c - a)); if (e < d) { d = e; best = c } }
-  })
-  return norm(best)
-}
-const band = (p, k) => { // the radius in the middle of the corridor inside a ring (0 is around the words)
-  if (k === 0) return (p.corridor[0] + Math.min(p.corridor[1], p.corridor[0] + p.lane * 1.6)) / 2
-  const ks = p.kids.filter(q => q.spot.ring === k), nx = p.kids.filter(q => q.spot.ring === k + 1)
-  const out = Math.max(...ks.map(q => q.spot.d + q.R)), next = nx.length ? Math.min(...nx.map(q => q.spot.d - q.R)) : out + p.lane
-  return (out + next) / 2
-}
-const arcTo = (nodes, a) => { const [a0, d] = nodes[nodes.length - 1]; nodes.push([a0 + norm(a - a0), d]) }
-function between(p, x, y, shift = 0, da = 0, db = 0) { // from one page to another, both directly inside p
-  const cor = Math.max(1, x.spot.ring) - 1, rx = x.spot.ring, ry = y.spot.ring
-  const use = p.single ? 0 : (rx === ry ? (rx === 1 ? 0 : rx - 1) : Math.min(rx, ry))
-  const nodes = []
-  const start = k => { const c = k.spot; return use >= c.ring ? c.d + k.R : c.d - k.R }
-  nodes.push([x.spot.a + da, start(x)])
-  let r = band(p, use) + shift
-  // More than one ring apart: go through the gaps in between.
-  if (Math.abs(rx - ry) > 1) {
-    const [lo, hi] = rx < ry ? [x, y] : [y, x], n = [[lo.spot.a, lo.spot.d + lo.R]]
-    for (let k = lo.spot.ring; k < hi.spot.ring; k++) {
-      const b = band(p, k) + shift; n.push([n[n.length - 1][0], b])
-      if (k + 1 < hi.spot.ring) arcTo(n, gapNear(p, k + 1, hi.spot.a)); else arcTo(n, hi.spot.a)
-    }
-    n.push([n[n.length - 1][0], hi.spot.d - hi.R])
-    return polar(p.cx, p.cy, n)
-  }
-  nodes.push([x.spot.a + da, r]); arcTo(nodes, y.spot.a + db); nodes.push([nodes[nodes.length - 1][0], start(y)])
-  return polar(p.cx, p.cy, nodes)
-}
-function leave(p, from, towards) { // from a page inside p, or from p's own words, out to p's edge
-  const nodes = [], top = Math.max(1, ...p.kids.map(k => k.spot.ring))
-  let k = 0
-  const aim = Math.atan2(towards.y - p.cy, towards.x - p.cx)
-  if (from) { k = p.single ? 0 : from.spot.ring; nodes.push([from.spot.a, k >= from.spot.ring ? from.spot.d + from.R : from.spot.d - from.R]); nodes.push([from.spot.a, band(p, k)]) }
-  else { const g = gapNear(p, 1, aim); nodes.push([g, p.r0], [g, band(p, 0)]) }
-  for (; k < top; k++) { arcTo(nodes, gapNear(p, k + 1, aim)); nodes.push([nodes[nodes.length - 1][0], band(p, k + 1)]) }
-  // Straight on from there to the edge.
-  const a = nodes[nodes.length - 1][0], ux = Math.cos(a), uy = Math.sin(a), ex = p.cx - p.x, ey = p.cy - p.y
-  const b = ux * ex + uy * ey, c = ex * ex + ey * ey - p.R * p.R, d = -b + Math.sqrt(Math.max(0, b * b - c))
-  nodes.push([a, d])
-  const inner = nodes.length > 1 ? polar(p.cx, p.cy, nodes.filter((n, i) => i < nodes.length - 2 || i === nodes.length - 1)) : []
-  return { pts: inner, a: Math.atan2(p.cy + uy * d - p.y, p.cx + ux * d - p.x) }
-}
-function climb(p, home, towards) { // from p's words up to the page that is directly inside `home`, ending at its edge facing the middle
-  let pts = [], x = p, a = null
-  if (p.kids.length) { const l = leave(p, null, p === home ? towards : p.parent ? { x: p.parent.cx, y: p.parent.cy } : towards); pts = l.pts; a = l.a }
-  while (x.parent && x.parent !== home) {
-    const up = x.parent, l = leave(up, x, { x: up.parent.cx, y: up.parent.cy })
-    pts = pts.concat(hug(x, up, a, l.pts[0]), l.pts); a = l.a; x = up
-  }
-  return { pts, a, x }
-}
-function hug(x, up, a, to) { // along the outside of a circle, to where the next piece begins
-  if (a == null) return []
-  const b = Math.atan2(to.y - x.y, to.x - x.x), turn = norm(b - a)
-  return Math.abs(turn) < .3 ? [] : polar(x.x, x.y, [[a, x.R], [a + turn, x.R]])
-}
-function road(p, q) { // the whole way from one page to another
-  const a = chain(p), b = chain(q)
-  let i = 0
-  while (a[i] && a[i] === b[i]) i++
-  const home = a[i - 1]
-  if (!a[i] || !b[i]) { // one lies inside the other
-    const [o, n] = a[i] ? [q, p] : [p, q], c = climb(n, o, { x: o.cx, y: o.cy }), s = c.x.spot
-    if (!o.kids.length || !s) return []
-    const nodes = c.x.spot.ring > 1 ? [[s.a, s.d - c.x.R], [s.a, band(o, s.ring - 1)]] : [[s.a, s.d - c.x.R], [s.a, o.r0]]
-    if (s.ring > 1) { for (let k = s.ring - 1; k > 0; k--) { arcTo(nodes, gapNear(o, k, s.a)); nodes.push([nodes[nodes.length - 1][0], k > 1 ? band(o, k - 1) : o.r0]) } }
-    const last = polar(o.cx, o.cy, nodes), pts = c.pts.concat(hug(c.x, o, c.a, last[0]), last)
-    return soften(n === p ? pts : pts.reverse(), o.lane * .6)
-  }
-  const A = climb(p, home, home), B = climb(q, home, home), mid = between(home, A.x, B.x)
-  return soften(A.pts.concat(hug(A.x, home, A.a, mid[0]), mid, hug(B.x, home, B.a, mid[mid.length - 1]).reverse(), B.pts.reverse()).filter((q, i, all) => !i || Math.hypot(q.x - all[i - 1].x, q.y - all[i - 1].y) > 1e-6), home.lane * .6)
-}
-function layRoads(project) {
-  project.busiest = Math.max(1, ...project.list.flatMap(p => [...p.pairs.values()]))
-  for (const p of project.list) {
-    p.roads = []
-    if (!p.pairs.size) continue
-    const all = [...p.pairs].map(([key, n]) => { const [x, y] = key.split(' ').map(i => p.kids[i]); return { x, y, n } })
-      .map(r => { const t = norm(r.y.spot.a - r.x.spot.a); return t < 0 ? { x: r.y, y: r.x, n: r.n, from: r.y.spot.a, span: -t } : { ...r, from: r.x.spot.a, span: t } })
-      .sort((a, b) => a.span - b.span || a.from - b.from)
-    const lanes = []
-    const hit = (a, b) => { const d = norm(b.from - a.from); const e = d < 0 ? d + TAU : d; return e < a.span + .02 || TAU - e < b.span + .02 }
-    for (const r of all) { let l = 0; while (lanes[l] && lanes[l].some(o => hit(o, r))) l++; (lanes[l] ||= []).push(r); r.lane = l }
-    const room = p.single ? Math.min(p.corridor[1] - p.corridor[0], p.lane * 1.6) * .82 : p.lane * .7, step = Math.min(room / lanes.length, p.lane * .3)
-    // At a page its roads stand side by side as well, in the order in which they turn off.
-    const side = new Map()
-    for (const r of all) for (const [k, dir] of [[r.x, 1], [r.y, -1]]) { if (!side.has(k)) side.set(k, []); side.get(k).push({ r, dir }) }
-    for (const [k, rs] of side) {
-      rs.sort((a, b) => a.dir - b.dir || (a.r.lane - b.r.lane) * -a.dir)
-      rs.forEach((e, i) => { e.r[e.r.x === k ? 'da' : 'db'] = (i - (rs.length - 1) / 2) * Math.min(step, k.R * 1.1 / rs.length) / k.spot.d })
-    }
-    for (const r of all) p.roads.push({ ...r, pts: soften(between(p, r.x, r.y, ((lanes.length - 1) / 2 - r.lane) * step, r.da, r.db), p.lane * .4) })
-    p.laneStep = step
-  }
-}
+// ---------------------------------------------------------------- letters
 
-/* ---------- words, measured and set in lines ---------- */
-const ruler = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
-const widths = new Map()
-const fontOf = (size, r) => `${r.italic ? 'italic ' : ''}${r.bold ? '700 ' : r.semi ? '600 ' : ''}${r.code ? size * .9 : size}px ${r.code ? MONO : FONT}`
-function wide(text, size, r) {
-  const key = (r.bold ? 'b' : r.semi ? 's' : '') + (r.italic ? 'i' : '') + (r.code ? 'c' : '') + text
-  let w = widths.get(key)
-  if (w == null) { ruler.font = fontOf(100, r); w = ruler.measureText(text).width / 100; if (widths.size > 60000) widths.clear(); widths.set(key, w) }
-  return w * size
-}
-function tokens(runs) {
-  const out = []
-  let space = false
-  for (const run of runs) for (const m of run.text.matchAll(/\s+|\S+/g)) { if (/^\s/.test(m[0])) space = true; else { out.push({ text: m[0], run, space }); space = false } }
-  return out
-}
-function shorten(toks, size, max) { // very long words get places where they may break
-  return toks.flatMap(t => {
-    if (wide(t.text, size, t.run) <= max) return [t]
-    const out = []; let part = ''
-    for (const c of t.text) { if (part && wide(part + c, size, t.run) > max) { out.push(part); part = '' } part += c }
-    out.push(part)
-    return out.map((text, i) => ({ ...t, text, space: !i && t.space, soft: i > 0 }))
-  })
-}
-function wrap(toks, width, size, chop = true) { // to lines of { items: [{ text, run, x, w, i }], w }
-  const lines = []
-  let line = { items: [], w: 0 }
-  for (let i = 0; i < toks.length;) {
-    let j = i + 1
-    while (j < toks.length && !toks[j].space && !toks[j].soft) j++
-    let unit = toks.slice(i, j).map((t, n) => ({ text: t.text, run: t.run, w: wide(t.text, size, t.run), i: i + n }))
-    let w = unit.reduce((s, u) => s + u.w, 0)
-    const gap = line.items.length && !toks[i].soft ? wide(' ', size, toks[i].run) : 0
-    if (line.items.length && line.w + gap + w > width) { lines.push(line); line = { items: [], w: 0 } }
-    if (w > width && chop) {
-      for (const u of unit) for (const part of u.text.split(/(?<=[/\-_.,:])/).flatMap(s => wide(s, size, u.run) > width ? [...s] : [s])) {
-        const pw = wide(part, size, u.run)
-        if (line.w + pw > width && line.items.length) { lines.push(line); line = { items: [], w: 0 } }
-        line.items.push({ text: part, run: u.run, w: pw, x: line.w, i: u.i }); line.w += pw
+const pen = document.createElement('canvas').getContext('2d')
+const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace'
+class Letters {
+  constructor(family) { this.family = family; this.known = new Map() }
+  font(s, size) { return `${s & 2 ? 'italic ' : ''}${s & 1 ? '650 ' : '400 '}${size}px ${s & 4 ? MONO : this.family}` }
+  // Widths are measured once, at 100, so that lines break the same at every distance.
+  wide(t, s) {
+    const key = s + t
+    let w = this.known.get(key)
+    if (w == null) { pen.font = this.font(s, 100); w = pen.measureText(t).width / 100 * (s & 4 ? .92 : 1); this.known.set(key, w) }
+    return w
+  }
+  size(s, size) { return s & 4 ? size * .92 : size }
+  // Break words into lines. `room(i)` is how wide line i may be. Pieces without a space between stay together.
+  lines(words, size, room, bold = 0) {
+    const out = [[]]
+    let x = 0
+    for (let i = 0; i < words.length;) {
+      let j = i, w = 0
+      do { w += this.wide(words[j].t, words[j].s | bold) * size; j++ } while (j < words.length && !words[j].gap)
+      const code = i && words[i].s & words[i - 1].s & 4, space = words[i].gap ? this.wide(' ', (code ? words[i].s : words[i].s & ~4) | bold) * size : 0
+      const max = room(out.length - 1)
+      if (x > 0 && x + space + w > max) { out[out.length - 1].w = x; out.push([]); x = 0 }
+      else if (x > 0) x += space
+      for (; i < j; i++) {
+        const ww = this.wide(words[i].t, words[i].s | bold) * size
+        if (x > 0 && x + ww > max && ww <= max) { out[out.length - 1].w = x; out.push([]); x = 0 }
+        out[out.length - 1].push({ i, x, w: ww }); x += ww
       }
-    } else {
-      let x = line.items.length ? line.w + gap : 0
-      for (const u of unit) { u.x = x; x += u.w; line.items.push(u) }
-      line.w = x
     }
-    i = j
+    out[out.length - 1].w = x
+    return out[0].length ? out : []
   }
-  if (line.items.length) lines.push(line)
-  return lines
-}
-// The name and first sentence of a page, set so that they fit into the smallest circle.
-function makeLabel(p, type) {
-  const room = type.sheet.width - type.gutter - type.pad
-  const title = shorten(tokens(p.head ? p.head.runs.map(r => ({ ...r, bold: true, href: null })) : [{ text: p.title, bold: true }]), type.name, Math.min(150, room * type.name / type.h1))
-  const said = p.lead ? shorten(tokens(splitRuns(p.lead.runs, p.leadEnd)[0]), type.said, Math.min(150, room * type.said / type.body)) : []
-  const set = (withSaid) => {
-    let best = null
-    for (let w = 48; w <= 330; w += 6) {
-      const a = wrap(title, w, type.name, false), b = withSaid ? wrap(said, w, type.said, false) : []
-      const la = type.name * 1.18, lb = type.said * 1.3, gap = b.length ? type.said * .28 : 0, h = a.length * la + gap + b.length * lb
-      let need = 0, y = -h / 2
-      const pos = [[], []]
-      for (const [n, lines, lh, size] of [[0, a, la, type.name], [1, b, lb, type.said]]) {
-        for (const l of lines) {
-          const mid = y + lh / 2
-          need = Math.max(need, Math.hypot(l.w / 2, Math.abs(mid) + size * .42))
-          for (const it of l.items) pos[n][it.i] = { x: it.x - l.w / 2, y: mid + size * .35, w: it.w }
-          y += lh
-        }
-        if (n === 0) y += gap
-      }
-      need += 6
-      if (!best || need < best.need - .01) best = { need, pos, h, w: Math.max(...a.concat(b).map(l => l.w), 1) }
-    }
-    return best
-  }
-  return { title, said, bare: set(false), full: said.length ? set(true) : null }
 }
 
-/* A sheet: the page at the size at which it is read, in one column. */
-function makeSheet(p, type, opt) {
-  const { width: W } = type.sheet, left = type.gutter, right = type.pad, body = type.body, LH = Math.round(body * 1.55)
-  const out = { w: W, lines: [], boxes: [], beads: [], title: [], said: [], slots: [], rows: [], notes: [] }
-  let y = type.pad + 4
-  const text = (runs, x, width, size, lh, style = {}) => {
-    const ls = wrap(tokens(runs.map(r => ({ ...r, ...style }))), width, size)
-    for (const l of ls) { put(l, x, y + lh / 2 + size * .35, size, lh, style); y += lh }
-    return ls.length
-  }
-  const put = (l, x, base, size, lh, style = {}) => {
-    const segs = []
-    for (const it of l.items) { // neighbours of the same kind become one piece
-      const last = segs[segs.length - 1]
-      if (last && last.run === it.run && Math.abs(last.x + last.w + wide(' ', size, it.run) - x - it.x) < .5) { last.text += ' ' + it.text; last.w = x + it.x + it.w - last.x }
-      else segs.push({ x: x + it.x, w: it.w, text: it.text, run: it.run, soft: style.soft, colour: style.colour })
-    }
-    out.lines.push({ base, top: base - lh / 2 - size * .35, h: lh, size, segs })
-  }
-  // The name
-  const label = opt.label
-  const h1 = Math.min(type.h1, type.h1 * (W - left - right) / Math.max(1, ...label.title.map(t => wide(t.text, type.h1, t.run))))
-  for (const l of wrap(label.title, W - left - right, h1, false)) { y += h1 * 1.2; for (const it of l.items) out.title[it.i] = { x: left + it.x, y: y - h1 * .28, w: it.w } }
-  out.h1 = h1; y += 6
-  const buttons = (words, key, x0 = left) => {
-    if (!words || !words.length) return
-    let x = x0; y += 6
-    for (const word of words) {
-      const w = Math.ceil(wide(String(word), type.said, { semi: true }) + 30)
-      if (x + w > W - right && x > x0) { x = x0; y += 46 }
-      out.slots.push({ word, line: key, x, y, w: Math.min(w, W - x - right), h: 38 }); x += w + 8
-    }
-    y += 46
-  }
-  if (p.fresh) { out.lines.push({ base: y + 16, top: y, h: 24, size: type.said, segs: [{ x: left + 22, w: 200, text: 'This page is new.', run: { semi: true }, colour: 'fresh' }] }); out.icons = [{ kind: 'fresh', x: left + 8, y: y + 11 }]; y += 26 }
-  buttons(opt.buttons(p.id), null)
-  out.icons ||= []
-  const box = (kind, runs, head, extra) => { // a note: what was seen, or an open question
-    const from = y; y += 9
-    const x = left + 34
-    out.icons.push({ kind, x: left + 17, y: y + LH * .42 })
-    if (head) text([{ text: head }], x, W - x - right - 8, type.said + 1, LH * .92, { semi: true, colour: kind === 'wrong' ? 'red' : null })
-    for (const r of runs) text([].concat(r), x, W - x - right - 8, type.said + 1, LH * .88)
-    if (extra) extra(x)
-    y += 9
-    out.boxes.push({ kind, x: left, y: from, w: W - left - right, h: y - from }); y += 12
-  }
-  // Which row belongs to which line that can be checked, and after which block its note comes.
-  const blocks = p.blocks.filter(b => b !== p.head)
-  const byBlock = new Map(), after = new Map()
-  for (const l of p.lines) {
-    let at = blocks.findIndex(b => b.row === l.row)
-    if (at < 0) { at = blocks.findIndex(b => b.row > l.row) - 1; if (at < -1) at = blocks.length - 1; if (at < 0) at = 0 }
-    if (!blocks.length) continue
-    if (!byBlock.has(at)) byBlock.set(at, []); byBlock.get(at).push(l)
-  }
-  const starts = [...byBlock.keys()].sort((a, b) => a - b)
-  starts.forEach((at, i) => {
-    let end = at
-    while (end + 1 < blocks.length && blocks[end + 1].top === blocks[at].top && blocks[at].top && (i + 1 >= starts.length || end + 1 < starts[i + 1])) end++
-    after.set(end, (after.get(end) || []).concat(byBlock.get(at)))
-  })
-  const note = l => {
-    const meaning = { true: 'True', not_true: 'Not true', cannot_tell: "Can't tell" }[l.answer] || 'Not tried yet'
-    const always = l.answer === 'not_true' || l.answer === 'cannot_tell', open = opt.open === l.number
-    if (!always && !open) return
-    const said = []
-    if (open) {
-      said.push([{ text: { true: 'Somebody tried this line, and it is so.', not_true: "Somebody tried this line, and it isn't so.", cannot_tell: 'Somebody tried this line and could not say whether it is so.' }[l.answer] || 'Nobody has tried yet whether this line is so.' }])
-      if (l.firm) said.push([{ text: 'The square means that it has to come out exactly as it is written, because something else depends on it.' }])
-    }
-    if (l.saw) said.push([{ text: l.answer === 'true' || open ? 'What was seen: ' : '', semi: true }, { text: String(l.saw) }].filter(r => r.text))
-    else if (l.answer && l.answer !== 'true') said.push([{ text: 'What was seen was not written down.' }])
-    const from = y
-    y -= 4
-    box({ true: 'true', not_true: 'wrong', cannot_tell: 'unsure' }[l.answer] || 'untried', said, meaning, x => buttons(opt.buttons(p.id, l.number), l.number, x))
-    out.notes.push({ line: l, y: from, h: y - from, open: open && !always })
-  }
-  const quoteX = b => b.quote * 16, itemX = b => Math.max(0, b.indent - 1) * 22
-  let prev = null, shownAsk = false
-  const ask = () => {
-    if (shownAsk) return
-    shownAsk = true
-    p.open.forEach((q, i) => { if (!i) out.askAt = y; y += 4; box('ask', [[{ text: String(q.text) }], [{ text: 'The page leaves this open.', }]], null) })
-  }
-  blocks.forEach((b, i) => {
-    const mine = byBlock.get(i) || [], x = left + quoteX(b) + itemX(b) + (b.type === 'li' || (b.indent && !(b.marker && mine.length)) || (b.marker && b.marker !== '•') ? 20 : 0) * (b.indent ? 1 : 0)
-    const width = W - x - right, from = y
-    if (b.type === 'h') {
-      y += prev ? 20 : 4; const size = b.level <= 2 ? type.h2 : body * 1.06
-      text(b.runs, left + quoteX(b), W - left - right - quoteX(b), size, size * 1.35, { bold: true }); y += 6
-    } else if (b.type === 'code') {
-      y += 10; const size = body * .82, lh = size * 1.5
-      for (const row of b.code) { text([{ text: row.replace(/\t/g, '  ') || ' ', code: true }], x + 10, width - 20, size, lh) }
-      out.boxes.push({ kind: 'code', x, y: from + 2, w: width, h: y - from + 8 }); y += 18
-    } else if (b.type === 'tr') {
-      const n = b.cells.length
-      if (type.phone || n > 4) {
-        if (b.head) { text([{ text: b.cells.map(plain).filter(Boolean).join(', ') }], x, width, type.said, LH * .9, { soft: true }) }
-        else b.cells.forEach((c, j) => { if (c.length) text(c, x, width, body, LH, j ? {} : { semi: true }) })
-        y += 10
-      } else {
-        const firstW = n > 1 ? .34 : 1, xs = b.cells.map((c, j) => j ? x + width * (firstW + (1 - firstW) * (j - 1) / (n - 1)) : x), start = y
-        let low = y
-        b.cells.forEach((c, j) => { y = start; text(c, xs[j], (j + 1 < n ? xs[j + 1] - 14 : x + width) - xs[j], b.head ? type.said : body, LH, b.head ? { soft: true, semi: true } : {}); low = Math.max(low, y) })
-        y = low + 5; out.boxes.push({ kind: 'rule', x, y: y, w: width, h: 1 }); y += 7
-      }
-    } else {
-      if (b.marker && !(mine.length && b.marker === '•')) {
-        out.lines.push({ base: y + LH / 2 + body * .35, top: y, h: LH, size: body, segs: [{ x: x - 20, w: b.marker === '•' ? 6 : wide(b.marker, body, {}), text: b.marker, run: {}, soft: true }] })
-      }
-      if (b === p.lead) { // its first sentence is the one that could be read from far away
-        const rest = tokens(splitRuns(b.runs, p.leadEnd)[1]), all = wrap(label.said.concat(shorten(rest, body, width)), width, body, false), count = label.said.length
-        for (const l of all) {
-          const base = y + LH / 2 + body * .35
-          for (const it of l.items) if (it.i < count) out.said[it.i] = { x: x + it.x, y: base, w: it.w }
-          const others = l.items.filter(it => it.i >= count)
-          if (others.length) put({ items: others }, x, base, body, LH)
-          y += LH
-        }
-      } else text(b.runs, x, width, body, LH)
-      y += blocks[i + 1] && blocks[i + 1].indent && b.indent ? 5 : 11
-    }
-    if (b.quote) out.boxes.push({ kind: 'quote', x: left + quoteX(b) - 14, y: from, w: 3, h: y - from - 6 })
-    mine.forEach((l, j) => out.beads.push({ line: l, x: 17 + (b.quote ? quoteX(b) - 6 : 0), y: from + (b.type === 'h' ? 24 : 0) + LH / 2 + j * 17, from, to: y }))
-    out.rows.push({ row: b.row, y: from })
-    for (const l of after.get(i) || []) {
-      const bead = out.beads.find(o => o.line === l); if (bead) bead.to = y - 6
-      note(l)
-    }
-    if (b === p.lead || (!p.lead && !i)) ask()
-    prev = b
-  })
-  ask()
-  const chosen = p.questions.filter(q => q.decided != null)
-  if (chosen.length) {
-    y += 22; text([{ text: 'What this page didn’t say' }], left, W - left - right, type.h2, type.h2 * 1.35, { bold: true }); y += 4
-    text([{ text: 'Whoever built it had to decide this.' }], left, W - left - right, body, LH, { soft: true }); y += 8
-    for (const q of chosen) { text([{ text: String(q.text) }], left, W - left - right, body, LH, { semi: true }); text([{ text: 'Chosen: ' + q.decided }], left, W - left - right, body, LH); y += 10 }
-  }
-  y += type.pad + 8
-  out.h = Math.max(y, 120)
-  // What is still small when the name and the sentence can already be read.
-  const small = out.lines.map(l => l.top).filter(t => t > 0)
-  out.from = small.length ? Math.min(...small, ...out.boxes.map(b => b.y)) : out.h
-  out.small = small.length ? out.h - type.pad - out.from : 0
-  out.lines.sort((a, b) => a.top - b.top)
-  return out
-}
-
-/* ---------- the picture itself ---------- */
-export function picture(element, project, options = {}) {
-  const buttonsOf = (id, line) => { try { const b = options.buttons && (line === undefined ? options.buttons(id) : options.buttons(id, line)); return Array.isArray(b) ? b.map(String) : [] } catch (e) { console.error(e); return [] } }
-  const host = document.createElement('div')
-  host.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden;contain:strict;display:block'
-  if (getComputedStyle(element).display === 'inline') host.style.minHeight = '100%'
-  const shade = host.attachShadow({ mode: 'open' })
-  shade.innerHTML = `<style>
-    :host{all:initial}
-    .box{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;cursor:default;font-family:${FONT};-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-    canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .on{position:absolute;margin:0;padding:0;border:0;background:none;color:transparent;font-size:1px;overflow:hidden;cursor:pointer;border-radius:8px;outline-offset:2px;touch-action:none}
-    .on.round{border-radius:50%}
-    .on:focus{outline:none}.on:focus-visible,.press:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--paper)}
-    .box:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
-    .press{position:absolute;box-sizing:border-box;margin:0;padding:0 10px;border:1.5px solid var(--ink);border-radius:19px;background:var(--paper);color:var(--ink);font-family:inherit;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;touch-action:none}
-    .press:hover{background:var(--ink);color:var(--paper)}
-    .read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
-  </style><div class="box" tabindex="0"><canvas aria-hidden="true"></canvas><div class="over"></div><div class="read"></div></div>`
-  element.appendChild(host)
-  const box = shade.querySelector('.box'), canvas = shade.querySelector('canvas'), over = shade.querySelector('.over'), said = shade.querySelector('.read')
-  const ctx = canvas.getContext('2d')
-  const darkQuery = matchMedia('(prefers-color-scheme: dark)'), stillQuery = matchMedia('(prefers-reduced-motion: reduce)')
-
-  let W = 0, H = 0, dpr = 1, type = null, theme = LIGHT, P = null
-  let cam = { x: 0, y: 0, k: 1 }
-  let cur = { kind: 'whole' } // what somebody is at: whole, area, read or free, with .page, .line and .cam
-  let move = null, ready = false, waiting = null, told = null, lit = null, dirty = false, frame = 0
-  let scroll = 0, glide = 0, hits = [], hover = null, trail = new Map(), signs = [], signsAt = 0
-  const labels = new Map(), sheets = new Map()
-
-  /* --- sizes that depend on the screen --- */
-  function setType() {
-    const phone = W < 700, said = clamp(Math.min(W, H) / 60, 13, 17), body = phone ? 16 : clamp(Math.min(W, H) / 50, 16, 18)
-    type = { phone, said, name: Math.round(said * (phone ? 1.16 : 1.28) * 2) / 2, body, h1: phone ? 27 : 33, h2: phone ? 20 : 22, gutter: 32, pad: phone ? 18 : 30, sheet: { width: Math.max(200, W > H && W > 730 ? Math.min(W - 292, 690) : Math.min(W - (phone ? 14 : 40), 690)) } }
-    type.read = Math.hypot(W, H) / 2 * 1.03
-    type.mini = type.read * .36
-    type.area = areaR()
-  }
-  function lay() {
-    type.k = 0
-    for (let i = 0; i < 6; i++) { arrange(P, W / H, type, label); const k = wholeK(); type.k = type.k ? (type.k + k) / 2 : k }
-    layRoads(P)
-    sheets.clear(); plans.clear()
-    for (const p of P.list) p.own_ = null
-  }
-  const wholeK = () => Math.min(W / P.box.w, H / P.box.h) * .985
-  const label = p => { let l = labels.get(p); if (!l) labels.set(p, l = makeLabel(p, type)); return l }
-  const openLine = p => cur.page === p && cur.line != null ? cur.line : null
-  function sheet(p) {
-    const open = openLine(p); let s = sheets.get(p)
-    if (!s || s.open !== open) { s = makeSheet(p, type, { label: label(p), open, buttons: buttonsOf }); s.open = open; sheets.set(p, s) }
-    return s
-  }
-  const single = () => !P.root.kids.length
-  const readK = p => type.read / p.r0
-  const areaR = () => Math.min(W, H) / 2 * .95
-  const isLeaf = p => !p.kids.length
-
-  /* --- the names at the other ends of a page's roads --- */
-  function wordsThatLead(from, to) {
-    for (const b of from.blocks) for (const runs of b.cells || [b.runs || []]) {
-      const i = runs.findIndex(r => r.href && resolve(from.id, r.href) === to.id)
-      if (i < 0) continue
-      const all = (b.cells && b.cells[0] !== runs ? plain(b.cells[0]) + ': ' : '') + plain(runs), at = all.length - plain(runs).length + plain(runs.slice(0, i)).length
-      let a = 0, z = all.length
-      for (const m of all.matchAll(/[.!?](?=\s)/g)) { if (m.index < at) a = m.index + 1; else if (m.index >= at + runs[i].text.length) { z = m.index + 1; break } }
-      let s = all.slice(a, z), n = at - a
-      if (s.length > 92) { // the words right around the link
-        let x = Math.max(0, n - 44), y = Math.min(s.length, Math.max(x + 92, n + runs[i].text.length))
-        if (y === s.length) x = Math.max(0, Math.min(x, y - 92))
-        while (x > 0 && s[x - 1] !== ' ') x++
-        while (y < s.length && s[y] !== ' ') y--
-        s = (x > 0 ? '… ' : '') + s.slice(x, y).trim() + (y < s.length ? ' …' : '')
-      }
-      return s.trim()
-    }
-    return ''
-  }
-  function makeSigns(p, width, bare) {
-    const list = []
-    for (const q of new Set([...p.out, ...p.in])) {
-      const out = p.out.has(q), w = wordsThatLead(out ? p : q, out ? q : p)
-      const s = { page: q, out, words: w, w: width }
-      s.title = wrap(tokens([{ text: plainTitle(q), bold: true }]), width - 24, type.said + 1)
-      s.text = w && !bare ? wrap(tokens([{ text: out ? '“' + w + '”' : 'It says: “' + w + '”' }]), width - 24, type.said) : []
-      s.h = 16 + s.title.length * (type.said + 1) * 1.25 + s.text.length * type.said * 1.28 + (s.text.length ? 2 : 0)
-      list.push(s)
-    }
-    return list
-  }
-  const plainTitle = p => p.head ? plain(p.head.runs) : p.title
-  // Where the signs stand: beside the page on a wide screen, above and below on a tall one. Where there is too little
-  // room for the words that lead there, only the names are shown. The rest of them follow after the sheet.
-  const plans = new Map()
-  function plan(p, reading) {
-    const key = p.id + (reading ? ' read' : ' area'); let got = plans.get(key)
-    if (got) return got
-    const full = areaR(), n = p === P.root && !reading ? 0 : new Set([...p.out, ...p.in]).size, half = Math.min(W, H) / 2
-    got = { R: full, signs: [], pad: reading ? Math.max(10, W - type.sheet.width > 250 ? Math.min(40, H * .05) : 0) : 0, foot: 0 }
-    plans.set(key, got)
-    if (!n) return got
-    const sides = (inner, bare) => { // two columns
-      const w = Math.min(W / 2 - inner - 36, 250), list = makeSigns(p, w, bare), cols = [[], []], tall = [0, 0]
-      if (w < 106) return null
-      for (const s of list.sort((a, b) => a.page.x - b.page.x)) { let c = s.page.x < p.x ? 0 : 1; if (tall[c] + s.h > H * .5 && tall[1 - c] + s.h < tall[c]) c = 1 - c; cols[c].push(s); tall[c] += s.h + 14 }
-      if (Math.max(...tall) > H - 16) { cols[0] = []; cols[1] = []; tall[0] = tall[1] = 0; for (const s of list) { const c = tall[0] <= tall[1] ? 0 : 1; cols[c].push(s); tall[c] += s.h + 14 } }
-      if (Math.max(...tall) > H - 16 && !bare) return null
-      const out = []
-      cols.forEach((col, c) => {
-        col.sort((a, b) => a.page.y - b.page.y)
-        let y = Math.max(8, H / 2 - (tall[c] - 14) / 2)
-        for (const s of col) { s.x = c ? W - 12 - w : 12; s.y = y; s.side = c ? 1 : -1; y += s.h + 14; if (y < H + 14) out.push(s) }
-      })
+// A name, and under it a sentence, inside a circle. Nothing if there is no room.
+function inCircle(L, name, says, r, nameSize, saysSize, most = 14) {
+  const nh = nameSize * 1.22, sh = saysSize * (saysSize < 14 ? 1.32 : 1.36), gap = says.length ? nameSize * .22 : 0
+  const inner = r * .93 - 1
+  for (let total = 1 + (says.length ? 1 : 0); total <= most; total++) {
+    for (let nl = 1; nl <= Math.min(3, total); nl++) {
+      const sl = total - nl
+      if (says.length ? !sl : sl) continue
+      const h = nl * nh + sl * sh + gap
+      if (h > inner * 2) continue
+      const room = (y0, y1) => { const y = Math.max(Math.abs(y0), Math.abs(y1)); return y < inner ? 2 * Math.sqrt(inner * inner - y * y) : 0 }
+      const top = -h / 2, top2 = top + nl * nh + gap
+      const a = L.lines(name, nameSize, i => room(top + i * nh + nh * .15, top + (i + 1) * nh - nh * .1), 1)
+      if (a.length > nl || a.some((l, i) => l.w > room(top + i * nh + nh * .15, top + (i + 1) * nh - nh * .1) + .5)) continue
+      const b = says.length ? L.lines(says, saysSize, i => room(top2 + i * sh, top2 + (i + 1) * sh)) : []
+      if (b.length > sl || b.some((l, i) => l.w > room(top2 + i * sh, top2 + (i + 1) * sh) + .5)) continue
+      const out = { name: [], says: [], box: null }
+      let bw = 0
+      a.forEach((l, i) => { bw = Math.max(bw, l.w); l.forEach(w => out.name[w.i] = [w.x - l.w / 2, top + (i + .78) * nh]) })
+      b.forEach((l, i) => { bw = Math.max(bw, l.w); l.forEach(w => out.says[w.i] = [w.x - l.w / 2, top2 + (i + .74) * sh]) })
+      out.rows = [...a.map((l, i) => [-l.w / 2, top + i * nh, l.w / 2, top + (i + 1) * nh]), ...b.map((l, i) => [-l.w / 2, top2 + i * sh, l.w / 2, top2 + (i + 1) * sh])]
+      out.box = [-bw / 2, top, bw / 2, top2 + b.length * sh - (b.length ? 0 : gap)]
       return out
     }
-    const rowsOf = bare => { // one under the other, or two side by side
-      const two = (n > 2 || bare && n > 1) && W > 300, w = Math.min(two ? (W - 24) / 2 : W - 16, 330), x0 = (W - (two ? 2 * w + 8 : w)) / 2
-      const list = makeSigns(p, w, bare).sort((a, b) => a.page.y - b.page.y || a.page.x - b.page.x), rows = []
-      for (let i = 0; i < list.length; i += two ? 2 : 1) { const r = list.slice(i, i + (two ? 2 : 1)); r.forEach((s, j) => { s.x = x0 + j * (w + 8); s.side = 0 }); r.h = Math.max(...r.map(s => s.h)) + 8; for (const s of r) s.h = r.h - 8; rows.push(r) }
-      return rows
+  }
+  return null
+}
+// The smallest circle that has room for both.
+function roomFor(L, name, says, nameSize, saysSize) {
+  let a = 8, b = 400
+  for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (inCircle(L, name, says, m, nameSize, saysSize)) b = m; else a = m }
+  return b
+}
+
+// ---------------------------------------------------------------- where the circles are
+
+// A small change to a page changes no size: amounts are taken in steps of about four in a hundred.
+const amount = (v) => Math.exp(Math.round(Math.log(v) * 24) / 24)
+// Whoever has more to read is never smaller, also when a circle is made larger for its words.
+function never(sizes, amounts) {
+  const order = amounts.map((a, i) => i).sort((x, y) => amounts[x] - amounts[y] || sizes[x] - sizes[y])
+  let most = 0
+  for (let i = 0; i < order.length;) {
+    let j = i, m = most
+    while (j < order.length && amounts[order[j]] === amounts[order[i]]) m = Math.max(m, sizes[order[j++]])
+    for (; i < j; i++) sizes[order[i]] = m
+    most = m
+  }
+  return sizes
+}
+
+// The inside of a circle: the page's own words in the middle, and what belongs to it around them, clockwise from the top.
+function ring(kids, need, coreNeed) {
+  const n = kids.length, g = .02
+  const am = kids.map(k => amount(k.total)), top = Math.max(...am)
+  const f = am.map(a => Math.pow((a + .05 * top) / (1.05 * top), .36))
+  const coreMin = clamp(coreNeed, .25, n < 3 ? .42 : n < 9 ? .37 : .4)
+  const turn = (rs) => {
+    if (n < 2) return [0]
+    return rs.map((r, i) => {
+      const q = rs[(i + 1) % n], a = 1 - g - r, b = 1 - g - q, c = r + q + g
+      return Math.acos(clamp((a * a + b * b - c * c) / (2 * a * b), -1, 1))
+    })
+  }
+  const fits = (rs) => rs.every(r => 1 - (n > 2 ? .062 + g : 2.3 * g) - 2 * r >= coreMin) && turn(rs).reduce((a, b) => a + b, 0) <= TAU - 1e-6
+  const best = (make) => { let a = 0, b = .5; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (fits(make(m))) a = m; else b = m } return a }
+  const plain = best(k => f.map(v => v * k))
+  let rs = f.map(v => v * plain)
+  // If all their sentences have room at the first look into this circle, the small ones are made a little larger for them.
+  const lift = never(need.slice(), am)
+  const up = am.map((a, i) => i).sort((x, y) => am[x] - am[y] || x - y)
+  const lifted = (k, much) => { // but whoever has much more to read stays much larger
+    const rs = never(f.map((v, i) => Math.max(v * k, lift[i])), am)
+    up.forEach((i, q) => { for (const j of up.slice(0, q)) rs[i] = Math.max(rs[i], rs[j] * Math.pow(f[i] / f[j], much)) })
+    return rs
+  }
+  const much = [.5, .42, .35].find(m => fits(lifted(0, m)))
+  if (much) { const k = best(k => lifted(k, much)); if (k > plain * .7) rs = lifted(k, much) }
+  const t = turn(rs), spare = n > 1 ? (TAU - t.reduce((a, b) => a + b, 0)) / n : 0
+  let a = -Math.PI / 2, core = .5
+  const at = rs.map((r, i) => {
+    const d = 1 - g - r, p = { x: Math.cos(a) * d, y: Math.sin(a) * d, r }
+    core = Math.min(core, d - r - (n > 2 ? Math.max(g * 1.3, .062) : g * 1.3)); a += t[i] + spare
+    return p
+  })
+  return { core: { x: 0, y: 0, r: core }, at }
+}
+
+// The whole takes the shape of the screen. The parts are blown up around the middle until nothing has room to grow.
+// It is tried from several beginnings, always the same ones, and the fullest result is taken.
+function pack(kids, W, H, need, coreNeed, gap) {
+  const n = kids.length, coarse = (v) => Math.exp(Math.round(Math.log(v) * 9) / 9) // small changes shouldn't move the parts at all
+  const am = kids.map(k => coarse(k.total)), top = Math.max(...am)
+  const f = am.map(a => Math.pow((a + .004 * top) / (1.004 * top), n > 14 ? .3 : .36))
+  const hw = W / 2, hh = H / 2, corner = Math.min(W, H) * .3, side = gap * .6
+  const small = am.indexOf(Math.min(...am))
+  need = need.map(v => Math.ceil(v / 3) * 3); coreNeed = Math.ceil(coreNeed / 3) * 3
+  const lift = never(need.map((v, i) => i === small && n > 2 ? 0 : v), am)
+  const inside = (p) => { // push a circle back into the shape
+    let moved = 0
+    for (let i = 0; i < 2; i++) {
+      const lim = p.r + side, ax = Math.max(0, hw - lim), ay = Math.max(0, hh - lim), x = p.x, y = p.y
+      p.x = clamp(p.x, -ax, ax); p.y = clamp(p.y, -ay, ay)
+      const qx = Math.abs(p.x) - (hw - corner), qy = Math.abs(p.y) - (hh - corner)
+      if (qx > 0 && qy > 0) { const d = Math.hypot(qx, qy), over = d + lim - corner; if (over > 0) { p.x -= Math.sign(p.x) * qx / d * over; p.y -= Math.sign(p.y) * qy / d * over } }
+      if (!i) moved = Math.abs(p.x - x) + Math.abs(p.y - y)
     }
-    const sum = rows => rows.reduce((t, r) => t + r.h, 0)
-    if (reading) {
-      const beside = W - type.sheet.width > 250 && (sides(type.sheet.width / 2, false) || sides(type.sheet.width / 2, true))
-      if (beside) { got.signs = beside; return got }
-      let rows = rowsOf(false); if (sum(rows) > H * .46) rows = rowsOf(true)
-      let y = 12, below = 26
-      for (const r of rows) {
-        if (y + r.h < H * .46) { for (const s of r) s.y = y; y += r.h }
-        else { for (const s of r) { s.below = true; s.y = below } below += r.h }
-        got.signs.push(...r)
+    return moved
+  }
+  const sizes = (s, w) => never(f.map((v, i) => Math.max(v * s, lift[i] * w)), am)
+  const ordered = (core, ps) => { // clockwise, in the order in which the page names them, and the first one near the top
+    let round = 0
+    for (let i = 0; i < n && n > 2; i++) {
+      const p = ps[i], q = ps[(i + 1) % n]
+      let d = Math.atan2(q.y - core.y, q.x - core.x) - Math.atan2(p.y - core.y, p.x - core.x)
+      while (d < 0) d += TAU
+      round += d
+    }
+    return (n < 3 || Math.abs(round - TAU) < .01) && Math.abs(Math.atan2(ps[0].y - core.y, ps[0].x - core.x) + Math.PI / 2) < 1.2
+  }
+  // Is there room for circles of this size? They begin small, and push each other to their places.
+  const attempt = (s, w, from, turn, far, seed) => {
+    const rs = sizes(s, w), core = { x: 0, y: 0, r: Math.max(coreNeed * (w >= .5 ? 1 : Math.max(w * 1.6, .4)), Math.min(s * .55, coreNeed * 1.7)) }
+    let ps
+    if (from) { ps = from.ps.map((p, i) => ({ x: p.x, y: p.y, r: rs[i] })); core.x = from.core.x; core.y = from.core.y }
+    else {
+      const sum = rs.reduce((a, r) => a + r + gap, 0)
+      let a = -Math.PI / 2 + turn
+      ps = rs.map((r, i) => {
+        const next = rs[(i + 1) % n], d = 1 / Math.max(Math.abs(Math.cos(a)) / Math.max(20, hw - r), Math.abs(Math.sin(a)) / Math.max(20, hh - r))
+        const p = { x: Math.cos(a) * d * far + (hash(seed + i) - .5) * 8, y: Math.sin(a) * d * far + (hash(i + 'y' + seed) - .5) * 8, r }
+        a += (r + next + 2 * gap) / 2 / sum * TAU
+        return p
+      })
+    }
+    const all = [core, ...ps], steps = from ? 150 : 240, mx = hw * .22, my = hh * .2
+    let bad = 0
+    for (let k = 0; k < steps; k++) {
+      const grow = from ? 1 : clamp(.4 + k / steps, 0, 1)
+      bad = 0
+      for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+        const a = all[i], b = all[j], want = (a.r + b.r) * grow + gap
+        let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy
+        if (d2 >= want * want) continue
+        let d = Math.sqrt(d2)
+        if (d < 1e-6) { dx = 1; dy = 0; d = 1 }
+        const over = (want - d) / d, wa = i === 0 ? .3 : b.r / (a.r + b.r), wb = 1 - wa
+        a.x -= dx * over * wa; a.y -= dy * over * wa; b.x += dx * over * wb; b.y += dy * over * wb
+        bad = Math.max(bad, want - d)
       }
-      got.pad = y + 14; got.foot = below > 26 ? below : 0
-      return got
+      core.x = clamp(core.x * .985, -mx, mx); core.y = clamp(core.y * .985, -my, my)
+      for (const p of all) bad = Math.max(bad, inside(p))
+      if (bad < .25 && grow === 1) break
     }
-    const tries = []
-    for (const bare of [false, true]) {
-      for (const inner of [full, W / 2 - 144]) if (inner > half * .5 && inner <= full) { const signs = sides(inner, bare); if (signs) tries.push({ R: inner, signs, bare }) }
-      const rows = rowsOf(bare), top = [], half1 = sum(rows) / 2; let up = 0
-      while (rows.length > 1 && up + rows[0].h / 2 <= half1) { up += rows[0].h; top.push(rows.shift()) }
-      const low = sum(rows), space = H - up - low - (up ? 14 : 4) - (low ? 16 : 4), R = Math.min(full, space / 2), cy = up + (up ? 14 : 4) + space / 2
-      let y = cy - R - 14 - up
-      for (const r of top) { for (const s of r) { s.y = y; s.up = true } y += r.h }
-      y = cy + R + 16
-      for (const r of rows) { for (const s of r) s.y = y; y += r.h }
-      tries.push({ R, signs: [...top, ...rows].flat(), bare, dy: cy - H / 2 })
+    if (bad > .7) return null
+    if (!ordered(core, ps)) return null
+    return { core, ps, s, w }
+  }
+  // What still has room around it grows into it, the largest first, and none outgrows one that has more to read.
+  const by = am.map((a, i) => i).sort((x, y) => am[y] - am[x] || x - y)
+  const swell = (got, rounds) => {
+    const { core, ps, s } = got, keep = JSON.stringify([core, ps])
+    const free = (p) => {
+      let r = Math.min(hw - side - Math.abs(p.x), hh - side - Math.abs(p.y))
+      const qx = Math.abs(p.x) - (hw - corner), qy = Math.abs(p.y) - (hh - corner)
+      if (qx > 0 && qy > 0) r = Math.min(r, corner - side - Math.hypot(qx, qy))
+      if (core !== p) r = Math.min(r, Math.hypot(core.x - p.x, core.y - p.y) - core.r - gap)
+      for (const q of ps) if (q !== p) r = Math.min(r, Math.hypot(q.x - p.x, q.y - p.y) - q.r - gap)
+      return r
     }
-    // The largest circle for which the words that lead there fit as well, unless it would become too small.
-    const good = tries.filter(t => t.R >= full * (t.bare ? .72 : .8)).sort((a, b) => a.bare - b.bare || b.R - a.R)[0]
-    if (good) { got.R = good.R; got.signs = good.signs; got.dy = good.dy || 0 }
+    const nudge = (p, limit) => { // grow, and look for a little more room beside
+      let r0 = Math.min(free(p), limit), x = p.x, y = p.y
+      for (const step of [3, 1]) for (let t = 0; t < 8; t++) { const sx = p.x, sy = p.y; p.x = x + Math.cos(t / 8 * TAU) * step; p.y = y + Math.sin(t / 8 * TAU) * step; const r = Math.min(free(p), limit); if (r > r0 + .02) { r0 = r; x = p.x; y = p.y } p.x = sx; p.y = sy }
+      if (r0 > p.r + .01) { p.x = x; p.y = y; p.r = r0 }
+    }
+    for (let k = 0; k < rounds; k++) {
+      let last = Infinity
+      for (let j = 0; j < by.length;) { // those with as much to read stay the same size
+        const same = by.filter(i => am[i] === am[by[j]]), before = same.map(i => ({ ...ps[i] }))
+        const cap = Math.max(f[by[j]] * s * (n > 2 && same.includes(small) ? 1.2 : 1.4), lift[by[j]] * got.w)
+        const under = j ? Math.max(last * Math.min(1, f[by[j]] / f[by[j - 1]] * 1.12), lift[by[j]] * got.w) : last // and whoever has much more stays much larger
+        for (const i of same) nudge(ps[i], Math.max(ps[i].r, Math.min(last, under, cap, ps[i].r * 1.08)))
+        const r = Math.min(...same.map(i => ps[i].r)); same.forEach((i, q) => { if (ps[i].r > r) { ps[i].r = Math.max(r, before[q].r) } })
+        last = Math.min(...same.map(i => ps[i].r)); j += same.length
+      }
+      const x = core.x, y = core.y; nudge(core, Math.max(coreNeed * 1.7, core.r))
+      if (Math.abs(core.x) > hw * .24 || Math.abs(core.y) > hh * .22) { core.x = x; core.y = y; core.r = Math.min(core.r, free(core)) }
+    }
+    if (!ordered(core, ps)) { const [c, q] = JSON.parse(keep); Object.assign(core, c); ps.forEach((p, i) => Object.assign(p, q[i])) }
+    got.fill = [core, ...ps].reduce((v, p) => v + p.r * p.r, 0) * (1 - .15 * Math.abs(Math.atan2(ps[0].y - core.y, ps[0].x - core.x) + Math.PI / 2)) // best with the first one at the top
     return got
   }
-  function placeSigns() { const p = cur.page; signs = p && (cur.kind === 'read' || cur.kind === 'area') ? plan(p, cur.kind === 'read').signs : [] }
-  const topPad = p => plan(p, true).pad // where a sheet begins, when it is read from its beginning
-  const maxScroll = p => Math.max(0, Math.round(topPad(p) + sheet(p).h + (plan(p, true).foot || 24) - H))
-
-  /* --- places, as text --- */
-  function parsePlace(place) {
-    place = place == null ? '' : String(place)
-    if (place === '') return { kind: single() ? 'read' : 'whole', page: single() ? P.root : undefined }
-    let page = P.pages.get(place)
-    if (page) return isLeaf(page) || page === P.root ? { kind: 'read', page } : { kind: 'area', page }
-    let id = null
-    for (const k of P.pages.keys()) if ((place.startsWith(k + ':') || place.startsWith(k + '~')) && (id == null || k.length > id.length)) id = k
-    if (id == null) return { kind: single() ? 'read' : 'whole', page: single() ? P.root : undefined }
-    page = P.pages.get(id)
-    const rest = place.slice(id.length); let m
-    if ((m = /^:(\d+)/.exec(rest))) {
-      const n = +m[1], at = /~(\d+)\+(-?[\d.]+)$/.exec(rest)
-      if (!page.lines.some(l => l.number === n)) return parsePlace(id)
-      return { kind: 'read', page, line: n, row: at && +at[1], off: at && +at[2] }
+  const starts = []
+  for (const far of [.9, .75, .6, .45]) for (const turn of [0, -.2, .2, -.4, .4, -.65, .65, .9, 1.1]) starts.push([turn, far, starts.length])
+  for (const w of [1, .93, .86, .78, .69, .6, .5, .3, 0]) {
+    const good = []
+    for (const [turn, far, seed] of starts) {
+      let a = 0, b = Math.min(W, H) * .5 / Math.max(...f), got = attempt(0, w, null, turn, far, seed)
+      if (!got && w) continue
+      for (let i = 0; i < 8; i++) {
+        const m = (a + b) / 2, t = (got && attempt(m, w, got)) || attempt(m, w, null, turn, far, seed)
+        if (t) { got = t; a = m } else b = m
+      }
+      if (got) { swell(got, 12); good.push(got) }
     }
-    if ((m = /^~words(?:~(\d+)\+(-?[\d.]+))?$/.exec(rest))) return { kind: 'read', page, row: m[1] && +m[1], off: m[2] && +m[2] }
-    if ((m = /^~at~(-?[\d.e-]+),(-?[\d.e-]+),([\d.e-]+)$/.exec(rest))) return { kind: 'free', page, rel: { x: +m[1], y: +m[2], k: +m[3] } }
-    return parsePlace(id)
+    if (!good.length) continue
+    good.sort((p, q) => q.fill - p.fill)
+    const { core, ps } = good.slice(0, 3).map(g => swell(g, 40)).sort((p, q) => q.fill - p.fill)[0]
+    return { core, at: ps }
   }
-  function placeOf() {
-    if (cur.kind === 'whole') return ''
-    const id = cur.page.id
-    if (cur.kind === 'area') return id
-    if (cur.kind === 'free') { const r = relative(cur.page, cam); return `${id}~at~${+r.x.toFixed(5)},${+r.y.toFixed(5)},${+r.k.toFixed(5)}` }
-    let at = ''
-    const s = sheet(cur.page), usual = cur.line != null ? lineScroll(cur.page, cur.line) : 0
-    if (Math.abs(scroll - usual) > 1) { const y = scroll - topPad(cur.page); let row = null; for (const r of s.rows) if (!row || r.y <= y) row = r; if (row) at = `~${row.row}+${+(y - row.y).toFixed(1)}` }
-    if (cur.line != null) return `${id}:${cur.line}${at}`
-    if (single() && !at) return ''
-    return isLeaf(cur.page) || cur.page === P.root ? (at ? `${id}~words${at}` : id) : `${id}~words${at}`
-  }
-  const relative = (p, c) => { const m = p === P.root ? { x: 0, y: 0 } : p; return { x: (c.x - m.x) / p.R, y: (c.y - m.y) / p.R, k: c.k * p.R / Math.min(W, H) } }
-  const absolute = (p, r) => ({ x: (p === P.root ? 0 : p.x) + r.x * p.R, y: (p === P.root ? 0 : p.y) + r.y * p.R, k: r.k * Math.min(W, H) / p.R })
-  function lineScroll(p, n) {
-    const b = sheet(p).beads.find(b => b.line.number === n)
-    return b ? Math.round(clamp(topPad(p) + b.from - H * .16, 0, maxScroll(p))) : 0
-  }
-  function camOf(to) {
-    if (to.kind === 'whole') return { x: 0, y: 0, k: wholeK() }
-    if (to.kind === 'area') { const { R, dy = 0 } = plan(to.page, false), k = R / to.page.R; return { x: to.page.x, y: to.page.y - dy / k, k } }
-    if (to.kind === 'read') return { x: to.page.cx, y: to.page.cy, k: readK(to.page) }
-    return to.cam || absolute(to.page, to.rel)
-  }
-  function scrollOf(to) {
-    if (to.kind !== 'read') return 0
-    if (to.row != null) { const s = sheet(to.page); let row = null; for (const r of s.rows) if (!row || r.row <= to.row) row = r; if (row) return Math.round(clamp(topPad(to.page) + row.y + to.off, 0, maxScroll(to.page))) }
-    return to.line != null ? lineScroll(to.page, to.line) : 0
-  }
+  return null
+}
 
-  /* --- movement --- */
-  function goTo(to, { quick } = {}) {
-    if (!ready) { waiting = to; return }
-    const was = cur
-    glide = 0; roll = null; aimed = null; hover = null; clearTimeout(settling)
-    const same = was.kind === 'read' && to.kind === 'read' && was.page === to.page
-    const before = same ? { s: scroll } : null
-    cur = { kind: to.kind, page: to.page, line: to.line }
-    if (was.line != null && was.page) sheets.delete(was.page)
-    if (to.page) sheets.delete(to.page)
-    const c = camOf(to), s = scrollOf(to)
-    cur.cam = c
-    if (!same) signsAt = 0
-    placeSigns()
-    const still = quick || stillQuery.matches
-    if (same) { move = { from: { ...cam }, path: flight(cam, c, Math.min(W, H)), t0: 0, ms: still ? 1 : 260 + Math.min(500, Math.abs(s - before.s) * .25), s0: before.s, s1: s, page: to.page } }
+// ---------------------------------------------------------------- roads
+
+// Roads run in the space between the circles. Those that go the same way run side by side.
+// `discs` are { x, y, r }, `pairs` are { x, y, n }, `gap` is the space between two circles, `has(x, y, m)` says what is inside.
+function layRoads(discs, pairs, gap, has) {
+  const nodes = [], M = discs.length > 24 ? 9 : discs.length > 12 ? 14 : 20
+  const clear = (x, y, m, not) => discs.every((d, i) => i === not || Math.hypot(x - d.x, y - d.y) >= d.r + m)
+  discs.forEach((d, i) => {
+    const m = Math.max(8, Math.round(M * Math.min(1.4, Math.sqrt(d.r / discs[0].r) + .1)))
+    for (let k = 0; k < m; k++) {
+      const a = k / m * TAU, x = d.x + Math.cos(a) * (d.r + gap / 2), y = d.y + Math.sin(a) * (d.r + gap / 2)
+      if (clear(x, y, gap * .28, i) && has(x, y, gap * .3)) nodes.push({ x, y, d: i })
+    }
+  })
+  const N = nodes.length, cost = new Float32Array(N * N).fill(-1), used = new Map()
+  const link = (i, j) => {
+    const at = i < j ? i * N + j : j * N + i
+    if (cost[at] !== -1) return cost[at]
+    const a = nodes[i], b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy)
+    let c = len
+    for (const d of discs) {
+      const t = clamp(((d.x - a.x) * dx + (d.y - a.y) * dy) / (len * len || 1), 0, 1)
+      if (Math.hypot(a.x + dx * t - d.x, a.y + dy * t - d.y) < d.r + gap * .16) { c = Infinity; break }
+    }
+    return cost[at] = c
+  }
+  const out = []
+  for (const p of [...pairs].sort((a, b) => b.n - a.n || a.x - b.x || a.y - b.y)) {
+    const dist = new Float64Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), done = new Uint8Array(N)
+    nodes.forEach((n, i) => { if (n.d === p.x) dist[i] = 0 })
+    let end = -1
+    for (;;) {
+      let i = -1
+      for (let k = 0; k < N; k++) if (!done[k] && dist[k] < Infinity && (i < 0 || dist[k] < dist[i])) i = k
+      if (i < 0) break
+      done[i] = 1
+      if (nodes[i].d === p.y) { end = i; break }
+      for (let k = 0; k < N; k++) {
+        if (done[k]) continue
+        const c = link(i, k)
+        if (c === Infinity) continue
+        const v = dist[i] + c * (used.has(Math.min(i, k) + '-' + Math.max(i, k)) ? .7 : 1) + gap * .05
+        if (v < dist[k]) { dist[k] = v; from[k] = i }
+      }
+    }
+    if (end < 0) continue
+    const path = []
+    for (let i = end; i >= 0; i = from[i]) path.unshift(i)
+    const road = { ...p, path }
+    out.push(road)
+    for (let i = 1; i < path.length; i++) { const k = Math.min(path[i - 1], path[i]) + '-' + Math.max(path[i - 1], path[i]); if (!used.has(k)) used.set(k, []); used.get(k).push(road) }
+  }
+  const width = (n) => Math.min(7, 1.1 + 1.15 * Math.sqrt(n))
+  const shiftOn = (i, j, road) => { // how far to the side, on the way from i to j
+    const all = used.get(Math.min(i, j) + '-' + Math.max(i, j))
+    const total = all.reduce((v, r) => v + width(r.n) + 1.6, -1.6), k = Math.min(1, gap * .8 / total)
+    let at = -total / 2
+    for (const r of all) { const w = width(r.n); if (r === road) return [(at + w / 2) * k * (i < j ? 1 : -1), k]; at += w + 1.6 }
+    return [0, 1]
+  }
+  for (const road of out) {
+    const { path } = road, pts = [], legs = []
+    const rim = (d, a) => { const c = discs[d], l = Math.hypot(a[0] - c.x, a[1] - c.y); return [c.x + (a[0] - c.x) / l * c.r, c.y + (a[1] - c.y) / l * c.r] }
+    let thin = 1
+    for (let i = 1; i < path.length; i++) {
+      const a = nodes[path[i - 1]], b = nodes[path[i]], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, [s, k] = shiftOn(path[i - 1], path[i], road)
+      thin = Math.min(thin, k); legs.push([-(b.y - a.y) / l * s, (b.x - a.x) / l * s])
+    }
+    path.forEach((id, i) => {
+      const n = nodes[id], p = legs[i - 1], q = legs[i], s = p && q ? [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] : p || q || [0, 0]
+      pts.push([n.x + s[0], n.y + s[1]])
+    })
+    const A = discs[road.x], B = discs[road.y]
+    let line
+    if (path.length <= 2) line = Math.hypot(A.x - B.x, A.y - B.y) - A.r - B.r < gap * 5 ? [rim(road.x, [B.x, B.y]), rim(road.y, [A.x, A.y])] : [rim(road.x, pts[pts.length - 1]), rim(road.y, pts[0])]
     else {
-      const path = flight(cam, c, Math.min(W, H))
-      const leaving = was.kind === 'read' ? was.page : null
-      move = { path, t0: 0, ms: still ? 1 : clamp(path.S * 370, 300, 1700), s0: scroll, s1: s, page: to.page, leaving }
-      if (leaving) { scrolls.clear(); scrolls.set(leaving, scroll) }
-      if (to.kind === 'read') scrolls.set(to.page, s)
+      const mid = pts.slice(1, -1); line = [rim(road.x, mid[0]), ...mid, rim(road.y, mid[mid.length - 1])]
+      for (let k = 0; k < 3; k++) { // round the corners
+        const next = [line[0]]
+        for (let i = 0; i < line.length - 1; i++) { const [p, q] = [line[i], line[i + 1]]; next.push([p[0] * .75 + q[0] * .25, p[1] * .75 + q[1] * .25], [p[0] * .25 + q[0] * .75, p[1] * .25 + q[1] * .75]) }
+        next.push(line[line.length - 1]); line = next
+      }
     }
+    road.line = line; road.w = Math.max(1, width(road.n) * thin); delete road.path
+  }
+  return out
+}
+
+// Inside a circle, roads run around the middle in a ring that is kept free for them, each in a lane of its own as far as there is room.
+function ringRoads(core, kids, pairs, most) {
+  const n = kids.length, ang = kids.map(c => Math.atan2(c.y, c.x)), want = []
+  for (const p of [...pairs].sort((a, b) => a.x - b.x || a.y - b.y)) {
+    let d = ang[p.y] - ang[p.x]
+    while (d <= -Math.PI) d += TAU
+    while (d > Math.PI) d -= TAU
+    want.push({ ...p, a: d >= 0 ? p.x : p.y, b: d >= 0 ? p.y : p.x, turn: Math.abs(d) })
+  }
+  const inner = Math.min(...kids.map(c => Math.hypot(c.x, c.y) - c.r)), free = Math.max(2, inner - core.r), step = Math.min(4, free / 3), lanes = Math.max(1, Math.floor((free - step) / step))
+  // Short ways lie outside, long ones close to the middle.
+  want.sort((p, q) => p.turn - q.turn || p.a - q.a)
+  const use = []
+  for (const r of want) {
+    const from = ang[r.a], hits = (l) => (use[l] || []).some(q => { let d = (from - q.from) % TAU; if (d < 0) d += TAU; let e = (q.from - from) % TAU; if (e < 0) e += TAU; return d < q.turn + .02 || e < r.turn + .02 })
+    let l = 0
+    while (l < lanes && hits(l)) l++
+    if (l >= lanes) l = lanes - 1
+    ;(use[l] = use[l] || []).push({ from, turn: r.turn }); r.lane = l
+  }
+  // Where they leave their circle, they stand beside each other: those that go left on the left, those that go right on the right.
+  const doors = kids.map(() => [])
+  for (const r of want) { doors[r.a].push([r, 1]); doors[r.b].push([r, -1]) }
+  const gate = new Map()
+  doors.forEach((list, i) => {
+    list.sort((p, q) => p[1] - q[1] || (p[1] > 0 ? q[0].lane - p[0].lane : p[0].lane - q[0].lane) || p[0].turn - q[0].turn)
+    const gap = Math.min(step * 1.05, kids[i].r * 1.1 / Math.max(1, list.length))
+    list.forEach(([r], k) => gate.set(r, { ...gate.get(r), [i]: (k - (list.length - 1) / 2) * gap }))
+  })
+  return want.map(r => {
+    const rad = inner - step * (r.lane + 1) + step * .15, pts = []
+    const end = (i) => { // from the rim of a circle straight towards the middle
+      const c = kids[i], off = gate.get(r)[i], ux = Math.cos(ang[i]), uy = Math.sin(ang[i]), d = Math.hypot(c.x, c.y), out = d - Math.sqrt(Math.max(0, c.r * c.r - off * off))
+      const down = Math.sqrt(Math.max(0, rad * rad - off * off))
+      return { rim: [ux * out - uy * off, uy * out + ux * off], a: ang[i] + Math.atan2(off, down), out }
+    }
+    const A = end(r.a), B = end(r.b); let turn = B.a - A.a
+    while (turn < 0) turn += TAU
+    if (turn > Math.PI * 1.5) turn -= TAU
+    const bend = Math.min(Math.abs(turn) / 2, step * 1.6 / rad) * Math.sign(turn), steps = Math.max(2, Math.ceil(Math.abs(turn) * rad / 6))
+    pts.push(A.rim)
+    const corner = (e, s) => { const rr = Math.min(e.out, rad + step * 1.6), p = [Math.cos(e.a) * rr, Math.sin(e.a) * rr], c = [Math.cos(e.a) * rad, Math.sin(e.a) * rad], q = [Math.cos(e.a + s * bend) * rad, Math.sin(e.a + s * bend) * rad]; const o = []; for (let t = 0; t <= 1; t += .2) o.push([p[0] * (1 - t) ** 2 + 2 * c[0] * t * (1 - t) + q[0] * t * t, p[1] * (1 - t) ** 2 + 2 * c[1] * t * (1 - t) + q[1] * t * t]); return o }
+    pts.push(...corner(A, 1))
+    for (let i = 1; i < steps; i++) { const a = A.a + bend + (turn - 2 * bend) * i / steps; pts.push([Math.cos(a) * rad, Math.sin(a) * rad]) }
+    pts.push(...corner(B, -1).reverse(), B.rim)
+    return { ...r, line: pts, w: Math.min(step * .72, .9 + .55 * Math.sqrt(r.n)) }
+  })
+}
+
+// ---------------------------------------------------------------- the picture itself
+
+const CSS = `
+.cnv{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:default;text-align:left;font-weight:400;font-style:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;line-height:1.35;contain:strict}
+.cnv *{box-sizing:border-box}
+.cnv>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cnv button{user-select:none;-webkit-user-select:none;font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:inherit;letter-spacing:inherit}
+.cnv-spots,.cnv-layer{position:absolute;left:0;top:0;width:0;height:0}
+.cnv-spot{position:absolute;display:block;border-radius:50%}
+.cnv-spot:hover{box-shadow:inset 0 0 0 2px var(--soft)}
+.cnv-spot:active,.cnv-sign:active,.cnv-bead:active{background:#80708040}
+@media (hover:none){.cnv-spot:hover{box-shadow:none}}
+.cnv-sign{position:absolute;display:block;border-radius:12px}
+.cnv-layer{transform-origin:0 0;opacity:0;visibility:hidden;transition:opacity .16s}
+.cnv-on.cnv-layer{opacity:1;visibility:visible}
+.cnv-t{position:absolute;white-space:pre;color:transparent;user-select:text;-webkit-user-select:text;cursor:text;line-height:1.6;margin:0;font-weight:400;font-size:inherit}
+.cnv-t::selection{background:#4c8dff55;color:transparent}
+.cnv-t a{color:inherit;text-decoration:none}
+a.cnv-t{cursor:pointer;padding:8px 5px;margin:-8px -5px;border-radius:8px;text-decoration:none}
+.cnv-bead{position:absolute;display:block;border-radius:10px}
+.cnv button.cnv-b{min-height:44px;min-width:44px;padding:8px 16px;border-radius:9px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);font-weight:600;text-align:center;font-size:.94em;line-height:1.25}
+.cnv button.cnv-b:hover{background:var(--code)}
+.cnv button:active,.cnv a:active{filter:brightness(.93)}
+.cnv-sheetb{position:absolute}
+.cnv-cards{position:absolute;display:flex;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;scrollbar-width:thin}
+.cnv-on.cnv-cards{opacity:1;visibility:visible}
+.cnv-side{flex-direction:column;gap:10px;overflow-y:auto;touch-action:pan-y;padding:4px}
+.cnv-side:before,.cnv-side:after{content:"";flex:1 1 0}
+.cnv-rows{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:0;align-items:stretch}
+.cnv-rows.cnv-far{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:max(42%,min(80%,10em));overflow-x:auto;touch-action:pan-x;padding-bottom:4px}
+.cnv button.cnv-card{display:block;flex:none;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--e);background:var(--c);color:var(--ink);font-size:.9em;line-height:1.32;overflow:hidden;touch-action:inherit}
+.cnv button.cnv-card:hover{filter:brightness(1.04)}
+.cnv-card b{display:block;font-weight:650;overflow-wrap:break-word}
+.cnv-card span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n,4);overflow:hidden;margin-top:1px}
+.cnv-0 .cnv-card span{display:none}
+.cnv-note{position:absolute;z-index:5;width:min(348px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;padding:14px 16px;border-radius:12px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);font-size:.95em;line-height:1.45;touch-action:pan-y;opacity:0;transition:opacity .14s;user-select:text;-webkit-user-select:text}
+.cnv-note.cnv-on{opacity:1}
+.cnv-note p{margin:0 0 8px;overflow-wrap:anywhere}
+.cnv-note .cnv-top{display:flex;gap:10px;align-items:center;min-height:44px;margin:-8px -10px 4px 0}
+.cnv-note .cnv-top strong{flex:1;font-weight:650;font-size:1.06em}
+.cnv-note q{quotes:none;display:block;padding-left:10px;border-left:3px solid var(--line)}
+.cnv-note .cnv-saw{padding:8px 10px;background:var(--code);border-radius:8px}
+.cnv-note .cnv-bad{background:var(--redsoft)}
+.cnv-note .cnv-soft{color:var(--soft)}
+.cnv-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cnv button.cnv-x{width:44px;height:44px;flex:none;text-align:center;font-size:1.3em;border-radius:9px}
+.cnv :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.cnv:focus-visible{outline-offset:-4px}
+.cnv-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){.cnv *{transition:none!important}}
+`
+const PW = 1, PH = 1.6 // how wide and high a sheet is in its circle, in radii
+const OPENS = .68 // how large its letters have to be, of their full size, before the lines of a sheet spread out and become words
+
+export function picture(element, project, options = {}) {
+  const { press, moved } = options
+  const wordsFor = (id, line) => {
+    if (typeof options.buttons !== 'function') return []
+    const got = line == null ? options.buttons(id) : options.buttons(id, line)
+    return Array.isArray(got) ? got.map(String) : []
+  }
+
+  // ---- what is on the page
+  const box = el('div', 'cnv'), style = el('style', null, CSS), canvas = el('canvas')
+  const spots = el('div', 'cnv-spots'), layer = el('div', 'cnv-layer'), told = el('div', 'cnv-read')
+  const cardsA = el('div', 'cnv-cards'), cardsB = el('div', 'cnv-cards')
+  box.tabIndex = 0; box.setAttribute('role', 'group'); canvas.setAttribute('aria-hidden', 'true')
+  box.append(style, canvas, told, spots, layer, cardsA, cardsB)
+  element.append(box)
+  let ctx = canvas.getContext('2d')
+  const less = matchMedia('(prefers-reduced-motion: reduce)'), night = matchMedia('(prefers-color-scheme: dark)')
+
+  // ---- what is known
+  let W = 0, H = 0, dpr = 1, em = 16, C = LIGHT, L = null, M = null, model = null
+  let cam = { x: 0, y: 0, k: 1 }
+  let cur = { node: null, stage: 'whole', place: '' }   // where somebody is
+  let aim = null                                         // where the flight leads, while there is one
+  let fly = null, tween = null, glide = null, wheel = { zoom: 0, scroll: 0, x: 0, y: 0, last: 0, timer: 0 }
+  let trail = [], told1 = null, lit = null, dim = 0, lightOn = false, lightA = 0, mark = null, cardA = 0, cardRects = []
+  let busy = false, dirty = true, frameId = 0, lastT = 0, resting = true, note = null, seenPlace = null, byKeys = false
+  const scrolls = new Map() // how far each sheet has been moved up, for reading; the circles behind it stay where they are
+  const views = new Map() // for each page, where its words are at the moment
+
+  const colour = () => {
+    const s = getComputedStyle(element).colorScheme || ''
+    C = (/dark/.test(s) && !/light/.test(s)) || (!(/light/.test(s) && !/dark/.test(s)) && night.matches) ? DARK : LIGHT
+    for (const [k, v] of Object.entries({ ink: C.ink, soft: C.soft, sheet: C.sheet, code: C.code, line: C.line, redsoft: C.redSoft, focus: C.link })) box.style.setProperty('--' + k, v)
+    box.style.background = C.around; box.style.color = C.ink
+  }
+  const hue = (n) => n === model.root ? SAND : HUES[n.top % HUES.length]
+  const tone = (n, deeper = 0) => {
+    const [a, b] = hue(n), t = 1 - Math.pow(.74, Math.max(0, n.depth - 1) + deeper)
+    if (!C.dark) return mix(a, b, t)
+    return mix(mix(b, '#17141d', .58), mix(b, '#17141d', .26), t * .9)
+  }
+  const strong = (n) => C.dark ? mix(hue(n)[0], '#ffffff', .1) : mix(hue(n)[1], '#1b1626', .52)
+
+  // ---- sizes
+  function measure() {
+    const cs = getComputedStyle(element)
+    em = parseFloat(cs.fontSize) || 16
+    let fam = cs.fontFamily || 'sans-serif'
+    if (/^\s*("?Times New Roman"?|Times|serif)\s*$/i.test(fam)) fam = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    box.style.fontFamily = fam; box.style.fontSize = em + 'px'
+    if (!L || L.family !== fam) L = new Letters(fam)
+    // Whoever has set letters twice as large reads them so. The names in the picture grow half as much, or nothing would have room.
+    const b = em / 16, soft = b > 1 ? 1 + (b - 1) * .5 : b, wide = W / b >= 740 && W > H * 1.15
+    const sheet = wide ? clamp(W - 2 * 200 * b, 440 * b, 690 * b) : Math.min(W - 12, 640 * b)
+    M = {
+      b, wide, w: sheet, pl: (wide ? 52 : 40) * Math.min(b, 1.3), pr: (wide ? 36 : 14) * Math.min(b, 1.2), pt: (wide ? 34 : 22) * b, fs: (wide ? 17 : 16) * b, lh: 1.6,
+      h1: (wide ? 36 : 28) * b, s: Math.min(b, 1.3), name: (W < 600 ? 15 : 17) * soft, says: (W < 385 ? 13 : W < 600 ? 13.5 : H < 940 ? 14 : 15) * soft, small: (wide ? 14.5 : 14) * b,
+      side: wide ? 200 * b : 0, bead: (wide ? 9 : 8.5) * Math.min(b, 1.3),
+    }
+  }
+  // How large a circle is when somebody has gone to it.
+  const around = () => Math.max(60, M.wide ? Math.min(H / 2 - 16, W / 2 - M.side - 10) : Math.min(W / 2 - 5, H / 2 - 62 * M.b))
+  const alone = () => Math.max(60, Math.min(Math.min(W / 2, H / 2) - 20, M.w / PW * (OPENS - .03))) // a sheet in miniature, as a whole
+  const discOf = (n) => n.kids.length ? n.core : n
+  const reads = (n) => M.w / (PW * discOf(n).r) // how close one has to be to read
+  const kids = (n) => n.kids.length > 0
+
+  function layout() {
+    const root = model.root, gap = (W / M.b < 600 ? 9 : 14)
+    const fit = around()
+    for (const n of model.nodes.values()) {
+      const room = M.w - M.pl - M.pr // no word is wider than a sheet
+      n.h1 = clamp(room / Math.max(...n.nameAll.map(w => L.wide(w.t, w.s | 1)), 1), Math.min(M.h1, M.fs * 1.15), M.h1); n.btn = undefined
+      n.name = cut(n.nameAll, n.h1, room); n.opening = cut(n.openingAll, M.fs, room); n.says = sentence(n.opening)
+      n.need = roomFor(L, n.name, n.opening.slice(0, n.says), M.name, M.says)
+      n.sheet = null; n.foot = null; n.fits = new Map(); n.roadLines = null; n.names1 = null; n.from = null
+    }
+    const inset = W / M.b < 600 ? 5 : 8
+    const shape = { w: Math.max(40, W - inset * 2), h: Math.max(40, H - inset * 2) }
+    root.shape = shape; root.x = 0; root.y = 0; root.r = Math.min(shape.w, shape.h) / 2; root.gap = gap
+    if (!root.kids.length) { root.core = root; Object.assign(root, { r: Math.min(shape.w, shape.h) / 2 - 4 }) }
+    else {
+      let p = pack(root.kids, shape.w, shape.h, root.kids.map(k => k.need + 1), Math.min(root.need + 1, Math.min(shape.w, shape.h) * .3), gap)
+      if (!p) { const r = ring(root.kids, root.kids.map(() => 0), .3), s = root.r; p = { core: { x: 0, y: 0, r: r.core.r * s }, at: r.at.map(a => ({ x: a.x * s, y: a.y * s, r: a.r * s })) } }
+      root.core = p.core
+      root.kids.forEach((k, i) => Object.assign(k, { x: p.at[i].x, y: p.at[i].y, r: p.at[i].r }))
+    }
+    const into = (n) => {
+      if (!n.kids.length) { n.core = null; return }
+      if (n !== root) {
+        const p = ring(n.kids, n.kids.map(k => (k.need + 1) / fit), (n.need + 1) / fit)
+        n.core = { x: n.x, y: n.y, r: p.core.r * n.r }
+        n.kids.forEach((k, i) => Object.assign(k, { x: n.x + p.at[i].x * n.r, y: n.y + p.at[i].y * n.r, r: p.at[i].r * n.r }))
+      }
+      // How large each of them is at the first look at this neighbourhood: until it is larger than that, it stays closed.
+      const k0 = n === root ? 1 : fit / n.r
+      n.kids.forEach(k => { k.first = k.r * k0; into(k) })
+      n.coreFirst = n.core.r * k0
+    }
+    if (root.kids.length) into(root)
+    root.first = 0
+    for (const n of model.nodes.values()) {
+      // From here on there is room for a sheet with the name, the sentence, and something of the lines below them.
+      let a = 60, b = 420 * M.b
+      for (let i = 0; i < 10; i++) { const m = (a + b) / 2; if (header(n, m * PW / M.w).h < m * PH * .6) b = m; else a = m }
+      n.paper0 = Math.max(Math.min(b, M.w / PW * .64), Math.min(104 * M.b, M.w / PW * .6), n === root && kids(n) ? n.coreFirst * 1.15 : n.parent === root ? n.first * 1.1 : 0)
+    }
+  }
+
+  // ---- a sheet
+  // Its top: the name and the first words. It keeps a size that can be read, until the sheet itself is as large as that.
+  function header(n, sx) {
+    const near = smooth(.5, OPENS, sx), all = sx >= .82
+    const btn = n.btn === undefined ? (n.btn = sheetButtons(wordsFor(n.id), M.w - M.pl - M.pr)) : n.btn
+    const ns = Math.max(M.name, n.h1 * sx), ss = Math.max(M.says, M.fs * sx)
+    const x0 = lerp(10 * M.b, M.pl * sx, near), room = M.w * sx - x0 - lerp(8 * M.b, M.pr * sx, near)
+    let y = lerp(9 * M.b, (M.pt + (btn.h ? btn.h + 14 * M.b : 0)) * sx, near)
+    const out = { x0, name: [], says: [], ns, ss, h: 0, top: y, says0: 0 }
+    const signs = near * topSigns(n).length * 52 * M.b * sx // room for the signs beside the name
+    L.lines(n.name, ns, () => room - signs, 1).forEach(l => { y += ns * 1.2; for (const w of l) out.name[w.i] = [x0 + w.x, y - ns * .27] })
+    y += ns * .16; out.says0 = y
+    const words = n.openInline ? n.opening : n.opening.slice(0, n.says), lh = lerp(1.38, M.lh, near)
+    const shown = !n.openInline ? (sx < .7 ? n.says : 0) : all ? words.length : n.says
+    const lines = L.lines(words, ss, () => room)
+    let last = y
+    lines.forEach(l => { y += ss * lh; for (const w of l) out.says[w.i] = [x0 + w.x, y - ss * (lh - 1) / 2 - ss * .24]; if (l[0].i < shown) last = y })
+    out.shown = shown; out.h = Math.max(last + lerp(8 * M.b, M.fs * .62 * sx, near), n.openInline ? out.says0 + 46 * M.b * sx * near : 0)
+    return out
+  }
+  // Words that are too long for the line are broken, so that nothing is wider than the sheet.
+  function cut(words, size, room) {
+    if (!words.some(w => L.wide(w.t, w.s | 1) * size > room)) return words
+    return words.flatMap(w => {
+      const wide = L.wide(w.t, w.s) * size
+      if (wide <= room) return [w]
+      const n = Math.max(1, Math.floor(w.t.length * room / wide * .92)), out = []
+      for (let i = 0; i < w.t.length; i += n) out.push({ ...w, t: w.t.slice(i, i + n), gap: i ? false : w.gap })
+      return out
+    })
+  }
+  function sheetButtons(words, room) {
+    let x = 0, y = 0
+    const out = words.map(t => {
+      const w = Math.max(44 * M.b, L.wide(t, 1) * em * .94 + 36 * M.b)
+      if (x > 0 && x + w > room) { x = 0; y += 52 * M.b }
+      const p = { t, x, y, w: Math.min(w, room) }; x += w + 8 * M.b
+      return p
+    })
+    return { list: out, h: words.length ? y + 44 * M.b : 0 }
+  }
+  // The rest of a sheet, at the size at which it is read.
+  function sheetOf(n) {
+    if (n.sheet) return n.sheet
+    const s = n.sheet = { runs: [], boxes: [], rules: [], beads: [], units: [], buttons: [], asks: [], notes: [], h: 0 }
+    const { fs, lh, pl, pr } = M, right = M.w - pr
+    let y = 0, line = null, bead = null, seen = null
+    const lines = n.lines.filter(l => l && l.row != null).slice().sort((a, b) => a.row - b.row)
+    const put = (words, x, size, o = {}) => {
+      const w = cut(words, size, (o.right || right) - x), lead = o.lh || lh
+      for (const l of L.lines(w, size, () => (o.right || right) - x, o.bold || 0)) {
+        let run = null
+        for (const q of l) {
+          const a = w[q.i], st = a.s | (o.bold || 0)
+          if (run && run.s === st && run.href === a.href) { run.text += (a.gap ? ' ' : '') + a.t; run.w = x + q.x + q.w - run.x }
+          else { if (run) run.sp = a.gap; run = { x: x + q.x, y: y + size * lead, h: size * lead, base: y + size * (lead / 2 + .26), size, s: st, href: a.href, text: a.t, w: q.w, soft: o.soft, head: o.head, unit: s.units.length, first: !run }; s.runs.push(run) }
+        }
+        if (run) { run.sp = true; run.wide = (o.right || right) - run.x }
+        y += size * lead
+      }
+    }
+    const says = (l) => { // what was seen, written under a line that isn't true or that nobody could tell
+      if (!l || (l.answer !== 'not_true' && l.answer !== 'cannot_tell')) return
+      const bad = l.answer === 'not_true', x = pl + 12 * M.b, y0 = (y += 4 * M.b)
+      y += 8 * M.b
+      const t = [{ t: SAYS[l.answer][0], s: 1, href: null, gap: false }, ...inline(String(l.saw || SAYS[l.answer][1]).replace(/([\\`*_\[\]<])/g, '\\$1')).map((w, i) => i ? w : { ...w, gap: true })]
+      s.units.push({ key: 'saw' + l.number, y: y0, kind: 'note' })
+      put(t, x + 12 * M.b, fs * .94, { lh: 1.5, right: right - 10 * M.b })
+      const b = sheetButtons(wordsFor(n.id, l.number), right - x - 22 * M.b)
+      if (b.h) { y += 10 * M.b; for (const q of b.list) s.buttons.push({ ...q, x: q.x + x + 12 * M.b, y: q.y + y, line: l.number }); y += b.h }
+      y += 10 * M.b
+      s.notes.push({ x, y: y0, w: right - x, h: y - y0, bad }); y += 12 * M.b
+    }
+    const at = (row) => { // a new block begins: does a new line begin with it?
+      let l = null
+      for (const q of lines) if (q.row <= row) l = q; else break
+      if (l === seen) return
+      if (bead) bead.end = y
+      says(line); line = seen = l; bead = null
+      if (l) s.beads.push(bead = { line: l, y, end: y, head: false })
+    }
+    if (n.openBlock) {
+      at(n.openBlock.row)
+      if (bead) { bead.head = true; bead = null }
+    } else if (n.openInline) at(1)
+    const gapAfter = (b) => b.kind === 'item' ? .62 : .9
+    let before = null
+    for (const b of n.body) {
+      if (b.kind === 'head') {
+        if (bead) bead.end = y
+        says(line); line = bead = null
+        if (before) y += fs * (b.level <= 2 ? 1.1 : .6)
+        s.units.push({ key: plainOf(b.words), y, kind: 'head', level: b.level })
+        put(b.words, pl, fs * (b.level <= 2 ? 1.36 : 1.1), { lh: 1.3, bold: 1, head: true })
+        y += fs * .55; before = b; continue
+      }
+      if (b.kind === 'rule') { s.rules.push({ x: pl, y: y + fs * .5, w: right - pl }); y += fs * 1.2; before = b; continue }
+      if (b.kind === 'code') {
+        at(b.row); s.units.push({ key: b.code[0] || '', y, kind: 'code' })
+        const x = pl + 12 * M.b, size = fs * .82, per = Math.max(8, Math.floor((right - x - 10 * M.b) / (L.wide('0', 4) / .92 * size)))
+        const y0 = y; y += fs * .6
+        for (const c of b.code.length ? b.code : ['']) {
+          for (let i = 0; i === 0 || i < c.length; i += per) {
+            const t = c.replace(/\t/g, '  ').slice(i, i + per), ind = t.length - t.trimStart().length, cw = L.wide('0', 4) / .92 * size
+            s.runs.push({ x: x + ind * cw, y: y + size * 1.55, h: size * 1.55, base: y + size * 1.1, size: size / .92, s: 4, href: null, text: t.trim(), w: t.trim().length * cw, unit: s.units.length, first: true, pre: true })
+            y += size * 1.55
+          }
+        }
+        y += fs * .6; s.boxes.push({ x: pl, y: y0, w: right - pl, h: y - y0 }); y += fs * .9; before = b; continue
+      }
+      if (b.kind === 'table') {
+        if (b.rows[0] && lines.some(l => l !== seen && l.row <= b.rows[0].row && (!seen || l.row > seen.row))) { if (bead) bead.end = y; says(line); line = bead = null }
+        const cols = Math.max(b.head ? b.head.length : 0, ...b.rows.map(r => r.cells.length)), room = right - pl
+        const all = b.head ? [b.head, ...b.rows.map(r => r.cells)] : b.rows.map(r => r.cells)
+        const long = Array(cols).fill(0), most = Array(cols).fill(0)
+        for (const r of all) r.forEach((c, i) => { let w = 0; for (const q of c) { const v = L.wide(q.t, q.s) * fs; long[i] = Math.max(long[i], v); w += v + 5 } most[i] = Math.max(most[i], w) })
+        const g = 20 * M.b, sum = (a) => a.reduce((x, v) => x + v, 0)
+        const side = M.wide && sum(long.map(v => Math.min(v, room / cols))) + g * (cols - 1) < room
+        if (side) {
+          const free = room - g * (cols - 1), weight = most.map((v, i) => Math.max(long[i], Math.min(v, free * .62))), tot = sum(weight)
+          const cw = tot <= free ? weight.map(v => v + (free - tot) / cols) : (() => { const over = weight.map((v, i) => v - Math.min(long[i], free / cols)), o = sum(over) || 1; return weight.map((v, i) => v - (tot - free) * over[i] / o) })()
+          const row = (cells, o) => { const y0 = y; let end = y, x = pl; cells.forEach((c, i) => { y = y0; put(c, x, o.size || fs, { ...o, right: x + cw[i] + 2 }); end = Math.max(end, y); x += cw[i] + g }); y = end }
+          if (b.head && b.head.some(c => c.length)) { s.units.push({ key: 'head', y, kind: 'row' }); row(b.head, { soft: true, bold: 1, size: fs * .88 }); y += fs * .3; s.rules.push({ x: pl, y, w: room }); y += fs * .45 }
+          for (const r of b.rows) { at(r.row); s.units.push({ key: r.cells.map(plainOf).join(), y, kind: 'row' }); row(r.cells, {}); if (y - (bead ? bead.y : y) < 34 * M.b && bead) y = Math.max(y, bead.y + 34 * M.b); y += fs * .3; s.rules.push({ x: pl, y, w: room }); y += fs * .45 }
+        } else {
+          if (b.head && b.head.some(c => c.length)) { s.units.push({ key: 'head', y, kind: 'row' }); put(b.head.filter(c => c.length).flatMap((c, i, a) => c.map((w, j) => ({ ...w, gap: j ? w.gap : i > 0, t: w.t + (j === c.length - 1 && i < a.length - 1 ? ',' : '') }))), pl, fs * .88, { soft: true }); y += fs * .4 }
+          for (const r of b.rows) {
+            at(r.row); s.units.push({ key: r.cells.map(plainOf).join(), y, kind: 'row' })
+            r.cells.forEach((c, i) => put(c, pl, fs, i ? {} : { bold: 1 }))
+            y += fs * .9
+          }
+        }
+        y += fs * .5; before = b; continue
+      }
+      // A paragraph, a point of a list, or a quotation.
+      at(b.row)
+      const step = 20 * M.b, x = b.kind === 'item' ? pl + b.depth * step - 2 * M.b : pl + (b.depth ? b.depth * step : 0) + (b.mark ? 14 * M.b : 0), y0 = y
+      s.units.push({ key: plainOf(b.words), y, kind: b.kind })
+      if (b.mark) { const mw = L.wide(b.mark, 0) * fs; s.runs.push({ x: x - mw - 7 * M.b, y: y + fs * lh, h: fs * lh, base: y + fs * (lh / 2 + .26), size: fs, s: 0, href: null, text: b.mark, w: mw, unit: s.units.length, soft: true, sign: true }) }
+      put(b.words, x, fs)
+      if (b.kind === 'quote') s.rules.push({ x: pl + b.depth * step - 12 * M.b, y: y0, h: y - y0 })
+      y = Math.max(y, y0 + (lines.length ? 44 * M.b - fs * gapAfter(b) : 0)); y += fs * gapAfter(b); before = b
+    }
+    if (bead) bead.end = y
+    says(line)
+    if (n.questions.length) {
+      y += fs * .9; s.units.push({ key: '?', y, kind: 'head', level: 2 })
+      put(inline(n.questions.some(q => q.decided == null) ? 'What this page leaves open' : 'What this page didn’t say'), pl, fs * 1.36, { lh: 1.3, bold: 1, head: true }); y += fs * .55
+      n.questions.forEach((q, i) => {
+        const y0 = y; s.units.push({ key: '?' + q.text, y, kind: 'item' })
+        put(inline(String(q.text)), pl, fs); const mid = y
+        put(q.decided == null ? inline('Nobody has decided this yet.') : inline('It was decided: ' + q.decided), pl, fs * .94, { soft: true })
+        s.asks.push({ y: y0, end: y, mid, open: q.decided == null, i }); y += fs * .9
+      })
+    }
+    s.h = y + 14 * M.b
+    for (const r of s.beads) r.end = Math.max(r.end, r.y + fs * lh)
+    return s
+  }
+  // Where the sheet begins and ends, seen from the middle of its circle, in points on the screen.
+  function sheetAt(n, dp, short, still, open) {
+    const sx = PW * dp / M.w, h = header(n, sx), s = sheetOf(n), foot = lerp(8, 30, smooth(.5, OPENS, sx)) * M.b * Math.min(1, sx + .3)
+    const full = s.h * sx, h0 = PH * dp
+    const q0 = full > 0 ? clamp((h0 - h.h - foot) / full, .02, 1) : 1, u = open ?? (sx >= OPENS ? 1 : 0), q = lerp(q0, 1, u)
+    const small = Math.min(h0, h.h + full * q0 + foot), ext = short ? 0 : smooth(.8, .95, sx), high = lerp(small, h.h + full + foot, ext)
+    return { sx, head: h, q, u, w: PW * dp, h: high, top: -small / 2 - (still || !ext ? 0 : (scrolls.get(n.id) || 0) * sx * ext), s }
+  }
+
+  // ---- where the names stand
+  // Every page of a neighbourhood has its name. Where a circle is too small for it, the name stands across or beside it.
+  function namesIn(n, k, short) {
+    const step = Math.round(Math.log(k) / Math.log(1.05)), key = step
+    if (!n.names1) n.names1 = new Map()
+    if (!short && n.names1.has(key)) return n.names1.get(key)
+    k = Math.pow(1.05, step)
+    const out = new Map(), hard = [], done = [], list = n.kids
+    const R = n === model.root ? 0 : n.r * k
+    const bx = n === model.root ? Math.max(n.shape.w / 2 * k, W / 2 - 3) : R + 4, by = n === model.root ? Math.max(n.shape.h / 2 * k, H / 2 - 3) : R + 4
+    list.forEach(c => {
+      const at = inCircle(L, c.name, [], c.r * k * 1.04, M.name, M.says)
+      const X = (c.x - n.x) * k, Y = (c.y - n.y) * k
+      if (at) done.push({ c, b: [X + at.box[0], Y + at.box[1], X + at.box[2], Y + at.box[3]] })
+      else hard.push(c)
+    })
+    if (hard.length) {
+      const nh = M.name * 1.2, disc = n.core.r * k, roomy = !short && disc >= n.need * .95
+      const own = inCircle(L, n.name, roomy ? n.opening.slice(0, n.says) : [], roomy ? Math.max(disc, n.need) : disc, M.name, M.says)
+      out.quiet = !roomy
+      if (own) done.push({ c: null, b: own.box })
+      const picks = hard.map(c => {
+        const X = (c.x - n.x) * k, Y = (c.y - n.y) * k, r = c.r * k, ways = []
+        const words = c.name, whole = L.lines(words, M.name, () => 1e9, 1)[0].w, longest = Math.max(...words.map(w => L.wide(w.t, w.s | 1) * M.name))
+        const seenW = new Set()
+        for (const parts of [1, 2, 3]) {
+          let width = Math.max(longest, whole / parts * 1.08) + 1, lines = L.lines(words, M.name, () => width, 1)
+          for (let i = 0; lines.length > parts && i < 12; i++) { width *= 1.1; lines = L.lines(words, M.name, () => width, 1) }
+          if (seenW.has(lines.length)) continue
+          seenW.add(lines.length)
+          const w = Math.max(...lines.map(l => l.w)), h = lines.length * nh
+          const spots = [[0, 0, 0]]
+          for (const f of [.3, .6, 1]) spots.push([0, -f * (r + h / 2), f], [0, f * (r + h / 2), f], [f * (r + w / 2 + 4), 0, f], [-f * (r + w / 2 + 4), 0, f])
+          for (const f of [.4, .75]) spots.push([f * (r + w / 2), -f * (r + h / 2), f + .2], [f * (r + w / 2), f * (r + h / 2), f + .2], [-f * (r + w / 2), -f * (r + h / 2), f + .2], [-f * (r + w / 2), f * (r + h / 2), f + .2])
+          for (const [dx, dy, far] of spots) ways.push({ lines, w, h, dx, dy, b: [X + dx - w / 2 - 2, Y + dy - h / 2, X + dx + w / 2 + 2, Y + dy + h / 2], own: far * 9 + (lines.length - 1) * 1.5, r })
+        }
+        for (const v of ways) { // what a place costs by itself: leaving the circle, and lying across another circle's edge
+          v.own += (Math.max(0, -bx - v.b[0]) + Math.max(0, v.b[2] - bx) + Math.max(0, -by - v.b[1]) + Math.max(0, v.b[3] - by)) * 60
+          const inside = Math.abs(v.dx) + v.w / 2 < r * .98 && Math.abs(v.dy) + v.h / 2 < r * .98
+          if (Math.hypot(v.dx, v.dy) < 1) v.own += Math.max(0, v.w / 2 - r) * .3 + Math.max(0, v.h / 2 - r) * .8
+          if (!inside && Math.hypot(v.dx, v.dy) > 1 && Math.hypot(v.dx, v.dy) < r + Math.min(v.w, v.h) / 2) v.own += 12
+          for (const q of list) if (q !== c) { const qx = clamp((q.x - n.x) * k, v.b[0], v.b[2]), qy = clamp((q.y - n.y) * k, v.b[1], v.b[3]), d = q.r * k - Math.hypot(qx - (q.x - n.x) * k, qy - (q.y - n.y) * k); if (d > 0) v.own += 3 + d * .8 }
+        }
+        return { c, X, Y, ways, now: ways.reduce((a, b) => b.own < a.own ? b : a) }
+      })
+      const over = (a, b, m = 2) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]) + m) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]) + m)
+      for (let turn = 0; turn < 12; turn++) {
+        let still = true
+        for (const p of picks) {
+          let best = null, cost = Infinity
+          for (const v of p.ways) {
+            let c = v.own
+            for (const d of done) { const o = over(v.b, d.b); if (o > 0) c += 50 + o * 3 }
+            for (const q of picks) if (q !== p) { const o = over(v.b, q.now.b); if (o > 0) c += 50 + o * 3 }
+            if (c < cost - 1e-6) { cost = c; best = v }
+          }
+          if (best !== p.now) { p.now = best; still = false }
+        }
+        if (still) break
+      }
+      // If the names need the middle, the sentence there gives way.
+      if (roomy && own && picks.some(p => over(p.now.b, own.box, 0) > 0)) return namesIn(n, k, true)
+      for (const p of picks) {
+        const v = p.now, name = []
+        v.lines.forEach((l, i) => { for (const w of l) name[w.i] = [v.dx + w.x - l.w / 2, v.dy - v.h / 2 + (i + .78) * nh] })
+        out.set(p.c, { name, says: [], box: [v.dx - v.w / 2, v.dy - v.h / 2, v.dx + v.w / 2, v.dy + v.h / 2] })
+      }
+    }
+    if (n.names1.size > 60) n.names1.clear()
+    n.names1.set(key, out)
+    return out
+  }
+
+  function roadsOf(n) {
+    if (n.roadLines) return n.roadLines
+    const pairs = [...n.pairs.values()]
+    if (!pairs.length) return n.roadLines = []
+    const u = n === model.root ? 1 : around() / n.r, gap = n.gap
+    const discs = [n.core, ...n.kids].map(c => ({ x: (c.x - n.x) * u, y: (c.y - n.y) * u, r: c.r * u }))
+    const has = (x, y, m) => Math.abs(x) < n.shape.w / 2 - m && Math.abs(y) < n.shape.h / 2 - m
+    const lines = n !== model.root ? ringRoads(discs[0], discs.slice(1), pairs) : layRoads(discs, pairs.map(p => ({ x: p.x + 1, y: p.y + 1, n: p.n, ids: p.ids })), gap, has)
+    for (const r of lines) r.u = 1 / u
+    return n.roadLines = lines
+  }
+
+  // A name, with or without its sentence, in a circle of this size. It is worked out once for each point of size.
+  function labelIn(n, says, r) {
+    const key = says ? Math.floor(r) : -Math.floor(r) - 1
+    if (!n.fits.has(key)) { if (n.fits.size > 800) n.fits.clear(); n.fits.set(key, inCircle(L, n.name, says ? n.opening.slice(0, n.says) : [], Math.floor(r), M.name, M.says)) }
+    return n.fits.get(key)
+  }
+
+  // ---- what there is to be seen from here
+  let seen = [], labels = []
+  function look() {
+    seen = []; labels = []
+    const ahead = aim && aim.p ? aim.p.node : cur.stage === 'words' || cur.stage === 'free' ? focusAt() : cur.node // only this sheet is laid out in its full length
+    const cx = W / 2, cy = H / 2, fit = around(), k = cam.k
+    const visit = (n, shown, closed) => { // `shown`: how far the circle around it has opened
+      const X = (n.x - cam.x) * k + cx, Y = (n.y - cam.y) * k + cy, isRoot = n === model.root, R = n.r * k
+      const hx = isRoot ? n.shape.w / 2 * k : R, hy = isRoot ? n.shape.h / 2 * k : R
+      if (X + hx < -30 || X - hx > W + 30 || Y + hy < -30 || Y - hy > H + 30 || (!isRoot && R < .6)) return
+      let open = 0
+      if (n.kids.length) { const l0 = Math.max(fit * .5, n.first * 1.08), hi = Math.min(fit * .97, Math.max(l0 * 1.12, Math.min(l0 * 1.4, fit * .93))), lo = Math.min(l0, hi * .9); open = isRoot ? 1 : smooth(lo, hi, R) }
+      const v = { n, X, Y, R, shown, open, closed }
+      seen.push(v)
+      if (n.kids.length) {
+        const all = isRoot || n.kids.every(c => c.r * k >= c.need)
+        for (const c of n.kids) visit(c, open, { by: n, all })
+      }
+      if (shown < .5) return
+      const own = !n.kids.length || open >= .5, d = own ? discOf(n) : n, dp = d.r * k
+      const DX = (d.x - cam.x) * k + cx, DY = (d.y - cam.y) * k + cy
+      if (DX + dp < -10 || DX - dp > W + 10 || DY + dp < -10 || DY - dp > H + 10) return
+      const l = { v, n, X: DX, Y: DY, R: dp, own, paper: 0 }
+      labels.push(l)
+      // The sheets of a neighbourhood come together, except for one that is already much larger than it needs to be.
+      const big = (c) => { const e = discOf(c); return kids(c) || e.r * k >= c.paper0 }
+      l.sheeted = own && dp >= n.paper0 && (kids(n) ? dp > n.coreFirst * 1.1 : n === ahead || dp > n.paper0 * 1.7 || !n.parent || n.parent.kids.every(big))
+      const was = views.get(n), spread = was && was.paper > .01 && was.open != null ? was.open : undefined
+      if (l.sheeted || (was && was.paper > .01)) l.paper = 1
+      if (l.sheeted) {
+        const s = l.sheet = sheetAt(n, dp, n !== ahead, false, spread), x0 = -s.w / 2
+        l.name = s.head.name.map(p => [p[0] + x0, p[1] + s.top]); l.says = s.head.says.map(p => [p[0] + x0, p[1] + s.top])
+        l.ns = s.head.ns; l.ss = s.head.ss; l.shownWords = s.head.shown; l.box = null
+        l.whole = [-s.w / 2, s.top, s.w / 2, s.top + s.h]
+      } else {
+        if (l.paper) l.sheet = sheetAt(n, dp, true, false, spread)
+        const ok = own && n.kids.length ? dp >= n.need && !namesIn(n, k).quiet : closed && (closed.all && dp >= n.need)
+        // While the picture moves, lines stay broken as they were for as long as they fit, so that words don't dance.
+        const wrap = l.wrap = !resting && was && was.wrap && was.wrap <= dp && was.wrap >= n.need && ok ? was.wrap : dp
+        const fits = (ok && labelIn(n, true, wrap)) || labelIn(n, false, dp * (own && n.kids.length ? 1 : 1.04))
+        l.within = !!fits
+        const at = fits
+          || (n.parent && !(own && n.kids.length) && namesIn(n.parent, k).get(n))
+          || across(n)
+        l.name = at.name; l.says = at.says; l.ns = M.name; l.ss = M.says; l.box = at.box; l.rows = at.rows; l.shownWords = at.says.length
+      }
+    }
+    visit(model.root, 1, null)
+    // A name that would be cut off, or would lie under a card, is left out for now.
+    const stage = aim && aim.p ? aim.p.stage : cur.stage, at = aim && aim.p ? aim.p.node : cur.node
+    const big = (n) => { const d = discOf(n); return PW * d.r * k / M.w > .8 && Math.abs(cam.x - d.x) < d.r * .6 }
+    const reads0 = stage === 'words' || (stage === 'free' && big(ahead)), at2 = stage === 'free' ? ahead : at
+    for (const l of labels) {
+      l.on = 1
+      // While somebody reads, or looks at one page, the sheets beside it don't push in with half of their words.
+      if (l.n !== at2 && reads0) { l.on = 0; continue }
+      const own = stage === 'free' || stage === 'whole' || outer(at, l.n) && stage === 'around' || l.n === at
+      if ((stage === 'around' || stage === 'sheet') && !outer(at, l.n) && !(l.n.parent && outer(l.n.parent, at)) && !outer(l.n, at)) { l.on = 0; continue }
+      const q = l.box || (own ? null : l.whole)
+      if (!q) continue
+      const b = [l.X + q[0], l.Y + q[1], l.X + q[2], l.Y + q[3]]
+      if (b[0] < -3 || b[1] < -3 || b[2] > W + 3 || b[3] > H + 3) l.on = 0
+      else if (cardsUp()) for (const c of cardRects) if (b[0] < c.x + c.w + 3 && b[2] > c.x - 3 && b[1] < c.y + c.h + 3 && b[3] > c.y - 3) { l.on = 0; break }
+    }
+  }
+  const across = (n) => { // a name in the middle of its circle, wider than the circle
+    const nh = M.name * 1.2, room = Math.max(90 * M.b, ...n.name.map(w => L.wide(w.t, w.s | 1) * M.name + 1)), lines = L.lines(n.name, M.name, () => room, 1), h = lines.length * nh, name = []
+    lines.forEach((l, i) => { for (const w of l) name[w.i] = [w.x - l.w / 2, -h / 2 + (i + .78) * nh] })
+    const w = Math.max(...lines.map(l => l.w))
+    return { name, says: [], box: [-w / 2, -h / 2, w / 2, h / 2] }
+  }
+  const cardsUp = () => cardRects.length > 0 && cardsOn
+
+  // Words move to their new places instead of jumping there. Places are kept in radii, so that they grow with the circle.
+  function ease(dt) {
+    const quick = less.matches ? 1 : 1 - Math.exp(-dt / 65), slow = less.matches ? 1 : 1 - Math.exp(-dt / 90)
+    let moving = false
+    const now = new Set()
+    const go = (o, key, to, f, tiny) => { const d = to - o[key]; if (Math.abs(d) <= tiny) { o[key] = to; return } o[key] += d * f; if (Math.abs(to - o[key]) > tiny) moving = true; else o[key] = to }
+    for (const l of labels) {
+      now.add(l.n)
+      let s = views.get(l.n)
+      const fresh = !s || s.a < .02
+      if (!s) views.set(l.n, s = { a: 0, says: 0, name: [], words: [], ns: 0, ss: 0, by: 0, paper: 0, rest: 0 })
+      const R = l.R, tiny = .08 / R; s.wrap = l.sheeted ? 0 : l.wrap
+      if (s.own != null && s.own !== l.own && l.n.kids.length) { // from the whole circle to the one in its middle, or back: the words stay where they are
+        const f = l.own ? l.n.r / l.n.core.r : l.n.core.r / l.n.r
+        for (const p of [...s.name, ...s.words]) if (p) { p[0] *= f; p[1] *= f }
+        s.ns *= f; s.ss *= f; s.by *= f
+      }
+      s.own = l.own
+      if (fresh || s.name.length !== l.n.name.length) { s.name = l.name.map(p => [p[0] / R, p[1] / R]); s.words = []; s.ns = l.ns / R; s.ss = l.ss / R; s.says = 0; if (l.sheet) s.by = (l.sheet.top + l.sheet.head.h) / R }
+      const step = (from, to) => { for (let i = 0; i < to.length; i++) { if (!to[i]) continue; const x = to[i][0] / R, y = to[i][1] / R; if (!from[i]) { from[i] = [x, y]; continue } go(from[i], 0, x, quick, tiny); go(from[i], 1, y, quick, tiny) } }
+      step(s.name, l.name)
+      if (l.says.length) { if (s.says < .02) s.words = []; step(s.words, l.says) }
+      go(s, 'ns', l.ns / R, quick, tiny / 4); go(s, 'ss', l.ss / R, quick, tiny / 4)
+      if (l.sheet) { if (s.paper < .01) s.by = (l.sheet.top + l.sheet.head.h) / R; go(s, 'by', (l.sheet.top + l.sheet.head.h) / R, quick, tiny) }
+      go(s, 'a', l.on, slow, .01); go(s, 'says', l.says.length ? 1 : 0, slow, .01)
+      s.shown = l.says.length ? l.shownWords : s.shown; go(s, 'rest', l.sheeted && l.shownWords !== l.n.says ? 1 : 0, slow, .01)
+      if (l.sheet) { if (s.open == null || s.paper < .01) s.open = l.sheet.sx >= OPENS ? 1 : 0; else go(s, 'open', l.sheet.sx >= OPENS ? 1 : 0, slow, .004) } else s.open = null
+      go(s, 'paper', l.sheeted ? 1 : 0, slow, .01); l.paper = s.paper; l.s = s
+    }
+    for (const [n, s] of views) if (!now.has(n)) views.delete(n)
+    const o = { lightA, cardA, dim }
+    go(o, 'lightA', lightOn ? 1 : 0, slow, .01); go(o, 'cardA', cardsUp() ? 1 : 0, slow, .01); go(o, 'dim', lit ? 1 : 0, slow, .01)
+    lightA = o.lightA; cardA = o.cardA; dim = o.dim
+    return moving
+  }
+
+  // ---- drawing
+  function rounded(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
+  function disc(X, Y, R) {
+    // A circle that reaches beyond every edge is only its colour.
+    const far = Math.max(Math.hypot(X, Y), Math.hypot(W - X, Y), Math.hypot(X, H - Y), Math.hypot(W - X, H - Y))
+    ctx.beginPath(); if (far < R - 2) ctx.rect(-2, -2, W + 4, H + 4); else ctx.arc(X, Y, R, 0, TAU)
+    return far < R - 2
+  }
+  function word(text, st, size, x, y) { ctx.font = L.font(st, L.size(st, size)); ctx.fillText(text, x, y) }
+
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.fillStyle = C.around; ctx.fillRect(0, 0, W, H)
+    ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.lineCap = 'butt'
+    const pale = (c, yes) => yes && lightA ? mix(c, C.ground, .66 * lightA) : c
+    // Circles, the outer ones first. What lies deeper is only a breath of its colour until somebody goes there.
+    const edges = []
+    for (const v of seen) {
+      const { n, X, Y, R } = v
+      if (n === model.root) {
+        const w = n.shape.w * cam.k, h = n.shape.h * cam.k, r = Math.min(w, h) * .36
+        rounded(X - w / 2, Y - h / 2, w, h, r); ctx.fillStyle = C.ground; ctx.fill(); ctx.strokeStyle = C.edge; ctx.lineWidth = 1.2; ctx.stroke()
+        if (!n.kids.length) { disc(X, Y, R); ctx.fillStyle = pale(tone(n), !n.light); ctx.fill() }
+      } else {
+        ctx.globalAlpha = lerp(.34, 1, v.shown) * (v.closed.a ?? 1)
+        const all = disc(X, Y, R)
+        ctx.fillStyle = pale(tone(n), !n.allLight); ctx.fill()
+        if (v.shown > .02 && !all) edges.push([X, Y, R, v.shown])
+      }
+      if (n.kids.length) {
+        const c = n.core, x = (c.x - cam.x) * cam.k + W / 2, y = (c.y - cam.y) * cam.k + H / 2, r = c.r * cam.k
+        ctx.globalAlpha = lerp(0, 1, v.open)
+        const all = disc(x, y, r)
+        ctx.fillStyle = pale(tone(n, n === model.root ? 0 : .8), !n.light); ctx.fill()
+        if (!all) edges.push([x, y, r, v.open])
+        // Where to begin: a small arrow from the middle to the first page.
+        if (n.kids.length > 1 && v.open > .3 && r > 20) {
+          const f = n.kids[0], a = Math.atan2(f.y - c.y, f.x - c.x), q = Math.min(7, r * .1), d = r - q * .9
+          ctx.save(); ctx.translate(x + Math.cos(a) * d, y + Math.sin(a) * d); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(q * .7, 0); ctx.lineTo(-q * .5, q * .9); ctx.lineTo(-q * .5, -q * .9); ctx.closePath()
+          ctx.fillStyle = fade(C.ink, .55); ctx.fill(); ctx.restore()
+        }
+      }
+      ctx.globalAlpha = 1
+    }
+    // Nothing is drawn across words.
+    ctx.save()
+    ctx.beginPath(); ctx.rect(-5, -5, W + 10, H + 10)
+    for (const l of labels) if (l.box && l.s.a > .3 && !l.within) ctx.rect(l.X + l.box[0] - 3, l.Y + l.box[1] - 1, l.box[2] - l.box[0] + 6, l.box[3] - l.box[1] + 3)
+    ctx.clip('evenodd')
+    ctx.strokeStyle = fade(C.dark ? '#ffffff' : '#2b2140', C.dark ? .2 : .26); ctx.lineWidth = 1
+    for (const [x, y, r, a] of edges) { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke() }
+    ctx.globalAlpha = 1
+    if (!tween) for (const v of seen) if (v.n.kids.length && v.open > .05 && v.n.pairs.size) drawRoads(v)
+    drawTies()
+    ctx.restore()
+    if (lightA > .01) {
+      ctx.save(); ctx.beginPath(); ctx.rect(-5, -5, W + 10, H + 10)
+      for (const l of labels) if (l.box && l.s.a > .3) for (const b of l.rows || [l.box]) ctx.rect(l.X + b[0] - 3, l.Y + b[1], b[2] - b[0] + 6, b[3] - b[1])
+      ctx.clip('evenodd')
+      for (const v of seen) rings(v, t)
+      ctx.restore()
+    }
+    if (dim > .01 && lit) { // the rest steps back
+      ctx.beginPath(); ctx.rect(-5, -5, W + 10, H + 10)
+      for (const l of labels) if (lit.has(l.n.id)) { ctx.moveTo(l.X + l.R, l.Y); ctx.arc(l.X, l.Y, l.R + 1, 0, TAU) }
+      ctx.fillStyle = fade(C.ground, .62 * dim); ctx.fill('evenodd')
+    }
+    for (const l of labels) if (l.paper > 0) paper(l)
+    for (const l of labels) drawLabel(l)
+    for (const v of seen) signs(v)
+    if (dim > .01 && lit) drawLit()
+  }
+
+  function drawLabel(l) {
+    const { s, n, X, Y, R } = l
+    if (s.a < .02) return
+    const back = lit && !lit.has(n.id) ? 1 - .6 * dim : 1
+    if (Y + s.name[0][1] * R > H + 80 && l.sheet) return
+    ctx.fillStyle = C.ink; ctx.globalAlpha = s.a * back * (lit && l.sheet && l.sheet.sx > .7 ? 1 - .45 * dim : 1)
+    const ns = s.ns * R
+    n.name.forEach((w, i) => { const p = s.name[i]; if (p) word(w.t, w.s | 1, ns, X + p[0] * R, Y + p[1] * R) })
+    if (s.says > .02 && s.words.length) {
+      const ss = s.ss * R, base = ctx.globalAlpha * s.says, linkish = l.sheet ? smooth(.6, .85, l.sheet.sx) : 0
+      n.opening.forEach((w, i) => {
+        const p = s.words[i]
+        if (!p) return
+        const y = Y + p[1] * R, on = i < n.says && n.openInline ? 1 : i < n.says ? (l.sheet ? 1 - s.rest : 1) : l.sheet && n.openInline ? s.rest : 0
+        if (on < .02 || y < -30 || y > H + 30) return
+        ctx.globalAlpha = base * on
+        const led = w.href && linkish > .5
+        ctx.fillStyle = led ? C.link : C.ink
+        word(w.t, w.s, ss, X + p[0] * R, y)
+        if (led) { const ww = L.wide(w.t, w.s) * ss, nx = n.opening[i + 1], q = s.words[i + 1], on2 = nx && nx.href === w.href && q && Math.abs(q[1] - p[1]) * R < 1; ctx.fillRect(X + p[0] * R, y + ss * .16, on2 ? (q[0] - p[0]) * R : ww, Math.max(1, ss * .06)) }
+      })
+    }
+    ctx.globalAlpha = 1
+  }
+
+  function paper(l) {
+    const { n, X, Y, R, s } = l, a = l.sheet, sx = a.sx, aside = lit && !lit.has(n.id) ? 1 - .6 * dim : 1, seenAs = l.paper * s.a * aside
+    if (seenAs < .01) return
+    ctx.globalAlpha = seenAs
+    const x = X - a.w / 2, y = Y + a.top, top = Y + s.by * R
+    const y0 = Math.max(y, -40), y1 = Math.min(y + a.h, H + 40)
+    if (y1 > y0) {
+      rounded(x, y0, a.w, y1 - y0, 5 * M.b); ctx.fillStyle = C.sheet; ctx.fill()
+      ctx.strokeStyle = fade(C.ink, C.dark ? .2 : .12); ctx.lineWidth = 1; ctx.stroke()
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y0, a.w, y1 - y0); ctx.clip()
+      const v = sx * a.q, sheet = a.s, words = a.u, Yof = (q) => top + q * v
+      const lits = lit && lit.get(n.id), picked = (mark && mark.id === n.id) ? mark.line : null
+      const isLit = (b) => (lits && lits.has(b.line.number)) || b.line.number === picked
+      for (const b of sheet.beads) if (isLit(b)) {
+        const ya = b.head ? Y + a.top + (a.head.says0) - 3 : Yof(b.y) - 3 * sx, yb = b.head ? top - 2 : Yof(b.end) + 2 * sx
+        ctx.fillStyle = C.lit; ctx.fillRect(x + (M.pl - 10 * M.b) * sx, ya, a.w - (M.pl - 10 * M.b + 6 * M.b) * sx, Math.max(3, yb - ya))
+      }
+      const back = lits ? 1 - .5 * dim : 1
+      for (const b of sheet.beads) if (b.line.new) { const ya = b.head ? Y + a.top + a.head.says0 : Yof(b.y), yb = b.head ? top - 4 : Yof(b.end) - 4 * sx; ctx.fillStyle = C.fresh; ctx.fillRect(x + (M.pl - 12 * M.s) * sx, ya, Math.max(1.5, 3 * sx), Math.max(3, yb - ya)) }
+      for (const b of sheet.notes) { const ya = Yof(b.y), h = b.h * v; if (ya > H || ya + h < 0) continue; ctx.fillStyle = b.bad ? C.redSoft : C.code; ctx.fillRect(x + b.x * sx, ya, b.w * sx, h); ctx.fillStyle = b.bad ? C.red : C.unknown; ctx.fillRect(x + b.x * sx, ya, Math.max(1.5, 4 * M.b * sx), h) }
+      for (const b of sheet.boxes) { ctx.fillStyle = C.code; ctx.fillRect(x + b.x * sx, Yof(b.y), b.w * sx, b.h * v) }
+      for (const b of sheet.rules) { ctx.fillStyle = C.line; if (b.h) ctx.fillRect(x + b.x * sx, Yof(b.y), Math.max(1, 3 * sx), b.h * v); else ctx.fillRect(x + b.x * sx, Yof(b.y), b.w * sx, 1) }
+      const bad = new Set()
+      for (const b of sheet.beads) if (b.line.answer === 'not_true') bad.add(b)
+      for (const r of sheet.runs) {
+        const yy = Yof(r.y)
+        if (yy < -20 || yy - r.h * v > H + 20) continue
+        if (words < 1) {
+          const wrong = bad.size && [...bad].some(b => !b.head && r.y > b.y && r.y <= b.end + 1)
+          const h = Math.max(.7, Math.min(r.size * .42 * sx, r.h * v * .55))
+          ctx.globalAlpha = seenAs * (1 - words) * (r.head ? .72 : r.sign ? .2 : r.soft ? .2 : .3) * (wrong ? 2 : 1); ctx.fillStyle = wrong ? C.red : C.bar
+          ctx.fillRect(x + r.x * sx, yy - r.h * v * .5 - h / 2, Math.max(1, r.w * sx), h)
+        }
+        if (words > 0) {
+          const inLit = lits && sheet.beads.some(b => !b.head && lits.has(b.line.number) && r.y > b.y && r.y <= b.end + 1)
+          ctx.globalAlpha = seenAs * words * (inLit ? 1 : back) * (r.soft ? .72 : 1); ctx.fillStyle = r.href ? C.link : C.ink
+          const base = Yof(r.y - r.h) + (r.base - (r.y - r.h)) * sx
+          word(r.text, r.s, r.size * sx, x + r.x * sx, base)
+          if (r.s & 8) { ctx.fillStyle = C.unknown; ctx.fillRect(x + r.x * sx, base + r.size * .16 * sx, r.w * sx, 1) } // it leads nowhere
+          if (r.href) ctx.fillRect(x + r.x * sx, base + r.size * .16 * sx, r.w * sx, Math.max(1, r.size * .06 * sx))
+        }
+      }
+      ctx.globalAlpha = seenAs
+      for (const q of sheet.asks) { const near = smooth(.5, .75, sx); if (q.open || near > .3) sign(q.open ? 'ask' : 'was', x + M.pl * .45 * sx, Yof(q.y) + M.fs * M.lh / 2 * v, lerp(3.4, 9.5 * M.s, near)) }
+      if (sx > .8) for (const q of topSigns(n)) { ctx.globalAlpha = seenAs * smooth(.8, .95, sx); sign(q.kind, x + q.x * sx, y + q.y * sx, 11 * M.s * sx) }
+      ctx.restore()
+    }
+    // The beads: first on the rim, then at the beginning of their lines.
+    const beads = a.s.beads, t = a.u
+    ctx.globalAlpha = seenAs
+    if (beads.length) {
+      const room = signRoom(n) / R, rr = clamp(TAU * R / beads.length * .36, 2, 6.5 * M.s), lits = lit && lit.get(n.id)
+      beads.forEach((b, i) => {
+        const p = beadAt(l, b, i, beads.length, t, room)
+        if (t > .9 && (p[1] < y - 4 || p[1] > y + a.h + 2)) return // its line isn't in view yet
+        if (p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) return
+        const on = (lits && lits.has(b.line.number)) || (mark && mark.id === n.id && mark.line === b.line.number)
+        ctx.globalAlpha = seenAs * (lits && !on ? 1 - .6 * dim : 1)
+        bead(p[0], p[1], lerp(rr, M.bead * Math.min(1.25, sx), t) * (on && t < .5 ? 1.5 : 1), b.line, on)
+      })
+    }
+    ctx.globalAlpha = 1
+  }
+  // What needs somebody on this page stands at the top of its sheet too, and leads to its place.
+  const topSigns = (n) => ['not_true', 'ask', 'fresh'].filter(m => n.ownMarks[m]).reverse().map((kind, i) => ({ kind, to: n.ownMarks[kind], x: M.w - M.pr - 14 * M.b - i * 52 * M.b, y: M.pt + (n.btn && n.btn.h ? n.btn.h + 14 * M.b : 0) + n.h1 * .6 }))
+  const signRoom = (n) => { const c = Object.values(n.ownMarks).filter(Boolean).length; return c ? c * 26 * M.s + 26 * M.s : 0 }
+  function beadAt(l, b, i, count, t, room) {
+    const u = (i + .5) / count, half = (TAU - room) / 2, ang = u < .5 ? -Math.PI / 2 + u * 2 * half : -Math.PI / 2 - (1 - u) * 2 * half
+    const rx = l.X + Math.cos(ang) * l.R, ry = l.Y + Math.sin(ang) * l.R, a = l.sheet
+    if (t <= 0) return [rx, ry]
+    const y = b.head ? l.Y + a.top + a.head.says0 + a.head.ss * lerp(1.38, M.lh, t) / 2 : l.Y + l.s.by * l.R + (b.y + M.fs * M.lh / 2) * a.sx * a.q
+    return [lerp(rx, l.X - a.w / 2 + M.pl * .42 * a.sx, t), lerp(ry, y, t)]
+  }
+  // A bead. True, not true, can't tell and not tried differ in sign and in colour. Firm lines have corners.
+  function bead(x, y, r, line, on) {
+    const shape = (q) => { ctx.beginPath(); if (line.firm) { const d = q * 1.22; ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath() } else ctx.arc(x, y, q, 0, TAU) }
+    if (on) { shape(r + 3.5); ctx.fillStyle = C.lit; ctx.fill(); ctx.strokeStyle = C.litEdge; ctx.lineWidth = 1.5; ctx.stroke() }
+    const w = Math.max(1, r * .2), a = line.answer
+    shape(r); ctx.fillStyle = a === 'true' ? C.green : a === 'not_true' ? C.red : C.sheet; ctx.fill()
+    ctx.lineWidth = w; ctx.strokeStyle = a === 'true' ? C.green : a === 'not_true' ? C.red : a ? C.ink : C.unknown
+    if (!a || a === 'cannot_tell') ctx.stroke()
+    if (a === 'cannot_tell') { ctx.save(); shape(r); ctx.clip(); ctx.fillStyle = C.ink; ctx.fillRect(x - r * 1.3, y - r * 1.3, r * 1.3, r * 2.6); ctx.restore() }
+    if (r > 3.2 && (a === 'true' || a === 'not_true')) {
+      ctx.strokeStyle = C.onSign; ctx.lineWidth = Math.max(1, r * .26); ctx.lineCap = 'round'; ctx.beginPath()
+      if (a === 'true') { ctx.moveTo(x - r * .42, y + r * .04); ctx.lineTo(x - r * .1, y + r * .36); ctx.lineTo(x + r * .44, y - r * .3) }
+      else { const d = r * .36; ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d) }
+      ctx.stroke(); ctx.lineCap = 'butt'
+    }
+    if (line.new) star(x + r * .95, y - r * .95, Math.max(3.4, r * .62))
+  }
+  function star(x, y, r) {
+    ctx.beginPath()
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r * 1.08; ctx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) }
+    ctx.closePath(); ctx.strokeStyle = C.sheet; ctx.lineWidth = Math.max(2, r * .42); ctx.stroke(); ctx.fillStyle = C.fresh; ctx.fill()
+  }
+  // The three signs for what needs somebody: a red cross, a dark square with a question mark, and a blue star.
+  function sign(kind, x, y, r) {
+    if (kind === 'fresh') return star(x, y, r * 1.12)
+    ctx.beginPath()
+    if (kind === 'not_true') ctx.arc(x, y, r, 0, TAU); else ctx.roundRect(x - r, y - r, r * 2, r * 2, r * .42)
+    ctx.strokeStyle = C.sheet; ctx.lineWidth = Math.max(1.5, r * .3); ctx.stroke()
+    ctx.fillStyle = kind === 'not_true' ? C.red : kind === 'ask' ? C.ask : C.sheet; ctx.fill()
+    if (kind === 'was') { ctx.strokeStyle = C.unknown; ctx.lineWidth = Math.max(1, r * .15); ctx.stroke() }
+    if (kind === 'not_true') { const d = r * .38; ctx.strokeStyle = C.onSign; ctx.lineWidth = Math.max(1.2, r * .24); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke(); ctx.lineCap = 'butt' }
+    else if (r > 3) { ctx.fillStyle = kind === 'ask' ? C.onSign : C.unknown; ctx.textAlign = 'center'; word('?', 1, r * 1.55, x, y + r * .56); ctx.textAlign = 'left' }
+  }
+  // Signs stand at the foot of every circle around what they are about.
+  let signSpots = []
+  function footOf(n) { // at the foot of the whole, where no other sign stands
+    const w = n.shape.w / 2, h = n.shape.h / 2, c = Math.min(w, h) * .72, own = 40 * M.s
+    const spots = [0, -.12, .12, -.25, .25, -.4, .4, -.55, .55, -.7, .7].map(f => { const x = f * w, over = Math.abs(x) - (w - c); return [x, over > 0 ? h - c + Math.sqrt(c * c - over * over) : h] })
+    const free = spots.find(([x, y]) => n.kids.every(k => Math.hypot(k.x - x, k.y - y + 12) > k.r + 12 * M.s && Math.hypot(k.x - x, k.y + k.r - y + 12) > own * 2.7))
+    return free || spots[0]
+  }
+  function signsAt(v) {
+    const { n, X, Y, R } = v, out = [], add = (marks, x, y, r, inner) => {
+      const list = ['not_true', 'ask', 'fresh'].filter(m => marks[m])
+      if (!list.length || r < 9) return
+      const q = clamp(r * .32, 5.5, 10.5) * M.s, w = q * 2.45
+      list.forEach((m, i) => out.push({ kind: m, to: marks[m], x: x + (i - (list.length - 1) / 2) * w, y, q, n, inner }))
+    }
+    if (n === model.root) { if (n.kids.length) { const p = n.foot || (n.foot = footOf(n)); add(n.marks, X + p[0] * cam.k, Y + p[1] * cam.k - 12 * M.s, 60) } }
+    else if (v.shown > .5) add(n.marks, X, Y + R, R, false)
+    if (n.kids.length && v.open > .5 || n === model.root) { const c = discOf(n); add(n.ownMarks, (c.x - cam.x) * cam.k + W / 2, (c.y - cam.y) * cam.k + H / 2 + c.r * cam.k, c.r * cam.k, true) }
+    return out
+  }
+  function signs(v) {
+    const back = lit ? 1 - .6 * dim : 1
+    ctx.globalAlpha = back
+    for (const s of signsAt(v)) if (s.x > -20 && s.x < W + 20 && s.y > -20 && s.y < H + 20) { sign(s.kind, s.x, s.y, s.q); signSpots.push(s) }
+    ctx.globalAlpha = 1
+  }
+
+  function drawRoads(v) {
+    const { n, X, Y } = v, here = cur.node && cur.stage !== 'whole' ? cur.node.id : null
+    const roads = roadsOf(n), list = roads.map(r => ({ r, own: here && [...r.ids].some(i => i.split('\n').includes(here)) })).sort((a, b) => a.own - b.own)
+    for (const { r, own } of list) {
+      const s = r.u * cam.k
+      ctx.beginPath()
+      r.line.forEach((p, i) => { const x = X + p[0] * s, y = Y + p[1] * s; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y) })
+      ctx.globalAlpha = smooth(.05, .8, v.open) * (lit ? 1 - .5 * dim : 1)
+      ctx.strokeStyle = mix(n === model.root ? C.ground : tone(n), own ? C.ink : C.road, own ? .66 : n === model.root ? .42 : .3); ctx.lineWidth = Math.max(1, r.w * clamp(s, .6, 1.5)) * (own ? 1.2 : 1); ctx.stroke()
+    }
+    ctx.globalAlpha = 1
+  }
+  // From the page that somebody is at to the names at the other ends of its roads.
+  function drawTies() {
+    if (cardA < .02 || !cur.node) return
+    const n = cur.node, l = labels.find(q => q.n === n), words = cur.stage === 'words'
+    const O = cur.stage === 'around' ? n : discOf(n), X = (O.x - cam.x) * cam.k + W / 2, Y = (O.y - cam.y) * cam.k + H / 2, R = O.r * cam.k
+    ctx.lineWidth = 2.5 * M.b; ctx.globalAlpha = cardA
+    for (const c of cardRects) {
+      ctx.strokeStyle = strong(c.n); ctx.beginPath()
+      if (c.side === 'l' || c.side === 'r') {
+        const s = c.side === 'l' ? -1 : 1, y = c.y + c.h / 2, x = s < 0 ? c.x + c.w : c.x, dy = clamp(y - Y, -R * .96, R * .96)
+        const to = words && l && l.sheet ? X + s * l.sheet.w / 2 : X + s * Math.sqrt(R * R - dy * dy), ty = words ? y : Y + dy
+        ctx.moveTo(x, y); ctx.bezierCurveTo((x + to) / 2, y, (x + to) / 2, ty, to, ty)
+        ctx.moveTo(s < 0 ? c.x : c.x + c.w, y); ctx.lineTo(s < 0 ? -5 : W + 5, y)
+      } else {
+        const x = clamp(c.x + c.w / 2, 4, W - 4), y = c.side === 't' ? c.y + c.h : c.y, dx = clamp(x - X, -R * .96, R * .96)
+        const to = words && l && l.sheet ? l.Y + l.sheet.top : Y + (c.side === 't' ? -1 : 1) * Math.sqrt(R * R - dx * dx)
+        ctx.moveTo(x, y); ctx.lineTo(x, to)
+      }
+      ctx.stroke()
+    }
+    ctx.globalAlpha = 1
+  }
+
+  // Held to the light: each builder's circle in thin lines. The more they differ, the further the lines lie apart.
+  function rings(v, t) {
+    const { n, X, Y, R } = v, still = less.matches
+    const one = (x, y, r, li, seed, calm = 1) => {
+      if (!li || r < 4) return
+      const far = li.loose > 0 ? Math.min(.12 * Math.pow(li.loose, .7) * r, 40) * calm : 0, time = still ? 0 : t / 1000
+      for (const red of [false, true]) for (let i = 0; i < li.by; i++) {
+        const h = hash(seed + i), a = (i + h * .7) / li.by * TAU + Math.sin(time * .23 + h * 9) * .7, breath = 1 + .28 * Math.sin(time * (.5 + h * .25) + h * 20)
+        const d = far * (.6 + .4 * hash(seed + 'd' + i)) * breath, q = r + far * (.5 + .4 * Math.sin(h * 31 + time * .31))
+        const cut = clamp(li.red || 0, 0, 1) * TAU, from = hash(seed) * TAU
+        ctx.beginPath()
+        if (red) { if (!cut) continue; ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, q, from, from + cut); ctx.strokeStyle = C.red; ctx.lineWidth = 2 }
+        else { ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, q, from + cut, from + TAU); ctx.strokeStyle = li.red == null ? fade(C.unknown, .9) : fade(C.ink, .85); ctx.lineWidth = 1.3 }
+        ctx.stroke()
+      }
+    }
+    ctx.globalAlpha = lightA * Math.max(v.shown * .999, .0)
+    if (n !== model.root && v.shown > .05) one(X, Y, R, n.allLight, n.id, 1 - .75 * v.open)
+    if (n === model.root && !n.kids.length) one(X, Y, R, n.light, n.id)
+    if (n.kids.length && v.open > .05) { ctx.globalAlpha = lightA * v.open; const c = n.core; one((c.x - cam.x) * cam.k + W / 2, (c.y - cam.y) * cam.k + H / 2, c.r * cam.k, n.light, n.id + ' own') }
+    ctx.globalAlpha = 1
+  }
+
+  // The lines that somebody wanted to see, also where their sheets are still too small.
+  function drawLit() {
+    const taken = labels.filter(l => l.box && l.s.a > .5).map(l => [l.X + l.box[0], l.Y + l.box[1], l.X + l.box[2], l.Y + l.box[3]])
+    for (const [id, nums] of lit) {
+      const n = model.nodes.get(id)
+      if (!n) continue
+      const c = discOf(n), X = (c.x - cam.x) * cam.k + W / 2, Y = (c.y - cam.y) * cam.k + H / 2, R = c.r * cam.k, l = labels.find(q => q.n === n)
+      ctx.globalAlpha = dim
+      if (!l || l.paper < .9) {
+        const beads = sheetOf(n).beads, on = beads.map((b, i) => [b, i]).filter(([b]) => nums.has(b.line.number))
+        ctx.beginPath(); ctx.arc(X, Y, Math.max(R, 5) + 2, 0, TAU); ctx.strokeStyle = C.litEdge; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = C.lit; ctx.lineWidth = 3.5; ctx.stroke()
+        on.forEach(([b, i]) => { const a = -Math.PI / 2 + (i + .5) / beads.length * TAU, r = Math.max(R, 5) + 2; bead(X + Math.cos(a) * r, Y + Math.sin(a) * r, R < 16 ? 3 : 5, b.line, true) })
+      }
+      if (!l || l.s.a < .5) { // whose lines they are
+        const w = L.lines(n.name, M.name, () => 1e9, 1)[0].w, h = M.name * 1.3, r = Math.max(R, 5) + 9
+        const tries = [[X, Y + r + h / 2], [X, Y - r - h / 2], [X + r + w / 2 + 4, Y], [X - r - w / 2 - 4, Y], [X, Y + r + h * 1.6], [X, Y - r - h * 1.6]].map(([x, y]) => [clamp(x, w / 2 + 6, W - w / 2 - 6), y])
+        const free = tries.find(([x, y]) => taken.every(b => x + w / 2 < b[0] || x - w / 2 > b[2] || y + h / 2 < b[1] || y - h / 2 > b[3])) || tries[0]
+        const b = [free[0] - w / 2 - 4, free[1] - h / 2, free[0] + w / 2 + 4, free[1] + h / 2]; taken.push(b)
+        rounded(b[0], b[1], b[2] - b[0], b[3] - b[1], 5); ctx.fillStyle = C.lit; ctx.fill(); ctx.fillStyle = C.ink
+        L.lines(n.name, M.name, () => 1e9, 1)[0].forEach(q => word(n.name[q.i].t, n.name[q.i].s | 1, M.name, free[0] - w / 2 + q.x, free[1] + M.name * .34))
+      }
+    }
+    ctx.globalAlpha = 1
+  }
+
+  // ---- places, and the way there
+  const split = (place) => {
+    const s = String(place ?? '')
+    if (!s) return { node: model.root, stage: 'whole' }
+    if (model.nodes.has(s)) { const n = model.nodes.get(s); return { node: n, stage: kids(n) && n !== model.root ? 'around' : 'words', at: null } }
+    let m = /^(.*):(\d+)$/.exec(s)
+    if (m && model.nodes.has(m[1])) { const n = model.nodes.get(m[1]), line = +m[2]; return { node: n, stage: 'words', at: null, line: n.lines.some(l => l.number === line) ? line : null } }
+    m = /^([\s\S]*)@([^@]*)$/.exec(s)
+    if (m && model.nodes.has(m[1])) {
+      const n = model.nodes.get(m[1]), v = m[2]
+      if (v === 'words') return { node: n, stage: 'words', at: null }
+      if (v === 'sheet') return { node: n, stage: 'sheet' }
+      if (v === 'open') return { node: n, stage: 'words', ask: true }
+      if (/^\d+(\.\d+)?$/.test(v)) return { node: n, stage: 'words', at: v }
+      const q = v.split(',').map(Number)
+      if ((q.length === 3 || q.length === 4) && q.every(Number.isFinite) && q[2] > 0) return { node: n, stage: 'free', free: q }
+    }
+    return { node: model.root, stage: 'whole' }
+  }
+  const placeOf = (n, stage) => stage === 'whole' ? '' : stage === 'sheet' ? n.id + '@sheet' : stage === 'words' && kids(n) && n !== model.root ? n.id + '@words' : n.id
+
+  // Reading: how far the sheet can be moved, and where it stands.
+  let above = 0 // the room that the names above the sheet need, on a phone
+  function sheetSpan(n) {
+    const d = discOf(n), k = reads(n), a = sheetAt(n, d.r * k, false, true)
+    const foot = 28 * M.b, top = above ? above + 8 : M.wide ? Math.max(22 * M.b, Math.min((H - a.h) / 3, 110 * M.b)) : 10
+    return { d, k, a, top, most: Math.max(0, a.h + top + foot - H) }
+  }
+  // Rows of a sheet: the top, then each block. A place within a page is a block and how far into it.
+  function marksOf(n) {
+    const a = sheetSpan(n), s = a.a.s, base = a.a.head.h
+    return { ...a, ys: [0, ...s.units.map(u => base + u.y), base + s.h], keys: ['', ...s.units.map(u => u.key)] }
+  }
+  const camAt = (n, scroll) => { const a = sheetSpan(n); return { x: a.d.x, y: a.d.y + (a.a.top - a.top + H / 2) / a.k, k: a.k, scroll } }
+  const scrollOf = (n) => scrolls.get(n.id) || 0
+  function lineScroll(n, line) {
+    const m = marksOf(n), b = m.a.s.beads.find(b => b.line.number === line)
+    if (!b) return 0
+    const y0 = b.head ? m.a.head.says0 : m.a.head.h + b.y, y1 = b.head ? m.a.head.h : m.a.head.h + b.end, high = y1 - y0
+    return clamp(y0 + m.top - Math.max(24 * M.b, Math.min(H * .24, (H - high) / 2)), 0, m.most)
+  }
+  function camFor(p) {
+    const n = p.node
+    if (p.stage === 'whole') return { x: 0, y: 0, k: 1 }
+    if (p.stage === 'around') return { x: n.x, y: n.y, k: (n.roads.length ? around() : Math.max(around(), Math.min(W, H) / 2 - 16)) / n.r }
+    if (p.stage === 'sheet') { const d = discOf(n); return { x: d.x, y: d.y, k: (n.roads.length ? Math.min(alone(), Math.max(around(), 0)) : alone()) / d.r } }
+    if (p.stage === 'free') { const [x, y, z, scroll] = p.free; return { x: n.x + x * n.r, y: n.y + y * n.r, k: z * Math.min(W, H) / n.r, scroll: scroll || 0 } }
+    let scroll = 0
+    if (p.line != null) scroll = lineScroll(n, p.line)
+    else if (p.ask) { const m = marksOf(n), q = m.a.s.asks.find(a => a.open) || m.a.s.asks[0]; if (q) scroll = clamp(m.a.head.h + q.y + m.top - H * .24, 0, m.most) }
+    else if (p.at != null) {
+      const m = marksOf(n), i = Math.min(Math.floor(+p.at), m.ys.length - 2), f = +('0.' + (String(p.at).split('.')[1] || '0'))
+      scroll = clamp(lerp(m.ys[Math.max(0, i)], m.ys[Math.max(0, i) + 1], f) + m.top, 0, m.most)
+    }
+    return camAt(n, scroll)
+  }
+  function placeNow() {
+    const n = cur.node
+    if (cur.stage === 'words') {
+      const m = marksOf(n), y = scrollOf(n)
+      if (Math.abs(y) < .6) return placeOf(n, 'words')
+      const at = y - m.top
+      if (at <= 0) { return n.id + '@0.' + String(Math.round(0)).padStart(5, '0') }
+      let i = 0
+      while (i < m.ys.length - 2 && m.ys[i + 1] <= at) i++
+      const f = clamp((at - m.ys[i]) / Math.max(1, m.ys[i + 1] - m.ys[i]), 0, .999999)
+      return n.id + '@' + i + '.' + String(Math.floor(f * 1e6)).padStart(6, '0')
+    }
+    if (cur.stage === 'free') return `${n.id}@${[(cam.x - n.x) / n.r, (cam.y - n.y) / n.r, cam.k * n.r / Math.min(W, H), ...(scrollOf(n) ? [scrollOf(n)] : [])].map(v => +v.toPrecision(7)).join(',')}`
+    return placeOf(n, cur.stage)
+  }
+
+  const outer = (a, b) => { for (let n = b; n; n = n.parent) if (n === a) return true; return false }
+  function flyTo(place, o = {}) {
+    if (!model || !W) { aim = { place, o }; return }
+    const p = split(place)
+    glide = null; wheel.zoom = wheel.scroll = 0; closeNote()
+    if (!o.keep) { mark = null }
+    if (o.step) { // remember the very place, so that the way back leads there
+      const from = cur.place
+      if (outer(cur.node, p.node) && ORDER[p.stage] >= ORDER[cur.stage === 'free' ? 'around' : cur.stage] && p.stage !== 'whole') trail.push({ place: from, node: cur.node, stage: cur.stage })
+      else trail = []
+    } else if (!o.back) trail = []
+    setRoads(p.stage === 'whole' || p.stage === 'free' ? null : p.node, p.stage)
+    hideOver()
+    if (p.stage === 'words') { const n = p.node, a = wordsFor(n.id); if (n.btn && a.join('\n') !== n.btn.list.map(b => b.t).join('\n')) { n.btn = undefined; layerFor = null } } // the words on its buttons may have changed
+    const to = camFor(p)
+    aim = { place: String(place ?? ''), p, to, o }
+    if (p.line != null) mark = { id: p.node.id, line: p.line }
+    const d = discOf(p.node), opened = PW * d.r * cam.k / M.w > .8, y0 = opened ? scrollOf(p.node) : to.scroll || 0, y1 = to.scroll || 0
+    if (p.stage === 'words' || p.stage === 'free') scrolls.set(p.node.id, y0)
+    const far = (p.stage === 'words' ? Math.abs(y1 - y0) : 0) + Math.hypot((to.x - cam.x) * Math.min(to.k, cam.k), (to.y - cam.y) * Math.min(to.k, cam.k)) + Math.abs(Math.log(to.k / cam.k)) * 100
+    if (o.now || less.matches || far < .4) { cam = to; if (to.scroll != null) scrolls.set(p.node.id, y1); fly = null; arrive(); wake(); return }
+    fly = path(cam, to); fly.scroll = to.scroll != null ? { id: p.node.id, y0, y1 } : null; if (y0 !== y1) fly.ms = clamp(fly.ms, 420, 1250); wake()
+  }
+  const ORDER = { whole: 0, around: 1, sheet: 2, words: 3 }
+  // The smooth way from one view to another: out, across and in, at an even pace (van Wijk and Nuij).
+  function path(a, b) {
+    const w0 = 1 / a.k, w1 = 1 / b.k, size = Math.min(W, H), dx = (b.x - a.x) / size, dy = (b.y - a.y) / size, d2 = dx * dx + dy * dy, rho = 1.25, r2 = rho * rho
+    let S, at
+    if (d2 < 1e-14 * w0 * w0 || Math.sqrt(d2) < 1e-6 * Math.max(w0, w1)) {
+      S = Math.log(w1 / w0) / rho
+      at = (t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), k: 1 / (w0 * Math.exp(rho * t * S)) })
+    } else {
+      const d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d2) / (2 * w1 * r2 * d1)
+      const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1)
+      S = (r1 - r0) / rho
+      at = (t) => { const s = t * S, c = Math.cosh(r0), u = w0 / (r2 * d1) * (c * Math.tanh(rho * s + r0) - Math.sinh(r0)); return { x: a.x + u * (b.x - a.x), y: a.y + u * (b.y - a.y), k: Math.cosh(rho * s + r0) / (w0 * c) } }
+    }
+    return { at, to: b, ms: clamp(280 + 210 * Math.abs(S), 320, 1250), t0: 0 }
+  }
+  function arrive() {
+    const p = aim.p
+    cur = { node: p.node, stage: p.stage, place: aim.place }
+    if (cur.stage === 'whole') { cur.place = ''; cur.node = model.root }
+    if (cur.stage === 'free') cur.node = focusAt()
+    const wants = aim.o && aim.o.focus
+    for (const id of [...scrolls.keys()]) if (id !== cur.node.id || (cur.stage !== 'words' && cur.stage !== 'free')) scrolls.delete(id)
+    aim = null; rest(wants)
+  }
+  // The picture has come to rest.
+  function rest(focus) {
+    resting = true; touchWay()
+    look()
+    showOver()
+    const at = { place: cur.place, page: cur.node.id, reading: cur.stage === 'words' || (cur.stage === 'free' && readingFree()) }
+    const key = JSON.stringify(at)
+    if (focus || (byKeys && box.contains(document.activeElement) === false)) focusHere()
+    if (key !== seenPlace) { const first = seenPlace === null; seenPlace = key; if (!first && typeof moved === 'function') moved(at) }
+  }
+  const readingFree = () => { const d = discOf(cur.node), sx = PW * d.r * cam.k / M.w; return sx >= OPENS && Math.abs(cam.x - d.x) < d.r * .6 && Math.hypot(cam.x - d.x, cam.y - d.y) < d.r * 6 }
+  // The page that somebody is at, when they have moved the picture by hand.
+  function focusAt() {
+    let n = model.root
+    const fit = around()
+    for (;;) {
+      const next = n.kids.find(c => Math.hypot(cam.x - c.x, cam.y - c.y) < c.r && c.r * cam.k > fit * .55)
+      if (!next) return n
+      n = next
+    }
+  }
+  // After a movement by hand, the picture comes to rest where something can be seen or read as a whole.
+  function settle() {
+    if (fly) return
+    const from = cur.place
+    const go = (place) => { flyTo(place, { keep: true, back: true }) }
+    if (cam.k <= 1.03 && Math.hypot(cam.x, cam.y) < Math.min(W, H) * .2 || cam.k <= .97) return go('')
+    const n = focusAt(), d = discOf(n), sx = PW * d.r * cam.k / M.w, dp = d.r * cam.k
+    const near = Math.abs(cam.x - d.x) * cam.k < Math.max(W, sheetW()) * .5
+    if (near && sx > OPENS && sx < 1.14) { // back to reading, with the same words in the same place
+      const now = sheetAt(n, dp), m = sheetSpan(n), y = (d.y - cam.y) * cam.k + H / 2 + now.top // where the top of the sheet is at the moment
+      cur = { node: n, stage: 'words', place: from }
+      const to = camAt(n, scrolls.has(n.id) ? clamp(m.top - H / 2 - (y - H / 2) / now.sx, 0, m.most) : 0); return slide(to, n, 'words')
+    }
+    const off = Math.hypot(cam.x - n.x, cam.y - n.y) * cam.k
+    if (kids(n) && n !== model.root) { const q = n.r * cam.k / around(); if (q > .82 && q < 1.2 && off < around() * .45) return go(n.id) }
+    if (dp / alone() > .85 && dp / alone() < 1.2 && Math.hypot(cam.x - d.x, cam.y - d.y) * cam.k < alone() * .4 && sx < OPENS) return go(n.id + '@sheet')
+    // Otherwise it stays, but never beside everything.
+    const s = model.root.shape, hx = s.w / 2, hy = s.h / 2
+    const to = { x: clamp(cam.x, -hx, hx), y: clamp(cam.y, -hy, hy), k: Math.min(cam.k, reads(n) * 2.2) }
+    to.scroll = scrollOf(n)
+    if (sx >= 1.14) { const a = sheetAt(n, dp), half = Math.max(0, (a.w - W) / 2 + 12) / cam.k; to.x = clamp(cam.x, d.x - half, d.x + half); const t = d.y + (a.top - 12 + H / 2) / cam.k, b = d.y + (a.top + a.h + 30 - H / 2) / cam.k; to.y = clamp(cam.y, Math.min(t, b), Math.max(t, b)) }
+    setRoads(null)
+    slide(to, n, 'free')
+  }
+  const sheetW = () => M.w
+  function slide(to, n, stage) {
+    const done = () => { cur = { node: n, stage, place: '' }; if (stage === 'words') setRoads(n, 'words'); cur.place = placeNow(); aim = null; rest() }
+    const near = Math.hypot(to.x - cam.x, to.y - cam.y) * cam.k < .5 && Math.abs(Math.log(to.k / cam.k)) < 1e-4
+    if (stage === 'words' && !(cardsFor && cardsFor.n === n && cardsFor.stage === 'words')) { const was = sheetSpan(n).top; setRoads(n, 'words'); const now = sheetSpan(n); to = camAt(n, clamp(to.scroll + (to.scroll > 1 ? now.top - was : 0), 0, now.most)) }
+    const y0 = scrollOf(n), y1 = to.scroll ?? y0
+    if ((near && Math.abs(y0 - y1) < .5) || less.matches) { cam = to; scrolls.set(n.id, y1); done(); wake(); return }
+    fly = { ...path(cam, to), ms: 260, done, scroll: { id: n.id, y0, y1 } }; wake()
+  }
+  function out() { // one step out, and where that is
+    const n = cur.node, up = (m) => !m || m === model.root ? '' : m.id
+    if (cur.stage === 'whole') return null
+    if (cur.stage === 'around') return up(n.parent)
+    if (cur.stage === 'free') return kids(n) && n !== model.root && n.r * cam.k > around() * 1.2 ? n.id : n === model.root ? '' : up(n.parent)
+    return kids(n) ? up(n) : up(n.parent)
+  }
+  function back(o = {}) {
+    if (!model || !W) return
+    if (aim && aim.p) { cur = { node: aim.p.node, stage: aim.p.stage, place: aim.place } }
+    const to = out()
+    if (to == null) return
+    const p = split(to), last = trail[trail.length - 1]
+    if (last && last.node === p.node && last.place !== cur.place) { trail.pop(); return flyTo(last.place, { back: true, ...o }) }
+    trail = []; flyTo(to, { back: true, ...o })
+  }
+  function closer(o = {}) {
+    if (!model || !W) return
+    if (aim && aim.p) { cur = { node: aim.p.node, stage: aim.p.stage, place: aim.place } }
+    const n = cur.node
+    const step = (place) => flyTo(place, { step: true, ...o })
+    if (cur.stage === 'whole') return step(placeOf(n, 'sheet'))
+    if (cur.stage === 'around') return step(placeOf(n, 'sheet'))
+    if (cur.stage === 'sheet') return step(placeOf(n, 'words'))
+    if (cur.stage === 'free') {
+      if (readingFree()) return
+      return step(kids(n) && n !== model.root && n.r * cam.k < around() * .95 ? n.id : discOf(n).r * cam.k < alone() * .9 ? placeOf(n, 'sheet') : placeOf(n, 'words'))
+    }
+  }
+  const enter = (n, o) => flyTo(n === model.root ? placeOf(n, 'words') : n.id, { step: true, ...o })
+
+  // ---- the names at the other ends of the roads
+  let cardsFor = null, cardsOn = false
+  function setRoads(n, stage) {
+    if (!n || !n.roads.length) { cardsFor = null; cardRects = []; above = 0; cardsOn = false; for (const c of [cardsA, cardsB]) { c.classList.remove('cnv-on'); if (n) c.replaceChildren() } return }
+    if (cardsFor && cardsFor.n === n && cardsFor.stage === stage && cardsFor.w === W && cardsFor.h === H) return
+    cardsFor = { n, stage, w: W, h: H }; above = 0; cardsOn = false
+    for (const c of [cardsA, cardsB]) { c.classList.remove('cnv-on'); c.replaceChildren(); c.removeAttribute('style'); c.className = 'cnv-cards' }
+    const make = (r) => {
+      const b = el('button', 'cnv-card'), words = r.out ? leading(n, r.to) : leading(r.to, n)
+      b.road = r
+      b.type = 'button'; b.dataset.go = r.to.id; b.style.setProperty('--c', tone(r.to)); b.style.setProperty('--e', strong(r.to))
+      b.append(el('b', null, r.to.title))
+      if (words) b.append(el('span', null, r.out ? `“${words}”` : `It says: “${words}”`))
+      return b
+    }
+    const d = discOf(n)
+    if (M.wide) {
+      // Each stands on the side on which its page lies, as far as there is room.
+      const list = n.roads.map(r => ({ r, x: r.to.x - n.x, y: r.to.y - n.y })).sort((a, b) => a.x - b.x || a.y - b.y)
+      const left = list.filter(q => q.x < 0).length, half = list.length / 2, cutAt = Math.round(clamp(left, Math.floor(half), Math.ceil(half)))
+      const both = [list.slice(0, cutAt), list.slice(cutAt)].map(a => a.sort((p, q) => p.y - q.y || p.x - q.x))
+      const room = stage === 'words' ? (W - M.w) / 2 : W / 2 - (stage === 'around' ? around() : Math.min(alone(), around()))
+      const w = Math.min(236 * M.b, room - 26 * M.b)
+      ;[cardsA, cardsB].forEach((c, i) => {
+        c.classList.add('cnv-side'); c.append(...both[i].map(q => make(q.r)))
+        Object.assign(c.style, { width: w + 8 + 'px', top: '8px', height: H - 16 + 'px', [i ? 'right' : 'left']: 8 + 'px' })
+        for (const lines of [5, 4, 3, 2, 1, 0]) { fewer(c, lines); if (c.scrollHeight <= c.clientHeight + 1) break }
+      })
+    } else {
+      const reading = stage === 'words', R = stage === 'sheet' ? Math.min(alone(), around()) : around()
+      const room = reading ? Math.max(100 * M.b, H * .39) : H / 2 - R - 14
+      const list = n.roads.map(r => make(r)), cols = Math.max(2, Math.floor((W - 8) / (190 * M.b))), half = reading ? list.length : list.length > cols ? Math.ceil(list.length / cols / 2) * cols : list.length
+      ;[[cardsA, list.slice(0, half)], [cardsB, list.slice(half)]].forEach(([c, part], i) => {
+        if (!part.length) return
+        c.classList.add('cnv-rows'); c.append(...part); Object.assign(c.style, { left: '8px', width: W - 16 + 'px' })
+        c.style.gridTemplateColumns = `repeat(${Math.min(cols, part.length)},1fr)`
+        let ok = false
+        for (const lines of [4, 3, 2, 1, 0]) { fewer(c, lines); if (c.scrollHeight <= room) { ok = true; break } }
+        if (!ok) { // too many to stand still: they move sideways, and the last one in view is cut to show that it goes on
+          c.classList.add('cnv-far'); c.style.gridTemplateColumns = ''
+          for (const [rows, lines] of [[2, 2], [2, 1], [2, 0], [1, 3], [1, 2], [1, 1], [1, 0]]) { c.style.gridTemplateRows = `repeat(${rows},auto)`; fewer(c, lines); if (c.offsetHeight <= room) break }
+        }
+        const h = c.offsetHeight
+        if (reading) above = h + 6
+        else c.style.top = (i ? H - Math.min(room, h) - 8 - Math.max(0, (room - h) / 2) : 8 + Math.max(0, (room - h) / 2)) + 'px'
+      })
+    }
+    placeCards()
+  }
+  // As many of the words as there is room for, around the ones that lead there.
+  function fewer(c, lines) {
+    c.style.setProperty('--n', lines); c.classList.toggle('cnv-0', lines === 0)
+    if (lines) for (const b of c.children) {
+      const r = b.road, n = cardsFor.n, s = b.lastChild, room = b.clientWidth - 30
+      if (s === b.firstChild) continue
+      const say = (t) => r.out || lines < 2 ? `“${t}”` : `It says: “${t}”`, ok = (t) => L.lines(inline(say(t).replace(/([\\`*_\[\]<])/g, '\\$1')), em * .915, () => room).length <= lines
+      s.textContent = say(r.out ? leading(n, r.to, ok) : leading(r.to, n, ok))
+    }
+  }
+  const roadNodes = (c) => [...c.children].map(b => [b, model.nodes.get(b.dataset.go)])
+  function placeCards() {
+    cardRects = []
+    if (!cardsFor) return
+    const reading = cardsFor.stage === 'words' && !M.wide
+    if (reading) {
+      const n = cardsFor.n, a = sheetSpan(n), y = a.top - 8 - above - scrollOf(n) + 8
+      cardsA.style.top = y + 'px'
+    }
+    ;[cardsA, cardsB].forEach((c, i) => {
+      const x0 = c.offsetLeft, y0 = c.offsetTop, w = c.clientWidth
+      for (const [b, n] of roadNodes(c)) {
+        const r = { x: x0 + b.offsetLeft - c.scrollLeft, y: y0 + b.offsetTop - c.scrollTop, w: b.offsetWidth, h: b.offsetHeight, n, side: M.wide ? (i ? 'r' : 'l') : i ? 'b' : 't' }
+        if (M.wide ? r.y + r.h / 2 < y0 || r.y + r.h / 2 > y0 + c.clientHeight : r.x + r.w / 2 < x0 || r.x + r.w / 2 > x0 + w) continue
+        cardRects.push(r)
+      }
+    })
+  }
+
+  // ---- everything that can be pressed or read, as plain HTML over the picture
+  let layerFor = null
+  function hideOver() {
+    resting = false; cardsOn = false
+    for (const c of [cardsA, cardsB]) c.classList.remove('cnv-on')
+    layer.classList.remove('cnv-on'); spots.replaceChildren()
+  }
+  function nodeSays(n) {
+    const says = plainOf(n.openingAll.slice(0, sentence(n.openingAll))), bits = []
+    if (n.marks.not_true) bits.push('something here isn’t true')
+    if (n.marks.ask) bits.push('something here is still open')
+    if (n.marks.fresh) bits.push('something here is new')
+    if (lightOn) { const li = n.allLight; bits.push(!li ? 'nobody has looked at this in the light yet' : li.loose < .02 ? 'the builders understood this the same' : li.loose < .15 ? 'the builders differ a little about this' : 'the builders differ about this'); if (li && li.red) bits.push('some of it doesn’t match what is really there') }
+    return [n.title + '.', says, bits.length ? bits.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : ''].filter(Boolean).join(' ')
+  }
+  function showOver() {
+    spots.replaceChildren()
+    const reading = cur.stage === 'words' || (cur.stage === 'free' && readingFree())
+    if (cardsFor) { cardsOn = true; placeCards(); for (const c of [cardsA, cardsB]) if (c.childElementCount) c.classList.add('cnv-on') }
+    look()
+    const put = (cls, label, x, y, w, h, on) => {
+      const b = el('button', cls); b.type = 'button'; b.setAttribute('aria-label', label)
+      Object.assign(b.style, { left: x - w / 2 + 'px', top: y - h / 2 + 'px', width: w + 'px', height: h + 'px' }); b.act = on; spots.append(b)
+      return b
+    }
+    const here = reading ? cur.node : null
+    if (!here) {
+      for (const l of labels) {
+        const n = l.n, whole = !l.own || !kids(n)
+        if (l.X < 0 || l.Y < 0 || l.X > W || l.Y > H) continue
+        const size = Math.max(44, l.R * 2), b = put('cnv-spot', (whole ? '' : 'Read ') + nodeSays(n), l.X, l.Y, size, size, () => whole ? enter(n, { focus: byKeys }) : flyTo(placeOf(n, 'words'), { step: true, focus: byKeys }))
+        b.dataset.page = n.id
+      }
+      for (const v of seen) { // the signs of one circle are pressed together, and lead to the first thing that they are about
+        const all = signsAt(v), groups = [all.filter(s => !s.inner), all.filter(s => s.inner)]
+        for (const g of groups) {
+          if (!g.length || (g.length && g === groups[1] && !kids(v.n))) continue
+          const x0 = Math.min(...g.map(s => s.x - s.q)), x1 = Math.max(...g.map(s => s.x + s.q)), y = g[0].y
+          if (y < 0 || y > H || x1 < 0 || x0 > W || g[0].q < 7) continue
+          const what = { not_true: 'a line that isn’t true', ask: 'an open question', fresh: 'something new' }
+          put('cnv-sign', `In ${v.n.title}: ${g.map(s => what[s.kind]).join(', ')}. Go there.`, (x0 + x1) / 2, y, Math.max(44, x1 - x0 + 8), 44, () => toMark(g[0].to))
+        }
+      }
+      const l = labels.find(l => l.n === (cur.stage === 'free' ? focusAt() : cur.node) && l.paper > .5)
+      if (l && l.sheet.s.beads.length) { // the beads on the rim: whichever is nearest is taken, and from there one goes to the next
+        const b = put('cnv-sign', 'The lines of this page, one by one', l.X, l.Y - l.R, 44, 44, (e) => { const near = e && e.clientX ? nearBead(e) : null; pressLine(l.n, near || l.sheet.s.beads[0].line) })
+        b.style.borderRadius = '50%'
+      }
+    }
+    buildLayer(here)
+    // The same in words, for whoever can't see it.
+    const t = cur.stage === 'whole' ? model.root : cur.node, text = [nodeSays(t)]
+    const at = kids(t) ? t : t.parent
+    if (at && !reading) { for (const p of at.pairs.values()) { const a = at.kids[p.x], b = at.kids[p.y]; text.push(`${a.title} and ${b.title} lead to each other.`) } }
+    told.textContent = text.join(' '); box.setAttribute('aria-label', `${model.name}, as a picture`)
+  }
+  function toMark(to) {
+    if (to.line != null) flyTo(to.id + ':' + to.line, { step: true })
+    else if (to.ask != null) flyTo(to.id + '@open', { step: true })
+    else if (cur.stage === 'words' && cur.node.id === to.id) {
+      if (note) return closeNote()
+      const e = note = el('div', 'cnv-note'), x = el('button', 'cnv-x', '×'), top = el('div', 'cnv-top'), s = topSigns(cur.node).find(q => q.kind === 'fresh'), l = labels.find(q => q.n === cur.node)
+      x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.act = () => closeNote(true)
+      top.append(el('strong', null, 'This page is new to you.'), x); top.style.marginBottom = '-8px'; e.append(top); box.append(e)
+      e.style.width = 'auto'; e.style.left = clamp(l.X - l.sheet.w / 2 + s.x - e.offsetWidth + 24, 8, W - e.offsetWidth - 8) + 'px'; e.style.top = l.Y + l.sheet.top + s.y + 24 + 'px'
+      requestAnimationFrame(() => e.classList.add('cnv-on')); x.focus({ preventScroll: true })
+    } else { const n = model.nodes.get(to.id); flyTo(placeOf(n, 'words'), { step: true }) }
+  }
+
+  // The words of the page that is being read. They lie, unseen, exactly on those that are drawn.
+  function buildLayer(n) {
+    if (!n) { layer.classList.remove('cnv-on'); layerFor = null; layer.replaceChildren(); return }
+    if (layerFor !== n) {
+      layerFor = n; layer.replaceChildren()
+      const a = sheetSpan(n).a, s = a.s, x0 = 0, art = el('article'); art.tabIndex = -1; art.setAttribute('aria-label', n.title); art.style.outline = 'none'
+      const span = (tag, text, st, size, x, y, w, h, href) => {
+        const e = el(tag, 'cnv-t', text); Object.assign(e.style, { left: x + 'px', top: y + 'px', font: L.font(st, L.size(st, size)), lineHeight: h + 'px', minWidth: w + 'px' })
+        if (href) link(e, n, href)
+        return e
+      }
+      const holder = (tag, role) => { const e = el(tag); e.style.cssText = 'margin:0;padding:0;font:inherit'; if (role) e.setAttribute('role', role); return e }
+      if (n.btn.list.length) for (const b of n.btn.list) art.append(button(b.t, () => tell(b.t, n.id), (M.pl) + b.x, M.pt + b.y, b.w))
+      const words = (list, at, size, bold, into) => { // words of one line and one kind stand in one piece
+        let i = 0
+        while (i < list.length) {
+          let j = i, text = list[i].t
+          while (list[j + 1] && list[j + 1].s === list[i].s && list[j + 1].href === list[i].href && Math.abs(at[j + 1][1] - at[i][1]) < 1) { j++; text += (list[j].gap ? ' ' : '') + list[j].t }
+          const w = at[j][0] - at[i][0] + L.wide(list[j].t, list[j].s | bold) * size, h = size * (bold ? 1.2 : M.lh)
+          const end = !list[j + 1] || Math.abs(at[j + 1][1] - at[i][1]) >= 1
+          into.append(span(list[i].href ? 'a' : 'span', text + (end || list[j + 1].gap ? ' ' : ''), list[i].s | bold, size, at[i][0], at[i][1] - h / 2 - size * .26, end && !bold && !list[i].href ? M.w - M.pr - at[i][0] : w, h, list[i].href)); i = j + 1
+        }
+      }
+      for (const q of topSigns(n)) { const b = el('button', 'cnv-sign'); b.type = 'button'; b.setAttribute('aria-label', { not_true: 'Go to a line that isn’t true', ask: 'Go to the open question', fresh: 'Go to what is new' }[q.kind]); Object.assign(b.style, { left: q.x - 22 + 'px', top: q.y - 22 + 'px', width: '44px', height: '44px' }); b.act = () => toMark(q.to); art.append(b) }
+      const h1 = holder('h1'); words(n.name, a.head.name, a.head.ns, 1, h1); art.append(h1)
+      if (n.openInline) { const p = holder('p'); words(n.opening, a.head.says, a.head.ss, 0, p); art.append(p) }
+      const y0 = a.head.h, units = s.units.map(u => { const e = u.kind === 'head' ? holder('h' + clamp(u.level, 2, 6)) : u.kind === 'item' ? holder('div', 'listitem') : u.kind === 'code' ? holder('pre') : u.kind === 'note' ? holder('div', 'note') : holder('p'); return e })
+      for (const r of s.runs) { const e = units[r.unit - 1]; if (e) e.append(span(r.href ? 'a' : 'span', r.text + (r.pre ? '\n' : r.sp ? ' ' : ''), r.s, r.size, x0 + r.x, y0 + r.y - r.h, r.href ? r.w : r.wide || r.w, r.h, r.href)) }
+      const beads = s.beads.map((b, i) => {
+        const e = el('button', 'cnv-bead'), y = b.head ? a.head.says0 + a.head.ss * M.lh / 2 : y0 + b.y + M.fs * M.lh / 2
+        const next = s.beads[i + 1], prev = s.beads[i - 1], yy = (q) => q.head ? a.head.says0 : y0 + q.y
+        const up = prev ? Math.min(22, (yy(b) - yy(prev)) / 2) : 22, down = next ? Math.min(22, (yy(next) - yy(b)) / 2) : 22
+        e.type = 'button'; e.setAttribute('aria-label', `${b.line.firm ? 'Firm line. ' : ''}${SAYS[b.line.answer || 'none'][0]} What does that mean?`)
+        Object.assign(e.style, { left: (M.pl * .42 - 22) + 'px', top: y - up + 'px', width: '44px', height: Math.max(28, up + down) + 'px' }); e.act = () => pressLine(n, b.line)
+        return [b, e]
+      })
+      if (beads[0] && beads[0][0].head) art.append(beads.shift()[1])
+      s.units.forEach((u, i) => { while (beads.length && beads[0][0].y <= u.y + 1) art.append(beads.shift()[1]); art.append(units[i]); if (u.kind === 'note') for (const b of s.buttons) if (b.y >= u.y && 'saw' + b.line === u.key) art.append(button(b.t, () => tell(b.t, n.id, b.line), b.x, y0 + b.y, b.w)) })
+      layer.append(art)
+    }
+    layer.classList.add('cnv-on'); placeLayer()
+  }
+  function button(text, on, x, y, w) { const b = el('button', 'cnv-b cnv-sheetb', text); b.type = 'button'; Object.assign(b.style, { left: x + 'px', top: y + 'px', width: w + 'px', minHeight: 44 * M.b + 'px', padding: '0 8px' }); b.act = on; return b }
+  const tell = (word, id, line) => { if (typeof press === 'function') press(word, id, line) }
+  function link(e, n, href) {
+    const id = model.find(n.id, href)
+    if (id) { e.tabIndex = 0; e.setAttribute('role', 'link'); e.dataset.go = id }
+    else if (/^(https?:|mailto:)/i.test(href)) { e.href = href; e.target = '_blank'; e.rel = 'noopener noreferrer' }
+  }
+  function placeLayer() {
+    if (!layerFor) return
+    const n = layerFor, d = discOf(n), dp = d.r * cam.k, a = sheetAt(n, dp)
+    const x = (d.x - cam.x) * cam.k + W / 2 - a.w / 2, y = (d.y - cam.y) * cam.k + H / 2 + a.top
+    layer.style.transform = `translate(${x}px,${y}px) scale(${a.sx})`
+  }
+  function focusHere() {
+    const n = cur.node
+    const e = cur.stage === 'words' ? layer.querySelector('article') : [...spots.children].find(b => b.dataset.page && b.dataset.page !== n.id && n.kids.some(k => k.id === b.dataset.page)) || spots.firstElementChild
+    ;(e || box).focus({ preventScroll: true })
+  }
+
+  // ---- what a line means, and what was seen
+  function closeNote(focus) {
+    if (!note) return
+    const had = note.contains(document.activeElement); note.remove(); note = null
+    if (!(aim && aim.p && aim.p.line != null)) mark = null
+    if (had && focus) focusHere()
     wake()
   }
-  const scrolls = new Map() // while flying: how far each sheet was read
-  function step(now) {
-    frame = 0
-    if (!ready) return
-    let more = false
-    if (move) {
-      if (!move.t0) move.t0 = now
-      const t = clamp((now - move.t0) / move.ms, 0, 1), e = t < 1 ? t * t * t * (t * (6 * t - 15) + 10) : 1
-      cam = move.path.at(e)
-      if (!move.leaving && cur.kind === 'read' && move.s0 !== move.s1 && !scrolls.size) scroll = lerp(move.s0, move.s1, e)
-      if (t >= 1) { scroll = cur.kind === 'read' ? move.s1 : 0; cam = { ...cur.cam }; move = null; scrolls.clear(); rest() } else more = true
-    } else if (aimed) {
-      const f = 1 - Math.exp(-(now - (aimed.last || now - 16)) / 55); aimed.last = now
-      const z = Math.log(aimed.k / cam.k)
-      if (Math.abs(z) < .002) { zoomAt(aimed.x, aimed.y, aimed.k / cam.k); aimed = null } else { zoomAt(aimed.x, aimed.y, Math.exp(z * f)); more = true }
-    } else if (roll != null && cur.kind === 'read') {
-      scroll += (roll - scroll) * (1 - Math.exp(-Math.min(50, now - rolled) / 60)); rolled = now
-      if (Math.abs(roll - scroll) < .5) { scroll = roll; roll = null; rest() } else more = true
-    } else if (glide && cur.kind === 'read') {
-      const dt = Math.min(40, now - (glide.last || now - 16)); glide.last = now
-      const s = clamp(scroll + glide.v * dt, 0, maxScroll(cur.page)); glide.v *= Math.exp(-dt / 330)
-      if (s === scroll || Math.abs(glide.v) < .02) { scroll = s; glide = 0; rest() } else { scroll = s; more = true }
-    }
-    if (signsAt < 1 && !move && signs.length) { signsAt = Math.min(1, signsAt + (stillQuery.matches ? 1 : .09)); more = more || signsAt < 1 }
-    draw()
-    more ||= busy
-    if (!move && !aimed && !glide && roll == null && !busy && !fingers.size) overlay(); else quiet()
-    if (more) wake()
+  function pressLine(n, line, again) {
+    const old = note; if (old) { old.remove(); note = null }
+    mark = { id: n.id, line: line.number }
+    const e = note = el('div', 'cnv-note'); e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'About this line'); e.tabIndex = -1
+    const say = SAYS[line.answer || 'none'], top = el('div', 'cnv-top'), sg = el('canvas'), size = 26 * M.b
+    sg.width = sg.height = size * dpr; sg.style.cssText = `width:${size}px;height:${size}px;flex:none`
+    top.append(sg, el('strong', null, say[0])); const x = el('button', 'cnv-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.act = () => closeNote(true); top.append(x); e.append(top)
+    e.append(el('p', null, say[1]))
+    if (line.saw) { const p = el('p', 'cnv-saw' + (line.answer === 'not_true' ? ' cnv-bad' : ''), String(line.saw)); e.append(p) }
+    if (line.firm) e.append(el('p', null, FIRM))
+    if (line.new) e.append(el('p', null, 'This line is new to you.'))
+    if (cur.stage !== 'words') { const text = plainOf(inline(String(line.text || ''))); e.append(el('q', null, text.length > 260 ? text.slice(0, 250).replace(/\s+\S*$/, '') + ' …' : text)) }
+    const row = el('div', 'cnv-row')
+    for (const w of wordsFor(n.id, line.number)) { const b = el('button', 'cnv-b', w); b.type = 'button'; b.act = () => tell(w, n.id, line.number); row.append(b) }
+    if (row.childElementCount) e.append(row)
+    const list = sheetOf(n).beads, i = list.findIndex(b => b.line === line), nav = el('div', 'cnv-row')
+    const step = (label, sign, to) => { const b = el('button', 'cnv-b', sign); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.disabled = !to; b.style.opacity = to ? 1 : .4; b.style.fontWeight = 400; b.act = () => to && nextLine(n, to.line); nav.append(b) }
+    if (list.length > 1) { step('The line before', '↑', list[i - 1]); step('The next line', '↓', list[i + 1]) }
+    if (cur.stage !== 'words') { const b = el('button', 'cnv-b', 'Read it there'); b.type = 'button'; b.act = () => flyTo(n.id + ':' + line.number, { step: true }); nav.prepend(b) }
+    e.append(nav); box.append(e)
+    const screen = ctx; ctx = sg.getContext('2d'); ctx.scale(dpr, dpr); bead(size / 2, size / 2, 9.5 * M.b, { ...line, new: false }, false); ctx = screen
+    placeNote(n, line)
+    requestAnimationFrame(() => e.classList.add('cnv-on'))
+    e.focus({ preventScroll: true }); wake()
   }
-  let ahead = 0
-  function prepare() { // one sheet at a time, while nothing else happens
-    clearTimeout(ahead)
-    ahead = setTimeout(() => {
-      if (move || fingers.size || aimed) return prepare()
-      const p = P.list.find(p => !sheets.has(p)); if (!p || sheets.size > 400) return
-      sheet(p); prepare()
-    }, 30)
+  function nextLine(n, line) {
+    if (cur.stage === 'words') { const m = sheetSpan(n), b = m.a.s.beads.find(b => b.line === line), y = (b.head ? m.a.head.says0 : m.a.head.h + b.y) + m.top - scrollOf(n); if (y < 30 || y > H * .5) { scrolls.set(n.id, lineScroll(n, line.number)); cur.place = placeNow(); placeCards(); placeLayer(); tellPlace() } }
+    pressLine(n, line)
   }
-  function wake() { if (!frame) frame = requestAnimationFrame(step) }
-  function rest() {
-    scroll = Math.round(scroll)
-    signsAt = Math.max(signsAt, .01)
-    const place = placeOf()
-    if (place !== told) {
-      told = place
-      const page = cur.kind === 'whole' ? P.root : cur.page
-      if (options.moved) { const info = { place, page: page.id, reading: cur.kind === 'read' }; queueMicrotask(() => options.moved(info)) }
+  function tellPlace() { const at = { place: cur.place, page: cur.node.id, reading: cur.stage === 'words' }, key = JSON.stringify(at); if (key !== seenPlace) { seenPlace = key; if (typeof moved === 'function') moved(at) } }
+  function placeNote(n, line) {
+    look(); ease(0)
+    const l = labels.find(q => q.n === n), w = note.offsetWidth, h = note.offsetHeight
+    if (!l || !l.sheet) { note.style.left = (W - w) / 2 + 'px'; note.style.top = H - h - 8 + 'px'; return }
+    const i = l.sheet.s.beads.findIndex(b => b.line === line), b = l.sheet.s.beads[i], t = l.sheet.u, p = beadAt(l, b, i, l.sheet.s.beads.length, t, signRoom(n) / l.R)
+    if (t > .5) { // under its line, or above it, so that the line stays in view
+      const y0 = p[1] - 20, y1 = b.head ? l.Y + l.sheet.top + l.sheet.head.h : l.Y + l.sheet.top + l.sheet.head.h + b.end * l.sheet.sx
+      note.style.left = clamp(p[0] + 18, 8, W - w - 8) + 'px'
+      note.style.top = (y1 + 6 + h < H - 4 ? y1 + 6 : y0 - 6 - h > 4 ? y0 - 6 - h : clamp(y1 + 6, 8, H - h - 8)) + 'px'
+    } else {
+      const s = p[0] < W / 2 ? 1 : -1, x = s > 0 ? p[0] + 20 : p[0] - 20 - w
+      if (W > w * 1.8) { note.style.left = clamp(x, 8, W - w - 8) + 'px'; note.style.top = clamp(p[1] - h / 2, 8, H - h - 8) + 'px' }
+      else { note.style.left = clamp(p[0] - w / 2, 8, W - w - 8) + 'px'; note.style.top = (p[1] < H / 2 ? Math.min(p[1] + 18, H - h - 8) : Math.max(8, p[1] - 18 - h)) + 'px' }
     }
-    mirror()
-    wake(); prepare()
   }
 
-  /* --- free movement with fingers, wheel and mouse --- */
-  let aimed = null, settling = 0, lastDir = 0, roll = null, rolled = 0
+  // ---- fingers, mouse and keys
+  const at = (e) => { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) * (W / r.width || 1), (e.clientY - r.top) * (H / r.height || 1)] }
   const fingers = new Map()
-  const nearest = () => { // the words nearest to the middle of the view
-    let best = null, d = 1e18
-    const see = p => {
-      if (p.r0) { const e = Math.max(0, Math.hypot(p.cx - cam.x, p.cy - cam.y) - p.r0) + Math.hypot(p.cx - cam.x, p.cy - cam.y) * .01; if (e < d) { d = e; best = p } }
-      for (const k of p.kids) if (Math.hypot(k.x - cam.x, k.y - cam.y) - k.R < d) see(k)
-    }
-    see(P.root); return best
+  let hold = null, moved0 = false, pinch = null
+  // Inside a longer page, the whole picture lets somebody scroll past.
+  const passes = () => { const d = document.scrollingElement; return cur.stage === 'whole' && d && d.scrollHeight > innerHeight + 2 && H < innerHeight * .95 }
+  const touchWay = () => { box.style.touchAction = passes() ? 'pan-y' : 'none' }
+  function took() { // somebody has taken the picture in their hand
+    if (fly || aim) { const a = aim; fly = null; aim = null; if (a && a.p) cur = { node: a.p.node, stage: 'free', place: '' } }
+    glide = null; resting = false
   }
-  // How far a sheet has opened: 0 in miniature, 1 when it is read. Only the one in the middle of the view opens.
-  const reach = p => { const t = rawReach(p); return t && t * (1 - smooth(Math.hypot(p.cx - cam.x, p.cy - cam.y) / p.r0, .85, 1.2)) }
-  const rawReach = p => clamp(Math.log(p.r0 * cam.k / type.mini) / Math.log(type.read / type.mini), 0, 1)
-  function loosen() { // from a fixed place to free movement
-    move = null; glide = 0; roll = null
-    if (cur.kind === 'read') { scrolls.clear(); scrolls.set(cur.page, scroll); cur.at = { ...here(cur.page), line: cur.line } }
-    if (cur.kind !== 'free') { cur = { kind: 'free', page: cur.page || P.root, was: cur }; signs = []; signsAt = 0 }
+  const isReading = () => cur.stage === 'words' && !aim
+  function loose() { // from standing still to moving freely
+    if (cur.stage !== 'free') { trail = []; cur = { node: cur.node, stage: 'free', place: '' }; closeNote(); setRoads(null); hideOver() }
+  }
+  function scrollBy(d) {
+    const n = cur.node, m = sheetSpan(n), y = scrollOf(n), to = clamp(y + d, 0, m.most)
+    if (note) closeNote()
+    scrolls.set(n.id, to); placeCards(); wake()
+    return to !== y
   }
   function zoomAt(x, y, f) {
-    const q = nearest(), k = clamp(cam.k * f, wholeK() * .8, q ? readK(q) : 1e9)
-    const wx = cam.x + (x - W / 2) / cam.k, wy = cam.y + (y - H / 2) / cam.k
+    const k = clamp(cam.k * f, .82, reads(focusAt()) * 2.4), wx = cam.x + (x - W / 2) / cam.k, wy = cam.y + (y - H / 2) / cam.k
     cam = { x: wx - (x - W / 2) / k, y: wy - (y - H / 2) / k, k }
-    hold()
   }
-  function hold() { // never lose the picture, and find the middle of a page when coming close
-    const w = P.box.w / 2, h = P.box.h / 2, loose = smooth(cam.k / wholeK(), 1, 2.5)
-    cam.x = clamp(cam.x, -w * loose, w * loose); cam.y = clamp(cam.y, -h * loose, h * loose)
-    const q = nearest(); if (!q) return
-    const r = q.r0 * cam.k
-    if (r > type.mini) {
-      const free = (type.read - r) * .9 / cam.k, dx = cam.x - q.cx, dy = cam.y - q.cy, d = Math.hypot(dx, dy)
-      if (d > free) { cam.x = q.cx + dx * free / d; cam.y = q.cy + dy * free / d }
+  function pan(dx, dy) { // a sheet that has been made larger is moved within itself
+    cam.x -= dx / cam.k
+    const n = cur.node, sx = PW * discOf(n).r * cam.k / M.w
+    if (cur.stage === 'free' && sx > .95 && readingFree()) { const m = sheetSpan(n), y = scrollOf(n), to = clamp(y - dy / sx, 0, m.a.h); scrolls.set(n.id, to); if (to !== y) { wake(); return } }
+    cam.y -= dy / cam.k; wake()
+  }
+  box.addEventListener('pointerdown', (e) => {
+    byKeys = false
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (e.target.closest('.cnv-note')) return
+    if (!fingers.size) moved0 = false
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (fingers.size === 1) {
+      const text = e.pointerType === 'mouse' && e.target.closest('.cnv-t')
+      hold = text || e.target.closest('.cnv-cards') ? null : { id: e.pointerId, x: e.clientX, y: e.clientY, t: [], on: false, touch: e.pointerType !== 'mouse' }
+      if (glide) { glide = null; moved0 = true }
+    } else if (fingers.size === 2) {
+      const [a, b] = [...fingers.values()]
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; hold = null; moved0 = true
+      took(); loose()
     }
-  }
-  function settle() { // every movement ends where something can be read
-    settling = 0
-    if (cur.kind !== 'free') return
-    const q = nearest(), t = q ? rawReach(q) : 0, wk = wholeK()
-    if (q && t > 0) { const again = cur.was && cur.was.kind === 'read' && cur.was.page === q ? cur.was.at : {}; if (t > (lastDir > 0 ? .12 : .85)) return goTo({ kind: 'read', page: q, ...again }); if (lastDir > 0 || t > .02) { const p = isLeaf(q) ? q.parent || q : q; if (lastDir < 0) return goTo(p === P.root ? { kind: 'whole' } : { kind: 'area', page: p }); return goTo({ kind: 'read', page: q }) } }
-    if (cam.k < wk * 1.12) return goTo(parsePlace(''))
-    const home = inside()
-    for (const p of [home, ...home.kids]) if (p !== P.root && !isLeaf(p)) {
-      const k = plan(p, false).R / p.R
-      if (Math.abs(Math.log(cam.k / k)) < .14 && Math.hypot(cam.x - p.x, cam.y - p.y) * cam.k < Math.min(W, H) * .16) return goTo({ kind: 'area', page: p })
-    }
-    // Between the circles there is nothing to read: go to what is nearest.
-    let words = 0
-    for (const h of hits) if (h.kind === 'page' && h.named && h.x > 0 && h.x < W && h.y > 0 && h.y < H) words++
-    if (!words && q) { const f = (Math.hypot(q.cx - cam.x, q.cy - cam.y) * cam.k + q.r0 * cam.k) > Math.min(W, H) * .6; if (f) return goTo({ kind: 'free', page: q, cam: { x: q.cx, y: q.cy, k: Math.min(cam.k, type.mini * .98 / q.r0) } }) }
-    cur = { kind: 'free', page: home, cam: { ...cam } }
-    rest()
-  }
-  function inside() { // the page that somebody is in
-    let p = P.root
-    for (;;) {
-      const k = p.kids.find(k => Math.hypot(k.x - cam.x, k.y - cam.y) < k.R && k.R * cam.k > areaR() * (isLeaf(k) ? .55 : .7))
-      if (!k) return p
-      p = k; if (isLeaf(p)) return p
-    }
-  }
-
-  /* --- drawing --- */
-  const X = x => (x - cam.x) * cam.k + W / 2, Y = y => (y - cam.y) * cam.k + H / 2
-  // What appears and goes as somebody comes closer does so at a certain size, in a fifth of a second. So nothing is ever left half visible.
-  let tick = 0, tickAt = 0, tickMs = 16, busy = false
-  function ease(p, key, on) {
-    const e = p.eases ||= {}, v = e[key], want = on ? 1 : 0
-    if (!v || v.tick < tick - 1 || stillQuery.matches) { e[key] = { tick, at: want }; return want }
-    if (v.tick !== tick) { v.tick = tick; const d = tickMs / 190; v.at = v.at < want ? Math.min(want, v.at + d) : Math.max(want, v.at - d) }
-    if (v.at !== want) busy = true
-    return v.at * v.at * (3 - 2 * v.at)
-  }
-  const openness = p => p === P.root ? 1 : isLeaf(p) ? 0 : ease(p, 'open', p === cur.page && cur.kind === 'area' ? p.R * cam.k > plan(p, false).R * .7 : p.R * cam.k > areaR() * .74 && p.r0 * cam.k > label(p).bare.need * .68)
-  const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU) }
-  const rounded = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, Math.max(0, w), Math.max(0, h), Math.max(0, Math.min(r, w / 2, h / 2))) }
-  const faded = (a, f) => { if (a <= .004) return; const o = ctx.globalAlpha; ctx.globalAlpha = o * Math.min(1, a); f(); ctx.globalAlpha = o }
-  const isLit = p => !lit || lit.pages.has(p)
-  const holdsLit = p => !lit || lit.around.has(p)
-  const veil = p => isLit(p) ? 1 : .22
-
-  function draw() {
-    const now = performance.now(); tick++; tickMs = clamp(now - tickAt, 4, 50); tickAt = now; busy = false
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1
-    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H)
-    hits = []
-    const late = [], root = P.root, b = P.box, k = cam.k
-    if (!single()) {
-      const w = b.w * k, h = b.h * k
-      rounded(X(0) - w / 2, Y(0) - h / 2, w, h, b.corner * k)
-      ctx.fillStyle = theme.whole; ctx.fill(); ctx.strokeStyle = theme.edge; ctx.lineWidth = 1; ctx.stroke()
-      hits.push({ kind: 'page', page: root, key: 'whole', label: '', x: X(0), y: Y(0), w, h, act: () => goTo({ kind: 'whole' }), back: true })
-      inner(root, 1, late)
-    } else { late.push([root, () => words(root, 1)]); ctx.fillStyle = tone(theme, HUES[0], 1); ctx.fillRect(0, 0, W, H) }
-    const at = cur.kind === 'whole' || cur.kind === 'free' && !cur.page ? null : cur.page
-    if (at && cur.kind === 'area' && !lit) { circle(X(at.x), Y(at.y), at.R * k); ctx.strokeStyle = theme.ink; ctx.lineWidth = 2.5; ctx.stroke() }
-    if (hover && cur.kind !== 'read' && hover !== root) { circle(X(hover.x), Y(hover.y), hover.R * k); ctx.strokeStyle = theme.ink; ctx.lineWidth = 1.5; ctx.stroke() }
-    const signed = signs.length && signsAt > 0 && !lit
-    // First what lies elsewhere, then the signs, and on top the page that somebody is at.
-    const here = signed && cur.kind === 'area' ? new Set(P.list.filter(p => chain(p).includes(cur.page))) : null
-    const lay = test => { for (const n of [1, 2]) for (const l of late) if (l[n] && test(l[0])) l[n]() }
-    if (here) { lay(p => !here.has(p)); faded(signsAt, drawSigns); lay(p => here.has(p)) } else lay(() => true)
-    if (signed && cur.kind === 'read') faded(signsAt, drawSigns)
-    slots()
-  }
-
-  // What lies inside a page: its middle, the roads around that, and the pages that belong to it.
-  function inner(p, vis, late) {
-    const k = cam.k, o = openness(p), x = X(p.cx), y = Y(p.cy), r = p.r0 * k
-    const seen = lerp(.55, 1, o) * vis
-    faded(seen, () => {
-      if (x + r > 0 && x - r < W && y + r > 0 && y - r < H) {
-        ctx.fillStyle = tone(theme, p.hue, p.depth + 1)
-        circle(x, y, r); ctx.fill()
-        if (o > 0) faded(o, () => { ctx.strokeStyle = theme.edge; ctx.lineWidth = 1; ctx.stroke() })
-        if (p.kids.length > 1 && o > 0 && r > 24) faded(o * .8, () => { // a hand, as on a clock, that points to where one begins
-          const a = p.kids[0].spot.a, q = clamp(r * .1, 4.5, 8), at = (d, t) => [x + Math.cos(a) * d - Math.sin(a) * t, y + Math.sin(a) * d + Math.cos(a) * t]
-          ctx.beginPath(); ctx.moveTo(...at(r - 3, 0)); ctx.lineTo(...at(r - 3 - q, q * .95)); ctx.lineTo(...at(r - 3 - q, -q * .95)); ctx.closePath(); ctx.fillStyle = deep(theme, p.hue); ctx.fill()
-        })
-        if (o >= .5) hits.push({ kind: 'page', page: p, key: 'words:' + p.id, named: true, x, y, r, middle: true, act: () => goTo({ kind: 'read', page: p }) })
-      }
-    })
-    if (o > .02 && p.roads.length) faded(o * (lit ? .35 : 1), () => {
-      for (const strong of [false, true]) for (const q of p.roads) {
-        const on = hover && (q.x === hover || q.y === hover)
-        if (on !== strong && !(on === null && !strong)) continue
-        ctx.strokeStyle = on ? theme.ink : theme.dark ? 'rgba(235,225,255,.34)' : 'rgba(74,58,92,.36)'
-        line(q.pts, 0, Math.max(1, Math.min(p.laneStep * k * .85, 9) * (.25 + .75 * Math.sqrt(q.n / P.busiest))))
-      }
-    })
-    // The roads of the page that somebody is at, or points to. The circles are drawn over them, so they never cross words.
-    const at = cur.kind === 'whole' ? null : cur.page
-    if (o > .5 && !lit) for (const [q, alpha] of [[at, 1], [hover !== at && hover, .9]]) if (q && q !== P.root) {
-      ctx.save(); if (p !== P.root) { circle(X(p.x), Y(p.y), p.R * k); ctx.clip() }
-      ownRoads(q, alpha * smooth(o, .5, 1)); ctx.restore()
-    }
-    for (const c of p.kids) {
-      const cx = X(c.x), cy = Y(c.y), cr = c.R * k
-      if (cr < .7 || cx + cr < -60 || cx - cr > W + 60 || cy + cr < -40 || cy - cr > H + 60) continue
-      const v = lerp(.5, 1, o) * vis * (holdsLit(c) ? 1 : .35)
-      faded(v, () => {
-        circle(cx, cy, cr); ctx.fillStyle = tone(theme, c.hue, c.depth); ctx.fill()
-        ctx.strokeStyle = theme.edge; ctx.lineWidth = 1; if (cr > 4) ctx.stroke()
-      })
-      if (o >= .5) hits.push({ kind: 'page', page: c, key: 'page:' + c.id, named: true, x: cx, y: cy, r: cr, act: () => visit(c) })
-      if (c.kids.length && cr > 7) inner(c, v, late)
-      if (lit && isLit(c) && !(c.kids.length && openness(c) > .5)) late.push([c, () => { circle(cx, cy, cr + 2); ctx.strokeStyle = theme.dark ? '#ffd84d' : '#e0a100'; ctx.lineWidth = 4; ctx.stroke() }])
-      late.push([c, () => words(c, lit && isLit(c) ? 1 : vis * o)])
-      if (cr > 7) late.push([c, null, () => marks(c, cx, cy, cr, c.marks, vis * lerp(.0, 1, o) * (c.r0 && isLeaf(c) ? 1 - smooth(reach(c), .1, .6) : 1), 'mark:')])
-    }
-    if (lit && isLit(p) && o > .5) late.push([p, () => { circle(x, y, r + 2); ctx.strokeStyle = theme.dark ? '#ffd84d' : '#e0a100'; ctx.lineWidth = 4; ctx.stroke() }])
-    if (o > .5) late.push([p, null, () => marks(p, x, y, r, p.own, vis * o * (1 - smooth(reach(p), .1, .6)), 'own:')])
-    if (p === P.root) late.push([p, () => words(p, 1)])
-  }
-  function visit(p) {
-    if (cur.page === p.parent || cur.kind === 'whole') trail.delete((p.parent || p).id); else trail.clear()
-    if (isLeaf(p)) return goTo({ kind: 'read', page: p })
-    goTo({ kind: 'area', page: p })
-  }
-  function line(pts, off, width) {
-    if (pts.length < 2) return
-    ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath()
-    let px = 0, py = 0
-    for (let i = 0; i < pts.length; i++) {
-      let x = X(pts[i].x), y = Y(pts[i].y)
-      if (off) {
-        const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1
-        x += -(b.y - a.y) / l * off; y += (b.x - a.x) / l * off
-      }
-      if (!i) ctx.moveTo(x, y); else if (i === 1 || Math.abs(x - px) + Math.abs(y - py) > .7 || i === pts.length - 1) ctx.lineTo(x, y); else continue
-      px = x; py = y
-    }
-    ctx.stroke()
-  }
-  function ownRoads(p, alpha) {
-    if (reach(p) >= .999) return
-    p.own_ ||= [...new Set([...p.out, ...p.in])].map(q => ({ q, pts: road(p, q) }))
-    const n = p.own_.length
-    faded(alpha * (1 - smooth(reach(p), .5, 1)), () => p.own_.forEach((r, i) => {
-      const off = (i - (n - 1) / 2) * Math.min(4.5, (type.phone ? 12 : 18) / n)
-      ctx.strokeStyle = theme.halo; line(r.pts, off, type.phone ? 3.2 : 4.6)
-      ctx.strokeStyle = deep(theme, r.q.hue); line(r.pts, off, type.phone ? 1.8 : 2.6)
-    }))
-  }
-  // Signs of what needs somebody: a cross that isn't true, a question that is open, a star for what is new.
-  function icon(kind, x, y, r) {
-    if (kind === 'wrong' || kind === 'ask' || kind === 'fresh') {
-      if (kind === 'fresh') { ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i * TAU / 16 - Math.PI / 2, d = i % 2 ? r * .74 : r * 1.12; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) } ctx.closePath() }
-      else if (kind === 'ask') rounded(x - r, y - r, r * 2, r * 2, r * .62)
-      else circle(x, y, r)
-      ctx.fillStyle = kind === 'wrong' ? theme.red : kind === 'ask' ? theme.ask : theme.fresh; ctx.fill()
-      const light = theme.dark && kind !== 'wrong' ? '#17151d' : '#fff'
-      ctx.strokeStyle = light; ctx.fillStyle = light; ctx.lineCap = 'round'
-      if (kind === 'wrong') { const d = r * .38; ctx.lineWidth = Math.max(1, r * .26); ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke() }
-      else if (kind === 'ask') { ctx.font = `700 ${r * 1.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('?', x, y + r * .54); ctx.textAlign = 'left' }
-      else { ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 - Math.PI / 2, d = i % 2 ? r * .2 : r * .62; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) } ctx.fill() }
-    }
-  }
-  const TELL = { wrong: 'Something here isn’t true', ask: 'Something here is still open', fresh: 'Something here is new' }
-  function marks(p, x, y, r, which, alpha, key) {
-    const list = ['wrong', 'ask', 'fresh'].filter(m => which[m])
-    if (!list.length || alpha < .02 || (lit && !isLit(p))) return
-    const b = clamp(r * .15, 4.5, type.phone ? 10 : 12)
-    if (r > type.read) return
-    list.forEach((m, i) => {
-      const a = Math.PI / 2 - (i - (list.length - 1) / 2) * 2.5 * b / r, bx = x + Math.cos(a) * r, by = y + Math.sin(a) * r
-      if (bx < -20 || bx > W + 20 || by < -20 || by > H + 20) return
-      faded(alpha, () => { circle(bx, by, b + 1.8); ctx.fillStyle = theme.halo; ctx.fill(); icon(m, bx, by, b) })
-      if (alpha > .5 && b >= 6) hits.push({ kind: 'mark', key: key + m + ':' + p.id, label: `${TELL[m]}: ${plainTitle(p)}`, x: bx, y: by, r: b + 2, act: () => findMark(p, m, key === 'own:') })
-    })
-  }
-  function findMark(p, m, own) { // straight to the first thing that a sign is about
-    const has = q => m === 'wrong' ? q.wrong.length : m === 'ask' ? q.open.length : q.fresh || q.newLines.length
-    const look = q => { if (has(q)) return q; if (own) return null; for (const c of q.kids) { const f = look(c); if (f) return f } return null }
-    const q = look(p); if (!q) return
-    if (m === 'wrong') goTo({ kind: 'read', page: q, line: q.wrong[0].number })
-    else if (m === 'fresh' && !q.fresh) goTo({ kind: 'read', page: q, line: q.newLines[0].number })
-    else goTo({ kind: 'read', page: q })
-  }
-  // True is full, not true is a red cross, can't tell is half full, not tried is empty. Firm lines are square.
-  function bead(l, x, y, r, hue, lift) {
-    const shape = q => { if (l.firm) { ctx.beginPath(); ctx.rect(x - q * .92, y - q * .92, q * 1.84, q * 1.84) } else circle(x, y, q) }
-    const ink = deep(theme, hue)
-    if (lift) { shape(r + 3.5); ctx.fillStyle = theme.dark ? '#ffd84d' : '#ffc400'; ctx.fill() }
-    shape(r); ctx.fillStyle = l.answer === 'true' ? ink : l.answer === 'not_true' ? theme.red : theme.paper; ctx.fill()
-    ctx.strokeStyle = l.answer === 'not_true' ? theme.red : ink; ctx.lineWidth = Math.max(1, r * .24); ctx.stroke()
-    const light = theme.dark && l.answer !== 'not_true' ? '#17151d' : '#fff'
-    if (l.answer === 'not_true') { const d = r * .42; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, r * .3); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke() }
-    if (l.answer === 'true' && r > 5) { ctx.strokeStyle = light; ctx.lineWidth = r * .28; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - r * .42, y + r * .02); ctx.lineTo(x - r * .1, y + r * .36); ctx.lineTo(x + r * .45, y - r * .34); ctx.stroke() }
-    if (l.answer === 'cannot_tell') { ctx.save(); shape(r); ctx.clip(); ctx.fillStyle = ink; ctx.fillRect(x - r, y - r, r, r * 2); ctx.restore() }
-  }
-  const beadTells = l => ({ true: 'True', not_true: 'Not true', cannot_tell: 'Can’t tell' }[l.answer] || 'Not tried yet') + ': ' + l.text.replace(/[*`]|\]\([^)]*\)|\[/g, '')
-
-  /* The words of a page: from its name alone, over its sheet in miniature, to the sheet that is read.
-     Everything moves from one to the other, and nothing is swapped. */
-  function words(p, vis) {
-    if (vis < .01) return
-    const k = cam.k, root = p === P.root, leaf = isLeaf(p), l = label(p)
-    const o = leaf ? 0 : openness(p), R = p.R * k, rho = (p.r0 || p.R) * k
-    let x = X(leaf ? p.x : lerp(p.x, p.cx, o)), y = Y(leaf ? p.y : lerp(p.y, p.cy, o))
-    const size = leaf ? R : lerp(R, rho, o)
-    if (x + size < -80 || x - size > W + 80 || y + size < -60 || y - size > H + 60) return
-    const fits = (r, need, key) => ease(p, key, r > need)
-    const marked = leaf && (p.marks.wrong || p.marks.ask || p.marks.fresh) ? 9 : 0, raise = marked ? clamp(l.full ? l.full.need * 1.3 - R : 0, 0, marked) : 0
-    const nameFar = fits(R, l.bare.need, 'name'), nameNear = leaf ? 0 : fits(rho, 0, 'near')
-    let na = leaf ? nameFar : lerp(nameFar, root ? 1 : nameNear, o)
-    let beside = 0
-    if (p.perch && nameFar < 1 && (p.parent === P.root || p.parent.R * k > type.area * .97)) { beside = 1 - nameFar; na = lerp(1, na, o) }
-    else if (p.depth === 1) na = Math.max(na, 1 - o) // the parts of the whole always have their names
-    const l1 = l.full || l.bare, s0 = Math.max(7.2 * type.said, (l1.h + 62) / 1.42, (l1.w + 16) / 1.18) // from this size on the sheet can be seen
-    const farSaid = l.full ? fits(R, l.full.need + marked, 'said') : 0
-    let q = leaf || !l.full ? farSaid : lerp(farSaid, fits(rho, l.full.need, 'nearSaid'), o)
-    const near = leaf || root ? 1 : smooth(o, .6, 1), t = near ? reach(p) : 0, e = smooth(t)
-    const pp = ease(p, 'sheet', near > .5 && rho > s0) * near
-    const dim = veil(p), h = lerp(l.bare.h, l.full ? l.full.h : l.bare.h, q)
-    const wp = 1.18 * rho, sh = pp > 0 ? sheet(p) : null, padT = Math.max(8, rho * .08)
-    // The sheet in miniature is as high as what is on it.
-    const issues = sh ? attention(p, x, 0, rho, 0) * (1 - smooth(t, 0, .3)) : 0, fold = sh ? folded(p, sh, wp - padT * 2, Math.max(16, 1.42 * rho - padT * 2 - h - 10 - issues)) : null
-    const hp = sh ? padT * 2 + h + issues + (fold.h ? 10 + fold.h : 0) : 0
-    const s = scrolls.has(p) ? scrolls.get(p) : cur.page === p && cur.kind === 'read' ? scroll : 0
-    const sx = x - type.sheet.width / 2, sy = sh ? y - H / 2 + topPad(p) - s : 0
-    if (beside) { x += p.perch[0] * (R + l.bare.w / 2 + 5) * beside; y += p.perch[1] * (R + l.bare.h / 2 + 2) * beside }
-    const clip = sh && t > 0 && t < 1
-    let ly = y - raise * farSaid
-    if (t === 0 && !pp) {
-      // Where the sentence would be cut off by the edge of the screen, the name alone moves to where it can be read.
-      const lw = lerp(l.bare.w, l.full ? l.full.w : l.bare.w, farSaid || q) / 2, inside = Math.min(x - lw, W - x - lw, ly - h / 2, H - ly - h / 2) > 1
-      const whole = ease(p, 'whole', inside), bw = l.bare.w / 2 + 6, bh = l.bare.h / 2 + 5
-      if (whole < 1) {
-        const nx = clamp(x, bw, W - bw), ny = clamp(y, bh, H - bh), free = Math.hypot(nx - x, ny - y) + Math.min(l.bare.need, size) * .9 < size && !beside
-        vis *= Math.max(whole, ease(p, 'moved', free))
-        x = lerp(nx, x, whole); ly = lerp(ny, ly, whole); q *= whole
-      }
-    }
-    if (signs.length && signsAt > 0 && cur.kind === 'area' && t === 0) { // nor does a name show under a sign
-      const lw = lerp(l.bare.w, l.full ? l.full.w : l.bare.w, q) / 2, cy = sh ? lerp(ly, y - hp / 2 + padT + h / 2, pp) : ly
-      for (const g of signs) if (g.x < x + lw && g.x + g.w > x - lw && g.y < cy + h / 2 && g.y + g.h > cy - h / 2) { vis *= 1 - signsAt; break }
-    }
-    if (vis < .01) return
-    if (sh) {
-      const top = y - hp / 2
-      ly = lerp(y, top + padT + h / 2, pp)
-      if (clip) { ctx.save(); circle(x, y, rho - 1); ctx.clip() }
-      const px = lerp(x - wp / 2, sx, e), py = lerp(top, sy, e), pw = lerp(wp, type.sheet.width, e), ph = lerp(hp, sh.h, e * e)
-      faded(pp * vis * lerp(1, dim, .7), () => {
-        rounded(px, py, pw, ph, 5); ctx.fillStyle = theme.paper; ctx.fill()
-        if (t >= 1) { ctx.strokeStyle = theme.edge; ctx.lineWidth = 1; ctx.stroke() }
-      })
-      attention(p, x, top + padT + h + 8, rho, pp * vis * (1 - smooth(t, 0, .3)))
-      faded(pp * vis * dim, () => body(p, sh, { x, y, t, e, sx, sy, top: top + padT + h + 10 + issues, s0: fold.s }))
-    }
-    // The name and the first sentence, word by word
-    const ink = theme.ink, draws = (toks, bare, full, to, from, size1, mix, alpha) => {
-      if (alpha < .01) return
-      ctx.fillStyle = ink
-      faded(alpha * vis * (lit && t < .5 ? Math.max(dim, .3) : lit ? .35 : 1), () => {
-        const f = lerp(1, size1 / from, e)
-        toks.forEach((tk, i) => {
-          const a = bare ? bare[i] : full[i], b = full ? full[i] : a, w = to && to[i]
-          if (!a || !b) return
-          let wx = x + lerp(a.x, b.x, mix), wy = ly + lerp(a.y, b.y, mix)
-          if (w && e) { wx = lerp(wx, sx + w.x, e); wy = lerp(wy, sy + w.y, e) }
-          if (wy < -30 || wy > H + 40) return
-          if (f === 1) { ctx.font = fontOf(from, tk.run); ink_(tk.run, e, wx, wy, tk.text, a.w) }
-          else { ctx.save(); ctx.translate(wx, wy); ctx.scale(f, f); ctx.font = fontOf(from, tk.run); ink_(tk.run, e, 0, 0, tk.text, a.w); ctx.restore() }
-        })
-      })
-    }
-    const halo = beside && (p.perch[0] || p.perch[1]) ? tone_(p.parent) : null
-    const ink_ = (run, e, wx, wy, text, w) => {
-      if (halo) { ctx.strokeStyle = halo; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(text, wx, wy) }
-      const go = run.href && e > .5 && target(p, run.href)
-      if (go) { ctx.fillStyle = theme.link; ctx.fillRect(wx, wy + 2, w, 1) } else ctx.fillStyle = ink
-      ctx.fillText(text, wx, wy)
-    }
-    draws(l.title, l.bare.pos[0], l.full && l.full.pos[0], sh && sh.title, type.name, sh ? sh.h1 : type.name, q, Math.max(na, pp))
-    if (l.full) draws(l.said, null, l.full.pos[1], sh && sh.said, type.said, type.body, 1, smooth(q, .35, 1) || (t > .5 ? 1 : 0))
-    if (clip) ctx.restore()
-    if (t >= 1 && l.full) l.said.forEach((tk, i) => { const go = tk.run.href && target(p, tk.run.href), w = sh.said[i]; if (go && w) linkHit(go, tk.text, sx + w.x, sy + w.y - type.body, w.w, type.body * 1.5) })
-    if (sh) beads(p, sh, { x, y, rho, t, e, alpha: pp * vis })
-    else if (lit && isLit(p)) beads(p, null, { x, y, rho: leaf ? R : lerp(R, rho, o), t: 0, e: 0, alpha: 1 })
-  }
-  const tone_ = p => p === P.root ? theme.whole : tone(theme, p.hue, p.depth)
-  // On a sheet in miniature: what it is that needs somebody.
-  const lineText = (l, x, y) => { for (const i of l.items) ctx.fillText(i.text, x + i.x, y) }
-  function attention(p, x, y, rho, alpha) {
-    if (!(p.own.wrong || p.own.ask || p.own.fresh) || rho < type.mini * .5) return 0
-    if (!p.about || p.about.type !== type) {
-      const cut = s => { s = s.replace(/[*`]|\]\([^)]*\)|\[/g, ''); if (s.length <= 74) return s; return s.slice(0, s.lastIndexOf(' ', 70)) + ' …' }
-      const list = []
-      if (p.wrong[0]) list.push(['wrong', 'Not true: ' + cut(p.wrong[0].text)])
-      if (p.open[0]) list.push(['ask', cut(String(p.open[0].text))])
-      if (p.fresh) list.push(['fresh', 'This page is new.']); else if (p.newLines[0]) list.push(['fresh', 'New: ' + cut(p.newLines[0].text)])
-      p.about = list.slice(0, 2).map(([kind, t]) => ({ kind, lines: wrap(tokens([{ text: t }]), type.mini * .66, type.said) })); p.about.type = type
-    }
-    // As many as there is room for, with some of the sheet still to be seen.
-    const lh = type.said * 1.25, l = label(p), room = 1.42 * rho - 26 - (l.full || l.bare).h - 34, some = []
-    let tall = 0
-    for (const a of p.about) if (tall + a.lines.length * lh + 5 < room) { some.push(a); tall += a.lines.length * lh + 5 }
-    const show = ease(p, 'about', some.length > 0)
-    if (!some.length) return 0
-    let h = 0
-    faded(alpha * show, () => { for (const a of some) {
-      const w = Math.max(...a.lines.map(l => l.w)) + 24, x0 = x - w / 2
-      icon(a.kind, x0 + 8, y + h + lh * .55, 7.5); ctx.fillStyle = theme.ink; ctx.font = fontOf(type.said, {})
-      for (const l of a.lines) { lineText(l, x0 + 24, y + h + lh * .82); h += lh }
-      h += 5
-    } })
-    return (tall + 4) * show
-  }
-  // Everything on a sheet apart from its name and first sentence. Small, it is folded into columns; coming closer, these slide under each other.
-  function folded(p, sh, wide, room) {
-    if (!sh.small) return { s: .1, h: 0 }
-    if (!sh.cols) {
-      const w = type.mini * 1.18 - 20, h = Math.max(40, type.mini * 1.32 - (label(p).full || label(p).bare).h - 26)
-      const c = clamp(Math.ceil(Math.sqrt(sh.small * w / (sh.w * h)) - .15), 1, 6)
-      sh.cols = [sh.from]
-      for (let j = 1; j < c; j++) { const ideal = sh.from + sh.small * j / c, l = sh.lines.find(l => l.top >= ideal - 2); if (l && l.top > sh.cols[sh.cols.length - 1]) sh.cols.push(l.top) }
-      sh.cols.push(sh.h)
-    }
-    const c = sh.cols.length - 1, tall = Math.max(...sh.cols.slice(1).map((y, j) => Math.min(y, sh.h - type.pad) - sh.cols[j]))
-    const s = Math.max(.01, Math.min(wide / (c * sh.w), room / tall, .8))
-    return { s, h: tall * s }
-  }
-  function body(p, sh, v) {
-    if (!sh.small) return
-    const s0 = v.s0, c = sh.cols.length - 1
-    const s = v.t >= 1 ? 1 : Math.exp(lerp(Math.log(s0), 0, v.e)), tx = smooth(v.t, .4, .95), ty = smooth(v.t, 0, .55)
-    const x0 = lerp(v.x - c * sh.w * s0 / 2, v.sx, v.e), y0 = lerp(v.top, v.sy + sh.from, v.e), colour = { red: theme.red, fresh: theme.fresh }
-    const lines = lit && lit.pages.get(p)
-    for (let j = 0; j < c; j++) {
-      const a = sh.cols[j], z = sh.cols[j + 1], cx = x0 + j * sh.w * s * (1 - tx), cy = y0 + (a - sh.from) * s * ty
-      if (cy > H || cy + (z - a) * s < 0 || cx > W || cx + sh.w * s < 0) continue
-      const sy = y => cy + (y - a) * s
-      if (j && v.t > 0 && v.t < 1) { ctx.fillStyle = theme.paper; ctx.fillRect(cx + 1, cy - 2 * s, sh.w * s - 2, (z - a) * s) }
-      for (const b of sh.boxes) {
-        const from = Math.max(b.y, a), to = Math.min(b.y + b.h, z); if (to <= from || sy(from) > H || sy(to) < 0) continue
-        const bx = cx + b.x * s, bw = Math.max(b.w * s, .6), bh = Math.max((to - from) * s, .6)
-        if (b.kind === 'quote' || b.kind === 'rule') { ctx.fillStyle = b.kind === 'rule' ? theme.edge : tone(theme, p.hue || HUES[6], 3); ctx.fillRect(bx, sy(from), bw, bh) }
-        else {
-          rounded(bx, sy(from), bw, bh, 9 * s); ctx.fillStyle = b.kind === 'code' ? theme.code : tone(theme, p.hue || [.93, .02, 80], 1, theme.dark ? .75 : .38); ctx.fill()
-          if (b.kind === 'wrong' || b.kind === 'ask' || b.kind === 'unsure') { ctx.fillStyle = b.kind === 'wrong' ? theme.red : theme.ask; ctx.fillRect(bx, sy(from), Math.max(4 * s, .8), bh) }
-        }
-      }
-      if (lines) for (const b of sh.beads) if (lines.has(b.line.number) && b.from >= a && b.from < z) { ctx.fillStyle = theme.lit; rounded(cx + 28 * s, sy(b.from) - 3 * s, (sh.w - 28 - type.pad * .5) * s, Math.max(3, (Math.min(b.to, z) - b.from - 4) * s), 6 * s); ctx.fill() }
-      for (const b of sh.beads) if (b.line.new && v.t > 0 && b.from >= a && b.from < z && !lit) { ctx.fillStyle = theme.fresh; ctx.fillRect(cx + 1 * s, sy(b.from), 4 * s, (Math.min(b.to, z) - b.from - 8) * s) }
-      let on = null
-      for (const l of sh.lines) {
-        if (l.top < a || l.top >= z) continue
-        const y = sy(l.base), px = l.size * s
-        if (y < -6 || y - px > H + 6) continue
-        let dim = 1
-        if (lines) { on = sh.beads.find(b => lines.has(b.line.number) && l.top >= b.from - 4 && l.top < b.to - 4); dim = on ? 1 : .35 }
-        const ta = s === 1 ? 1 : smooth(px, 4, 5.6)
-        if (ta < 1) faded((1 - ta) * dim, () => { ctx.fillStyle = theme.line; const g = l.segs[0], n = l.segs[l.segs.length - 1], th = Math.max(.7, px * (l.size > type.body * 1.1 ? .6 : .36)); ctx.fillRect(cx + g.x * s, y - px * .34 - th / 2, Math.max(1, (n.x + n.w - g.x) * s), th) })
-        if (ta > 0) faded(ta * dim, () => {
-          if (s !== 1) { ctx.save(); ctx.translate(cx, y); ctx.scale(s, s) }
-          const ox = s === 1 ? cx : 0, oy = s === 1 ? y : 0
-          for (const g of l.segs) {
-            const go = g.run.href && target(p, g.run.href)
-            ctx.font = fontOf(l.size, g.run)
-            if (g.run.code && g.w && l.size >= type.body * .9) { ctx.fillStyle = theme.code; ctx.beginPath(); ctx.roundRect(ox + g.x - 2, oy - l.size * .82, g.w + 4, l.size * 1.12, 4); ctx.fill() }
-            ctx.fillStyle = go ? theme.link : g.colour ? colour[g.colour] : g.soft ? theme.soft : theme.ink
-            ctx.fillText(g.text, ox + g.x, oy)
-            if (go) { ctx.fillRect(ox + g.x, oy + 2.5, g.w, 1); if (s === 1) linkHit(go, g.text, cx + g.x, y - l.size, g.w, l.size * 1.45) }
-          }
-          if (s !== 1) ctx.restore()
-        })
-      }
-      if (v.t > .3) for (const i of sh.icons) if (i.y >= a - 40 && i.y < z) faded(smooth(v.t, .3, .7), () => { if (i.kind === 'wrong' || i.kind === 'ask' || i.kind === 'fresh') icon(i.kind, cx + i.x * s, sy(i.y), 9 * s); else bead({ answer: { true: 'true', unsure: 'cannot_tell' }[i.kind] }, cx + i.x * s, sy(i.y), 7 * s, p.hue) })
-    }
-  }
-  function target(p, href) { // what a link in the words leads to, if it leads anywhere
-    const id = resolve(p.id, href)
-    if (id != null && P.pages.has(id)) return P.pages.get(id)
-    return /^(https?:|mailto:)/i.test(href) ? href : null
-  }
-  function linkHit(go, text, x, y, w, h) {
-    if (y > H || y + h < 0) return
-    hits.push({ kind: 'link', key: `link:${hits.length}`, label: typeof go === 'string' ? `${text}, a website` : text, x: x + w / 2, y: y + h / 2, w, h, box: true, act: () => typeof go === 'string' ? open(go, '_blank', 'noopener,noreferrer') : visitLink(go) })
-  }
-  const visitLink = q => goTo(q === P.root ? { kind: 'whole' } : isLeaf(q) ? { kind: 'read', page: q } : { kind: 'area', page: q })
-  function beads(p, sh, v) {
-    const n = p.lines.length; if (!n || v.alpha < .02) return
-    const e = smooth(v.t, .2, .8), lines = lit && lit.pages.get(p), step = TAU / n
-    const small = clamp(v.rho * step * .34, 1.6, type.phone ? 4.2 : 5), big = 7.5
-    p.lines.forEach((l, i) => {
-      const on = lines && lines.has(l.number); if (lit && !on && !sh) return
-      const a = -Math.PI / 2 + (i + .5) * step
-      let x = v.x + Math.cos(a) * v.rho, y = v.y + Math.sin(a) * v.rho, r = on ? Math.max(small, 4) : small
-      if (sh && e) { const b = sh.beads.find(b => b.line === l); if (b) { x = lerp(x, v.x - type.sheet.width / 2 + b.x, e); y = lerp(y, v.y - H / 2 + topPad(p) - (scrolls.has(p) ? scrolls.get(p) : cur.page === p && cur.kind === 'read' ? scroll : 0) + b.y, e); r = lerp(r, big, e) } else r *= 1 - e }
-      if (x < -20 || x > W + 20 || y < -20 || y > H + 20 || r < .5) return
-      faded(v.alpha * (lit && !on ? .3 : 1), () => bead(l, x, y, r, p.hue, on))
-      if (v.alpha > .6 && r > 2.4) hits.push({ kind: 'bead', key: `bead:${p.id}:${l.number}`, label: beadTells(l), x, y, r: Math.max(r + 2, 6), act: () => goTo(cur.kind === 'read' && cur.page === p && cur.line === l.number ? { kind: 'read', page: p, ...here(p) } : { kind: 'read', page: p, line: l.number, ...(cur.kind === 'read' && cur.page === p ? here(p) : {}) }) })
-    })
-  }
-  const here = p => { const s = sheet(p), y = scroll - topPad(p); let row = null; for (const r of s.rows) if (!row || r.y <= y + 80) row = r; return row ? { row: row.row, off: y - row.y } : {} }
-
-  function drawSigns() {
-    const p = cur.page, reading = cur.kind === 'read', px = X(p.x), py = Y(p.y), R = p.R * cam.k, sheetW = type.sheet.width / 2
-    const shift = s => s.side || !reading ? 0 : s.below ? topPad(p) + sheet(p).h - scroll : -scroll
-    for (const s of signs) { // the road from the page to the sign, and on to where it leads
-      const y = s.y + shift(s) + s.h / 2, near = s.side < 0 ? s.x + s.w : s.x, far = s.side < 0 ? 0 : W
-      ctx.beginPath()
-      if (reading && s.side) { ctx.moveTo(W / 2 + s.side * sheetW, y); ctx.lineTo(far, y) }
-      else if (reading) { ctx.moveTo(s.x + s.w / 2, topPad(p) - scroll + (s.below ? sheet(p).h : 0)); ctx.lineTo(s.x + s.w / 2, y) }
-      else if (s.side) { const a = Math.atan2(y - py, near - px), rx = px + Math.cos(a) * R, ry = py + Math.sin(a) * R; ctx.moveTo(rx, ry); ctx.bezierCurveTo((rx + near) / 2, ry, (rx + near) / 2, y, near, y); ctx.lineTo(far, y) }
-      else { const mx = s.x + s.w / 2, d = Math.sqrt(Math.max(0, R * R - (mx - px) ** 2)); ctx.moveTo(mx, py + (s.up ? -d : d)); ctx.lineTo(mx, y) }
-      ctx.lineCap = 'butt'; ctx.strokeStyle = theme.halo; ctx.lineWidth = 5.5; ctx.stroke(); ctx.strokeStyle = deep(theme, s.page.hue); ctx.lineWidth = 3; ctx.stroke()
-    }
-    for (const s of signs) {
-      const y = s.y + shift(s)
-      if (y > H || y + s.h < 0) continue
-      rounded(s.x, y, s.w, s.h, 10); ctx.fillStyle = tone(theme, s.page.hue, 1); ctx.fill(); ctx.strokeStyle = deep(theme, s.page.hue); ctx.lineWidth = hoverSign === s ? 3 : 1.5; ctx.stroke()
-      ctx.fillStyle = theme.ink
-      let ty = y + 8
-      for (const l of s.title) { ty += (type.said + 1) * 1.25; ctx.font = fontOf(type.said + 1, { bold: true }); lineText(l, s.x + 12, ty - type.said * .32) }
-      ty += 2
-      for (const l of s.text) { ty += type.said * 1.28; ctx.font = fontOf(type.said, {}); lineText(l, s.x + 12, ty - type.said * .32) }
-      hits.push({ kind: 'sign', key: 'sign:' + s.page.id, sign: s, label: `${plainTitle(s.page)}. ${s.words}`, x: s.x + s.w / 2, y: y + s.h / 2, w: s.w, h: s.h, box: true, act: () => visitLink(s.page) })
-    }
-  }
-  let hoverSign = null
-
-  /* --- real buttons, for the keyboard, for reading aloud, and for whoever uses the picture --- */
-  const slotEls = new Map(), hitEls = new Map()
-  function slots() {
-    const want = new Set(), p = cur.page
-    if (cur.kind === 'read' && reach(p) > .97) {
-      const s = sheet(p), x0 = X(p.cx) - type.sheet.width / 2, y0 = Y(p.cy) - H / 2 + topPad(p) - (scrolls.get(p) ?? scroll)
-      for (const b of s.slots) {
-        const y = y0 + b.y; if (y > H || y + b.h < 0) continue
-        const key = `${p.id} ${b.line} ${b.word}`; want.add(key)
-        let el = slotEls.get(key)
-        if (!el) {
-          el = document.createElement('button'); el.type = 'button'; el.className = 'press'; el.textContent = b.word
-          el.addEventListener('click', () => { if (dragged) return; if (options.press) { if (b.line == null) options.press(b.word, p.id); else options.press(b.word, p.id, b.line) } })
-          slotEls.set(key, el); over.appendChild(el)
-        }
-        el.style.cssText = `left:${x0 + b.x}px;top:${y}px;width:${b.w}px;height:${b.h}px;font-size:${type.said}px`
-      }
-    }
-    for (const [key, el] of slotEls) if (!want.has(key)) { if (el === shade.activeElement) box.focus({ preventScroll: true }); el.remove(); slotEls.delete(key) }
-  }
-  function overlay() {
-    over.style.opacity = 1
-    const want = new Set(), up = new Set(cur.page && cur.kind !== 'free' ? chain(cur.page).map(p => 'page:' + p.id) : [])
-    if (cur.kind === 'read') { up.add('words:' + cur.page.id); up.add('page:' + cur.page.id) }
-    const list = hits.filter(h => h.label !== '' && !up.has(h.key) && h.x > 0 && h.x < W && h.y > 0 && h.y < H && !(cur.kind === 'read' && h.kind === 'page'))
-    if (cur.kind === 'read') list.sort((a, b) => a.y - b.y)
-    let before = null
-    for (const h of list) {
-      if (want.has(h.key)) continue
-      want.add(h.key)
-      let el = hitEls.get(h.key)
-      if (!el) { el = document.createElement('button'); el.type = 'button'; hitEls.set(h.key, el); el.addEventListener('click', e => { if (e.detail === 0) { el.act(); box.focus({ preventScroll: true }) } }); el.addEventListener('focus', () => { if (el.hit.kind === 'page' && el.matches(':focus-visible')) { hover = el.hit.middle ? null : el.hit.page; wake() } }) }
-      el.act = h.act; el.hit = h; el.className = h.box ? 'on' : 'on round'
-      el.setAttribute('aria-label', h.label || [plainTitle(h.page), h.page.sentence, ...Object.keys(TELL).filter(m => (h.middle ? h.page.own : h.page.marks)[m]).map(m => TELL[m])].join('. '))
-      const w = h.box || h.w ? h.w : h.r * 2, t = h.box || h.w ? h.h : h.r * 2
-      el.style.cssText = `left:${h.x - w / 2}px;top:${h.y - t / 2}px;width:${w}px;height:${t}px`
-      const at = before ? before.nextSibling : over.firstChild
-      if (at !== el) { if (el !== shade.activeElement) over.insertBefore(el, at) }
-      before = el
-    }
-    for (const [key, el] of hitEls) if (!want.has(key)) { if (el === shade.activeElement) box.focus({ preventScroll: true }); el.remove(); hitEls.delete(key) }
-  }
-  function quiet() { over.style.opacity = cur.kind === 'read' && !move ? 1 : 0 }
-  // What the picture says, as text.
-  function mirror() {
-    said.textContent = ''
-    box.setAttribute('role', 'group'); box.setAttribute('aria-label', `${P.name}. The arrow keys go from one circle to the next, Enter goes closer, and Escape goes back out.`)
-    const add = (tag, text) => { if (!text) return; const el = document.createElement(tag); el.textContent = text; said.appendChild(el) }
-    const p = cur.kind === 'whole' ? P.root : cur.page
-    said.setAttribute('role', 'region'); said.setAttribute('aria-label', plainTitle(p))
-    if (cur.kind === 'read') {
-      if (!p.head) add('h1', p.title)
-      const by = new Map(p.lines.map(l => [l.row, l]))
-      for (const b of p.blocks) {
-        const text = b.code ? b.code.join('\n') : b.cells ? b.cells.map(plain).join(': ') : plain(b.runs)
-        add(b.type === 'h' ? 'h' + Math.min(6, b.level) : b.code ? 'pre' : 'p', (b.marker && b.marker !== '•' ? b.marker + ' ' : '') + text)
-        const l = by.get(b.row)
-        if (l && l.answer) add('p', `${{ true: 'True', not_true: 'Not true', cannot_tell: 'Can’t tell' }[l.answer]}. ${l.saw || ''}`)
-      }
-      for (const q of p.questions) add('p', q.decided == null ? `Still open: ${q.text}` : `${q.text} Chosen: ${q.decided}`)
-    } else {
-      add('h1', plainTitle(p)); add('p', p.sentence)
-      for (const k of p.kids) add('p', `${plainTitle(k)}. ${k.sentence}`)
-    }
-  }
-
-  /* --- fingers, mouse, wheel and keys --- */
-  let dragged = false, down = null, pinch = null
-  const spot = e => { const r = box.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / (r.width || W)), y: (e.clientY - r.top) * (H / (r.height || H)) } }
-  function pick(x, y, slop) {
-    let best = null, d = slop + .01
-    for (let i = hits.length - 1; i >= 0; i--) {
-      const h = hits[i]; if (h.kind === 'page') continue
-      const e = h.box ? Math.hypot(Math.max(0, Math.abs(x - h.x) - h.w / 2), Math.max(0, Math.abs(y - h.y) - h.h / 2)) : Math.max(0, Math.hypot(x - h.x, y - h.y) - h.r)
-      if (e < d) { d = e; best = h }
-    }
-    if (best) return best
-    let least = 1e12
-    for (const h of hits) if (h.kind === 'page') {
-      const r = h.w ? Math.max(h.w, h.h) * 9 : h.r, inIt = h.w ? Math.abs(x - h.x) < h.w / 2 && Math.abs(y - h.y) < h.h / 2 : Math.hypot(x - h.x, y - h.y) <= Math.max(h.r, 14)
-      if (inIt && r < least) { least = r; best = h }
-    }
-    return best
-  }
-  const onSheet = x => Math.abs(x - W / 2) <= type.sheet.width / 2
-  function tap(x, y, touch) {
-    const h = pick(x, y, touch ? 14 : 4)
-    if (cur.kind === 'read' && !move) { if (h && h.kind !== 'page') h.act(); else if (!onSheet(x)) api.back(); return }
-    if (h) h.act()
-    else if (cur.kind !== 'whole') api.back()
-  }
-  box.addEventListener('pointerdown', e => {
-    if (!ready || (e.pointerType === 'mouse' && e.button !== 0)) return
-    const s = spot(e)
-    fingers.set(e.pointerId, s); clearTimeout(settling)
-    if (fingers.size === 1) { dragged = false; const gliding = !!glide; glide = 0; roll = null; down = { ...s, t: e.timeStamp, press: e.composedPath().some(n => n.classList && n.classList.contains('press')), vy: 0, last: e.timeStamp, gliding }; const h = !move && pick(s.x, s.y, 14); hover = h && h.kind === 'page' && !h.middle && !h.back && cur.kind !== 'read' && h.page !== cur.page ? h.page : null; hoverSign = h && h.sign || null; wake() }
-    else if (fingers.size === 2) { dragged = true; loosen(); aimed = null; const [a, b] = [...fingers.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; capture() }
   })
-  const capture = () => { for (const id of fingers.keys()) try { box.setPointerCapture(id) } catch {} }
-  box.addEventListener('pointermove', e => {
-    if (!ready) return
-    const s = spot(e), old = fingers.get(e.pointerId)
-    if (!old) {
-      if (e.pointerType === 'mouse') {
-        const h = move ? null : pick(s.x, s.y, 4), pg = h && h.kind === 'page' && cur.kind !== 'read' && !h.middle && !h.back && h.page !== cur.page ? h.page : null, sg = h && h.sign || null
-        box.style.cursor = h && !(cur.kind === 'read' && h.kind === 'page') && !(h.page && h.kind === 'page' && h.page === cur.page && !h.middle) && !(h.back && cur.kind === 'whole') ? 'pointer' : 'default'
-        if (pg !== hover || sg !== hoverSign) { hover = pg; hoverSign = sg; wake() }
+  addEventListener('pointermove', onMove, { passive: true })
+  function onMove(e) {
+    if (!fingers.has(e.pointerId)) return
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch && fingers.size >= 2) {
+      const [a, b] = [...fingers.values()], d = Math.hypot(a.x - b.x, a.y - b.y), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2
+      pan(x - pinch.x, y - pinch.y)
+      const [px, py] = at({ clientX: x, clientY: y }); zoomAt(px, py, d / Math.max(1, pinch.d)); pinch = { d, x, y }; wake(); return
+    }
+    if (!hold || hold.id !== e.pointerId) return
+    if (!hold.on) {
+      if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < (hold.touch ? 8 : 5)) return
+      hold.on = moved0 = true; hold.lx = e.clientX; hold.ly = e.clientY
+      if (cur.stage === 'whole' && !aim) { hold = null; return } // the whole is all in view, there is nowhere to move it
+      try { box.setPointerCapture(e.pointerId) } catch {}
+      if (!isReading()) { took(); loose() }
+      return
+    }
+    const dx = e.clientX - hold.lx, dy = e.clientY - hold.ly; hold.lx = e.clientX; hold.ly = e.clientY
+    hold.t.push([performance.now(), dx, dy]); if (hold.t.length > 12) hold.t.shift()
+    if (isReading()) scrollBy(-dy)
+    else pan(dx, dy)
+  }
+  const onUp = (e) => {
+    if (!fingers.delete(e.pointerId)) return
+    if (pinch) { if (fingers.size < 2) { pinch = null; if (!fingers.size) settle(); else { const [id, p] = [...fingers][0]; hold = { id, x: p.x, y: p.y, lx: p.x, ly: p.y, t: [], on: true, touch: true } } } return }
+    if (hold && hold.on) {
+      const now = performance.now(), last = hold.t.filter(q => now - q[0] < 90), vx = last.reduce((s, q) => s + q[1], 0) / 90, vy = last.reduce((s, q) => s + q[2], 0) / 90
+      if (isReading()) { if (Math.abs(vy) > .08 && !less.matches) { glide = { v: -vy, words: true }; wake() } else ended() }
+      else if (Math.hypot(vx, vy) > .15 && !less.matches) { glide = { vx, vy }; wake() } else settle()
+    }
+    hold = null
+  }
+  addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp)
+  function ended() { cur.place = placeNow(); rest() }
+
+  box.addEventListener('wheel', (e) => {
+    if (e.target.closest('.cnv-note')) return
+    const c = e.target.closest('.cnv-cards')
+    if (c && !e.ctrlKey && (c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2)) return
+    if (passes() && !e.ctrlKey) return
+    e.preventDefault()
+    const now = performance.now(), begins = now - wheel.last > 260, d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H * .8 : 1)
+    wheel.last = now; byKeys = false
+    const [x, y] = at(e)
+    if (isReading() && !e.ctrlKey) {
+      if (d < 0 && scrollOf(cur.node) < 1 && wheel.scroll >= 0) { if (begins) back(); return }
+      if (fly) return
+      wheel.scroll += d; wake(); return
+    }
+    if (aim && !e.ctrlKey && now - wheel.gone < 700) return
+    if (cur.stage === 'whole' && d > 0 && !aim) return
+    took(); loose()
+    wheel.zoom += clamp(-d * (e.ctrlKey ? .011 : .0021), -.9, .9); wheel.x = x; wheel.y = y; wake()
+  }, { passive: false })
+
+  function nearBead(e) {
+    const [x, y] = at(e)
+    let best = null, far = 30
+    for (const l of labels) {
+      if (l.paper < .5) continue
+      const beads = l.sheet.s.beads, t = l.sheet.u, room = signRoom(l.n) / l.R
+      beads.forEach((b, i) => { const p = beadAt(l, b, i, beads.length, t, room), d = Math.hypot(p[0] - x, p[1] - y); if (d < far) { far = d; best = { n: l.n, line: b.line } } })
+    }
+    if (best) nearBead.n = best.n
+    return best && best.line
+  }
+  // What lies under a finger.
+  function touch(e) {
+    const [x, y] = at(e)
+    for (const s of signSpots) if (s.q >= 7 && Math.abs(s.x - x) < 22 && Math.abs(s.y - y) < 22) return toMark(s.to)
+    if (cur.stage !== 'words') { const line = nearBead(e); if (line) return pressLine(nearBead.n, line) }
+    for (const l of labels) if (l.box && l.s && l.s.a > .5 && l.own === !kids(l.n) && x > l.X + l.box[0] - 6 && x < l.X + l.box[2] + 6 && y > l.Y + l.box[1] - 6 && y < l.Y + l.box[3] + 6) return enter(l.n)
+    let best = null
+    for (const v of seen) if (v.shown > .5 && Math.hypot(x - v.X, y - v.Y) < Math.max(v.R, 20)) best = v
+    if (!best) return
+    const n = best.n, d = discOf(n), inDisc = Math.hypot((d.x - cam.x) * cam.k + W / 2 - x, (d.y - cam.y) * cam.k + H / 2 - y) < d.r * cam.k
+    if (cur.stage === 'words' && n === cur.node) return
+    if (kids(n) && best.open > .5) { if (inDisc) return flyTo(placeOf(n, 'words'), { step: true }); if (n !== cur.node && n !== model.root) enter(n); return }
+    if (n !== model.root) enter(n); else if (!kids(n)) flyTo(placeOf(n, 'words'), { step: true })
+  }
+  box.addEventListener('click', (e) => {
+    const real = e.detail > 0
+    if (real && moved0) { moved0 = false; e.preventDefault(); return }
+    const b = e.target.closest('button, a')
+    if (b && box.contains(b)) {
+      if (b.dataset.go) { e.preventDefault(); return enter(model.nodes.get(b.dataset.go) || model.root, { focus: !real }) }
+      if (b.act) {
+        if (note && !note.contains(b) && !b.classList.contains('cnv-bead') && !b.classList.contains('cnv-b') && !layer.contains(b)) { closeNote(); return }
+        if (real && b.classList.contains('cnv-spot')) { const [x, y] = at(e); const s = signSpots.find(s => s.q >= 7 && Math.abs(s.x - x) < 22 && Math.abs(s.y - y) < 22); if (s) return toMark(s.to); const line = nearBead(e); if (line) return pressLine(nearBead.n, line) }
+        return b.act(e)
       }
       return
     }
-    if (fingers.size === 1) {
-      if (!dragged && Math.hypot(s.x - down.x, s.y - down.y) < (e.pointerType === 'mouse' ? 4 : 8)) return
-      if (!dragged) { dragged = true; capture(); hover = null }
-      const dx = s.x - old.x, dy = s.y - old.y
-      fingers.set(e.pointerId, s)
-      if (cur.kind === 'read') {
-        if (move) return
-        scroll = clamp(scroll - dy, 0, maxScroll(cur.page))
-        const dt = Math.max(1, e.timeStamp - down.last); down.vy = lerp(down.vy, -dy / dt, Math.min(1, dt / 40)); down.last = e.timeStamp
-      } else { loosen(); aimed = null; lastDir = 0; cam.x -= dx / cam.k; cam.y -= dy / cam.k; hold() }
-      wake()
-    } else if (pinch) {
-      fingers.set(e.pointerId, s)
-      const [a, b] = [...fingers.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2
-      cam.x -= (x - pinch.x) / cam.k; cam.y -= (y - pinch.y) / cam.k
-      if (Math.abs(d / pinch.d - 1) > .001) lastDir = Math.sign(d - pinch.d)
-      zoomAt(x, y, d / pinch.d); pinch = { d, x, y }; wake()
-    }
+    if (e.target.closest('.cnv-note') || String(getSelection && getSelection()).length) return
+    if (note) return closeNote()
+    if (mark && cur.stage === 'words') { mark = null; wake(); return }
+    touch(e)
   })
-  const lift = e => {
-    if (!fingers.has(e.pointerId)) return
-    const s = fingers.get(e.pointerId); fingers.delete(e.pointerId)
-    if (fingers.size) { pinch = null; return }
-    if (e.type === 'pointercancel') { dragged = true }
-    if (e.pointerType !== 'mouse') hover = hoverSign = null
-    if (!dragged) { if (!down.press && !down.gliding) { tap(s.x, s.y, e.pointerType !== 'mouse') } else if (down.gliding) rest(); return }
-    pinch = null
-    if (cur.kind === 'read') { if (e.timeStamp - down.last < 60 && Math.abs(down.vy) > .08) { glide = { v: down.vy } } else rest(); wake() } else { settling = setTimeout(settle, 60); wake() }
-  }
-  box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift)
-  box.addEventListener('pointerleave', () => { if (hover || hoverSign) { hover = hoverSign = null; wake() } })
-  box.addEventListener('wheel', e => {
-    if (!ready) return
-    e.preventDefault()
-    const s = spot(e), dy = e.deltaY * (e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? H : 1)
-    if (cur.kind === 'read' && !e.ctrlKey && (onSheet(s.x) || move)) {
-      if (move) return
-      roll = clamp((roll ?? scroll) + dy, 0, maxScroll(cur.page)); rolled = performance.now() - 16; glide = 0; wake(); return
+  box.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    byKeys = true
+    const t = e.target, isB = t.closest && t.closest('button, a'), list = [...spots.children]
+    const did = () => e.preventDefault()
+    if (e.key === 'Enter' && t.dataset && t.dataset.go && t.tagName === 'A') { did(); return enter(model.nodes.get(t.dataset.go), { focus: true }) }
+    if (e.key === 'Escape') { did(); return note ? closeNote(true) : back({ focus: true }) }
+    if (note && note.contains(t)) return
+    if (e.key === '+' || e.key === '=') { did(); return closer({ focus: true }) }
+    if (e.key === '-' || e.key === 'Backspace') { did(); return back({ focus: true }) }
+    if (isReading()) {
+      const page = H * .85, by = { ArrowDown: 70, ArrowUp: -70, PageDown: page, PageUp: -page, Home: -1e9, End: 1e9 }[e.key] ?? (e.key === ' ' && !isB ? (e.shiftKey ? -page : page) : null)
+      if (by != null) { did(); if (Math.abs(by) > 1e6) { scrollBy(by); wheel.last = performance.now(); wheel.scroll = .01 } else wheel.scroll += by; wake() }
+      return
     }
-    if (move && cur.kind === 'read' && dy < 0) return
-    const base = aimed ? aimed.k : cam.k; loosen()
-    lastDir = dy < 0 ? 1 : -1
-    aimed = { x: s.x, y: s.y, k: clamp(base * Math.exp(-dy * (e.ctrlKey ? .010 : .0024)), wholeK() * .9, base * 8), last: aimed && aimed.last }
-    clearTimeout(settling); settling = setTimeout(() => { aimed = null; settle() }, 240); wake()
-  }, { passive: false })
-  box.addEventListener('keydown', e => {
-    if (!ready || e.altKey || e.metaKey || e.ctrlKey) return
-    const key = e.key, on = shade.activeElement, reading = cur.kind === 'read'
-    const roll_ = d => { roll = clamp((roll ?? scroll) + d, 0, maxScroll(cur.page)); rolled = performance.now() - 16; wake() }
-    let done = true
-    if (key === 'Escape' || key === 'Backspace') api.back()
-    else if (key === '+' || key === '=') api.closer()
-    else if (key === '-') api.back()
-    else if (key === 'Enter' && on === box) api.closer()
-    else if (reading && key === 'ArrowDown') roll_(70)
-    else if (reading && key === 'ArrowUp') roll_(-70)
-    else if (reading && (key === 'PageDown' || key === ' ' && on === box && !e.shiftKey)) roll_(H * .85)
-    else if (reading && (key === 'PageUp' || key === ' ' && on === box && e.shiftKey)) roll_(-H * .85)
-    else if (reading && key === 'Home') roll_(-1e9)
-    else if (reading && key === 'End') roll_(1e9)
-    else if (/^Arrow/.test(key)) { // from one circle to the next, in their order
-      const els = [...hitEls.values()].filter(el => el.isConnected && el.hit.kind === 'page')
-      const i = els.indexOf(on), d = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1
-      if (els.length) els[i < 0 ? (d > 0 ? 0 : els.length - 1) : (i + d + els.length) % els.length].focus()
-    } else done = false
-    if (done) { e.preventDefault(); e.stopPropagation() }
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (step && list.length) { did(); const i = list.indexOf(document.activeElement); list[(i + step + (i < 0 && step < 0 ? 1 : 0) + list.length) % list.length].focus({ preventScroll: true }) }
   })
-  box.addEventListener('focusout', () => { if (hover && !fingers.size) { hover = null; wake() } })
-  for (const n of ['gesturestart', 'gesturechange', 'contextmenu']) box.addEventListener(n, e => { if (n !== 'contextmenu' || e.pointerType === 'touch') e.preventDefault() })
+  // Whoever goes through the words with the keyboard sees where they are.
+  layer.addEventListener('focusin', (e) => {
+    if (!byKeys || !isReading() || e.target.tagName === 'ARTICLE') return
+    const r = e.target.getBoundingClientRect(), b = box.getBoundingClientRect()
+    if (r.top < b.top + 20 || r.bottom > b.bottom - 20) { scrollBy(r.top - b.top - H * .3); ended() }
+  })
+  addEventListener('keydown', (e) => { if (e.key === 'Tab') byKeys = true }, true)
+  for (const c of [cardsA, cardsB]) c.addEventListener('scroll', () => { placeCards(); wake() })
+  box.addEventListener('scroll', () => { box.scrollTop = box.scrollLeft = 0 })
 
-  /* --- new information, another size, other colours --- */
-  function renew(make) {
-    const old = cur, was = P, oldW = W, rel = P && ready && cur.page ? relative(cur.page, cam) : null
-    let at = null
-    if (P && ready && old.kind === 'read') { at = here(old.page); const b = old.page.blocks.find(b => b.row === at.row); at.text = b && JSON.stringify(b.runs || b.cells || b.code) }
-    const flying = !!move, wasScroll = scroll
-    make()
-    if (!ready) return
-    labels.clear()
-    move = null; aimed = null; glide = 0; roll = null; scrolls.clear()
-    let page = old.page && P.pages.get(old.page.id)
-    for (let q = old.page; !page && q; q = q.parent) page = P.pages.get(q.id)
-    const lost = old.page && page && page.id !== old.page.id
-    if (lit && was !== P) { const m = new Map(); for (const [p, s] of lit.pages) { const n = P.pages.get(p.id); if (n) m.set(n, s) } light(m) }
-    if (old.kind === 'whole' && single()) cur = { kind: 'read', page: P.root }
-    else if (old.kind === 'whole' || !page || (lost && page === P.root) || (old.kind !== 'read' && page === P.root && old.kind !== 'free')) cur = { kind: 'whole' }
-    else if (lost || (old.kind === 'area' && isLeaf(page))) cur = isLeaf(page) ? { kind: 'read', page } : { kind: 'area', page }
-    else { cur = { kind: old.kind, page, line: page.lines.some(l => l.number === old.line) ? old.line : undefined }; if (cur.kind === 'free') cur.cam = absolute(page, rel) }
-    cam = camOf(cur); cur.cam = { ...cam }
-    scroll = 0
-    if (cur.kind === 'read' && !lost && at && at.row != null) {
-      const same = page.blocks.filter(b => JSON.stringify(b.runs || b.cells || b.code) === at.text).sort((a, b) => Math.abs(a.row - at.row) - Math.abs(b.row - at.row))[0]
-      const s = sheet(page), row = same ? same.row : at.row; let r = null
-      for (const x of s.rows) if (!r || x.row <= row) r = x
-      if (r && wasScroll > 0) scroll = clamp(topPad(page) + r.y + at.off, 0, maxScroll(page))
+  // ---- one picture after another, only while something moves
+  function wake() { busy = true; dirty = true; if (!frameId && W) frameId = requestAnimationFrame(frame) }
+  function frame(t) {
+    frameId = 0
+    const dt = lastT && t - lastT < 200 ? t - lastT : 16; lastT = t
+    let go = false
+    if (tween) {
+      if (!tween.t0) tween.t0 = t
+      const u = clamp((t - tween.t0) / 420, 0, 1), f = u * u * (3 - 2 * u)
+      for (const [o, a, b] of tween.list) { o.x = lerp(a.x, b.x, f); o.y = lerp(a.y, b.y, f); o.r = lerp(a.r, b.r, f) }
+      if (u >= 1) tween = null
+      go = true
     }
-    placeSigns(); signsAt = signs.length ? 1 : 0
-    if (flying || lost) rest()
-    mirror(); wake()
-  }
-  function light(m) { const around = new Set(); for (const p of m.keys()) for (const q of chain(p)) around.add(q); lit = m.size ? { pages: m, around } : null }
-  function resize() {
-    const r = host.getBoundingClientRect(), w = host.clientWidth || r.width, h = host.clientHeight || r.height, d = Math.min(3, window.devicePixelRatio || 1)
-    if (w < 40 || h < 40 || (w === W && h === H && d === dpr && ready)) return
-    renew(() => {
-      W = w; H = h; dpr = d; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d)
-      setType(); labels.clear(); lay()
-    })
-    if (!ready) {
-      ready = true; cam = { x: 0, y: 0, k: wholeK() }; told = ''
-      cur = parsePlace(''); cam = camOf(cur); cur.cam = { ...cam }
-      if (single()) { told = null; placeSigns(); signsAt = 1 }
-      if (waiting) { const to = waiting; waiting = null; goTo(to, { quick: true }) } else if (single()) rest(); else mirror()
-      wake(); prepare()
+    if (fly) {
+      if (!fly.t0) fly.t0 = t
+      const u = clamp((t - fly.t0) / fly.ms, 0, 1), f = u < .5 ? 2 * u * u * (1 + (1 - u) * 0) : 1 - Math.pow(-2 * u + 2, 2) / 2
+      if (fly.scroll) scrolls.set(fly.scroll.id, lerp(fly.scroll.y0, fly.scroll.y1, f))
+      if (u >= 1) { cam = fly.to; const done = fly.done; fly = null; if (done) done(); else arrive() } else { cam = fly.at(f); if (cardsFor && !M.wide && cur.stage === 'words') placeCards() }
+      go = true
+    } else if (wheel.zoom) {
+      const part = Math.abs(wheel.zoom) < .004 || less.matches ? wheel.zoom : wheel.zoom * (1 - Math.exp(-dt / 55))
+      zoomAt(wheel.x, wheel.y, Math.exp(part)); wheel.zoom -= part; go = true
+      if (!wheel.zoom) wheel.zoom = 0
+    } else if (wheel.scroll && isReading()) {
+      const part = Math.abs(wheel.scroll) < 1 || less.matches ? wheel.scroll : wheel.scroll * (1 - Math.exp(-dt / 60))
+      if (!scrollBy(part)) wheel.scroll = 0; else wheel.scroll -= part
+      go = true; if (!wheel.scroll) ended()
+    } else if (glide) {
+      const f = Math.exp(-dt / 330)
+      if (glide.words) { const on = scrollBy(glide.v * dt); glide && (glide.v *= f); if (!on || !glide || Math.abs(glide.v) < .02) { glide = null; ended() } }
+      else { pan(glide.vx * dt, glide.vy * dt); glide.vx *= f * .92; glide.vy *= f * .92; if (Math.hypot(glide.vx, glide.vy) < .03) { glide = null; settle() } }
+      go = true
+    } else if (cur.stage === 'free' && !resting && !fingers.size) {
+      if (performance.now() - wheel.last > 240) settle(); else go = true
+      if (fly) go = true
     }
+    if (go || dirty) { look(); dirty = ease(dt); if (dirty) go = true } // while only the light sways, everything else stands still
+    signSpots = []
+    draw(t)
+    placeLayer()
+    if (lightA > .01 && !less.matches) go = true // they sway
+    busy = go
+    if (go && !frameId) frameId = requestAnimationFrame(frame)
+    if (!go) lastT = 0
   }
-  function colours() { theme = darkQuery.matches ? DARK : LIGHT; box.style.setProperty('--ink', theme.ink); box.style.setProperty('--paper', theme.paper); wake() }
 
-  const api = {
-    go(place) { trail.clear(); goTo(parsePlace(place)) },
-    closer() {
-      if (!ready) return
-      if (cur.kind === 'read') return
-      const again = cur.kind !== 'free' && P.pages.get(trail.get((cur.page || P.root).id)) // where somebody has just come back from
-      if (again && again !== P.root) { trail.delete((cur.page || P.root).id); return visit(again) }
-      if (cur.kind !== 'free') return goTo({ kind: 'read', page: cur.page || P.root })
-      const p = inside(); if (isLeaf(p)) return goTo({ kind: 'read', page: p })
-      const c = p.kids.map(k => [k, Math.hypot(k.x - cam.x, k.y - cam.y) - k.R]).concat([[p, Math.hypot(p.cx - cam.x, p.cy - cam.y) - p.r0]]).sort((a, b) => a[1] - b[1])[0][0]
-      if (c === p) goTo({ kind: 'read', page: p }); else visit(c)
-    },
-    back() {
-      if (!ready || cur.kind === 'whole') return
-      const out = p => { const q = p.parent; if (q) trail.set(q.id, p.id); goTo(!q || q === P.root ? (single() ? { kind: 'read', page: P.root } : { kind: 'whole' }) : { kind: 'area', page: q }) }
-      if (cur.kind === 'read') { if (cur.page === P.root) return single() ? undefined : goTo({ kind: 'whole' }); if (isLeaf(cur.page)) return out(cur.page); return goTo({ kind: 'area', page: cur.page }) }
-      if (cur.kind === 'area') return out(cur.page)
-      const p = inside(); if (p === P.root) return goTo({ kind: 'whole' })
-      if (!isLeaf(p) && cam.k > plan(p, false).R / p.R * 1.1) return goTo({ kind: 'area', page: p })
-      out(p)
-    },
-    update(next) { renew(() => { P = read(next); roadsInside(P); labels.clear(); if (ready) lay() }) },
-    show(list) {
-      if (!ready) { waitingShow = list; return }
-      if (!list || !list.length) { lit = null; wake(); return }
-      const m = new Map()
-      for (const e of list) { const p = P.pages.get(e && e.page); if (!p) continue; if (!m.has(p)) m.set(p, new Set()); if (e.line != null) m.get(p).add(Number(e.line)) }
-      light(m); if (!lit) { wake(); return }
-      const ps = [...m.keys()]
-      if (ps.length === 1) { // one page: at the size at which it is read, if all the lines fit
-        const p = ps[0], b = sheet(p).beads.filter(b => m.get(p).has(b.line.number)), from = Math.min(...b.map(b => b.from)), to = Math.max(...b.map(b => b.to))
-        if (b.length && to - from < H * .82) {
-          const want = clamp(topPad(p) + (from + to) / 2 - H / 2, 0, maxScroll(p)), s = sheet(p); let r = null
-          for (const x of s.rows) if (!r || topPad(p) + x.y <= want + 80) r = x
-          return goTo({ kind: 'read', page: p, row: r ? r.row : null, off: r ? want - topPad(p) - r.y : 0 })
+  // ---- new information, another size, other letters
+  function remember() { // where somebody is, in a way that holds when the words have changed
+    if (!cur.node) return null
+    const p = aim ? { place: aim.place, flying: true } : { place: cur.place, node: cur.node, stage: cur.stage }
+    if (!aim && cur.stage === 'words' && model && M) { const m = marksOf(cur.node), y = scrollOf(cur.node); if (y >= .6 || cur.place !== placeOf(cur.node, 'words')) { const at = y - m.top; let i = 0; while (i < m.keys.length - 1 && m.ys[i + 1] <= at) i++; p.key = m.keys[i]; p.i = i; p.into = at - m.ys[i]; p.exact = cur.place } }
+    return p
+  }
+  function restore(p, changed) {
+    if (!p) return flyTo('', { now: true })
+    if (p.flying) return flyTo(p.place)
+    let node = p.node && model.nodes.get(p.node.id), gone = false
+    for (let n = p.node; !node && n; n = n.parent) { gone = true; node = model.nodes.get(n.id) }
+    node = node || model.root
+    if (gone) return flyTo(node === model.root ? '' : node.id)
+    if (p.key != null && changed) { // the same words stay in the same place, also when others came in above them
+      setRoads(node, 'words'); const m = marksOf(node)
+      let best = -1
+      m.keys.forEach((k, i) => { if (k === p.key && (best < 0 || Math.abs(i - p.i) < Math.abs(best - p.i))) best = i })
+      if (best < 0) best = Math.min(p.i, m.keys.length - 1)
+      const y = clamp(m.ys[best] + p.into + m.top, 0, m.most); cam = camAt(node, y); scrolls.clear(); scrolls.set(node.id, y); cur = { node, stage: 'words', place: '' }; cur.place = placeNow(); if (/:\d+$/.test(p.exact) && split(p.exact).line != null) { const c = camFor(split(p.exact)); if (Math.abs(c.scroll - y) < 1) cur.place = p.exact }
+      return rest()
+    }
+    if (p.stage === 'around' && !kids(node)) return flyTo(node.id, { now: true })
+    flyTo(p.place, { now: true, keep: true, back: true })
+  }
+  function resize(force) {
+    const w = element.clientWidth ? box.clientWidth : 0, h = box.clientHeight, d = Math.min(3, window.devicePixelRatio || 1)
+    if (!w || !h || (!force && w === W && h === H && d === dpr)) return
+    const p = W ? remember() : null, first = !W, later = !W && aim ? aim : null
+    W = w; H = h; dpr = d; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d)
+    measure(); colour()
+    if (!model) return
+    const open = note && mark ? { ...mark } : null, held = trail, marked = mark
+    cardsFor = null; layerFor = null; views.clear(); layout(); layer.replaceChildren(); aim = null; fly = null; wheel.zoom = wheel.scroll = 0; glide = null
+    if (first) { cur = { node: model.root, stage: 'whole', place: '' }; cam = { x: 0, y: 0, k: 1 }; seenPlace = null; rest(); if (later) flyTo(later.place, later.o); if (lit) show(litList) }
+    else { restore(p, false); trail = held; mark = marked; if (open) { const n = model.nodes.get(open.id), l = n && n.lines.find(l => l.number === open.line); if (l && !aim) pressLine(n, l) } }
+    touchWay(); wake()
+  }
+  let litList = null
+  function show(list) {
+    if (!list || !list.length) { litList = null; lit = null; if (model && W) { look(); wake() } return }
+    litList = list; lit = new Map()
+    if (!model || !W) return
+    for (const q of list) if (q && model.nodes.has(q.page)) { if (!lit.has(q.page)) lit.set(q.page, new Set()); lit.get(q.page).add(+q.line) }
+    if (!lit.size) { lit = null; wake(); return }
+    const nodes = [...lit.keys()].map(id => model.nodes.get(id))
+    if (nodes.length === 1) {
+      const n = nodes[0], m = marksOf(n), on = m.a.s.beads.filter(b => lit.get(n.id).has(b.line.number))
+      if (on.length) {
+        const y0 = Math.min(...on.map(b => b.head ? m.a.head.says0 : m.a.head.h + b.y)), y1 = Math.max(...on.map(b => b.head ? m.a.head.h : m.a.head.h + b.end))
+        if (y1 - y0 < H - 40 * M.b) { // all of them can be read at once
+          const place = on.length === 1 ? n.id + ':' + on[0].line.number : null
+          if (place) return flyTo(place)
+          const m2 = (setRoads(n, 'words'), marksOf(n)), s = clamp(y0 + m2.top - (H - (y1 - y0)) / 2, 0, m2.most)
+          const was = { y: scrolls.get(n.id), cur }; scrolls.set(n.id, s); cur = { node: n, stage: 'words', place: '' }; const at = placeNow(); cur = was.cur; if (was.y == null) scrolls.delete(n.id); else scrolls.set(n.id, was.y)
+          return flyTo(at)
         }
-        return goTo({ kind: 'free', page: p, cam: { x: p.cx, y: p.cy, k: Math.min(type.mini * .99, H * .9 / 1.42, W * .9 / 1.18) / p.r0 } })
       }
-      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, top = 1e9
-      for (const p of ps) { x0 = Math.min(x0, p.cx - p.r0); x1 = Math.max(x1, p.cx + p.r0); y0 = Math.min(y0, p.cy - p.r0); y1 = Math.max(y1, p.cy + p.r0); top = Math.min(top, type.mini * .99 / p.r0) }
-      const chains = ps.map(chain); let i = 0; while (chains.every(c => c[i + 1] && c[i + 1] === chains[0][i + 1])) i++
-      goTo({ kind: 'free', page: chains[0][i], cam: { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min((W - 36) / (x1 - x0), (H - 36) / (y1 - y0), top) } })
-    },
+      return flyTo(placeOf(n, 'sheet'))
+    }
+    const ds = nodes.map(discOf), x0 = Math.min(...ds.map(d => d.x - d.r)), x1 = Math.max(...ds.map(d => d.x + d.r)), y0 = Math.min(...ds.map(d => d.y - d.r)), y1 = Math.max(...ds.map(d => d.y + d.r))
+    let k = Math.min((W - 90 * M.b) / (x1 - x0), (H - 90 * M.b) / (y1 - y0))
+    k = Math.max(k, .95)
+    let top = nodes[0]
+    while (nodes.some(n => !outer(top, n))) top = top.parent
+    const v = [((x0 + x1) / 2 - top.x) / top.r, ((y0 + y1) / 2 - top.y) / top.r, k * top.r / Math.min(W, H)].map(v => +v.toPrecision(7))
+    if (k <= 1.02) return flyTo('')
+    flyTo(top.id + '@' + v.join(','))
   }
-  let waitingShow = null
-  P = read(project); roadsInside(P)
-  colours(); darkQuery.addEventListener('change', colours)
+
+  function take(next) {
+    if (W) colour()
+    const p = model && W ? remember() : null, was = new Map(), c0 = { ...cam }
+    if (model && W) for (const n of model.nodes.values()) was.set(n.id, { n: { x: n.x, y: n.y, r: n.r }, core: n.kids.length && n.core ? { ...n.core } : null })
+    const open = note && mark ? { ...mark } : null, held = trail, marked = mark, old = open && model.nodes.get(open.id).lines.find(l => l.number === open.line)
+    model = understand(next)
+    if (!model) { model = understand({ name: (next && next.name) || '', first: 'x', pages: [{ id: 'x', title: (next && next.name) || 'Nothing here yet', text: '', lines: [], links: [] }] }) }
+    if (!W) return
+    cardsFor = null; layerFor = null; layer.replaceChildren(); tween = null
+    layout()
+    if (!p) { cur = { node: model.root, stage: 'whole', place: '' }; cam = { x: 0, y: 0, k: 1 }; rest(); wake(); return }
+    if (note) { note.remove(); note = null }
+    const active = document.activeElement
+    restore(p, true)
+    trail = held.map(t => ({ ...t, node: model.nodes.get(t.node.id) })).filter(t => t.node); mark = marked && model.nodes.has(marked.id) ? marked : null
+    // The circles go to their new places, seen from where somebody is.
+    if (!less.matches && !fly) {
+      const list = [], put = (o, a) => {
+        const b = { x: o.x, y: o.y, r: o.r }, f = { x: cam.x + (a.x - c0.x) * c0.k / cam.k, y: cam.y + (a.y - c0.y) * c0.k / cam.k, r: a.r * c0.k / cam.k }
+        if (Math.hypot(f.x - b.x, f.y - b.y) * cam.k > .3 || Math.abs(f.r - b.r) * cam.k > .3) { list.push([o, f, b]) }
+      }
+      const calm = cur.node && cur.stage !== 'whole'
+      for (const n of model.nodes.values()) { const a = was.get(n.id); if (!a || n === model.root || (calm && outer(n, cur.node))) continue; put(n, a.n); if (n.kids.length && a.core) put(n.core, a.core) }
+      if (list.length) tween = { list, t0: 0 }
+    }
+    if (open) { const n = model.nodes.get(open.id), l = n && (n.lines.find(l => l.number === open.line && (!old || l.text === old.text)) || n.lines.find(l => old && l.text === old.text)); if (l) pressLine(n, l) }
+    if (lit) { const l = litList; lit = new Map(); for (const q of l) if (model.nodes.has(q.page)) { if (!lit.has(q.page)) lit.set(q.page, new Set()); lit.get(q.page).add(+q.line) } }
+    if (active && active !== document.body && !active.isConnected) box.focus({ preventScroll: true })
+    wake()
+  }
+
+  colour(); take(project)
+  new ResizeObserver(() => resize()).observe(box)
   resize()
-  new ResizeObserver(() => { resize(); if (ready && waitingShow) { const l = waitingShow; waitingShow = null; api.show(l) } }).observe(host)
-  return api
+  night.addEventListener('change', () => { colour(); if (cardsFor) { const { n, stage } = cardsFor; cardsFor = null; setRoads(n, stage); if (!aim) showOver() } wake() })
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => { L = null; resize(true) })
+
+  return {
+    go: (place) => { flyTo(place, { focus: false }); touchWay() },
+    closer: () => closer(),
+    back: () => back(),
+    update: (next) => take(next),
+    show: (list) => show(list),
+    light: (on) => { lightOn = !!on; if (model && W && !aim && resting) showOver(); wake() },
+  }
 }
