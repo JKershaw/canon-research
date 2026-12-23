@@ -23,6 +23,19 @@ The [zoom trials](record.md) worked on stages 3 and 5 from two directions. Readi
 3. **Let shared packs carry repeated rules.** The exact definitions repeat page markup, error and logging rules that belong in a pack.
 4. **Compare builders.** Every zoom trial used one model vendor. Repeat a small one with another.
 
+## Parked: a proof in ordinary words
+
+An idea of the project's owner, from 23 December 2026: a Lean pack, and then a description of a real proof. The [Lean proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis) by Levent Alpöge and Claude was released on 20 November 2026 and [certified by the Lean FRO and the Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/). We found no checked account of it in ordinary words.
+
+It suits Canon because the statement is firm, the proof is the builder's choice, and Lean answers only true or not true. It would show whether pages alone let somebody write the proof again. It would not be a new proof, and a builder may fill gaps that the pages leave.
+
+1. A Lean pack: fixed versions, nothing left unproven, only Lean's three standard axioms, and the statement checked separately.
+2. A small known theorem from one sentence, then from fewer and fewer words until it fails.
+3. One small piece of the Riemann proof with everything beneath it taken as given, by a builder who can't see the original or look it up.
+4. More pieces only if the cost of the first ones says so. The [shortest version](https://github.com/lsernau/grh-lean) (Apache 2.0) has about 76,000 lines, and its authors say that building the repository takes one to two hours on 12 processors with 24 GB of memory.
+
+Nothing has been tried. It waits for a computer of the owner's that work can be sent to.
+
 ## Work from the definition
 
 For an intended behaviour change, edit and review the relevant definition or pack first. Freeze its inputs, rebuild through Harbour or a deterministic tool, then run the separate checks for new and preserved behaviour. Accept a candidate against the definition and the declared evidence. If a rebuild diverges, classify the mismatch before revising anything. Clarify ambiguous intent in the definition. Correct a builder, renderer or evaluator when its existing contract already settles the matter. Keep each round's inputs and results so the next round starts with evidence.
