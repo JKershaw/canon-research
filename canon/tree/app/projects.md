@@ -23,7 +23,7 @@ For following a project, and for coming back to one's own after a week. It comes
 - Any web host can serve it, however simple and at whatever address, without a program running there. It is the same window, with the tree, the pages, the answers, the changes, the notes, the cost and the last explanation.
 - What can't be done there isn't shown. One line says that this is a copy to look at, from which day, and where to get Canon.
 - Everything about the project is in the file `project.json` in that folder. Running the command again renews it.
-- It leaves out the workers' commands, the messages to them, the paths on this computer, and the names and addresses of people. Before it writes for the first time, it says what goes in.
+- It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. Those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.
 - It replaces only what it wrote there itself.
 
 ## Safe

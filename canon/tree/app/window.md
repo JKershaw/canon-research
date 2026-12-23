@@ -10,7 +10,7 @@ Where somebody reads a description, changes it, and sees how far it is true.
 - **Build** and **Check** are for the page in view, if it is a part or the whole, and for everything that needs it. Pressing one shows which parts, by which worker and which model, about the most it can cost and what it cost last time, with a button **Start**. The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead.
 - **Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in.
 - **After a build**, the builder's notes are shown with its part, because most new lines for the pages come from them. **Open** starts what was made. The first time, it shows the command that the builder has named and asks, because an AI wrote it.
-- **What it has cost** is always there: each build, and all together. It says that this is what the worker reports, and that with a subscription it counts towards that.
+- **What it has cost** is always there: each build, and all together. Wherever an amount is shown before or after work, it says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged.
 
 ## Starting with nothing
 
