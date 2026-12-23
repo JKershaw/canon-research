@@ -4,8 +4,8 @@ How to write a description and improve it.
 
 1. Write the shortest description that says what you want. One sentence is fine.
 2. Have it built, and [check](process/checking.md) the result.
-3. If something is wrong or missing, don't mend what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.
-4. Have it built again. In large software, only the parts whose pages changed, or that came out wrong, need building again.
+3. If something is wrong or missing, start with the description and not with what was built. Find the line it belongs to and add the detail there. If there is no such line, add one.
+4. Have it built again, or [mended](process/faults.md#mended-or-built-again) if only a few lines aren't true. In large software, only the parts whose pages changed, or that came out wrong, need it.
 
 - Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work. This costs very little and finds most of the gaps.
 - When a line has a lot of detail under it, move the detail to a page of its own and link to it.

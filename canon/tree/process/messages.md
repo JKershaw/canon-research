@@ -40,11 +40,21 @@ When it answers, look whether every line has something in `seen` or `open`, and 
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
 
+## To somebody who mends
+
+> Somebody has made THE THING from its description, and others have tried it. The description is in PAGES, the thing is in PLACE, and this is how to start it: HOW. These things aren't as the pages say: FINDINGS.
+>
+> Look at each one yourself first. Then find its cause, and see whether the same cause does harm anywhere else. Make it as the pages say, and change nothing that has nothing to do with it. If it is as the pages say after all, or two lines can't both be true, leave it and say so. Don't change the pages.
+>
+> After that, use it once from beginning to end, and see that what lies around your changes still works. Bring NOTES.md up to date. Your limits are LIMITS.
+>
+> Answer with the list. Say for each what the cause was, what you changed, and what you did and saw that shows it. Say what you couldn't try.
+
 ## To somebody who sorts
 
 > Somebody has built THE THING from the description in PAGES, and others have tried it. Here is what came of it: the lines that aren't true and what was seen, those that nobody could tell, what the builders had to decide, their notes, and what the owner has said: FINDINGS. The owner has little time and doesn't read code. Find out what is behind it, and make the list of what the owner has to decide, at most ten things, those that matter most first.
 >
-> Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing does, and it only has to be built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.
+> Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing on the page does, and the software only has to be mended or built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.
 >
 > For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.
 

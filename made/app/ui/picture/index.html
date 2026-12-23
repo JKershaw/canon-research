@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Canon, as a picture</title>
+<style>
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root { color-scheme: light dark; --paper: #fffdfb; --ink: #211c2b; --soft: #5f586b; --line: #d9d2c8 }
+@media (prefers-color-scheme: dark) { :root { --paper: #1b1822; --ink: #f3eef6; --soft: #b7afc4; --line: #3a3545 } }
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.35 }
+#picture { flex: 1 1 0; min-height: 0 }
+#where { flex: none; display: flex; align-items: center; gap: 16px; height: calc(68px + env(safe-area-inset-bottom)); overflow: auto; border-top: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) }
+#where p { margin: 0; min-width: 0; color: var(--soft) }
+#where b { color: var(--ink); margin-right: .4em }
+#back { font: inherit; font-weight: 600; flex: none; min-height: 48px; min-width: 64px; max-width: 45%; padding: 8px 18px; border: 1.5px solid var(--ink); border-radius: 26px; background: none; color: inherit; cursor: pointer }
+#back:active { background: var(--line) }
+#back:focus-visible { outline: 3px solid #1a55a3; outline-offset: 2px }
+#back[hidden], .short { display: none }
+@media (max-width: 600px) { #where { gap: 14px; height: calc(104px + env(safe-area-inset-bottom)); font-size: .875rem; line-height: 1.3 } #where b { display: block } .long { display: none } .short { display: inline } }
+@media (max-height: 460px) { #where { height: calc(56px + env(safe-area-inset-bottom)); padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)) } #back { min-height: 44px } #where p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .9rem } }
+</style>
+</head>
+<body>
+<main id="picture"></main>
+<footer id="where">
+  <button id="back" type="button" hidden><span class="long"></span><span class="short">Back</span></button>
+  <p aria-live="polite"><b></b><span id="says">Opening the picture …</span></p>
+</footer>
+<script>
+  // A browser lets no page load anything when it is opened as a file.
+  if (location.protocol === 'file:') document.getElementById('says').textContent = 'This page has to come from a web server. In its folder, run “npx serve” or “python3 -m http.server”, and open the address that it names.'
+</script>
+<script type="module">
+  import { picture } from './picture.js'
+
+  const $ = (q) => document.querySelector(q)
+  const button = $('#back'), name = $('#where b'), says = $('#says')
+  const place = () => { const h = location.hash.slice(1); try { return decodeURIComponent(h) } catch { return h } }
+  const address = (p) => p ? '#' + encodeURI(p).replace(/#/g, '%23') : location.pathname + location.search
+
+  try {
+    const [project] = await Promise.all([
+      fetch('picture.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json() }),
+      Promise.all([document.fonts.load('400 16px Inter'), document.fonts.load('650 16px Inter')]).catch(() => {}),
+    ])
+    const pages = new Map(project.pages.map(p => [p.id, p]))
+    // The first sentence of a page, without the marks of Markdown.
+    const first = (text) => {
+      const line = text.split(/\n\s*\n/).map(s => s.trim()).find(s => s && !/^#/.test(s)) || ''
+      const plain = line.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').replace(/^[-+]\s+/, '').replace(/\s+/g, ' ')
+      return (/^.*?[.!?](?=\s|$)/.exec(plain) || [plain])[0]
+    }
+    const single = project.pages.length === 1 // then its words are the whole
+    let now = '', here = single ? { place: '', page: project.first, reading: true } : null, quiet = false
+    const tell = ({ place, page }) => {
+      const p = pages.get(page), whole = !place
+      const inside = project.pages.some(q => q.parent === page), reading = here && here.reading
+      name.textContent = p.title; says.textContent = first(p.text)
+      const up = whole ? null : inside && reading && page !== project.first ? p : pages.get(p.parent)
+      button.hidden = whole || (single && reading)
+      button.firstChild.textContent = !up || up.id === project.first ? 'Back to the whole' : 'Back to ' + up.title
+      button.setAttribute('aria-label', button.firstChild.textContent)
+      document.title = whole ? project.name + ', as a picture' : p.title + ' · ' + project.name
+    }
+    const p = picture($('#picture'), project, {
+      moved(at) {
+        const same = here && here.page === at.page && here.reading === at.reading && at.reading
+        here = at; tell(at)
+        if (at.place === now) return
+        now = at.place
+        // Somebody who only reads on is still in the same place.
+        history[same || quiet ? 'replaceState' : 'pushState'](null, '', address(at.place)); quiet = false
+      },
+    })
+    tell({ place: '', page: project.first })
+    button.onclick = () => p.back()
+    const follow = () => { if (place() !== now) { now = place(); quiet = true; p.go(now) } }
+    addEventListener('popstate', follow); addEventListener('hashchange', follow)
+    if (place()) follow()
+    // Whoever uses the keyboard needs to press nothing first.
+    addEventListener('keydown', (e) => {
+      if (e.target !== document.body || e.ctrlKey || e.metaKey || e.altKey || !/^(Arrow|Page|Home|End|Escape|[+=\- ]$)/.test(e.key)) return
+      const box = $('#picture').firstElementChild
+      e.preventDefault(); box.focus({ preventScroll: true }); box.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true }))
+    })
+    window.canonPicture = p // to try it by hand
+  } catch (e) {
+    if (location.protocol !== 'file:') says.textContent = 'The picture couldn’t be opened. Load this page again.'
+    console.error(e)
+  }
+</script>
+</body>
+</html>
