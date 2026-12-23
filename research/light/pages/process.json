@@ -1,0 +1,2933 @@
+{
+ "how": "asked",
+ "by": 4,
+ "cost": 1.4656,
+ "pages": {
+  "canon.md": "94bf0bfd1fd154baa20c3a115e626d0c2be2b9793fc2b1a8d307a9bbfd44b02c",
+  "process.md": "d905b6903f29807c921d3b0a9157906818653bfed5a1f947a1fb34bdd52ad38d",
+  "process/checking.md": "29eb2ac15f23500f705c5c0dee7795ef21f4048f5028dea95b3fcbb0d6105dde",
+  "process/faults.md": "545547ce1d356dd292537b181f9f43cc928517d1e003cb8af3cda672a60853e6",
+  "process/settling.md": "1deb67d46d4a5ed25df1e522f8607db21dfd57f0b49a0a502c49370f53aa799a",
+  "process/existing.md": "2c8ea4eed5f70adc6660d570f3baab6556295cecef6c367e18790f9d03551e09",
+  "process/large.md": "513316b3a27c440dffb21825646b7615d7c27536bbc1837793dbe2548fb44f1a",
+  "process/unfinished.md": "80b435eb1d560d577bd511e4b5f9d61b3e9db7cb597d2f6cd64e227f5afb644a",
+  "mechanics.md": "88f9367a53f9392e0f8e8b781f0695ff79c0c04cfde6772663af0188ea70ffe3",
+  "mechanics/pages.md": "8dd867c20cfc032d2366f791b6629f25602f240aba500f088ec7d7f64fb93f0b",
+  "packs.md": "b165343f5a12e2ed0a16d3475aa98cdbb3bd3de3bb7404cfa67f43a4e1ccfd34"
+ },
+ "things": [
+  {
+   "id": "firm",
+   "page": "canon.md",
+   "kind": "means",
+   "name": "Firm details",
+   "ask": "What makes a detail \"firm\"?",
+   "now": null,
+   "lines": [
+    "Some details have to come out exactly as written, such as an API that other programs call, or the form of a file that the next version has to read. We call those details firm."
+   ],
+   "sheets": [
+    {
+     "text": "Exact enough for two builders who never talk to each other: what one version writes, the next one can read.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A firm detail must come out exactly as written, such as an API other programs call.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "It has to come out exactly as written, because something else depends on it, such as another program or the next version.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "It has to come out exactly as written, because others depend on it, such as an API or a saved file's form.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A firm detail is exact enough for two builders who never talk to each other: what one version writes, the next one can read."
+    },
+    {
+     "group": 2,
+     "sentence": "A firm detail has to come out exactly as written, because something else depends on it, such as another program or the next version."
+    }
+   ]
+  },
+  {
+   "id": "wrong-result",
+   "page": "canon.md",
+   "kind": "happens",
+   "name": "When the result is wrong",
+   "ask": "You try the built software and a button does the wrong thing. What do you change, and what happens next?",
+   "now": null,
+   "lines": [
+    "You try the result. If something is wrong or missing, you add to the description and have the software built again. Nobody edits the code by hand."
+   ],
+   "sheets": [
+    {
+     "text": "You change the line the button belongs to, or add one.\nYou have it built again from nothing.\nYou check it again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody finds out why, and changes what caused it, on the page.\nSomebody has the software built again from nothing.\nSomebody tries the button again.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You add to the description what the button should do.\nYou have the software built again.\nYou try the result again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You find the line about the button, or add one.\nYou write the detail there.\nYou have it built again.\nYou try it.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the result does something wrong, find the line it belongs to or add one, write there what should happen, have the software built again, and try it again."
+    },
+    {
+     "group": 2,
+     "sentence": "If the result does something wrong, first find out why, change what caused it on the page, have the software built again from nothing, and try it again."
+    }
+   ]
+  },
+  {
+   "id": "left-out",
+   "page": "canon.md",
+   "kind": "promises",
+   "name": "What is left out",
+   "ask": "The description doesn't mention a detail and the builder chose one you dislike. Did the builder make a mistake?",
+   "now": null,
+   "lines": [
+    "Whatever the description leaves out is up to the builder. If you care about a detail, write it down."
+   ],
+   "sheets": [
+    {
+     "text": "No. Whatever the description leaves out is up to the builder. Add the detail to the description and build again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "No. Leaving a detail out is up to the builder, so it was not a mistake; write the detail down.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "No. What the description leaves out is the builder's choice. If you care, write it down and have it built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "No. Whatever the description leaves out is the builder's choice. If you care about the detail, you write it down.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Whatever the description leaves out is the builder's choice and not a mistake, so if you care about a detail, write it down and have it built again."
+    }
+   ]
+  },
+  {
+   "id": "smallest",
+   "page": "canon.md",
+   "kind": "keeps",
+   "name": "Smallest description",
+   "ask": "What is the least that counts as a description?",
+   "now": null,
+   "lines": [
+    "You write a description. It can be one sentence, or a folder of pages that link to each other."
+   ],
+   "sheets": [
+    {
+     "text": "One sentence. A description can be one sentence, or a folder of pages that link to each other.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "One sentence. A description can be one sentence, with no pages, folders or tools.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "One sentence saying what you want.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "One sentence.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "One sentence that says what you want is already a description."
+    }
+   ]
+  },
+  {
+   "id": "code-hands",
+   "page": "canon.md",
+   "kind": "promises",
+   "name": "Who edits the code",
+   "ask": "Who may edit the built code by hand?",
+   "now": null,
+   "lines": [
+    "You try the result. If something is wrong or missing, you add to the description and have the software built again. Nobody edits the code by hand."
+   ],
+   "sheets": [
+    {
+     "text": "Nobody edits built code by hand. Changes go into the description, and the software is built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nobody. Changes go into the description, or into a pack's page before its code.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "Nobody. You change the description and rebuild. The one exception is finished code in a pack, changed page first.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "Nobody. You change the description and have the software built again.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Nobody edits the built code by hand: you change the description and have the software built again."
+    },
+    {
+     "group": 2,
+     "sentence": "Nobody edits the built code by hand, except for finished code in a pack, where the pack's page is changed before the code."
+    }
+   ]
+  },
+  {
+   "id": "read-only",
+   "page": "process.md",
+   "kind": "happens",
+   "name": "Reading before building",
+   "ask": "Before something large is built, a builder is asked only to read the description. What does it hand back?",
+   "now": null,
+   "lines": [
+    "Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work. This costs very little and finds most of the gaps."
+   ],
+   "sheets": [
+    {
+     "text": "A builder reads only the description.\nIt lists what contradicts itself, what it would have to guess, and what it thinks can't work.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A builder reads the description only.\nThe builder lists what contradicts itself, what it would have to guess, and what it thinks can't work.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You ask a builder only to read the description.\nThe builder lists contradictions, what it would have to guess, and what it thinks cannot work.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You ask the builder only to read the description.\nThe builder lists what contradicts itself, what it would guess and what can't work.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Before something large is built, have a builder only read the description, and list what contradicts itself, what it would have to guess, and what it thinks can't work."
+    }
+   ]
+  },
+  {
+   "id": "keep-choice",
+   "page": "process.md",
+   "kind": "happens",
+   "name": "Keeping a builder's choice",
+   "ask": "The builder chose a colour you never asked for, and you like it. What must you do to have it in the next build?",
+   "now": null,
+   "lines": [
+    "If the builder chose something that you want to keep, add it to the description. Otherwise it may be different next time."
+   ],
+   "sheets": [
+    {
+     "text": "You write the colour into the description as a line.\nYou have it built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody adds a line naming that colour to the description.\nSomebody has the software built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You add the colour to the description.\nYou have it built again, and the builder uses that colour.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You add the colour to the description, on the line or page it belongs to.\nYou have it built again.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the builder chose something that you want to keep, add it to the description before you have it built again."
+    }
+   ]
+  },
+  {
+   "id": "rebuild-scope",
+   "page": "process.md",
+   "kind": "happens",
+   "name": "What is built again",
+   "ask": "In large software, one page has changed. Which parts are built again?",
+   "now": null,
+   "lines": [
+    "4. Have it built again. In large software, only the parts whose pages changed, or that came out wrong, need building again."
+   ],
+   "sheets": [
+    {
+     "text": "You have built again only the parts whose pages changed.\nYou also have built again any part that came out wrong.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody builds again the part the page belongs to.\nSomebody builds again each part that offers or uses what changed.\nSomebody checks the others.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You change one page.\nYou have rebuilt only the parts whose pages changed, or that came out wrong.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You build again the parts whose pages changed, and any that came out wrong.\nYou check the parts around them too.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "In large software, only the parts whose pages changed, or that came out wrong, are built again."
+    },
+    {
+     "group": 2,
+     "sentence": "When a page changes, build again the part it belongs to and each part that offers or uses what changed, and check the others."
+    }
+   ]
+  },
+  {
+   "id": "small-change",
+   "page": "process.md",
+   "kind": "sees",
+   "name": "After a small change",
+   "ask": "You compare the new build with the last one after a small change. What would tell you that something is wrong?",
+   "now": null,
+   "lines": [
+    "After a small change, compare the new build with the last one. Everything that is different should have something to do with the change."
+   ],
+   "sheets": [
+    {
+     "text": "Anything that is different has nothing to do with the small change.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Any difference you see that has nothing to do with the change means something is wrong.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Something is different that has nothing to do with the change you made.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Something is different that has nothing to do with the change.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "After a small change, compare the new build with the last one: a difference that has nothing to do with the change means that something is wrong."
+    }
+   ]
+  },
+  {
+   "id": "no-difference",
+   "page": "process.md",
+   "kind": "means",
+   "name": "Text that makes no difference",
+   "ask": "How do you tell that a piece of text makes no difference to the result?",
+   "now": null,
+   "lines": [
+    "Take out any text that makes no difference to the result."
+   ],
+   "sheets": [
+    {
+     "text": "You take it out and build again. If nothing changes, the text makes no difference.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Take it out and build again. If nothing changes, it makes no difference.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Take it out and have it built again. If nothing changes, leave it out.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You take it out and build again. If nothing changes, it stays out.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "To find out whether a piece of text makes a difference, take it out and build again, and if nothing changes, leave it out."
+    }
+   ]
+  },
+  {
+   "id": "twice-text",
+   "page": "process.md",
+   "kind": "keeps",
+   "name": "The same text twice",
+   "ask": "Two of your projects contain the same text. Where should it be kept?",
+   "now": null,
+   "lines": [
+    "If the same text turns up in two projects, make it a pack."
+   ],
+   "sheets": [
+    {
+     "text": "In a pack, which both projects use.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In a pack that both projects use, not in either project's pages.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In a pack, which both projects use.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In a pack, which both projects use.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the same text turns up in two projects, keep it in a pack that both of them use."
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "page": "process/checking.md",
+   "kind": "means",
+   "name": "When it is done",
+   "ask": "What has to be so before the software counts as done?",
+   "now": null,
+   "lines": [
+    "It is done when nothing is \"not true\" and its owner has looked at what nobody could tell. The owner can also let something that isn't true go out. Then it is written down where people will find it."
+   ],
+   "sheets": [
+    {
+     "text": "Nothing is not true, and its owner has looked at what nobody could tell.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing is \"not true\", and its owner has looked at what nobody could tell.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "No line is \"not true\", and the owner has looked at everything nobody could tell. The owner may let an untrue line through, written down.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing is \"not true\", and the owner has looked at everything nobody could tell. The owner may let something untrue go out, written down.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "It is done when nothing is \"not true\" and its owner has looked at what nobody could tell, and anything untrue that the owner lets go out is written down."
+    }
+   ]
+  },
+  {
+   "id": "cant-tell",
+   "page": "process/checking.md",
+   "kind": "says",
+   "name": "Can't tell",
+   "ask": "When does the one who checks answer \"can't tell\"?",
+   "now": null,
+   "lines": [
+    "**Can't tell**: the line is too vague to try, or only a person can judge it."
+   ],
+   "sheets": [
+    {
+     "text": "When the line is too vague to try, or only a person can judge it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the line is too vague to try, or only a person can judge it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the line is too vague to try, or only a person can judge it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the line is too vague to try, or only a person can judge it.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "The one who checks answers \"can't tell\" when the line is too vague to try, or when only a person can judge it."
+    }
+   ]
+  },
+  {
+   "id": "let-out",
+   "page": "process/checking.md",
+   "kind": "keeps",
+   "name": "Letting a fault out",
+   "ask": "The owner lets something go out that isn't true. What has to be written, and where?",
+   "now": null,
+   "lines": [
+    "It is done when nothing is \"not true\" and its owner has looked at what nobody could tell. The owner can also let something that isn't true go out. Then it is written down where people will find it."
+   ],
+   "sheets": [
+    {
+     "text": "That it isn't true is written down where people will find it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The line that isn't true, with the owner's reason, is written down where people will find it.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "What isn't true, written where people will find it: my choice, a list of known faults in the project's readme.",
+     "group": 3,
+     "own": true
+    },
+    {
+     "text": "That the thing isn't true is written down where people will find it.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When the owner lets something go out that isn't true, it is written down where people will find it that it isn't true."
+    },
+    {
+     "group": 2,
+     "sentence": "When the owner lets something go out that isn't true, the line and the owner's reason are written down where people will find them."
+    },
+    {
+     "group": 3,
+     "sentence": "When the owner lets something go out that isn't true, it goes on a list of known faults in the project's readme."
+    }
+   ]
+  },
+  {
+   "id": "checker-sees",
+   "page": "process/checking.md",
+   "kind": "sees",
+   "name": "What the checker is given",
+   "ask": "What is kept from the one who checks?",
+   "now": null,
+   "lines": [
+    "The one who checks sees the description and the thing, and not what its builder says about it. Another AI can do it."
+   ],
+   "sheets": [
+    {
+     "text": "Nothing of the builder's account: the checker sees the description and the thing only.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What the builder says about it. The checker sees the description and the thing.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What the builder says about the thing. The checker sees only the description and the thing. Tests are a separate matter.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What the builder says about the thing. The checker sees only the description and the thing.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "The one who checks sees only the description and the thing, and is not shown what its builder says about it."
+    }
+   ]
+  },
+  {
+   "id": "test-writer",
+   "page": "process/checking.md",
+   "kind": "promises",
+   "name": "Who writes the tests",
+   "ask": "Who writes the tests, and at what moment?",
+   "now": null,
+   "lines": [
+    "For what is firm, and for what has to go on working, write tests as well. Somebody who builds nothing writes them from the pages, before anything is built, and the builders don't see them. They cost nothing to run again."
+   ],
+   "sheets": [
+    {
+     "text": "Somebody who builds nothing writes them from the pages, before anything is built.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody who builds nothing writes them from the pages, before anything is built.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody who builds nothing writes them from the pages, before anything is built. Builders never see them.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody who builds nothing writes them from the pages, before anything is built. The builders don't see them.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Somebody who builds nothing writes the tests from the pages, before anything is built."
+    }
+   ]
+  },
+  {
+   "id": "test-allows",
+   "page": "process/checking.md",
+   "kind": "means",
+   "name": "A test that is too strict",
+   "ask": "The page doesn't give a button's wording, and a test fails because the wording isn't what it expected. Which is wrong, the build or the test?",
+   "now": null,
+   "lines": [
+    "A test accepts everything that the page allows. When we first built something again from nothing, 22 of the 24 tests that failed had expected a word or a button of the earlier build."
+   ],
+   "sheets": [
+    {
+     "text": "The test is wrong, because the page does not give the wording and the test must accept whatever the page allows.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The test is wrong. The page leaves the wording open, so any wording the build chose is allowed.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The test. It must accept every wording the page allows.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The test is wrong. It must accept everything the page allows, including any wording the page doesn't give.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A test accepts everything that the page allows, so if it fails over a wording that the page doesn't give, the test is wrong."
+    }
+   ]
+  },
+  {
+   "id": "both-needed",
+   "page": "process/checking.md",
+   "kind": "promises",
+   "name": "Tests and going down the page",
+   "ask": "Every test passes. Does somebody still have to go down the pages line by line?",
+   "now": null,
+   "lines": [
+    "One doesn't replace the other. A build of ours had passed nearly all of its several hundred tests, and going down the pages still showed that one line in thirteen wasn't true."
+   ],
+   "sheets": [
+    {
+     "text": "Yes. Passing tests don't replace going down the pages line by line.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes. Passing tests does not replace checking; somebody still goes down the pages line by line.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes. Passing tests doesn't replace going down the pages.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes. Tests don't replace going down the pages: one build passed nearly all its tests while one line in thirteen wasn't true.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Even when every test passes, somebody still goes down the pages line by line."
+    }
+   ]
+  },
+  {
+   "id": "clear-missed",
+   "page": "process/faults.md",
+   "kind": "happens",
+   "name": "A clear line that was missed",
+   "ask": "The page says something clearly and the build doesn't do it. What do you change the first time?",
+   "now": null,
+   "lines": [
+    "| The page says it clearly, and the build doesn't do it | Nothing. Build it again. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |"
+   ],
+   "sheets": [
+    {
+     "text": "You change nothing on the page.\nYou have it built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing changes the first time. Somebody builds it again.\nIf the next builder misses it too, somebody clarifies the line or moves it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You find the clear line not true.\nYou change nothing and have it built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You change nothing.\nYou have it built again.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the page says it clearly and the build doesn't do it, change nothing the first time and have it built again."
+    }
+   ]
+  },
+  {
+   "id": "missed-twice",
+   "page": "process/faults.md",
+   "kind": "means",
+   "name": "Missed a second time",
+   "ask": "A second builder misses the same line too. What does that tell you?",
+   "now": null,
+   "lines": [
+    "| The page says it clearly, and the build doesn't do it | Nothing. Build it again. If the next builder misses it too, the line isn't clear, or it is on a page where nobody looks for it |"
+   ],
+   "sheets": [
+    {
+     "text": "The line isn't clear, or it sits on a page where nobody looks for it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The line isn't clear, or it sits on a page nobody looks at. Change the line or its place.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The line isn't clear, or it is on a page where nobody looks for it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The line isn't clear, or it is on a page where nobody looks for it.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If a second builder misses the same line too, the line isn't clear, or it is on a page where nobody looks for it."
+    }
+   ]
+  },
+  {
+   "id": "first-look",
+   "page": "process/faults.md",
+   "kind": "happens",
+   "name": "What to find out first",
+   "ask": "Something is reported as wrong. What do you find out before anything else?",
+   "now": null,
+   "lines": [
+    "| The software is right, and the test or whoever checked it is wrong | The test |",
+    "Find out first whether the test is wrong. It often is."
+   ],
+   "sheets": [
+    {
+     "text": "You find out first whether the test is wrong.\nOften it is.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody finds out first whether the test is wrong, which it often is.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody reports a fault.\nYou first find out whether the test, or whoever checked, is wrong.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You find out whether the test, or whoever checked, is wrong.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When something is reported as wrong, find out first whether the test is wrong."
+    },
+    {
+     "group": 2,
+     "sentence": "When something is reported as wrong, find out first whether the test, or whoever checked it, is wrong."
+    }
+   ]
+  },
+  {
+   "id": "rule-case",
+   "page": "process/faults.md",
+   "kind": "says",
+   "name": "What to write down",
+   "ask": "One case came out wrong. What should the new line on the page describe?",
+   "now": null,
+   "lines": [
+    "Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder."
+   ],
+   "sheets": [
+    {
+     "text": "The rule, not the one case: what somebody sees or gets, leaving the way to do it to the builder.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The rule, not the one case: what somebody sees or gets, not how to do it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The general rule, not the one case: what somebody sees or gets, leaving the method to the builder.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The rule, not the one case: what somebody sees or gets, leaving the way to do it to the builder.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Write down the rule and not the one case: say what somebody sees or gets, and leave the way to do it to the builder."
+    }
+   ]
+  },
+  {
+   "id": "parts-wrong",
+   "page": "process/faults.md",
+   "kind": "happens",
+   "name": "Parts that don't fit",
+   "ask": "Two parts are each right, but together they are wrong. Which page do you change?",
+   "now": null,
+   "lines": [
+    "| Each part is right by itself, and together they are wrong | The page that says how the [parts](large/parts.md) meet |"
+   ],
+   "sheets": [
+    {
+     "text": "You change the page that says how the parts meet.\nYou have the affected parts built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody changes the page that says how the parts meet.\nSomebody builds again the parts that offer or use what changed.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You find two right parts wrong together.\nYou change the page that says how the parts meet.\nYou have the affected parts built again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You change the page that says how the parts meet.\nYou build the affected parts again.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If each part is right by itself and together they are wrong, change the page that says how the parts meet, and have the affected parts built again."
+    }
+   ]
+  },
+  {
+   "id": "cant-do",
+   "page": "process/faults.md",
+   "kind": "keeps",
+   "name": "Something that can't be done",
+   "ask": "The browser can't do what the page asks. What is written down, and where does each piece go?",
+   "now": null,
+   "lines": [
+    "| The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |"
+   ],
+   "sheets": [
+    {
+     "text": "The pack says that it can't, and the page says what happens then.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The pack says that the browser can't do it. The page says what happens then.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "That it can't be done goes in the pack. What happens instead goes on the page.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In the pack: that the browser can't do it.\nOn the page: what happens then.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the language, the browser or a service can't do it, the pack says that it can't, and the page says what happens then."
+    }
+   ]
+  },
+  {
+   "id": "comes-goes",
+   "page": "process/faults.md",
+   "kind": "happens",
+   "name": "A fault that comes and goes",
+   "ask": "A fault shows up only sometimes. What do you compare?",
+   "now": null,
+   "lines": [
+    "When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that."
+   ],
+   "sheets": [
+    {
+     "text": "You compare the place where it was seen with another one.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody compares the place where the fault was seen with another place.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You see a fault come and go.\nYou compare the place where it was seen with another place.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You compare the place where it was seen with another place.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When a fault comes and goes, compare the place where it was seen with another place."
+    }
+   ]
+  },
+  {
+   "id": "settled",
+   "page": "process/settling.md",
+   "kind": "means",
+   "name": "Settled",
+   "ask": "When is a description called settled?",
+   "now": null,
+   "lines": [
+    "5. **Repeat** until the only differences left are ones the owner does not mind. We call the description settled. A few results can agree by luck, so before you believe it, have about ten more built by a cheap model and compare those too."
+   ],
+   "sheets": [
+    {
+     "text": "When the only differences left between the builds are ones the owner does not mind.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the only differences left are ones the owner does not mind, and ten more cheap builds agree.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "When the only differences left between builds are ones the owner doesn't mind.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the only differences left between builds are ones the owner doesn't mind.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A description is settled when the only differences left between the builds are ones the owner does not mind."
+    },
+    {
+     "group": 2,
+     "sentence": "A description is settled only when the differences left are ones the owner does not mind and about ten more cheap builds agree."
+    }
+   ]
+  },
+  {
+   "id": "reader",
+   "page": "process/settling.md",
+   "kind": "means",
+   "name": "The reader",
+   "ask": "Who is \"the reader\", and what do they produce?",
+   "now": null,
+   "lines": [
+    "2. **Ask.** Give the description and the results to another AI, the reader. It writes questions for the owner, who is the person deciding what the software should do. There are two kinds of question."
+   ],
+   "sheets": [
+    {
+     "text": "Another AI, which writes questions for the owner about the results.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The reader is another AI. It writes questions for the owner, who decides what the software should do.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Another AI, given the description and the results. It writes questions for the owner.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Another AI, given the description and the results. It writes questions for the owner.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "The reader is another AI, which gets the description and the results and writes questions for the owner."
+    }
+   ]
+  },
+  {
+   "id": "two-questions",
+   "page": "process/settling.md",
+   "kind": "says",
+   "name": "Two kinds of question",
+   "ask": "What are the two kinds of question about the results?",
+   "now": null,
+   "lines": [
+    "2. **Ask.** Give the description and the results to another AI, the reader. It writes questions for the owner, who is the person deciding what the software should do. There are two kinds of question.",
+    "*Where do the results differ?* \"Some versions drop work that nobody picks up for a day, and some keep it for ever. Which did you want?\"",
+    "*What did every builder assume?* \"Every version lets you cancel work that somebody has already started. Is that what you want?\""
+   ],
+   "sheets": [
+    {
+     "text": "Where do the results differ? And what did every builder assume?",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Where do the results differ? And what did every builder assume?",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Where do the results differ? And what did every builder assume?",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Where do the results differ? And what did every builder assume?",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "There are two kinds of question: where do the results differ, and what did every builder assume?"
+    }
+   ]
+  },
+  {
+   "id": "dont-mind",
+   "page": "process/settling.md",
+   "kind": "keeps",
+   "name": "When the owner doesn't mind",
+   "ask": "The builds differ on something and the owner doesn't mind which it is. What is added to the description?",
+   "now": null,
+   "lines": [
+    "3. **Answer.** If the owner has a preference, add a line to the description. If the results are already right, add nothing. If the owner does not mind, say in the description that this is left open on purpose, so that nobody asks again."
+   ],
+   "sheets": [
+    {
+     "text": "A line saying that this is left open on purpose, so that nobody asks again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A line saying that this is left open on purpose, so nobody asks again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A statement that this is left open on purpose, so nobody asks again.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A line saying that this is left open on purpose, so that nobody asks again.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the owner does not mind, add a line saying that this is left open on purpose, so that nobody asks again."
+    }
+   ]
+  },
+  {
+   "id": "already-right",
+   "page": "process/settling.md",
+   "kind": "happens",
+   "name": "When the builds are right",
+   "ask": "The owner has a preference, and every build already matches it. What is added to the description?",
+   "now": null,
+   "lines": [
+    "3. **Answer.** If the owner has a preference, add a line to the description. If the results are already right, add nothing. If the owner does not mind, say in the description that this is left open on purpose, so that nobody asks again."
+   ],
+   "sheets": [
+    {
+     "text": "Nothing. The results already match, so no line is added.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody adds a line stating the preference, because a match can come by luck.",
+     "group": 2,
+     "own": true
+    },
+    {
+     "text": "The owner sees every build already matches their preference.\nThe owner adds nothing to the description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The owner answers the question.\nThe owner adds nothing to the description, because the results are already right.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If every build already matches what the owner prefers, add nothing to the description."
+    },
+    {
+     "group": 2,
+     "sentence": "If the owner has a preference, add a line that states it even when every build already matches, because a match can come by luck."
+    }
+   ]
+  },
+  {
+   "id": "how-many",
+   "page": "process/settling.md",
+   "kind": "promises",
+   "name": "How many builds",
+   "ask": "How many builds are made in the first round, and how many more before you believe the description is settled?",
+   "now": null,
+   "lines": [
+    "1. **Build.** Give the same description to about five builders who cannot see each other's work. Use different AI models if you can. Cheap ones find most of what is missing.",
+    "5. **Repeat** until the only differences left are ones the owner does not mind. We call the description settled. A few results can agree by luck, so before you believe it, have about ten more built by a cheap model and compare those too."
+   ],
+   "sheets": [
+    {
+     "text": "About five builders in the first round, then about ten more built by a cheap model.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Five builds in the first round; ten more by a cheap model before you believe it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "About five in the first round. Before believing it is settled, about ten more by a cheap model.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "About five in the first round, and about ten more by a cheap model before believing it is settled.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Have about five builds made in the first round, and about ten more by a cheap model before you believe that the description is settled."
+    }
+   ]
+  },
+  {
+   "id": "agreement",
+   "page": "process/settling.md",
+   "kind": "promises",
+   "name": "When all builds agree",
+   "ask": "Every build does the same thing. What does that prove about the description?",
+   "now": null,
+   "lines": [
+    "Builders who get only a few words make much the same of them, even when the words allow a great deal. We had 21 websites made from the one sentence \"A website for a bakery that only opens when it rains\", and nearly all were cream pages with a shop front and a striped awning. So agreement among builders says little about what nobody has written.",
+    "Results that agree can still be wrong, because AI models tend to make the same assumptions. Nobody will ask about something only the owner knows, so the owner has to look too."
+   ],
+   "sheets": [
+    {
+     "text": "It proves little: agreeing results can still be wrong, because AI models tend to make the same assumptions.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It proves little: agreement says little about what nobody has written, and the owner must still look.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Very little about what nobody wrote, and not that they're right: AI models tend to share assumptions.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Very little about what nobody has written. Builders make the same assumptions, and can agree and still be wrong.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When every build does the same, that says little about what nobody has written, because AI models tend to make the same assumptions and can agree and still be wrong."
+    }
+   ]
+  },
+  {
+   "id": "builder-sees",
+   "page": "process/existing.md",
+   "kind": "sees",
+   "name": "What the builder is given",
+   "ask": "The builder is making the thing again. What is it shown, and what is it never shown?",
+   "now": null,
+   "lines": [
+    "2. **Build from it.** The builder sees the description and never the software."
+   ],
+   "sheets": [
+    {
+     "text": "It is shown the description, and it is never shown the software.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It is shown the description, and never the old software.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It is shown the description. It is never shown the old software.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It is shown the description, and never the software.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "The builder is shown the description and never the old software."
+    }
+   ]
+  },
+  {
+   "id": "accident",
+   "page": "process/existing.md",
+   "kind": "keeps",
+   "name": "An accident in the old software",
+   "ask": "The old software crashes when you type a certain word. Where do you record that?",
+   "now": null,
+   "lines": [
+    "*An accident.* \"It crashes if you type this.\" Leave it out, and keep a list of what you found. A line that copies an accident can also spoil a good line next to it."
+   ],
+   "sheets": [
+    {
+     "text": "In a list of what you found, and not in the description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "On a list of what you found. Nothing about it goes into the description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Not in the description. You keep it in a list of accidents found: my choice, a file beside the description.",
+     "group": 2,
+     "own": true
+    },
+    {
+     "text": "In a list you keep of accidents found. It is left out of the description.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Leave an accident of the old software out of the description, and put it on a list of what you found."
+    },
+    {
+     "group": 2,
+     "sentence": "Leave an accident of the old software out of the description, and put it on a list in a file beside the description."
+    }
+   ]
+  },
+  {
+   "id": "who-sorts",
+   "page": "process/existing.md",
+   "kind": "promises",
+   "name": "Who sorts the differences",
+   "ask": "Who decides whether a difference is a choice, an accident or unimportant?",
+   "now": null,
+   "lines": [
+    "4. **Sort the differences.** The owner decides what each one is."
+   ],
+   "sheets": [
+    {
+     "text": "The owner decides what each difference is.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The owner decides what each difference is: a choice, an accident, or unimportant.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The owner.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The owner.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "The owner decides whether each difference is a choice, an accident or doesn't matter."
+    }
+   ]
+  },
+  {
+   "id": "stop-repeating",
+   "page": "process/existing.md",
+   "kind": "means",
+   "name": "When to stop",
+   "ask": "When do you stop building and comparing?",
+   "now": null,
+   "lines": [
+    "5. **Repeat** until everyday use shows no differences that matter."
+   ],
+   "sheets": [
+    {
+     "text": "When everyday use shows no differences that matter.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When everyday use shows no differences that matter.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When everyday use shows no differences that matter.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When everyday use shows no differences that matter.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Go on building and comparing until everyday use shows no differences that matter."
+    }
+   ]
+  },
+  {
+   "id": "old-tests",
+   "page": "process/existing.md",
+   "kind": "happens",
+   "name": "Tests the old software had",
+   "ask": "The old software came with tests. What do you do with them?",
+   "now": null,
+   "lines": [
+    "If the software has tests, run them on the new builds too. They know about things that random use can miss."
+   ],
+   "sheets": [
+    {
+     "text": "You run the old software's tests on the new builds too.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody runs the old software's tests on the new builds too.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You find tests with the old software.\nYou run them on the new builds too.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You run them on the new builds too.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If the old software has tests, run them on the new builds too."
+    }
+   ]
+  },
+  {
+   "id": "same-proof",
+   "page": "process/existing.md",
+   "kind": "promises",
+   "name": "Matching on everything tried",
+   "ask": "Old and new behaved the same in every try. What may you claim about them?",
+   "now": null,
+   "lines": [
+    "Matching on everything you tried does not prove that two programs are the same."
+   ],
+   "sheets": [
+    {
+     "text": "Nothing beyond the tries. Matching on everything tried does not prove two programs are the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only that they matched in every try; that does not prove they are the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only that they matched on everything you tried, not that they are the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only that they matched on everything you tried. Not that they are the same.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If old and new behaved the same in every try, say only that they matched on what you tried, and not that they are the same."
+    }
+   ]
+  },
+  {
+   "id": "own-folder",
+   "page": "process/large.md",
+   "kind": "sees",
+   "name": "What a builder can see",
+   "ask": "What does a builder find in its folder when it starts?",
+   "now": null,
+   "lines": [
+    "2. **Give each builder a folder of its own**, with the pages in it, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it."
+   ],
+   "sheets": [
+    {
+     "text": "The pages, the shelf of packs, the finished parts it needs, and an empty made/ folder.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The pages, in a folder of its own, and nothing else: no tests, builds or older code.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "The pages, and nothing else: no tests, other builds or older code.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "The pages. No tests, no other build and no code of an older version.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When it starts, a builder finds in its folder the pages, the shelf of packs, the finished parts it needs, and an empty `made/` folder."
+    },
+    {
+     "group": 2,
+     "sentence": "When it starts, a builder finds the pages in its folder and nothing else: no tests, no other build, and no code of an older version."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "page": "process/large.md",
+   "kind": "says",
+   "name": "A builder's limits",
+   "ask": "Which limits is a builder told about?",
+   "now": null,
+   "lines": [
+    "2. **Give each builder a folder of its own**, with the pages in it, and let it run commands there and try what it makes. It sees nothing else: not the tests, not another build, and not the code of an older version. If it needs a folder for temporary files, that is its own as well. It can't change anything else on the computer, because sooner or later one of its tests will try to. It has a limit on its time, its money and its memory, and it knows what they are. Otherwise it takes its own limit for a fault in the software, and spends an hour looking for it."
+   ],
+   "sheets": [
+    {
+     "text": "Its time, its money and its memory.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Its time, its money and its memory. It is told what each limit is.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Its limits on time, money and memory.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Its limits on time, money and memory.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A builder is told its limits on time, money and memory."
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "page": "process/large.md",
+   "kind": "keeps",
+   "name": "The builder's notes",
+   "ask": "What does a builder write in its notes, and when?",
+   "now": null,
+   "lines": [
+    "4. **Ask for notes.** As it works, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet. Not only at the end, because a build can be cut off, and then its files are all there is. These notes are worth as much as the software. Nearly every line in them is a line for a page or a pack."
+   ],
+   "sheets": [
+    {
+     "text": "As it works, it writes what the pages left to decide, what was wrong or missing, and what doesn't work yet.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What the pages left it to decide, what was wrong or missing, and what doesn't work yet, as it works.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "As it works: what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "As it works, not only at the end: what it had to decide, what the pages got wrong or missed, and what doesn't work.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "As it works, and not only at the end, the builder writes down what the pages left it to decide, what was wrong or missing in them, and what doesn't work yet."
+    }
+   ]
+  },
+  {
+   "id": "patching",
+   "page": "process/large.md",
+   "kind": "promises",
+   "name": "Patching",
+   "ask": "Is patching a built part ever allowed, and if so, on what condition?",
+   "now": null,
+   "lines": [
+    "Patching is quicker and cheaper each time, and there are days when that matters. But patched software drifts away from its pages, and what they leave out stays hidden. If you patch, build it from nothing now and then, to see whether the pages still say everything."
+   ],
+   "sheets": [
+    {
+     "text": "Yes. If you patch, build it from nothing now and then, to see whether the pages still say everything.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes, if you build it from nothing now and then to check the pages still say everything.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes, though the method is not to patch. If you do, build from nothing now and then to check the pages still say everything.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Yes, when time or cost matters, on condition that you build the part from nothing now and then, to see the pages still say everything.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "You may patch a part if you also build it from nothing now and then, to see whether the pages still say everything."
+    }
+   ]
+  },
+  {
+   "id": "cant-wait",
+   "page": "process/large.md",
+   "kind": "means",
+   "name": "Faults that can't wait",
+   "ask": "Which faults have to be mended at once?",
+   "now": null,
+   "lines": [
+    "6. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again from nothing. Not every fault has to be mended at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again."
+   ],
+   "sheets": [
+    {
+     "text": "Losing somebody's work, and anything that must never happen.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Losing somebody's work, and anything that must never happen.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Those that lose somebody's work, or let happen something that must never happen.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Those that lose somebody's work, and anything that must never happen.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A fault that loses somebody's work, or lets something happen that must never happen, has to be mended at once."
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "page": "process/large.md",
+   "kind": "happens",
+   "name": "After a part is built again",
+   "ask": "One part has been built again. What has to be checked?",
+   "now": null,
+   "lines": [
+    "6. **Sort out the [faults](faults.md)**, change the pages, and have those parts built again from nothing. Not every fault has to be mended at once. Losing somebody's work, or something that must never happen, can't wait. A small one can go on a list of what is known to be wrong, and its line on the page brings it right the next time. Then check the parts around them too, although nobody has touched those. In one of ours a button stopped working because the part next to it had been built again."
+   ],
+   "sheets": [
+    {
+     "text": "You check the parts around it, although nobody has touched them.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody checks the rebuilt part, then the parts around it, though nobody has touched them.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You have one part built again.\nYou check the whole, including the parts around it, although nobody touched them.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You check the rebuilt part.\nYou check the parts around it too, although nobody has touched them.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When a part has been built again, check it and the parts around it too, although nobody has touched those."
+    },
+    {
+     "group": 2,
+     "sentence": "When a part has been built again, check the whole again, including the parts that nobody has touched."
+    }
+   ]
+  },
+  {
+   "id": "money-out",
+   "page": "process/large.md",
+   "kind": "happens",
+   "name": "When the money runs out",
+   "ask": "The money runs out before everything is right. What do you hand over?",
+   "now": null,
+   "lines": [
+    "The first time we built 13 parts from nothing, all of them together cost $44. Eleven were good enough to keep. Of the other two, one was built twice more and one once more, for $14. Checking every line of every page cost $15. So plan to spend about three fifths of the money on building, and the rest on checking and building again. When it runs out, hand over the best whole you have, with a list of what isn't true."
+   ],
+   "sheets": [
+    {
+     "text": "You hand over the best whole you have.\nYou include a list of what isn't true.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody hands over the best whole you have, with a list of what isn't true.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The money runs out.\nYou hand over the best whole you have, with a list of what isn't true.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You take the best whole you have.\nYou hand it over with a list of what isn't true.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When the money runs out, hand over the best whole you have, with a list of what isn't true."
+    }
+   ]
+  },
+  {
+   "id": "kept-back",
+   "page": "process/large.md",
+   "kind": "means",
+   "name": "Cases kept back",
+   "ask": "Why are some test cases not used until the end?",
+   "now": null,
+   "lines": [
+    "Keep some cases back until the end. The ones you have been improving against soon all pass, and say little. We polished the instructions for a small AI until it got 15 of 15 requests right. On 15 new ones it got 8."
+   ],
+   "sheets": [
+    {
+     "text": "Cases used while improving soon all pass and then say little, so some are kept back.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Some cases are kept back because the ones you improved against soon all pass and say little.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Cases you have been improving against soon all pass and say little; unused ones show how good it really is.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Cases you have been improving against soon all pass and say little. Unused ones show how good it really is.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Keep some cases back until the end, because the ones you have been improving against soon all pass and say little about how good it really is."
+    }
+   ]
+  },
+  {
+   "id": "which-page",
+   "page": "process/unfinished.md",
+   "kind": "means",
+   "name": "Unfinished or existing",
+   "ask": "How do you decide whether to follow this page or the one about existing software?",
+   "now": null,
+   "lines": [
+    "How to start again from a project that is messy or half done, when what it does today is not what you want.",
+    "[Existing software](existing.md) describes what the old one does. Here you describe what it should be, and the old one is only evidence. None of its code has to survive."
+   ],
+   "sheets": [
+    {
+     "text": "Follow this page to describe what it should be; follow the existing-software page to describe what it does now.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "Follow this page if you want what it should be; follow existing software if you want what it does.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "If what the old software does today is not what you want, follow this one; to keep its behaviour, follow Existing software.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "By what you want: keeping what the old software does means Existing software. If that isn't what you want, this page.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Follow this page if you want to describe what the software should be, and Existing software if you want to keep what the old one does."
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "page": "process/unfinished.md",
+   "kind": "means",
+   "name": "A lesson",
+   "ask": "What counts as a lesson from the old project?",
+   "now": null,
+   "lines": [
+    "1. **Collect the lessons.** Have an AI read everything ever written about the project: documents, notes, and comments in the code. It lists what a careful builder would not know or would get wrong. How the old code was organised is not a lesson. Each one says how sure it is: measured, seen in use, decided, or an opinion."
+   ],
+   "sheets": [
+    {
+     "text": "Something a careful builder would not know or would get wrong. How the old code was organised is not one.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What a careful builder would not know or would get wrong, not how the old code was organised.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Something a careful builder wouldn't know or would get wrong. How the old code was organised doesn't count.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Something a careful builder would not know or would get wrong. How the old code was organised isn't one.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A lesson is something a careful builder would not know or would get wrong, and not how the old code was organised."
+    }
+   ]
+  },
+  {
+   "id": "how-sure",
+   "page": "process/unfinished.md",
+   "kind": "says",
+   "name": "How sure a lesson is",
+   "ask": "How does each lesson say how sure it is?",
+   "now": null,
+   "lines": [
+    "1. **Collect the lessons.** Have an AI read everything ever written about the project: documents, notes, and comments in the code. It lists what a careful builder would not know or would get wrong. How the old code was organised is not a lesson. Each one says how sure it is: measured, seen in use, decided, or an opinion."
+   ],
+   "sheets": [
+    {
+     "text": "It says whether it is measured, seen in use, decided, or an opinion.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It is marked as measured, seen in use, decided, or an opinion.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It is marked measured, seen in use, decided, or an opinion.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "It says one of: measured, seen in use, decided, or an opinion.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Each lesson is marked as measured, seen in use, decided, or an opinion."
+    }
+   ]
+  },
+  {
+   "id": "lesson-home",
+   "page": "process/unfinished.md",
+   "kind": "keeps",
+   "name": "Where lessons go",
+   "ask": "You decide not to use one of the lessons. What do you keep of it?",
+   "now": null,
+   "lines": [
+    "5. **Give every lesson a home.** It goes into a page or a pack, or it is dropped with a reason. Keep the list, so that nothing gets lost quietly."
+   ],
+   "sheets": [
+    {
+     "text": "The list, with the reason it was dropped.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The lesson stays on the kept list, with the reason it was dropped.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The lesson stays on the list, with the reason it was dropped.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The lesson stays on the list, with the reason it was dropped.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A lesson that you don't use stays on the list, with the reason it was dropped."
+    }
+   ]
+  },
+  {
+   "id": "next-version",
+   "page": "process/unfinished.md",
+   "kind": "promises",
+   "name": "Each new version",
+   "ask": "What must every new version still be able to do?",
+   "now": null,
+   "lines": [
+    "6. **Build a small version of the whole.** One page says what each version can do, which parts it leaves out, and how you will know it works. Every version still has to do what the ones before it did."
+   ],
+   "sheets": [
+    {
+     "text": "Everything the versions before it did.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Everything the versions before it did. Its page says what it can do and what it leaves out.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Everything the versions before it did.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Everything the versions before it did.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Every new version still has to do everything that the versions before it did."
+    }
+   ]
+  },
+  {
+   "id": "not-buildable",
+   "page": "process/unfinished.md",
+   "kind": "happens",
+   "name": "A page that can't be built yet",
+   "ask": "A page describes something that can't be built yet. What happens to the page and to the software?",
+   "now": null,
+   "lines": [
+    "Writing never waits for building. If something can't be built yet, its page stays, something simpler stands in for it, and the rest carries on."
+   ],
+   "sheets": [
+    {
+     "text": "Nobody removes the page.\nSomebody writes something simpler to stand in for it, and the rest carries on.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody keeps the page as it is.\nSomebody builds something simpler in its place.\nSomebody carries on building the rest.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You find a page can't be built yet.\nYou keep the page.\nYou have something simpler stand in, and carry on with the rest.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You keep the page.\nThe builder puts something simpler in the software meanwhile.\nThe builder carries on with the rest.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If something can't be built yet, its page stays, something simpler stands in for it in the software, and the rest carries on."
+    }
+   ]
+  },
+  {
+   "id": "mark-done",
+   "page": "process/unfinished.md",
+   "kind": "happens",
+   "name": "Marking what the new one can do",
+   "ask": "When may you mark something as done by the new software?",
+   "now": null,
+   "lines": [
+    "9. **Know when to stop.** List what the old one was useful for, and mark what the new one can do once a test has shown it."
+   ],
+   "sheets": [
+    {
+     "text": "Once a test has shown that the new software can do it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody marks it done only once a test has shown that the new software can do it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You list what the old one was useful for.\nYou run a test showing the new one does one of them.\nYou mark it done.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You run a test that shows the new software does it.\nYou mark it as done.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Mark something as done by the new software only once a test has shown that it can do it."
+    }
+   ]
+  },
+  {
+   "id": "made-of",
+   "page": "mechanics.md",
+   "kind": "keeps",
+   "name": "What a description is made of",
+   "ask": "In what form is a description kept?",
+   "now": null,
+   "lines": [
+    "A Canon description is a folder of text files that link to each other. There is nothing to install."
+   ],
+   "sheets": [
+    {
+     "text": "As a folder of plain text files that link to each other.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "As a folder of text files that link to each other.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A folder of text files, in Markdown, that link to each other.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "As a folder of text files that link to each other.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A description is kept as a folder of text files that link to each other."
+    },
+    {
+     "group": 2,
+     "sentence": "A description is kept as a folder of Markdown files that link to each other."
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "page": "mechanics.md",
+   "kind": "promises",
+   "name": "What you need first",
+   "ask": "What do you have to install before you can write a description?",
+   "now": null,
+   "lines": [
+    "A Canon description is a folder of text files that link to each other. There is nothing to install."
+   ],
+   "sheets": [
+    {
+     "text": "Nothing. There is nothing to install.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing. There is nothing to install before you write a description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Nothing.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "There is nothing to install before you write a description."
+    }
+   ]
+  },
+  {
+   "id": "tools-for",
+   "page": "mechanics.md",
+   "kind": "means",
+   "name": "What the tools are for",
+   "ask": "What do you lose if you never use the tools?",
+   "now": null,
+   "lines": [
+    "[Tools](mechanics/tools.md): small commands that save some copying and pasting."
+   ],
+   "sheets": [
+    {
+     "text": "Some copying and pasting. You can use Canon without the tools.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only some copying and pasting; you can use Canon without them.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only some convenience: they save copying and pasting. You can use Canon without them.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only convenience: they save some copying and pasting. Canon works without them.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "You can use Canon without the tools, and all you lose is that they save some copying and pasting."
+    }
+   ]
+  },
+  {
+   "id": "tracing",
+   "page": "mechanics.md",
+   "kind": "means",
+   "name": "Tracing",
+   "ask": "What does Tracing record?",
+   "now": null,
+   "lines": [
+    "[Tracing](../definition/spec.json): an older, optional tool that records which code came from which part of a description. It is useful when the code has to be kept for a long time or changed by hand."
+   ],
+   "sheets": [
+    {
+     "text": "Which code came from which part of a description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Which code came from which part of a description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Which code came from which part of a description.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Which code came from which part of a description.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Tracing records which code came from which part of a description."
+    }
+   ]
+  },
+  {
+   "id": "tracing-need",
+   "page": "mechanics.md",
+   "kind": "promises",
+   "name": "Who needs Tracing",
+   "ask": "When is Tracing worth using?",
+   "now": null,
+   "lines": [
+    "[Tracing](../definition/spec.json): an older, optional tool that records which code came from which part of a description. It is useful when the code has to be kept for a long time or changed by hand."
+   ],
+   "sheets": [
+    {
+     "text": "When the code has to be kept for a long time or changed by hand.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the code has to be kept for a long time, or changed by hand.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the code has to be kept for a long time or changed by hand.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "When the code has to be kept for a long time or changed by hand.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Tracing is worth using when the code has to be kept for a long time or changed by hand."
+    }
+   ]
+  },
+  {
+   "id": "opening",
+   "page": "mechanics/pages.md",
+   "kind": "promises",
+   "name": "The opening paragraph",
+   "ask": "Which part of a page may other pages rely on?",
+   "now": null,
+   "lines": [
+    "The **opening paragraph** is all that other pages rely on. The other lines give the details."
+   ],
+   "sheets": [
+    {
+     "text": "Its opening paragraph, and nothing else.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only the opening paragraph. The other lines give the details.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only the opening paragraph.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only its opening paragraph.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Other pages may rely only on a page's opening paragraph."
+    }
+   ]
+  },
+  {
+   "id": "smallest-page",
+   "page": "mechanics/pages.md",
+   "kind": "keeps",
+   "name": "The smallest page",
+   "ask": "What must a page have at the very least?",
+   "now": null,
+   "lines": [
+    "A page is a Markdown file with a title, an opening paragraph, and as many more lines as it needs, including none."
+   ],
+   "sheets": [
+    {
+     "text": "A title and an opening paragraph.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A title and an opening paragraph. Nothing more is needed.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A title and an opening paragraph.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "A title and an opening paragraph.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A page needs a title and an opening paragraph, and nothing more."
+    }
+   ]
+  },
+  {
+   "id": "belongs",
+   "page": "mechanics/pages.md",
+   "kind": "means",
+   "name": "Where a page belongs",
+   "ask": "A page is in no other page's folder, and three pages link to it. Which one does it belong to?",
+   "now": null,
+   "lines": [
+    "A line **opens into** another page when it links to it. A page belongs to the page whose folder it is in, as `website/example.md` belongs to `website.md`. One that is in no such folder belongs to the first page that links to it, reading from the top page downwards. Other links only point somewhere. The line should make sense to somebody who never follows the link."
+   ],
+   "sheets": [
+    {
+     "text": "The first of the three that links to it, reading from the top page downwards.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The first of them that links to it, reading from the top page downwards.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The first of the three that links to it, reading from the top page downwards.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The first of the three that links to it, reading from the top page downwards.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A page that is in no other page's folder belongs to the first page that links to it, reading from the top page downwards."
+    }
+   ]
+  },
+  {
+   "id": "page-pack",
+   "page": "mechanics/pages.md",
+   "kind": "happens",
+   "name": "A page against a pack",
+   "ask": "A page asks for a dark background, and the pack it is made with asks for a light one. Which does the builder follow?",
+   "now": null,
+   "lines": [
+    "\"Made with\" names the packs a page uses. When a page and a pack disagree, the page wins."
+   ],
+   "sheets": [
+    {
+     "text": "The page. Where a page and a pack disagree, the page wins.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The builder uses the dark background that the page asks for.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The page asks dark, the pack light.\nThe builder follows the page and makes it dark.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You give the builder the page and its pack.\nThe builder follows the page and makes the background dark.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When a page and a pack disagree, the builder follows the page."
+    }
+   ]
+  },
+  {
+   "id": "give-builder",
+   "page": "mechanics/pages.md",
+   "kind": "happens",
+   "name": "What to give a builder",
+   "ask": "You want one page built, and the builder can't read files by itself. Which pages do you give it?",
+   "now": null,
+   "lines": [
+    "To build a page, give a builder that page and everything it opens, the pages above it, and the packs it is made with. If it is a part of something larger, also give it the page about how the parts meet. When a builder can read files by itself, give it all the pages and say which one is its own. For anything else it mentions, the opening paragraph is enough."
+   ],
+   "sheets": [
+    {
+     "text": "You give it the page, what it opens, the pages above it, and its packs.\nYou give it only the opening paragraph of anything else.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody gives the builder the page, the pages it opens, the pages above it, canon.md, its packs, and, for a part, the parts page.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You give it the page, all it opens, pages above, its packs, and, for a part, the page on how parts meet.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "You give it that page, everything it opens, the pages above and its packs.\nYou add the how-parts-meet page if it is a part.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "To build a page, give the builder that page, everything it opens, the pages above it and its packs, and only the opening paragraph of anything else it mentions."
+    },
+    {
+     "group": 2,
+     "sentence": "To build a page, give the builder that page, everything it opens, the pages above it and its packs, and, if it is a part, the page about how the parts meet."
+    }
+   ]
+  },
+  {
+   "id": "firm-enough",
+   "page": "mechanics/pages.md",
+   "kind": "means",
+   "name": "Exact enough to be firm",
+   "ask": "How exact does something firm have to be?",
+   "now": null,
+   "lines": [
+    "A page says so when something in it is firm. Then it is exact enough for two builders who never talk to each other: what one version writes, the next one can read."
+   ],
+   "sheets": [
+    {
+     "text": "Exact enough for two builders who never talk to each other.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Exact enough for two builders who never talk to each other: what one writes, the next can read.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Exact enough that two builders who never talk agree: what one version writes, the next can read.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Exact enough for two builders who never talk: what one version writes, the next can read.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Something firm is exact enough for two builders who never talk to each other: what one version writes, the next one can read."
+    }
+   ]
+  },
+  {
+   "id": "picture",
+   "page": "mechanics/pages.md",
+   "kind": "says",
+   "name": "A picture of the looks",
+   "ask": "A page links to a picture of how it should look. What must the page say about the picture?",
+   "now": null,
+   "lines": [
+    "Where looks matter, a page can link to a picture of them, because words alone don't bring the same look back. The page says what counts in the picture and what doesn't."
+   ],
+   "sheets": [
+    {
+     "text": "What counts in the picture, and what doesn't.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The page says what counts in the picture and what doesn't.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What counts in the picture and what doesn't.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "What counts in the picture and what doesn't.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A page that links to a picture says what counts in the picture and what doesn't."
+    }
+   ]
+  },
+  {
+   "id": "pack-or-page",
+   "page": "packs.md",
+   "kind": "means",
+   "name": "Pack or project",
+   "ask": "How do you decide whether a line goes in a pack or on the project's own page?",
+   "now": null,
+   "lines": [
+    "For every line, ask whether it would hold for other software too. If it would, it belongs in a pack. If it is true only here, it belongs on the project's own page. How to save something safely is a pack's. That a plant has a name and a date is the project's."
+   ],
+   "sheets": [
+    {
+     "text": "Ask whether the line would hold for other software too. If so, it goes in a pack.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Ask whether it would hold for other software too. If yes, it goes in a pack; if not, on the project's page.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "If it would hold for other software too, it goes in a pack; if true only here, on the project's page.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Ask whether it would hold for other software too. If so, a pack; if true only here, the project's page.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "If a line would hold for other software too, it belongs in a pack, and if it is true only here, it belongs on the project's own page."
+    }
+   ]
+  },
+  {
+   "id": "no-pack-named",
+   "page": "packs.md",
+   "kind": "happens",
+   "name": "When no pack is named",
+   "ask": "A page names no packs. Which packs does the builder use, and where can you see that?",
+   "now": null,
+   "lines": [
+    "This list goes along with every builder. The packs that a page names count like the page. Where a page names none, the builder takes those that fit, and says in its notes which it took. So the words on the page don't have to match anything, and what comes after a pack's name in this list should say when somebody would want it."
+   ],
+   "sheets": [
+    {
+     "text": "The builder takes the packs that fit the page.\nIt says in its notes which packs it took.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The builder takes the packs that fit, and those they lead to.\nYou see which in the builder's notes.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You name no packs.\nThe builder takes those that fit from the list.\nYou read in its notes which it took.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You leave the page without packs.\nThe builder takes those that fit.\nYou read which it took in its notes.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Where a page names no packs, the builder takes those that fit, and says in its notes which it took."
+    }
+   ]
+  },
+  {
+   "id": "keep-pack",
+   "page": "packs.md",
+   "kind": "happens",
+   "name": "Keeping the same pack",
+   "ask": "You like the pack the builder picked. How do you make sure that the next builder uses it too?",
+   "now": null,
+   "lines": [
+    "Naming a pack on a page keeps it. Until then the next builder may choose differently."
+   ],
+   "sheets": [
+    {
+     "text": "You keep the pack, which puts its name on the page.\nThe next builder then uses it.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody names the pack on the page, which keeps it for the next build.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You name the pack on your page.\nThe next builder uses it too.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You name the pack on a page, with \"Made with\".",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "To have the next builder use the same pack, name it on the page."
+    }
+   ]
+  },
+  {
+   "id": "pack-leads",
+   "page": "packs.md",
+   "kind": "happens",
+   "name": "A pack that leads to others",
+   "ask": "You name a pack that has a \"Made with\" line of its own. What does the builder get?",
+   "now": null,
+   "lines": [
+    "A pack can lead to others, with a \"Made with\" line of its own. Whoever takes the one gets the others as well."
+   ],
+   "sheets": [
+    {
+     "text": "The packs that the named pack leads to, as well.\nThe builder gets the named pack and those.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The builder takes the named pack and every pack that it leads to.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You name a pack with its own \"Made with\" line.\nThe builder gets that pack and the packs it leads to.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "You name the pack on your page.\nThe builder gets that pack and every pack on its \"Made with\" line.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "Whoever takes a pack also gets the packs that its own \"Made with\" line leads to."
+    }
+   ]
+  },
+  {
+   "id": "pack-code",
+   "page": "packs.md",
+   "kind": "keeps",
+   "name": "Finished code in a pack",
+   "ask": "A project needs the finished code in a pack to work differently. Where is the change made, and what is changed first?",
+   "now": null,
+   "lines": [
+    "A pack can carry finished code, for something that is hard to get right and would come out much the same every time, such as reading a file format. The page still comes first, and the code is one way of doing what it says. This is the one place where code is kept and mended. Whoever changes it changes the page first and runs the tests that come with it. The pack says where the code came from and what its licence is. A project uses it as it is, and whatever it has to change goes back into the pack."
+   ],
+   "sheets": [
+    {
+     "text": "In the pack. Its page is changed first, then the tests that come with it are run.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The change is made in the pack itself. Its page is changed first, then the tests that come with it are run.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In the pack, not the project. The pack's page is changed first, then the code, and its tests are run.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "In the pack. Its page is changed first, then the code, and the tests that come with it are run.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A change to a pack's finished code is made in the pack: first its page, then the code, and then the tests that come with it are run."
+    }
+   ]
+  },
+  {
+   "id": "others-software",
+   "page": "packs.md",
+   "kind": "says",
+   "name": "A pack about others' software",
+   "ask": "What must a pack say about software that somebody else makes?",
+   "now": null,
+   "lines": [
+    "A pack about software that somebody else makes says which version it was tested with, and when. When it gives a number, it says how much was tried, and what happens beyond that. The tests are kept with it, because that software will change."
+   ],
+   "sheets": [
+    {
+     "text": "Which version it was tested with, and when.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "The version it was tested with, and when. Any number it gives: how much was tried, and what happens beyond that.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "The version and date tested; for any number, how much was tried and what happens beyond. Its tests are kept with it.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "Which version it was tested with and when; for any number, how much was tried and what happens beyond it.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A pack about software that somebody else makes says which version it was tested with, and when."
+    },
+    {
+     "group": 2,
+     "sentence": "A pack about software that somebody else makes says which version it was tested with and when, and for any number how much was tried and what happens beyond that."
+    }
+   ]
+  },
+  {
+   "id": "better-pack",
+   "page": "packs.md",
+   "kind": "happens",
+   "name": "When a pack gets better",
+   "ask": "A pack is improved. When does a project that uses it change?",
+   "now": null,
+   "lines": [
+    "When a pack gets better, everything made with it can be built again and gets better too. What one project finds out goes into the pack, and the others have it with their next build."
+   ],
+   "sheets": [
+    {
+     "text": "Somebody builds the project again, and it gets the pack's improvement then.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody builds each project made with the pack again, and only then does it change.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody improves a pack.\nThe project changes when it is next built again, not before.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Somebody improves the pack.\nSomebody builds the project again.\nThe project changes with that build.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "When a pack gets better, a project that uses it changes when it is next built again, and not before."
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "page": "packs.md",
+   "kind": "promises",
+   "name": "Swapping a language",
+   "ask": "You want the same project in another language. What in the description changes?",
+   "now": null,
+   "lines": [
+    "To have the same project written in another language or style, swap one pack for another. The rest of the description stays the same."
+   ],
+   "sheets": [
+    {
+     "text": "One pack is swapped for another. The rest of the description stays the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only the pack changes: swap the language pack for another. The rest of the description stays the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only the language pack named: swap it for another. The rest stays the same.",
+     "group": 1,
+     "own": false
+    },
+    {
+     "text": "Only the pack: you swap one for another. The rest of the description stays the same.",
+     "group": 1,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "To have the same project in another language, swap one pack for another and leave the rest of the description as it is."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+[
+  { "id": "headline", "name": "The headline", "n": [1], "is": "The largest text at the top left says \"Good news, it’s raining.\" in bold dark letters over two lines" },
+  { "id": "idea", "name": "The opening rule", "n": [2], "is": "A short text under the headline says \"We’re a bakery that only opens when it rains. So today is a lovely day.\"" },
+  { "id": "sign", "name": "The sign", "n": [9, 10, 11], "is": "A wide blue board with slightly rounded corners hangs by a string from a nail and says OPEN in large bold cream capitals" },
+  { "id": "weather", "name": "The weather question", "n": [3, 4, 5, 6, 7, 8], "is": "The line \"Look out of the window. What’s it doing?\" stands above two outlined round-button choices side by side, \"Raining\" (chosen at first) and \"Not raining\"" },
+  { "id": "dry", "name": "What dry weather does", "n": [], "is": "Pressing \"Not raining\" changes the headline to \"Dry, for now.\", the sign to CLOSED, and the texts about the bakery, the dog and the oven to waiting for rain, with the oven line saying \"Nothing yet. These go in at the first drop.\"" },
+  { "id": "bakes", "name": "The three bakes", "n": [19, 20, 22, 23, 25, 26], "is": "Three bakes are named and each described in a few joking words: Puddle buns with a dip for the jam, Thunder loaf with a crust you can hear from the street, and Drizzle cake with just \"Obviously.\"" },
+  { "id": "drawings", "name": "The bake drawings", "n": [18, 21, 24], "is": "Each bake has a simple tan drawing with a dark outline and one blue weather detail: a puddle in the bun, a lightning bolt on the loaf and dripping icing on the cake" },
+  { "id": "directions", "name": "The way there", "n": [32, 33, 35, 36, 38, 39, 41, 42], "is": "The way to the bakery is told in four steps from puddle to puddle, the first, the long one, the deep one and the last, each with a bold name and a joking instruction, and with no address or map" },
+  { "id": "duck", "name": "The duck puddle", "n": [40], "is": "The last puddle is drawn as a solid blue duck facing left with a cream eye and wing line, much larger than the other puddles" },
+  { "id": "dog", "name": "The baker’s dog", "n": [12, 13], "is": "A small dark sitting dog with a tan ear and blue collar looks up to the left below the sign, beside the text \"The baker’s dog has read the sign. It is the only word he knows.\"" },
+  { "id": "colours", "name": "The colours", "n": [], "is": "The whole page is flat warm cream with dark brown text and one strong colour, a deep grey-blue, plus a little tan in the drawings and lines" },
+  { "id": "letters", "name": "The kind of letters", "n": [], "is": "All text is in one old-style bookish serif typeface, bold for headings and names and regular for the rest" },
+  { "id": "order", "name": "The order of parts", "n": [], "is": "From top to bottom come the headline with the weather question, the bakes, the way there and a closing line" },
+  { "id": "puddles", "name": "The puddle drawings", "n": [31, 34, 37], "is": "The first three steps each have a small flat blue puddle to the left of the text, one rounded, one long and thin, and one with a ring and two drops, with thin cream lines on them" },
+  { "id": "layout", "name": "The arrangement", "n": [], "is": "Everything is left-aligned with wide empty space, with the headline and sign side by side, the bakes in three columns without boxes, the steps in a single column, and thin tan lines between the parts" },
+  { "id": "headings", "name": "The section headings", "n": [15, 16, 28, 29], "is": "Two large bold headings, \"In the oven\" and \"Getting here\", each have one grey-brown line below: \"All three are in there now, warming up the windows.\" and \"Go by puddle, never by map. Wear the good boots.\"" },
+  { "id": "goodbye", "name": "The closing line", "n": [44], "is": "The page ends with one small grey-brown line at the left that says \"Come in wet. Everybody does.\"" }
+]

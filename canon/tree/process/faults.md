@@ -14,7 +14,7 @@ Don't mend it. Find out why it came out wrong, change what caused that, and have
 | The language, the browser or a service can't do it | The pack says that it can't, and the page says what happens then |
 | The software is right, and the test or whoever checked it is wrong | The test |
 
-- Find out first whether the test is wrong. It often is.
+- Find out first whether the test, or whoever checked, is wrong. They often are.
 - Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.
 - If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.
 - When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.

@@ -1,0 +1,400 @@
+{
+ "things": [
+  {
+   "id": "headline",
+   "options": [
+    {
+     "what": "\"Good news, it’s raining.\" as the largest text at the top left, in bold dark letters",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the headline say?"
+  },
+  {
+   "id": "idea",
+   "options": [
+    {
+     "what": "The two sentences about the bakery that only opens when it rains, right under the headline",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does it say under the headline?"
+  },
+  {
+   "id": "sign",
+   "options": [
+    {
+     "what": "A straight blue board on a string from a nail that says OPEN in large light capitals",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A slightly tilted blue board on one short string from a nail that says OPEN",
+     "builds": [
+      "A"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the sign look like?"
+  },
+  {
+   "id": "weather",
+   "options": [
+    {
+     "what": "A question about what is outside the window above two outlined choices, with \"Raining\" chosen",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "\"Look out of the window and choose:\" above the same two choices, with \"Raining\" chosen",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How are visitors asked about the weather?"
+  },
+  {
+   "id": "dry",
+   "options": [
+    {
+     "what": "Only the headline, the sentence under it and the sign change; nothing about the dog or the oven does",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What else changes when it’s dry, besides the headline, the text under it and the sign?"
+  },
+  {
+   "id": "bakes",
+   "options": [
+    {
+     "what": "Puddle buns, Thunder loaf and Drizzle cake, each with its joking description",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What are the three bakes and what is said about them?"
+  },
+  {
+   "id": "drawings",
+   "options": [
+    {
+     "what": "Tan bakes with a dark outline: a blue puddle in the bun, a blue bolt on the loaf and blue dripping icing on the cake",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Tan bakes, but the bun has red jam and sits on a puddle, and the cake has white icing with three loose blue drips",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "Where exactly is the blue on each bake?"
+  },
+  {
+   "id": "directions",
+   "options": [
+    {
+     "what": "The four named steps, but only the long one has the real words; the other three have made-up jokes",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What do the first, the deep and the last step say?"
+  },
+  {
+   "id": "duck",
+   "options": [
+    {
+     "what": "A big solid blue duck with a cream eye and wing line, facing right",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A big solid blue duck without an eye or wing, facing right",
+     "builds": [
+      "B"
+     ],
+     "same": true
+    },
+    {
+     "what": "A smallish blue blob that is hard to recognise as a duck",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "What does the duck puddle look like?"
+  },
+  {
+   "id": "dog",
+   "options": [
+    {
+     "what": "No dog and no text about it",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Is there anything below the sign?"
+  },
+  {
+   "id": "colours",
+   "options": [
+    {
+     "what": "Cream page with dark brown text, tan and a clear medium blue",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Cream page with dark text, tan and a very bright, vivid blue",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of blue is it?"
+  },
+  {
+   "id": "letters",
+   "options": [
+    {
+     "what": "One bookish serif typeface for everything, bold for headings and names",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": true
+    },
+    {
+     "what": "A bookish serif typeface for everything except the plain letters on the sign",
+     "builds": [
+      "C"
+     ],
+     "same": true
+    },
+    {
+     "what": "Serif headings, but modern plain letters for all other text and the sign",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of letters is the text in?"
+  },
+  {
+   "id": "order",
+   "options": [
+    {
+     "what": "The headline with the weather question, then the bakes, then the way there, though no closing line follows",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "In what order do the parts come?"
+  },
+  {
+   "id": "puddles",
+   "options": [
+    {
+     "what": "Flat blue puddles with wavy edges and thin cream lines: a small one, a long one and one with rings",
+     "builds": [
+      "C"
+     ],
+     "same": true
+    },
+    {
+     "what": "Flat blue puddles with wavy edges, with cream rings only on the deep one",
+     "builds": [
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Plain blue ovals without cream lines, the deep one with a darker middle",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How are the first three puddles drawn?"
+  },
+  {
+   "id": "layout",
+   "options": [
+    {
+     "what": "Everything left-aligned with plenty of space, three open columns of bakes and one column of steps, without lines between the parts",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Tighter, with the bakes centred in their columns and a dark line under each heading",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How is everything lined up, and what separates the parts?"
+  },
+  {
+   "id": "headings",
+   "options": [
+    {
+     "what": "Both headings, without any line of text below them",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Both headings, with only a made-up line \"Four steps, puddle to puddle.\" below the second",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What does it say right below each of the two headings?"
+  },
+  {
+   "id": "goodbye",
+   "options": [
+    {
+     "what": "No closing line",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How does the page end?"
+  }
+ ],
+ "extra": [
+  {
+   "what": "A dark line right under each section heading",
+   "builds": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "what": "Dashed lines between the steps",
+   "builds": [
+    "A"
+   ]
+  },
+  {
+   "what": "A darker border around the sign",
+   "builds": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "what": "A light frame line inside the sign",
+   "builds": [
+    "C"
+   ]
+  },
+  {
+   "what": "Light holes in the corners of the sign",
+   "builds": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "what": "Red jam in the bun and a puddle underneath it",
+   "builds": [
+    "A"
+   ]
+  }
+ ]
+}

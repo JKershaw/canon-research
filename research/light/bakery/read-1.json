@@ -1,0 +1,426 @@
+{
+ "things": [
+  {
+   "id": "headline",
+   "options": [
+    {
+     "what": "Good news, it’s raining. in very large bold dark letters at the top left",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "The same words in large but thin, not bold, letters",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Is the headline in bold letters?"
+  },
+  {
+   "id": "idea",
+   "options": [
+    {
+     "what": "Only the sentence that the bakery opens when it rains, below the weather question, without the lovely day",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "No text under the headline that tells the rule",
+     "builds": [
+      "A",
+      "B",
+      "C"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What does the text under the headline say?"
+  },
+  {
+   "id": "sign",
+   "options": [
+    {
+     "what": "A big wide blue board on a slanting string from a nail that says OPEN in bold cream capitals",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A small blue board on one short straight string, with small white capitals",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "How big is the sign, and how does it hang?"
+  },
+  {
+   "id": "weather",
+   "options": [
+    {
+     "what": "A line about looking out of the window above two round-button choices side by side, Raining chosen at first",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Two pill buttons without round buttons, the chosen one filled dark",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What do the two choices look like, and how does one see which is chosen?"
+  },
+  {
+   "id": "dry",
+   "options": [
+    {
+     "what": "Only the headline changes to Dry, for now. and the sign to CLOSED",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What else changes when it’s not raining?"
+  },
+  {
+   "id": "bakes",
+   "options": [
+    {
+     "what": "No bakes",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What do you bake, and what do you say about it?"
+  },
+  {
+   "id": "drawings",
+   "options": [
+    {
+     "what": "No drawings of bakes",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Are there pictures of the bakes, and what do they look like?"
+  },
+  {
+   "id": "directions",
+   "options": [
+    {
+     "what": "Four steps with made-up puddle names in bold and playful instructions, in other words",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Four plain steps of one sentence each, without names for the puddles",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "Four serious steps past a bus stop, a post box and a zebra crossing, without names for the puddles",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What are the four puddles called, and what does each step say?"
+  },
+  {
+   "id": "duck",
+   "options": [
+    {
+     "what": "A big, well-shaped solid blue duck with a cream eye, much larger than the other puddles",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A small rough duck made of an oval with a ball for a head, not much larger than the third puddle",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How is the duck drawn, and how much bigger is it than the others?"
+  },
+  {
+   "id": "dog",
+   "options": [
+    {
+     "what": "No dog",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Is there anything below the sign?"
+  },
+  {
+   "id": "colours",
+   "options": [
+    {
+     "what": "Cream page with dark text and a bright, vivid blue, and no tan",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of blue is it, bright or deep and greyish?"
+  },
+  {
+   "id": "letters",
+   "options": [
+    {
+     "what": "One bookish serif everywhere, also on the sign, with bold headings",
+     "builds": [
+      "B"
+     ],
+     "same": true
+    },
+    {
+     "what": "Bookish serif with bold headings, but plain modern letters on the sign",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Bookish serif with thin headings, and plain modern letters on the sign and the step numbers",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of letters does the website use, and are they the same on the sign?"
+  },
+  {
+   "id": "order",
+   "options": [
+    {
+     "what": "Headline with the weather question, then the way there, then a small last line, without the bakes",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "Headline with the weather question, then the way there, and nothing else",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Which parts come between the headline and the way there, and after it?"
+  },
+  {
+   "id": "puddles",
+   "options": [
+    {
+     "what": "Three plain blue ovals that grow from step to step",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Three large uneven blue blobs that look much alike, without cream lines",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "A small round one, a long thin one and two that touch, without cream lines",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What does each of the first three puddles look like?"
+  },
+  {
+   "id": "layout",
+   "options": [
+    {
+     "what": "All at the left with empty space, headline and sign side by side, and the steps one below the other with the puddle at the left",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": true
+    },
+    {
+     "what": "Steps in a narrow middle column with puddles left and right in turn, and the duck full width below its centred text",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Steps side by side in one row, each with the puddle above its text",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Do the steps stand one below the other or side by side?"
+  },
+  {
+   "id": "headings",
+   "options": [
+    {
+     "what": "One heading, The way here, with a line about following the puddles below it",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "One bold heading, How to find us, without a line below it",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "One bold heading, The way here, puddle to puddle, without a line below it",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What are the headings of the parts, and what does the line below each say?"
+  },
+  {
+   "id": "goodbye",
+   "options": [
+    {
+     "what": "A small grey last line that says Bakery · open when it rains",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "No closing line",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How does the page end?"
+  }
+ ],
+ "extra": [
+  {
+   "what": "Numbers on the four steps",
+   "builds": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "what": "A thin cream frame inside the edge of the sign",
+   "builds": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "what": "Two cream holes in the top corners of the sign",
+   "builds": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "what": "Real landmarks on the way, such as a bus stop, a post box and green railings",
+   "builds": [
+    "B"
+   ]
+  }
+ ]
+}

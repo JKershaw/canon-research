@@ -1,0 +1,1236 @@
+{
+ "how": "asked",
+ "by": 4,
+ "cost": 1.5733,
+ "pages": {
+  "website.md": "349725ce4199dd963f8fbe855bb257cab3a4cc9309d816c5250d7f22201ffc13",
+  "website/try-it.md": "71050159c8c9ef8e01338e6851f53ce7979d5f76fcc34d31d0485d5de40c233d",
+  "website/example.md": "11d53caca5f4163cf906948fc1c3f3dcb2c624222f0527274ffc67fd7ab59243",
+  "website/explorer.md": "0b89876058b57dc9e610e332e4fcdd1ba74a79400413086a9ceb0e943281c2d2",
+  "website/app.md": "62ba427acb5e7cc9e5279bab126fa9728f05b782650128f34f43f5ec79f1374f"
+ },
+ "things": [
+  {
+   "id": "first-view",
+   "page": "website.md",
+   "kind": "sees",
+   "name": "The page on opening",
+   "ask": "On a computer with a window of 1280 by 800, where do the introduction and the example sit relative to each other when the page opens?",
+   "now": {
+    "text": "Side by side: the introduction on the left, the example on the right."
+   },
+   "lines": [
+    "On a computer, the introduction and the working example are both in view as soon as the page opens, down to a window of 1280 by 800. The visitor can add a line and see the website change without having scrolled. On a phone the example comes straight after the introduction."
+   ],
+   "sheets": [
+    {
+     "text": "The introduction sits beside the example: both are in view, with no scrolling, as soon as the page opens.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Side by side: the introduction on the left, the example on the right, both in view with no scrolling.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Side by side: the introduction on the left, the working example on the right, both visible without scrolling.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Side by side: the introduction on the left, the working example on the right, both visible without scrolling.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "On a computer, down to a window of 1280 by 800, the introduction is on the left and the working example is beside it on the right, both in view as soon as the page opens."
+    }
+   ]
+  },
+  {
+   "id": "jump-links",
+   "page": "website.md",
+   "kind": "sees",
+   "name": "Links between the parts",
+   "ask": "When a visitor has scrolled to the very bottom, where on the screen are the links to the page's parts, and what do they say, in order?",
+   "now": {
+    "text": "In a bar across the top of the window: Canon, Example, Try it, App, Explorer."
+   },
+   "lines": [
+    "It has five parts, in this order: the introduction, the [example](website/example.md), [try it](website/try-it.md), the [app](website/app.md) and the [explorer](website/explorer.md). A visitor can jump between them from anywhere on the page."
+   ],
+   "sheets": [
+    {
+     "text": "Fixed to the bottom edge of the screen, always visible: Introduction, Example, Try it, App, Explorer, in that order.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "A fixed bar across the top of the screen, visible at the bottom too, reads: Introduction, Example, Try it, App, Explorer.",
+     "group": 2,
+     "own": true
+    },
+    {
+     "text": "In a bar fixed to the top: Introduction, Example, Try it, App, Explorer.",
+     "group": 2,
+     "own": true
+    },
+    {
+     "text": "In a bar fixed to the top of the window: Introduction, Example, Try it, App, Explorer.",
+     "group": 2,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "A bar that stays across the top of the window links to the five parts, and says Canon, Example, Try it, App, Explorer, in that order."
+    },
+    {
+     "group": 1,
+     "sentence": "A bar that stays along the bottom edge of the window links to the five parts, and says Introduction, Example, Try it, App, Explorer, in that order."
+    },
+    {
+     "group": 2,
+     "sentence": "A bar that stays across the top of the window links to the five parts, and says Introduction, Example, Try it, App, Explorer, in that order."
+    }
+   ]
+  },
+  {
+   "id": "get-app",
+   "page": "website.md",
+   "kind": "happens",
+   "name": "Pressing Get the app",
+   "ask": "What happens when a visitor presses \"Get the app\" in the introduction?",
+   "now": {
+    "text": "Press \"Get the app\".\nThe same page moves to the part headed \"The Canon app\"; nothing is downloaded."
+   },
+   "lines": [
+    "Under it are two buttons: Demo, which opens the [app's demo](website/app.md), and Get the app, which goes to that part of the page."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses Get the app.\nA visitor is taken down to the app part of the page.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The visitor presses Get the app.\nThe visitor sees the start of the app part.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses \"Get the app\".\nThe visitor arrives at the app part of the same page, headed \"The Canon app\".",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses \"Get the app\": the page scrolls down to \"The Canon app\".",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Get the app moves the visitor down the same page to the part headed \"The Canon app\", and downloads nothing."
+    }
+   ]
+  },
+  {
+   "id": "not-described",
+   "page": "website.md",
+   "kind": "means",
+   "name": "What the description leaves out",
+   "ask": "According to the website, what becomes of a detail the visitor liked but never put in the description, when the code is written again?",
+   "now": {
+    "text": "It can change, because the AI guesses differently each time."
+   },
+   "lines": [
+    "The AI has to guess anything you leave out, and it guesses differently each time. Some of its guesses are bad. A detail you liked can also change the next time the code is written, unless you add it to the description. To find those details, we have the same description built several times and compare the results."
+   ],
+   "sheets": [
+    {
+     "text": "It changes the next time the code is written, unless it is added to the description; the AI guesses it again.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It can change the next time the code is written, because the AI guesses it again each time.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It can change, because the AI guesses anything left out, differently each time. Adding it to the description keeps it.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It can change, because the AI guesses anything left out, differently each time. Adding it to the description keeps it.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "A detail you liked but left out of the description can change the next time the code is written, because the AI guesses it again and guesses differently each time."
+    }
+   ]
+  },
+  {
+   "id": "how-proven",
+   "page": "website.md",
+   "kind": "promises",
+   "name": "How far it has been tried",
+   "ask": "What does the website tell a visitor about how well Canon works on large projects?",
+   "now": {
+    "text": "That it isn't known yet; it is an experiment, used only on small projects."
+   },
+   "lines": [
+    "This is an experiment. We have used it on small projects like the ones on this page, and we don't know yet how well it works on large ones. The code and all the results are on [GitHub](https://github.com/JKershaw/canon-research)."
+   ],
+   "sheets": [
+    {
+     "text": "Nobody knows yet how well it works on large projects; the website says it has only been tried on small ones.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It says we have used it on small projects and don't know yet how well it works on large ones.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "That Canon is an experiment, used on small projects, and that nobody knows yet how well it works on large ones.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It is an experiment, used on small projects; nobody knows yet how well it works on large ones.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "This is an experiment that we have used only on small projects, and we don't know yet how well it works on large ones."
+    }
+   ]
+  },
+  {
+   "id": "message-copy",
+   "page": "website/try-it.md",
+   "kind": "happens",
+   "name": "Copying the message",
+   "ask": "What does a visitor see on the copy button just after pressing it, and for how long?",
+   "now": {
+    "text": "Press \"Copy the message\".\nThe button says \"Copied\" for about two seconds.\nThen it says \"Copy the message\" again."
+   },
+   "lines": [],
+   "sheets": [
+    {
+     "text": "A visitor presses the copy button.\nA visitor sees the button say \"Copied\" for two seconds, then say \"Copy\" again.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The visitor presses the copy button.\nThe visitor sees Copied on it for two seconds, then Copy again.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Visitor presses the copy button.\nThe visitor sees it read \"Copied\" for two seconds, then its usual label returns.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Visitor presses the copy button: it reads \"Copied\".\nVisitor waits two seconds: it reads \"Copy message\" again.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "After a press, the copy button says \"Copied\" for about two seconds, and then \"Copy the message\" again."
+    }
+   ]
+  },
+  {
+   "id": "empty-box",
+   "page": "website/try-it.md",
+   "kind": "happens",
+   "name": "Copying with an empty box",
+   "ask": "What happens if the visitor clears the box and then presses the copy button?",
+   "now": {
+    "text": "Clear the box.\nThe message shows \"[your description]\".\nPress the copy button.\nIt says \"Write a description first\", and nothing is copied."
+   },
+   "lines": [],
+   "sheets": [
+    {
+     "text": "A visitor clears the box.\nA visitor presses the copy button, which does nothing because it is disabled while the box is empty.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "The visitor clears the box.\nThe visitor presses the copy button, which is disabled while the box is empty.\nThe visitor copies nothing.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "Visitor clears the box.\nVisitor presses the copy button: nothing is copied, and \"Type a sentence first\" appears beside it.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Visitor clears the box: the copy button greys out.\nVisitor presses it: nothing is copied, and \"Describe something first\" stays beside it.",
+     "group": 2,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "When the box is empty, the copy button can still be pressed, but it copies nothing and the visitor is told \"Write a description first\"."
+    },
+    {
+     "group": 1,
+     "sentence": "While the box is empty, the copy button is disabled, so pressing it does nothing and copies nothing."
+    },
+    {
+     "group": 2,
+     "sentence": "While the box is empty, the copy button is greyed out and copies nothing, and \"Describe something first\" stands beside it the whole time."
+    }
+   ]
+  },
+  {
+   "id": "idea-kept",
+   "page": "website/try-it.md",
+   "kind": "keeps",
+   "name": "The visitor's own sentence",
+   "ask": "A visitor types their own idea and then reloads the page. What is in the box?",
+   "now": {
+    "text": "The example sentence about houseplants; their own idea is gone."
+   },
+   "lines": [
+    "The box starts with the example sentence, so there is something to copy straight away."
+   ],
+   "sheets": [
+    {
+     "text": "The box shows the example sentence again. The page keeps nothing the visitor typed.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The example sentence. The box starts with it each time the page opens, and nothing keeps the visitor's idea.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The example sentence: \"A web page that tells me which of my houseplants needs watering today.\" Their own idea is gone.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The example sentence: \"A web page that tells me which of my houseplants needs watering today.\" Their own idea is gone.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The box starts with the example sentence every time the page opens, and what the visitor typed before is not kept."
+    }
+   ]
+  },
+  {
+   "id": "asked-form",
+   "page": "website/try-it.md",
+   "kind": "says",
+   "name": "What the AI is asked to return",
+   "ask": "What form does the copied message ask the AI to give its result in?",
+   "now": {
+    "text": "One HTML file that can be opened in a browser."
+   },
+   "lines": [
+    "If I haven't mentioned something, decide for yourself. Give me one HTML file that I can open in a browser."
+   ],
+   "sheets": [
+    {
+     "text": "One HTML file that the visitor can open in a browser.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "One HTML file that the visitor can open in a browser.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "One HTML file that the visitor can open in a browser.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "One HTML file that can be opened in a browser.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The message asks the AI for one HTML file that can be opened in a browser."
+    }
+   ]
+  },
+  {
+   "id": "second-try",
+   "page": "website/try-it.md",
+   "kind": "means",
+   "name": "Correcting the result",
+   "ask": "When the result isn't what the visitor wanted, what exactly should they send the AI next, and where?",
+   "now": {
+    "text": "The whole message again, with a line added to the description, in a new chat."
+   },
+   "lines": [
+    "**Look at what it made.** If something isn't what you wanted, add a line to your description that says what you did want. Then send the whole message again in a new chat."
+   ],
+   "sheets": [
+    {
+     "text": "The whole message again, in a new chat, with a line added to the description saying what they wanted.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "They add a line to their description saying what they wanted, then send the whole message again in a new chat.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The whole message again, with a line added to the description saying what they did want, in a new chat.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The whole message again, with a line added to the description saying what they wanted, in a new chat.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "If something isn't what you wanted, add a line to your description that says what you did want, and send the whole message again in a new chat."
+    }
+   ]
+  },
+  {
+   "id": "next-line",
+   "page": "website/example.md",
+   "kind": "happens",
+   "name": "Adding the first line",
+   "ask": "What happens when a visitor presses \"Add the next line\" for the first time?",
+   "now": {
+    "text": "Press \"Add the next line\".\n\"It says whether the bakery is open.\" joins the description.\nThe website says it is open.\nBoth are highlighted for about 2.5 seconds."
+   },
+   "lines": [
+    "The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.",
+    "Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses Add the next line.\nA visitor sees the website show whether the bakery is open, picked out for a moment.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The visitor presses Add the next line.\nThe visitor sees the next bakery line added.\nThe visitor sees the website change, picked out briefly.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Visitor presses \"Add the next line\".\nThe visitor sees \"It says whether the bakery is open.\" appear, and an open-or-closed sign picked out briefly.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses \"Add the next line\": \"It says whether the bakery is open.\" joins the description.\nVisitor sees an opening board appear, briefly highlighted.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The first press of \"Add the next line\" adds \"It says whether the bakery is open.\" to the description, the website then shows whether it is open, and the change is highlighted for a moment."
+    }
+   ]
+  },
+  {
+   "id": "all-added",
+   "page": "website/example.md",
+   "kind": "sees",
+   "name": "The button at the end",
+   "ask": "Once every line has been added, what does the button that adds lines look like or say?",
+   "now": {
+    "text": "It stays there, but says \"Every line is added\" and no longer does anything."
+   },
+   "lines": [],
+   "sheets": [
+    {
+     "text": "It reads \"All lines added\" and is greyed out, so it cannot be pressed again.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The button is greyed out and reads: All lines added.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "It is greyed out, can't be pressed, and reads \"All lines added\".",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "It is greyed out, can't be pressed, and reads \"All lines added\".",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Once every line is added, the button stays where it is, says \"Every line is added\" and can no longer be used."
+    }
+   ]
+  },
+  {
+   "id": "build-again",
+   "page": "website/example.md",
+   "kind": "happens",
+   "name": "Build it again",
+   "ask": "With every line added, what happens to the bakery's name and to the word on its sign when a visitor presses \"Build it again\"?",
+   "now": {
+    "text": "Press \"Build it again\".\nThe bakery's name changes, for example from The Wet Loaf to Bluebell Bakery.\nThe sign still says OPEN."
+   },
+   "lines": [
+    "\"Build it again\" gives something different wherever the description says nothing. Firm lines come out the same every time."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses Build it again.\nA visitor sees a new name each time, and the sign always says OPEN.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The visitor presses Build it again.\nThe visitor sees a different name, as nothing sets one.\nThe visitor sees the sign say exactly OPEN.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses \"Build it again\".\nThe visitor sees the bakery get a different name.\nThe sign's word stays exactly OPEN.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses \"Build it again\": the bakery gets a different made-up name.\nVisitor looks at the sign: it still says exactly OPEN.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "With every line added, \"Build it again\" gives the bakery a different name, because no line sets one, and the sign still says exactly OPEN."
+    }
+   ]
+  },
+  {
+   "id": "gaps-start",
+   "page": "website/example.md",
+   "kind": "says",
+   "name": "The note on what is missing",
+   "ask": "Before any line is added, which things does the note say the description has not mentioned?",
+   "now": {
+    "text": "The bakery's name, how to tell whether it is open, what it bakes, where it is and who runs it."
+   },
+   "lines": [
+    "A short note names the things the description has not mentioned yet, so the AI would have to make them up."
+   ],
+   "sheets": [
+    {
+     "text": "The bakery's name, where it is, what is in the oven, and how to get there.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "The note names the bakery's name, where it is, its OPEN sign, what is in the oven, and how to get there.",
+     "group": 2,
+     "own": true
+    },
+    {
+     "text": "The bakery's name, what the sign says, what is in the oven, and how to get there.",
+     "group": 3,
+     "own": true
+    },
+    {
+     "text": "The bakery's name, how it shows it is open, what is in the oven, and how to get there.",
+     "group": 3,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Before any line is added, the note names the bakery's name, how to tell whether it is open, what it bakes, where it is and who runs it."
+    },
+    {
+     "group": 1,
+     "sentence": "Before any line is added, the note names the bakery's name, where it is, what is in the oven and how to get there."
+    },
+    {
+     "group": 2,
+     "sentence": "Before any line is added, the note names the bakery's name, where it is, its OPEN sign, what is in the oven and how to get there."
+    },
+    {
+     "group": 3,
+     "sentence": "Before any line is added, the note names the bakery's name, how its sign shows that it is open, what is in the oven and how to get there."
+    }
+   ]
+  },
+  {
+   "id": "lines-kept",
+   "page": "website/example.md",
+   "kind": "keeps",
+   "name": "Added lines after a reload",
+   "ask": "A visitor adds some lines, picks another style and reloads the page. Which lines and which style are showing?",
+   "now": {
+    "text": "Only the first sentence, in Calm page; nothing is remembered."
+   },
+   "lines": [
+    "The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.",
+    "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well."
+   ],
+   "sheets": [
+    {
+     "text": "Only the first sentence shows, in Calm page: the page keeps no lines or style after a reload.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "No added lines; the style is Calm page. Reloading resets both, so nothing the visitor added is kept.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Only the first sentence, in the Calm page style. The added lines and chosen style are not kept.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Only the first sentence, \"A website for a bakery that only opens when it rains.\", in Calm page. Nothing is remembered.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Each time the page opens, the example shows only the first sentence, in Calm page, and nothing the visitor added or picked before is remembered."
+    }
+   ]
+  },
+  {
+   "id": "style-swap",
+   "page": "website/example.md",
+   "kind": "means",
+   "name": "What a style covers",
+   "ask": "When a visitor swaps the style, what happens to the bakery's name, its wording and the lines already added?",
+   "now": {
+    "text": "They all stay the same; only the look changes."
+   },
+   "lines": [
+    "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well."
+   ],
+   "sheets": [
+    {
+     "text": "The name, wording and added lines all stay the same; only the style changes.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Nothing about the bakery changes: its name, wording and the lines already added stay the same; only the style changes.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Only the look changes. The bakery's name, its wording and every added line stay exactly as they were.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Only the look changes. The name, wording and added lines all stay exactly as they were.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Swapping the style changes only the look, and the bakery's name, its wording and the lines already added stay the same."
+    }
+   ]
+  },
+  {
+   "id": "real-weather",
+   "page": "website/example.md",
+   "kind": "promises",
+   "name": "The Bergen website",
+   "ask": "What decides whether the bakery website made from the first sentence only says it is open?",
+   "now": {
+    "text": "Whether it is really raining in Bergen now, according to MET Norway."
+   },
+   "lines": [
+    "**From the first sentence only.** The description doesn't say where the bakery is. The AI put it in Bergen, Norway, and checks the real weather there to decide whether it is open."
+   ],
+   "sheets": [
+    {
+     "text": "The real weather in Bergen, Norway, which the AI checks to decide whether it is open.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The real weather in Bergen, Norway, which the AI checks, decides whether the website says it is open.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The real weather in Bergen, Norway, which the website checks: it opens when it is raining there.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The real weather in Bergen, Norway: it says it is open when it is raining there.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The website made from the first sentence only says it is open when it is really raining in Bergen, Norway."
+    }
+   ]
+  },
+  {
+   "id": "page-link",
+   "page": "website/explorer.md",
+   "kind": "happens",
+   "name": "Following a link to a page",
+   "ask": "What happens when a visitor presses the name of a page in the tree?",
+   "now": {
+    "text": "Press a page's name.\nIt opens on the same website, in the same tab, scrolled to its heading.\nThe address changes to that page's own."
+   },
+   "lines": [
+    "It starts at the top page, Canon. Following a link opens that page here. The visitor can always see where they are in the tree, go back up, and see the whole tree at a glance. No part of the tree is cut off or hidden behind a scroll of its own.",
+    "Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page.",
+    "Opening a page puts the reader at the top of it."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses the name of a page in the tree.\nA visitor sees the page open here, at its top.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "The visitor presses a page name in the tree.\nThe visitor sees that page open here, in the explorer, at its top.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses a page's name in the tree.\nThe visitor sees that page in the explorer, from its top, marked in the tree.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses a page's name: that page opens in the explorer, at its top.\nVisitor checks the address: it ends #/ and the page's path.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Pressing a page's name in the tree opens that page here in the explorer, at its top, and the web address changes to that page's own."
+    }
+   ]
+  },
+  {
+   "id": "tree-place",
+   "page": "website/explorer.md",
+   "kind": "means",
+   "name": "A page with several links to it",
+   "ask": "Several pages link to Calm page. Under which page does it appear in the tree?",
+   "now": {
+    "text": "Under Website, and only there."
+   },
+   "lines": [
+    "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. The shape of the tree comes from links, where a page belongs to the first page found to link to it, reading from `canon.md` outwards one level at a time."
+   ],
+   "sheets": [
+    {
+     "text": "Under Website, because website.md is the first page found reading outwards from Canon to link to it.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Under Website, the first page found to link to it, reading outwards from canon.md one level at a time.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Under Website, which is found linking to it before Packs, reading outwards from Canon.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Under Website, the first page found to link to it, reading outwards from Canon.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "A page appears in the tree only once, under the first page found to link to it, reading from `canon.md` outwards one level at a time, so Calm page is under Website."
+    }
+   ]
+  },
+  {
+   "id": "bad-address",
+   "page": "website/explorer.md",
+   "kind": "says",
+   "name": "An address that leads nowhere",
+   "ask": "What does a visitor see on opening the address `#/nope.md`?",
+   "now": {
+    "text": "\"There is no page here\", \"No page has the address #/nope.md.\", and a button, \"Open the top page\"."
+   },
+   "lines": [
+    "Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page."
+   ],
+   "sheets": [
+    {
+     "text": "It says that no page is there, and offers to open the top page, Canon.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "A message says that no page is at that address, and a button offers the top page, Canon.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "\"There is no page at this address.\" and a link to the top page, Canon.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "\"There is no page at this address.\" and a link, \"Go to the top page: Canon\".",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "An address that leads nowhere, such as `#/nope.md`, says that there is no page there and offers to open the top page, Canon."
+    }
+   ]
+  },
+  {
+   "id": "shelf-groups",
+   "page": "website/explorer.md",
+   "kind": "sees",
+   "name": "The shelf of packs",
+   "ask": "Which groups is the shelf of packs divided into, and in what order?",
+   "now": {
+    "text": "Flavours, Looks, Words, Behaviours."
+   },
+   "lines": [
+    "**Packs** have a shelf of their own, grouped as they are on the Packs page. Each shows its name and its opening paragraph, and opens into its page.",
+    "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. The shape of the tree comes from links, where a page belongs to the first page found to link to it, reading from `canon.md` outwards one level at a time."
+   ],
+   "sheets": [
+    {
+     "text": "Four groups, in this order: Flavours, Looks, Words, Behaviours, as headed in packs.md.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Four groups, in this order: Flavours, Looks, Words, Behaviours.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Flavours: what it is written in; Looks: what it looks like; Words: how it is written; Behaviours: what it does.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Flavours: what it is written in; Looks: what it looks like; Words: how it is written; Behaviours: what it does.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The shelf has the groups of the Packs page, in the same order: Flavours, Looks, Words, Behaviours."
+    }
+   ]
+  },
+  {
+   "id": "page-address",
+   "page": "website/explorer.md",
+   "kind": "keeps",
+   "name": "A page's address",
+   "ask": "What is the part of the web address after the website's own address for the page called \"Try it\"?",
+   "now": {
+    "text": "#/website/try-it.md"
+   },
+   "lines": [
+    "Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page."
+   ],
+   "sheets": [
+    {
+     "text": "#/website/try-it.md: the prefix #/ followed by its path, website/try-it.md.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "#/website/try-it.md",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "`#/website/try-it.md`",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "#/website/try-it.md",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "A page's address is `#/` and then its path, so Try it is at `#/website/try-it.md`."
+    }
+   ]
+  },
+  {
+   "id": "outside-link",
+   "page": "website/explorer.md",
+   "kind": "happens",
+   "name": "A link to something not shown",
+   "ask": "A page links to a picture that isn't among the pages in the explorer. Where does the link lead?",
+   "now": {
+    "text": "Press the link.\nIt goes to that file in Canon's repository on GitHub."
+   },
+   "lines": [
+    "A link is relative to the page it is on. A link to another of the pages opens it in the explorer. Any other relative link goes to `https://github.com/JKershaw/canon-research/blob/main/canon/tree/` followed by the page's folder and the link. Web addresses go where they say."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses the link.\nA visitor is sent to https://github.com/JKershaw/canon-research/blob/main/canon/tree/ followed by the page's folder and the link.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It goes to GitHub: https://github.com/JKershaw/canon-research/blob/main/canon/tree/, then the page's folder and the link.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Visitor presses the link.\nThe visitor arrives on GitHub, at `https://github.com/JKershaw/canon-research/blob/main/canon/tree/` followed by the page's folder and the link.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "To https://github.com/JKershaw/canon-research/blob/main/canon/tree/ followed by the linking page's folder and the link.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "A relative link to anything that isn't one of the pages goes to that file in Canon's repository on GitHub, at `https://github.com/JKershaw/canon-research/blob/main/canon/tree/` followed by the page's folder and the link."
+    }
+   ]
+  },
+  {
+   "id": "demo-opens",
+   "page": "website/app.md",
+   "kind": "happens",
+   "name": "Pressing Demo",
+   "ask": "When a visitor presses Demo, what address opens, and is it in the same tab or a new one?",
+   "now": {
+    "text": "Press Demo.\nThe folder demo/ beside the page opens, in the same tab."
+   },
+   "lines": [
+    "**Demo** opens the folder `demo/` next to this page. That is the app itself, as [a copy to show](../app/projects.md), with Canon's own description open in it as it was on the day the website was published."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor presses Demo.\nA visitor is taken to the demo/ folder beside this page, in the same tab.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The visitor presses Demo.\nThe visitor sees the folder demo/, beside the website, open in a new tab.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "Visitor presses Demo.\nThe folder `demo/` next to the website's page opens in the same tab.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "Visitor presses Demo: the folder demo/ next to the website's page opens, in the same tab.",
+     "group": 0,
+     "own": true
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Demo opens the folder `demo/` next to this page, in the same tab."
+    },
+    {
+     "group": 1,
+     "sentence": "Demo opens the folder `demo/` next to this page, in a new tab."
+    }
+   ]
+  },
+  {
+   "id": "demo-change",
+   "page": "website/app.md",
+   "kind": "happens",
+   "name": "Trying to change the demo",
+   "ask": "In the demo, what does a visitor see if they try to change a line of the description?",
+   "now": null,
+   "lines": [
+    "In the demo you can look at Canon's own description in the app. You can't change or build anything there."
+   ],
+   "sheets": [
+    {
+     "text": "A visitor tries to change a line.\nA visitor sees a note that the demo is for looking at, and the line stays the same.",
+     "group": 1,
+     "own": true
+    },
+    {
+     "text": "The visitor tries to change a line of the description.\nThe visitor sees no edit control, so nothing changes.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "Visitor tries to change a line.\nThe visitor finds no Edit button, only words, and a line saying it is a copy.",
+     "group": 2,
+     "own": false
+    },
+    {
+     "text": "Visitor tries to change a line: there is no Edit button.\nVisitor reads a line saying this is a copy to look at.",
+     "group": 2,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 1,
+     "sentence": "A visitor who tries to change a line in the demo sees a note that the demo is only for looking at, and the line stays as it was."
+    },
+    {
+     "group": 2,
+     "sentence": "The demo has no Edit button or other way to change a line, and a line on the page says that it is a copy to look at."
+    }
+   ]
+  },
+  {
+   "id": "copy-command",
+   "page": "website/app.md",
+   "kind": "keeps",
+   "name": "What can be copied",
+   "ask": "Which pieces of text in the app's part have a button that copies them?",
+   "now": {
+    "text": "Two: the npm install command, and the word canon."
+   },
+   "lines": [
+    "What has to be typed can be copied with one press."
+   ],
+   "sheets": [
+    {
+     "text": "The npm install command and the word canon: everything the reader has to type can be copied with one press.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Two pieces: the npm install command, in its box, and `canon`, each with a copy button.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Two: `npm install -g https://www.jkershaw.com/canon-research/canon-app.tgz` and `canon`.",
+     "group": 0,
+     "own": true
+    },
+    {
+     "text": "The install command, npm install -g https://www.jkershaw.com/canon-research/canon-app.tgz, and the word canon.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Two things have a button that copies them: the `npm install` command and the word `canon`."
+    }
+   ]
+  },
+  {
+   "id": "app-needs",
+   "page": "website/app.md",
+   "kind": "says",
+   "name": "What must be there first",
+   "ask": "What must somebody already have on their computer before they install the app?",
+   "now": {
+    "text": "Node 22 or later, and Claude Code."
+   },
+   "lines": [
+    "To install it, you need [Node](https://nodejs.org) 22 or later and [Claude Code](https://code.claude.com). Type this in a terminal:"
+   ],
+   "sheets": [
+    {
+     "text": "Node 22 or later, and Claude Code.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Node 22 or later and Claude Code.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Node 22 or later, and Claude Code.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Node 22 or later, and Claude Code.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Before installing the app, you need Node 22 or later and Claude Code on your computer."
+    }
+   ]
+  },
+  {
+   "id": "app-cost",
+   "page": "website/app.md",
+   "kind": "promises",
+   "name": "Cost before a build",
+   "ask": "What does the website promise the app will do about money before a build begins?",
+   "now": {
+    "text": "Say the most it will cost, and ask first."
+   },
+   "lines": [
+    "Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet."
+   ],
+   "sheets": [
+    {
+     "text": "It says the most the build can cost, and asks before it starts.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It says what the build will cost at most, and asks before it starts.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Before a build starts, it says the most it will cost and asks.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It says what the build will cost at most, and asks before it starts.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "Before a build starts, the app says the most it will cost and asks first."
+    }
+   ]
+  },
+  {
+   "id": "app-systems",
+   "page": "website/app.md",
+   "kind": "promises",
+   "name": "Where it has been tried",
+   "ask": "On which kinds of computer does the website say the app has been tried?",
+   "now": {
+    "text": "Linux only; nobody has tried a Mac or Windows yet."
+   },
+   "lines": [
+    "Building costs money, or counts towards your Claude subscription. The app says what it will cost at most, and asks before it starts. It has been tried on Linux. Nobody has tried it on a Mac or on Windows yet."
+   ],
+   "sheets": [
+    {
+     "text": "Only Linux: it has been tried there, and nobody has tried it on a Mac or Windows.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "It has been tried only on Linux; nobody has tried it on a Mac or on Windows yet.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Linux only. Nobody has tried it on a Mac or on Windows yet.",
+     "group": 0,
+     "own": false
+    },
+    {
+     "text": "Linux only. Nobody has tried it on a Mac or on Windows yet.",
+     "group": 0,
+     "own": false
+    }
+   ],
+   "groups": [
+    {
+     "group": 0,
+     "sentence": "The app has been tried only on Linux, and nobody has tried it on a Mac or on Windows yet."
+    }
+   ]
+  }
+ ]
+}

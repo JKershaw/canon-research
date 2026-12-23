@@ -1,0 +1,393 @@
+{
+ "things": [
+  {
+   "id": "headline",
+   "options": [
+    {
+     "what": "\"Good news, it’s raining.\" in very large bold dark letters over two lines at the top left",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the big headline say?"
+  },
+  {
+   "id": "idea",
+   "options": [
+    {
+     "what": "The short text under the headline, \"We’re a bakery that only opens when it rains. So today is a lovely day.\"",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the text under the headline say?"
+  },
+  {
+   "id": "sign",
+   "options": [
+    {
+     "what": "A wide blue board hanging by a string from a nail, with OPEN in bold cream capitals",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the sign look like?"
+  },
+  {
+   "id": "weather",
+   "options": [
+    {
+     "what": "\"Look out of the window. What’s it doing?\" above two outlined round-button choices, with Raining chosen",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "\"Look out of the window and choose:\" above two pill buttons without round marks, the chosen one filled dark",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "\"Look out of the window and choose:\" above two pills with round marks, the chosen one filled dark",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What are the exact words of the weather question, and what do the two choices look like?"
+  },
+  {
+   "id": "dry",
+   "options": [
+    {
+     "what": "The headline, the sign and the texts about the bakery and the dog change, but nothing changes at the oven",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Does anything change at the oven when it’s dry?"
+  },
+  {
+   "id": "bakes",
+   "options": [
+    {
+     "what": "Puddle buns, Thunder loaf and Drizzle cake, each with its few joking words",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "Which bakes are there, and what is said about each?"
+  },
+  {
+   "id": "drawings",
+   "options": [
+    {
+     "what": "Simple tan bakes with a dark outline and a blue puddle, lightning bolt and dripping icing",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How are the bakes drawn?"
+  },
+  {
+   "id": "directions",
+   "options": [
+    {
+     "what": "Four named steps from puddle to puddle, each with its joking instruction, and no address or map",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How do you tell people the way?"
+  },
+  {
+   "id": "duck",
+   "options": [
+    {
+     "what": "A solid blue duck with a cream eye, clearly the biggest puddle",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A small lighter blue duck with a dark outline, no bigger than the other puddles",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "How big is the duck puddle, and how is it drawn?"
+  },
+  {
+   "id": "dog",
+   "options": [
+    {
+     "what": "A small dark sitting dog with a blue collar looks up below the sign, beside its text",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A round dark dog seen from the front, with its text centred underneath",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "How does the dog sit, and where are its words?"
+  },
+  {
+   "id": "colours",
+   "options": [
+    {
+     "what": "Flat cream, dark brown text, one deep grey-blue and a little tan",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Cream and dark brown, but with a second, lighter blue in the puddles and paler boxes",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "Is there only one blue on the whole page?"
+  },
+  {
+   "id": "letters",
+   "options": [
+    {
+     "what": "An old-style bookish serif, bold for headings and names",
+     "builds": [
+      "A",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Plain modern letters without serifs",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of letters is the page written in?"
+  },
+  {
+   "id": "order",
+   "options": [
+    {
+     "what": "The headline with the weather question, then the bakes, then the way there",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "In which order do the parts come?"
+  },
+  {
+   "id": "puddles",
+   "options": [
+    {
+     "what": "Flat blue irregular puddles left of the text, one rounded, one long and thin, one with rings, with thin cream lines",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Plain ovals with dark outlines in two blues, the first beside a door",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "Plain smooth blue shapes without cream lines, the deep one with a darker middle",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What do the first three puddles look like?"
+  },
+  {
+   "id": "layout",
+   "options": [
+    {
+     "what": "Left-aligned and airy, with three columns of bakes and a single column of steps, but no thin lines between the parts",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Bakes centred in their columns, steps in a single column, and no lines between the parts",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Bakes centred, steps in outlined boxes two by two, and no lines between the parts",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What separates the parts of the page, and is everything lined up on the left?"
+  },
+  {
+   "id": "headings",
+   "options": [
+    {
+     "what": "The two headings with no line below either",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "The two headings, with a line of the builder’s own only under \"Getting here\"",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Is there a line of text under \"In the oven\" and \"Getting here\", and what does it say?"
+  },
+  {
+   "id": "goodbye",
+   "options": [
+    {
+     "what": "No closing line",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How does the page end?"
+  }
+ ],
+ "extra": [
+  {
+   "what": "The line \"Four steps, from puddle to puddle. No address, no map.\"",
+   "builds": [
+    "A"
+   ]
+  },
+  {
+   "what": "Pale outlined boxes around the steps",
+   "builds": [
+    "A"
+   ]
+  },
+  {
+   "what": "A door beside the first puddle",
+   "builds": [
+    "A"
+   ]
+  },
+  {
+   "what": "A thin border line inside the sign",
+   "builds": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "what": "A dark filling on the chosen weather button",
+   "builds": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "what": "Slanted letters for the words about the dog",
+   "builds": [
+    "A",
+    "C"
+   ]
+  }
+ ]
+}

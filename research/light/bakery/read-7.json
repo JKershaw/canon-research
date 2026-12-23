@@ -1,0 +1,333 @@
+{
+ "things": [
+  {
+   "id": "headline",
+   "options": [
+    {
+     "what": "\"Good news, it’s raining.\" in very large bold dark letters over two lines at the top left",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the headline say?"
+  },
+  {
+   "id": "idea",
+   "options": [
+    {
+     "what": "The two sentences about opening only when it rains, right under the headline",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does it say under the headline?"
+  },
+  {
+   "id": "sign",
+   "options": [
+    {
+     "what": "A wide blue board with rounded corners on a string from a nail, saying OPEN in large bold cream capitals",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What does the sign look like?"
+  },
+  {
+   "id": "weather",
+   "options": [
+    {
+     "what": "The question above two outlined round-button choices side by side, with Raining chosen",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How do visitors say what the weather is doing?"
+  },
+  {
+   "id": "dry",
+   "options": [
+    {
+     "what": "Not raining changes the headline, the sign and the texts about the bakery, the dog and the oven to the dry ones",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What changes when it’s dry?"
+  },
+  {
+   "id": "bakes",
+   "options": [
+    {
+     "what": "Puddle buns, Thunder loaf and Drizzle cake with their joking words",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "Which bakes are there and what is said about them?"
+  },
+  {
+   "id": "drawings",
+   "options": [
+    {
+     "what": "Plump bakes with a blue pool in the top of the bun, a bolt on the loaf and outlined icing running down the cake",
+     "builds": [
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A flat oval bun seen from above like a ring, and a plain box of a cake with a few stiff blue strips",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "A bun with a notch cut into its top and only a scrap of blue in it, beside a good loaf and cake",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What shape are the bun, the loaf and the cake, and from where do we see them?"
+  },
+  {
+   "id": "directions",
+   "options": [
+    {
+     "what": "Four steps from puddle to puddle with bold names and joking instructions, no address or map",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How do you tell people the way?"
+  },
+  {
+   "id": "duck",
+   "options": [
+    {
+     "what": "A big solid blue duck facing left with a cream eye and wing line, much larger than the puddles",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "A small, flat duck with a thin beak, hardly larger than the long puddle",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "How big is the duck next to the other puddles?"
+  },
+  {
+   "id": "dog",
+   "options": [
+    {
+     "what": "A small dark sitting dog with a tan ear and blue collar, looking up to the left beside his words",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "The right words, but a dog pieced together from loose shapes, with an odd stick-like or detached nose",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What shape are the dog’s head and body?"
+  },
+  {
+   "id": "colours",
+   "options": [
+    {
+     "what": "Flat cream, dark brown text and one deep, slightly grey blue, with a little tan",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "Cream, dark text and tan, but the blue is a paler, dusty slate grey-blue",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "against",
+   "question": "What kind of blue is it exactly?"
+  },
+  {
+   "id": "letters",
+   "options": [
+    {
+     "what": "One bookish serif typeface, upright, bold for headings and names",
+     "builds": [
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "The same kind of typeface, but the quiet lines are slanted",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Are any of the words slanted?"
+  },
+  {
+   "id": "order",
+   "options": [
+    {
+     "what": "Headline with the weather question, bakes, the way there, closing line",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "In which order do the parts come?"
+  },
+  {
+   "id": "puddles",
+   "options": [
+    {
+     "what": "Three small flat blue puddles left of the words, one rounded, one long, one with a ring and two drops, with thin cream lines",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "What do the first three puddles look like?"
+  },
+  {
+   "id": "layout",
+   "options": [
+    {
+     "what": "Left-aligned and roomy, headline beside the sign, three bakes across, steps in one column, thin tan lines between the parts",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How is everything arranged on the page?"
+  },
+  {
+   "id": "headings",
+   "options": [
+    {
+     "what": "Two large bold headings, each with its quiet line below",
+     "builds": [
+      "A",
+      "C",
+      "D"
+     ],
+     "same": true
+    },
+    {
+     "what": "The same words, but the headings are clearly smaller, less than half the headline",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    }
+   ],
+   "why": "missed",
+   "question": "How large are the two headings?"
+  },
+  {
+   "id": "goodbye",
+   "options": [
+    {
+     "what": "One small quiet line at the left, \"Come in wet. Everybody does.\"",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": true
+    }
+   ],
+   "question": "How does the page end?"
+  }
+ ],
+ "extra": [
+  {
+   "what": "Cream holes in the sign where the string is fastened",
+   "builds": [
+    "C",
+    "D"
+   ]
+  }
+ ]
+}

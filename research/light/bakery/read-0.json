@@ -1,0 +1,462 @@
+{
+ "things": [
+  {
+   "id": "headline",
+   "options": [
+    {
+     "what": "Just the word Bakery as the title",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "An invented name, Petrichor, as the title",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Large bold text at the left saying \"The bakery that only opens when it rains.\"",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What does the big headline say?"
+  },
+  {
+   "id": "idea",
+   "options": [
+    {
+     "what": "One plain line under the title saying the bakery only opens when it rains, without the lovely day",
+     "builds": [
+      "A",
+      "B",
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "The rule is the headline itself, with a line below saying open if it rains and closed if it doesn't",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "In which words do you tell visitors that you only open when it rains?"
+  },
+  {
+   "id": "sign",
+   "options": [
+    {
+     "what": "Only the word Closed in a box with a sentence below it",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "No sign, only a text about being open or closed after choosing",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "A tiny white sign on a string in the door of a drawn shop, saying \"Open if it rains\"",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Is there an open sign, and what does it look like?"
+  },
+  {
+   "id": "weather",
+   "options": [
+    {
+     "what": "A single button to say that it is raining, with a note that the page can't check the weather",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "The question whether it is raining at the bakery, with two outlined choices side by side and neither chosen at first",
+     "builds": [
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How does the page find out whether it is raining, and what does it assume at first?"
+  },
+  {
+   "id": "dry",
+   "options": [
+    {
+     "what": "Dry is how the page starts: it says Closed and to wait for rain, and a button turns it to Open",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Choosing dry only shows a short message that the bakery is closed, and the headline stays",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Choosing dry shows a message that the bakery is closed and turns the small door sign to Closed, and the headline stays",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What changes on the page when it isn't raining?"
+  },
+  {
+   "id": "bakes",
+   "options": [
+    {
+     "what": "No named bakes",
+     "builds": [
+      "A",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Only Bread, Pastries and Cakes, shown after pressing the button",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Four bakes with weather names, Drizzle loaf, Puddle buns, Thunder rye and Umbrella croissants, with other descriptions",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What do you bake, and what do you say about each one?"
+  },
+  {
+   "id": "drawings",
+   "options": [
+    {
+     "what": "No drawings of bakes",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Are there pictures of the bakes, and what do they look like?"
+  },
+  {
+   "id": "directions",
+   "options": [
+    {
+     "what": "Nothing about the way there",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How do visitors find their way to the bakery?"
+  },
+  {
+   "id": "duck",
+   "options": [
+    {
+     "what": "No duck",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How do people know that they have arrived?"
+  },
+  {
+   "id": "dog",
+   "options": [
+    {
+     "what": "No dog",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Does anybody live at the bakery, such as an animal?"
+  },
+  {
+   "id": "colours",
+   "options": [
+    {
+     "what": "Cream with dark brown text and an orange-brown as the strong colour, no blue",
+     "builds": [
+      "A",
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Cream with dark brown text and a beige box, no strong colour",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Pale grey-blue all over with dark blue text and a yellow and white awning",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Which colours does the page have?"
+  },
+  {
+   "id": "letters",
+   "options": [
+    {
+     "what": "A bookish serif typeface throughout",
+     "builds": [
+      "A",
+      "C"
+     ],
+     "same": true
+    },
+    {
+     "what": "A plain modern typeface without serifs",
+     "builds": [
+      "B",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What kind of letters is the text in?"
+  },
+  {
+   "id": "order",
+   "options": [
+    {
+     "what": "Only a top part with the title, the state of the bakery and a button",
+     "builds": [
+      "A",
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "Title, weather question, bakes beside how it works, and a closing line, without the way there",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Only a top part with the headline, the weather question and a drawn shop",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "Which parts does the page have, from top to bottom?"
+  },
+  {
+   "id": "puddles",
+   "options": [
+    {
+     "what": "No puddles drawn",
+     "builds": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What is drawn beside the way there?"
+  },
+  {
+   "id": "layout",
+   "options": [
+    {
+     "what": "A small centred column with an outlined box in the middle of the page",
+     "builds": [
+      "A"
+     ],
+     "same": false
+    },
+    {
+     "what": "A narrow left-aligned column with a filled box",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "A centred top and light rounded boxes, two of them side by side",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    },
+    {
+     "what": "Text at the left and a drawn shop at the right on a single screen, with nothing below",
+     "builds": [
+      "D"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "How are the parts arranged on the page?"
+  },
+  {
+   "id": "headings",
+   "options": [
+    {
+     "what": "No section headings",
+     "builds": [
+      "A",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "Only \"Fresh from the oven\", shown after pressing the button",
+     "builds": [
+      "B"
+     ],
+     "same": false
+    },
+    {
+     "what": "\"What we bake\" and \"How it works\" in small orange-brown letters without a line below",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What are the headings of the parts, and what stands below them?"
+  },
+  {
+   "id": "goodbye",
+   "options": [
+    {
+     "what": "No closing line",
+     "builds": [
+      "A",
+      "B",
+      "D"
+     ],
+     "same": false
+    },
+    {
+     "what": "A centred slanted line saying \"Here’s hoping for grey skies.\"",
+     "builds": [
+      "C"
+     ],
+     "same": false
+    }
+   ],
+   "why": "silent",
+   "question": "What is the last thing the page says?"
+  }
+ ],
+ "extra": [
+  {
+   "what": "A note that the page can't check the weather itself",
+   "builds": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "what": "A drawn shop front with a striped awning, a shutter and a pavement",
+   "builds": [
+    "D"
+   ]
+  },
+  {
+   "what": "A part called How it works about what happens when rain starts, carries on and stops",
+   "builds": [
+    "C"
+   ]
+  },
+  {
+   "what": "The invented name Petrichor",
+   "builds": [
+    "C"
+   ]
+  },
+  {
+   "what": "A fourth bake, Umbrella croissants",
+   "builds": [
+    "C"
+   ]
+  },
+  {
+   "what": "The word Bakery as a title or shop name",
+   "builds": [
+    "A",
+    "B",
+    "D"
+   ]
+  }
+ ]
+}

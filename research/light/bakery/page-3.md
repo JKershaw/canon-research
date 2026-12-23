@@ -1,0 +1,12 @@
+# Bakery
+
+A website for a bakery that only opens when it rains.
+
+- The big headline is "Good news, it’s raining." Below it, visitors are asked to look out of the window and choose "Raining", which is chosen at first, or "Not raining", which turns the headline into "Dry, for now."
+  - Right under the headline it says "We’re a bakery that only opens when it rains. So today is a lovely day." When it’s dry, the second sentence becomes "Keep an eye on the clouds and hope for the best."
+- Beside the headline, a big blue sign hangs from a nail and says OPEN, or CLOSED when it’s dry. It’s a deep, greyish blue like a rainy evening, never a bright one, and the only strong colour on a plain cream page.
+  - Below the sign sits the baker’s small dark dog with a blue collar, looking up at it, beside the words "The baker’s dog has read the sign. It is the only word he knows." When it’s dry, they become "The baker’s dog is studying the sign. He only knows the other one."
+- Next comes "In the oven", with three bakes side by side: Puddle buns ("Round, with a dip in the middle for the jam."), Thunder loaf ("You can hear the crust from the street.") and Drizzle cake ("Obviously."). Each has a simple tan drawing with a dark outline and one bit of weather in the blue of the sign: a puddle in the bun, a lightning bolt on the loaf, dripping icing on the cake.
+- Further down, we tell people the way here in four steps from puddle to puddle, never with an address or a map. Each puddle is drawn in blue, and the last and biggest is shaped like a duck.
+  - This part is called "Getting here", and its steps stand one below the other: "The first puddle", "The long one", "The deep one" and "The last puddle". Each has a joking instruction beside its drawing, like "Follow it from one end to the other. Walking around it is allowed, but we’ll wonder why."
+  - The first says "It’s the one nearest your front door. Step in it, so you know you’ve started.", the deep one "Deeper than it looks. From here you should be able to hear the thunder loaf.", and the last "It’s shaped like a duck. When you see the duck, look up. That’s us."
