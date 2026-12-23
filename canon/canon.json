@@ -1,0 +1,9 @@
+{
+  "pages": "tree",
+  "first": "canon.md",
+  "parts": [
+    { "name": "website", "page": "website.md", "folder": "website" },
+    { "name": "app", "page": "app.md", "folder": "app" }
+  ],
+  "limits": { "dollars": 16, "minutes": 80, "at_once": 2 }
+}

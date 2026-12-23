@@ -1,0 +1,16 @@
+{
+  "number": 1,
+  "kind": "explain",
+  "part": null,
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-23T17:08:45.597Z",
+  "ended": "2026-12-23T17:08:53.741Z",
+  "state": "done",
+  "why": "It was explained.",
+  "cost": 0.2462604,
+  "dollars": 16,
+  "minutes": 80,
+  "in_use": false,
+  "page": null
+}

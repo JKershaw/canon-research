@@ -1,0 +1,7 @@
+*
+!.gitignore
+!answers.json
+!builds/
+!builds/*/
+!builds/*/job.json
+!builds/*/notes.md
