@@ -33,3 +33,4 @@ A pack is a page that many projects can reuse. It describes a programming langua
 - [Logins](packs/logins.md): accounts and passwords.
 - [Background jobs](packs/background-jobs.md): work that carries on after the person has left.
 - [Dispatch API](packs/dispatch-api.md): give work to AI agents and collect the results. Firm.
+- [Claude Code](packs/claude-code.md): have a coding agent on the same computer do some work.

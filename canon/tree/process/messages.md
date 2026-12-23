@@ -12,7 +12,7 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 >
 > Try it for real, the way it will be used, and look at it. When you think it is finished, go down every page about your part from top to bottom and try each line, with what you really made and not from memory. Mend what isn't so, until every line is true or you know why it can't be.
 >
-> Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are MINUTES and MEMORY. You are stopped when the time is up, finished or not.
+> Nobody can answer questions. Decide, and carry on until it is finished and works. Your limits are LIMITS. You are stopped when the time is up, finished or not.
 >
 > While you work, keep a file NOTES.md: what the pages left you to decide and what you decided, what in them was wrong, missing or impossible, which lines aren't true, and what doesn't work yet. Be honest and brief. When you are done, answer with a short summary of the same.
 

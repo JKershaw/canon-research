@@ -1,0 +1,28 @@
+# Command
+
+The same app in a terminal. All of this is firm, except for the wording.
+
+| Command | What it does |
+| --- | --- |
+| `canon` | Opens the window for this folder, and prints its address. If one is open already, that one is shown |
+| `canon new "SENTENCE"` | Makes a description out of one sentence |
+| `canon status` | The parts, how each stands, what isn't true, what is being done now, and the cost |
+| `canon build [PART...]` | Builds these parts from nothing. Without a name, those that need it. `--model NAME` chooses the model, here and for `check` |
+| `canon check [PART...]` | Has the lines of these parts tried that have no answer yet. `--again` tries all of them. Without a name, those that need it |
+| `canon notes [PART]` | What the builder wrote down |
+| `canon open [PART]` | Starts what was made, and prints its address if it has one |
+| `canon use PART [NUMBER]` | Puts an earlier build in its place: the one before, or the one with this number, also one that was cut off |
+| `canon accept PART LINE "WHY"` | Accepts a line as it is. `LINE` is the number that `status` and `check` show |
+| `canon pack [NAME]` | Copies one of Canon's own packs into the description. Without a name, lists them |
+| `canon stop` | Stops the work that is going on |
+| `canon guide [PAGE]` | Prints how to work with Canon, for an AI that has never heard of it. With a page, such as `process/large`, prints that page of Canon |
+
+- A folder is what the command is run in. `--in FOLDER` names another.
+- `build` and `check` say what they will do and the most it can cost, and ask. `--yes` agrees beforehand. Without a terminal and without `--yes`, they ask nothing, start nothing and say why.
+- `--max DOLLARS` is the most that everything started by this command may cost together. A part starts only if its whole limit still fits. If a worker doesn't tell its cost, the whole limit counts. `--minutes` is for each part.
+- `--json` prints one JSON object and nothing else. For `status` it is `{ first, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost }], working: [job], cost }`, a job being what is in `job.json` of [What it knows](files.md). For `build` and `check` it is `{ jobs: [job] }`. After a mistake it is `{ error }`.
+- `build` and `check` stay until the work is done and say how it goes. Ctrl+C stops the work.
+- The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true. `status` gives 0.
+- A message about something that went wrong says what to do next.
+
+What `guide` prints is short enough to be read at once: what Canon is, the steps of [Process](../process.md), these commands, and that faults go onto the pages and not into the code. It also says that a person decides about money and about what nobody could tell.
