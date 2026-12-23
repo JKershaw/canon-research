@@ -27,9 +27,9 @@ Under it, for somebody who has never heard of Canon, it says in three short line
 
 Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and the question which folder to use. In a window of 640 by 480 the first three of them and **Choose a folder…** are in view without scrolling.
 
-In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: "There are pages here: Bakery and Opening hours. Are they your description?" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. It never says that there is no description when somebody has written one.
+In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: "There are pages here: Bakery and Opening hours. Are they your description?" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. Then it says once that from now on the pages in `canon/` are the ones that count. It never says that there is no description when somebody has written one.
 
-In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is what this software is for, in one sentence. That becomes the first page, and below it stands how to go on from there: Canon's page on [existing software](../process/existing.md).
+In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is what this software is for, in one sentence. That becomes the first page. After that it never says that this was not built. It says: "Your own Snake stays as it is. Building makes a second one beside it, from these pages alone, so that you can see whether they say everything." And it leads to how to go on from there: Canon's page on [existing software](../process/existing.md).
 
 ## How it looks
 
