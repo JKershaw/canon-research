@@ -21,7 +21,7 @@ What belongs to a person and not to a project is in `~/.canon-app/`, or where `C
 
 `canon.json` holds, each of them optional:
 
-- `first`: the page about the whole, such as `shop.md`. If it is missing, it is the only page that lies directly in `canon/` and has a folder of its own name, or else the only page there. If that isn't clear, the app asks and writes it down, or only remembers it if the project is for looking.
+- `first`: the page about the whole, such as `shop.md`. If it is missing, it is the only page that lies directly in `canon/` and has a folder of its own name, or else the only page there, or else the only one there that no other page leads to. If that isn't clear, the app asks and writes it down, or only remembers it if the project is for looking.
 - `pages`: a folder inside `canon/`, if the pages lie there and not in `canon/` itself. Everything here that says `canon/` then means that folder, except for `canon.json`.
 - `parts`: a list of `{ name, page, folder, needs }`, for something that is cut into [parts](../../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another. `needs` are the names of parts that this one is made with. If those are being built too, it waits for them.
 - `meet`: the page that says how the parts meet
