@@ -62,6 +62,8 @@ For somebody with a phone, the third sentence is: "You have it on your phone, on
 >
 > Answer with the list. Say for each what the cause was, what you changed, and what you did and saw that shows it. Say what you couldn't try.
 
+If the pages have changed, the first paragraph ends with this in place of the findings: "Since it was made, these lines of the description are new or have changed: THE OLD WORDS AND THE NEW ONES."
+
 ## To somebody who sorts
 
 > Somebody has built THE THING from the description in PAGES, and others have tried it. Here is what came of it: the lines that aren't true and what was seen, those that nobody could tell, what the builders had to decide, their notes, and what the owner has said: FINDINGS. The owner has little time and doesn't read code. Find out what is behind it, and make the list of what the owner has to decide, at most ten things, those that matter most first.
