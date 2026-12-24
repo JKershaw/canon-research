@@ -50,6 +50,8 @@ When it answers, look whether every line has something in `seen` or `open`, and 
 >
 > For each wish, answer with whether you got it, each press on the way, where you looked first, and every moment in which you had to guess, were surprised or didn't know what was going on. If it stops at something that only its owner can do, such as signing in with an account, say how far you came and what the screen said. Say last what you missed that you would have expected, in at most five sentences. Don't be kind.
 
+For somebody with a phone, the third sentence is: "You have it on your phone, on the sofa, and use it with your eyes on the screen and one finger: HOW."
+
 ## To somebody who mends
 
 > Somebody has made THE THING from its description, and others have tried it. The description is in PAGES, the thing is in PLACE, and this is how to start it: HOW. These things aren't as the pages say: FINDINGS.

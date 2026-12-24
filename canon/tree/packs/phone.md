@@ -3,10 +3,11 @@
 Something that people use on a phone, with a thumb, for a minute at a time. It is just as good on a wide screen, but the phone comes first.
 
 - The first screen holds what somebody came for. The rest is one column, read straight down.
+- One thing fills the screen at a time, and something always leads back to the others. Windows that lie over each other are for large screens.
 - The phone can be put away at any moment. Phones close pages that nobody is looking at, so whoever comes back finds the same place and the half-written text.
 - What is needed most is at the bottom, where a thumb reaches it, and clear of the phone's own bar. It covers nothing that somebody wants to read.
 - Whatever can be pressed is at least 44 by 44, with 8 to the next one. A sign may look smaller than that, but the place that takes the thumb isn't.
-- Every press shows at once that it was felt. Nothing depends on a mouse that rests on something: what it would show is there anyway, or comes with a press.
+- Every press shows at once that it was felt. What happens out of sight says so when it is done, such as a file that was downloaded. Nothing depends on a mouse that rests on something: what it would show is there anyway, or comes with a press.
 - Whatever can be done by swiping, pinching or dragging can also be done by pressing. A picture that is moved with a finger doesn't catch somebody who only wants to scroll past.
 - The phone's own ways keep working. Back goes one step back in what somebody did, and closes what lies on top, instead of leaving. Two fingers make the page larger.
 - There is little to type, and choosing is better. The keyboard that opens is the right one for a number, an address or a date. It takes the lower half of the screen, and the field and its button stay in view above it.

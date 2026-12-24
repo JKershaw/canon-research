@@ -20,6 +20,7 @@ So before the lines are checked, somebody who has seen no page gets the thing as
 
 - Getting it, coming back to it another day, and getting rid of it are always among them. So is every way in that needs an account.
 - They have only what a person has: the screen, a pointer and a keyboard. No commands made for programs, and no look at the code.
+- If people will use it on a phone too, somebody else has it on a phone, with a finger and no pointer. They find other things. What two people with a large screen had liked was windows lying over each other in a space of 390 by 844 for the third.
 - They write down where they looked first, what they had to guess, and where they gave up. A wish that took a guess is a fault, even if every line is true. It goes to [Faults](faults.md) like any other, and usually it is a page that has to change.
 - The [message](messages.md#to-somebody-who-has-never-seen-it) for them says no more about the thing than its name and where it is.
 

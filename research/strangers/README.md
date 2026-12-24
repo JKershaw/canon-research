@@ -21,3 +21,17 @@ Among the others: a search showed a stranger's package with nearly the right nam
 **Afterwards.** The pages about the app got nine new or longer lines, and somebody mended the app from them, in two goes of 8 and 9 minutes for $4.45. Then another stranger got the mended one, with other wishes: change a line, and describe a small game that existed already. It found its own project in the app's list at once, went on "the next day" and removed everything, in 4 minutes for $0.85. The first one had needed the terminal and guesses for that. It found four more things. Two went on the pages, one was there already for the next version, and one, that Ctrl+C didn't close the app, came from the stranger's own set-up and not from the app. So look at each finding before you believe it.
 
 **The larger program again.** Its builder mended what the first stranger had found, in three goes. 487 hidden tests were right. Then a second stranger got four other wishes, and three of them in 6 minutes for $1.19. They found seven more things. One of them was the worst so far: the program said that an app's data had been deleted, and it hadn't. The builder had tried it with a small app of its own, which kept its data in the usual place, and there it worked. The one who wrote the tests had said that this wasn't tried. The stranger used a real app, which keeps its data elsewhere, and then looked whether it was gone. The page had already said that apps may keep data elsewhere, and that uninstalling leaves it there.
+
+## The fourth, with a phone
+
+Somebody got the small computer in a tab on a phone, 390 by 844, with one finger and no pointer: tapping, holding and swiping, through real touches in the browser. It took 7 minutes and $1.49. Two people with a large screen had used the same software before, and what they found had been mended.
+
+They got four of five wishes. What they found, nobody with a large screen had seen:
+
+- Windows lay over each other in a space where one fits.
+- A file said "not saved" at the top while the bar at the bottom said "saved", which meant the whole workspace.
+- A download gave no sign that it had happened. A phone shows nothing by itself.
+- Folders that begin with a dot were the first thing in the list of files.
+- In Canon's app, the project that comes with it had no line that was known to be true or untrue. "That is its whole point."
+
+The last one had been there since the first version, and none of the three before had said it.
