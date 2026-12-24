@@ -20,6 +20,7 @@ It reads like any good page of text, with a heading, paragraphs and lists, in on
 - Every line that can be true has its sign at its left edge: true, not true, nobody could tell, changed since it was tried, or nothing if it was never tried. Red and the word "Not true" stand only where something isn't.
 - Under a line that isn't true, or that nobody could tell, stands what was seen, without pressing. Pressing a line opens it on the spot, with the picture and what one can do about it, which is what [an answer](../window.md) has. Pressing it again closes it. The rest of the page stays where it was.
 - A link opens the page it leads to. On a phone **Back** goes to the page before and to the place where one was reading. The browser's own way back does the same, and in a wide window it is the only one.
+- A table fits the column. What stands in it goes on to the next line, no column gets narrower than its longest word needs, and nothing is cut off, also while one of its rows is open. Only a table with more columns than fit that way moves sideways by itself.
 - At the end stand the pages that belong to this one, and those that lead here.
 - Editing happens in the same place, with **Save** and **Cancel** in view. **Change the line** turns only that line into a field. **Edit** turns the whole page into plain text, and begins where somebody was reading. After saving, the changed line shows what it said before, and **Put it back**. **Cancel** doesn't ask, and offers **Bring it back**.
 
