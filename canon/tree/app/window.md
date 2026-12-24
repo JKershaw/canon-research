@@ -25,7 +25,7 @@ Where somebody reads a description, changes it, and sees how far it is true.
 - **The project's name** opens everything else. First what is [yours to decide](work/decide.md), one thing after another with what has happened above it, then the parts and how many of their lines are true, [what has changed](keeper/projects.md), the [packs](keeper/packs.md), the work and what it cost, the last explanation, and the other projects. What is nought isn't mentioned.
 - **An answer** shows what was tried and what was seen, and asks whether the words are right or the software: build the part again, change the line, or accept it as it is, with a reason. What was seen is in view together with the line. That is for "can't tell" as well.
 - **Changing a page**: **Edit** stands at the top of its sheet, and opens the words as plain text over the picture, with **Save**.
-  - From a line's own button it opens at that line. Adding a page is done by writing a link to it.
+  - From a line's own button it opens at that line, and in the plain view only that line turns into a field. Adding a page is done by writing a link to it.
   - Beside **Edit** stands what else the page needs: **Write "Prices"** for a link that leads nowhere, and **Copy Storage here** for a pack from the shelf that isn't in the folder yet.
   - The file is there once it has been saved. A page can be renamed, moved into another one or thrown away. Then the links that led to it are changed too, and the app shows which ones.
   - A change that isn't saved stays when somebody looks at something else, also after the window was closed, and one can see that there is one.
