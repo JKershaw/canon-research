@@ -4,7 +4,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 
 | Command | What it does |
 | --- | --- |
-| `canon` | Starts the app for this folder if it isn't running, opens its window, prints the address and ends. If one is open already, another one opens in front with the same project, because not every browser lets a program bring an open tab forward. Both show the same, and either can be closed. Under the address it says: "If you are an AI, or want to stay in the terminal: `canon guide`". Without a terminal it opens no browser |
+| `canon` | Starts the app for this folder if it isn't running, opens its window, prints the address and ends. Before the address it says that the window opens by itself, and that otherwise this address goes into a browser. If one is open already, another one opens in front with the same project, because not every browser lets a program bring an open tab forward. Both show the same, and either can be closed. Under the address it says: "If you are an AI, or want to stay in the terminal: `canon guide`". Without a terminal it opens no browser |
 | `canon help` | These commands. So do `--help`, and a mistake. `canon --version` prints the number of this version |
 | `canon new "SENTENCE"` | Makes a description out of one sentence. It starts no worker. `--pages` takes over the pages that lie loose in this folder instead |
 | `canon round [PART...]` | Has [a whole round](work/round.md) done. `--max DOLLARS` is what all of it may cost. `--everything` builds what needs no building as well, and `--builders NUMBER` has each part made by so many |
