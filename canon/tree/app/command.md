@@ -6,7 +6,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 | --- | --- |
 | `canon` | Starts the app for this folder if it isn't running, opens its window, prints the address and ends. If one is open already, that one is shown. Under the address it says: "If you are an AI, or want to stay in the terminal: `canon guide`". Without a terminal it opens no browser |
 | `canon help` | These commands. So do `--help`, and a mistake |
-| `canon new "SENTENCE"` | Makes a description out of one sentence. It starts no worker |
+| `canon new "SENTENCE"` | Makes a description out of one sentence. It starts no worker. `--pages` takes over the pages that lie loose in this folder instead |
 | `canon round [PART...]` | Has [a whole round](work/round.md) done. `--max DOLLARS` is what all of it may cost. `--everything` builds what needs no building as well, and `--builders NUMBER` has each part made by so many |
 | `canon read` | Has somebody only read the pages, and list what contradicts itself, what would have to be guessed and what can't work |
 | `canon decide [NUMBER ANSWER]` | What is [the owner's to decide](work/decide.md), or an answer to one of these. With `--old` also those that are settled |
@@ -30,6 +30,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 | `canon remove` | Takes the app off this computer. It ends it for every project, says what it has kept for itself, where, and how much room that takes, and deletes it once somebody has agreed. It names the projects that have a `.canon/` in their folder, and deletes those only if somebody says so for each. Descriptions and what was built stay. Last it prints the command that takes away the program itself. `--yes` agrees to deleting what the app has kept for itself, and never to a `.canon/` |
 | `canon budget [DOLLARS]` | What may still be spent on this project. From then on, everything that is started counts, and what doesn't fit any more is refused |
 | `canon adopt [PART...]` | Says that what is there already was built from the pages as they are now, so that it can be checked and compared. If the parts aren't known yet, it suggests them from the pages and folders, and asks |
+| `canon copy [NAME]` | [Makes my own copy](keeper/projects.md) of a project that is only for looking, and prints where it is |
 | `canon projects` | The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off |
 | `canon changes [PART]` | What has changed in the description, the newest first. `--since DAY` goes back to a day, and `--seen` takes the marks away |
 | `canon explain` | Has a worker explain what this is and what has been going on |
