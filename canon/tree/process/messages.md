@@ -38,7 +38,7 @@ When it answers, look whether every line has something in `seen` or `open`, and 
 >
 > Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it "not true", and ask yourself whether your way of trying is at fault.
 >
-> Most things are true when somebody tries them once and calmly. So look for the moment when a line stops being true: right below and right above any limit that it names, and while something else is going on.
+> Most things are true when somebody tries them once and calmly. So look for the moment when a line stops being true: right below and right above any limit that it names, when somebody presses twice quickly, and while something else is going on.
 >
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
 
