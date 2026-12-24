@@ -13,9 +13,18 @@ The one list of what waits for the owner. Everything on it can be answered with 
   - what came of something that somebody [said in their own words](say.md)
 - **What needs no decision isn't on it.** Parts that only have to be built again are one sentence below, with one button for all of them.
 - **After an answer the next one stands in its place**, seen from its beginning. The picture's signs for what is to decide go one by one, and not all with the first answer.
-- An answer goes onto the page, or is remembered. Each has the words that belong to it: whoever chooses "20 seconds are enough" gets that onto the page, and not what another answer would have written. The old words and the new ones stand beside each answer that would change something, so choosing it agrees to them, and they can be changed before. An answer without words of its own changes no page, and says so. "Yes, write that down" puts onto the page what the software does already. "Show them as ☐ and ☑" wants something new of it, and then the part needs building. The app keeps the two apart, and says after an answer which it was. If the page has changed in the meantime, it shows the words again as they are now. If the new words are there already, there is nothing left to do, and the answer is taken. Any of them can be left for later, or thrown away.
+- An answer goes onto the page, or is remembered. Each has the words that belong to it: whoever chooses "20 seconds are enough" gets that onto the page, and not what another answer would have written.
+  - The old words and the new ones stand beside each answer that would change something, so choosing it agrees to them, and they can be changed before.
+  - An answer without words of its own changes no page, and says so. "Yes, write that down" puts onto the page what the software does already.
+  - "Show them as ☐ and ☑" wants something new of it, and then the part needs building.
+  - The app keeps the two apart, and says after an answer which it was.
+  - If the page has changed in the meantime, it shows the words again as they are now.
+  - If the new words are there already, there is nothing left to do, and the answer is taken. Any of them can be left for later, or thrown away.
 - Each has a number that it keeps, and its answers have letters. In a terminal, `canon decide 3 b` gives the second answer to the third thing, `later` or `drop` do as they say, and other words in quotes are an answer of one's own.
-- **A decision lasts.** Whoever has accepted a line, or has said that it is right, isn't asked again while the words are the same and what was seen is still the same. The sorter compares the two, because "not true" can be a shade of colour one time and an empty page the next. If something else was seen, or if the line is firm, it is shown again after a new build, with the reason that was given, and doesn't count as accepted until then. Without a sorter the answer alone decides, and the app says that it was carried over.
+- **A decision lasts.** Whoever has accepted a line, or has said that it is right, isn't asked again while the words are the same and what was seen is still the same.
+  - The sorter compares the two, because "not true" can be a shade of colour one time and an empty page the next.
+  - If something else was seen, or if the line is firm, it is shown again after a new build, with the reason that was given, and doesn't count as accepted until then.
+  - Without a sorter the answer alone decides, and the app says that it was carried over.
 
 ## Who makes it
 

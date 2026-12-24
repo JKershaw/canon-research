@@ -12,7 +12,10 @@ One amount of money, one press, and it is built, tried and built again until it 
 - A round never changes a page. Whatever would need that waits for the owner.
 - Without an amount, the app suggests what the last round cost and a quarter more, or twice the limits of the parts that need building if there was none. It can be changed before Start.
 - A round works with the pages as they were when it began. What has been changed since is the next step afterwards.
-- Before it starts, the app says what it will do, in which order, the most it can cost and the longest it can take. Before it builds, it sets aside enough for checking and sorting it: what that cost last time and a quarter more, or a third of the limit if there was no last time. What is left is handed out as for any [command](../command.md), so what is shown for the single steps never adds up to more than the whole. A worker can go a little over its limit, so the app allows for that too.
+- Before it starts, the app says what it will do, in which order, the most it can cost and the longest it can take.
+  - Before it builds, it sets aside enough for checking and sorting it: what that cost last time and a quarter more, or a third of the limit if there was no last time.
+  - What is left is handed out as for any [command](../command.md), so what is shown for the single steps never adds up to more than the whole.
+  - A worker can go a little over its limit, so the app allows for that too.
 - When something fails for a reason that passes, such as a lost connection or a used-up limit, it says so, waits and tries again, for six hours in all. That time isn't in the longest it can take. When it doesn't pass, it leaves that part as it was and goes on with the others.
 - It goes on when the window is closed, and when the command that started it has ended, as long as the computer is on. It can be stopped at any time. Then what was in use stays in use, and what is finished is kept, for somebody to put in use.
 - When it is over or needs somebody, the app says so with a message from the computer, if the person has allowed that: from the window if it is open, and otherwise with `osascript` on a Mac and `notify-send` on Linux. If there is neither, it is the first thing to be seen the next time.

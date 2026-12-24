@@ -87,3 +87,7 @@ Then somebody else built the first version from the pages alone, in two hours, f
 We tried three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.
 
 What the Phone pack changed is in [its own folder](../phone/README.md).
+
+## One sentence to a line, or several
+
+On 24 December 2026 we split the longest lines of the app's pages, without changing a word: 37 lines with more than 90 words each became about 170. A line that says ten things can only be true or not true as a whole, and nobody sees which of the ten it was. In [the trial with planted faults](../faults/README.md) that didn't help the checkers to find more. It only says more exactly where.

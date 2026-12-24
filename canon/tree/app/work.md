@@ -20,8 +20,11 @@ The part of the app that has things done. It gives work to an AI, watches over i
 All of this is firm.
 
 - Only this computer can reach it. It listens on `127.0.0.1` and refuses requests whose `Host` isn't `localhost` or `127.0.0.1`. With WebContainers, the address that the browser shows is allowed as well.
-- Everything needs a secret word, because other websites in the same browser, and other people on the same computer, can send requests to it too. The word is made once for each project, so that a window that is still open goes on working when the app is started again, and `canon stop --all` makes a new one. It stands behind the `#` in the address that is opened, so that it is sent to nobody, and in a file that only this person can read. This doesn't keep out a program that runs as the same person.
-- What was built never runs on the app's own address, because it could press the app's buttons there. Each part has a port of its own, named in `PORT` in its environment. It stays the same at every start and with every build, because the browser keeps what a page has saved under its address. If something else is using it, the app says so and takes no other one. If what was built is only a web page, the app serves it there. An earlier build that is opened beside it has another port, and a copy of the data.
+- Everything needs a secret word, because other websites in the same browser, and other people on the same computer, can send requests to it too.
+  - The word is made once for each project, so that a window that is still open goes on working when the app is started again, and `canon stop --all` makes a new one. It stands behind the `#` in the address that is opened, so that it is sent to nobody, and in a file that only this person can read. This doesn't keep out a program that runs as the same person.
+- What was built never runs on the app's own address, because it could press the app's buttons there. Each part has a port of its own, named in `PORT` in its environment. It stays the same at every start and with every build, because the browser keeps what a page has saved under its address.
+  - If something else is using it, the app says so and takes no other one. If what was built is only a web page, the app serves it there.
+  - An earlier build that is opened beside it has another port, and a copy of the data.
 
 ## How it is used
 

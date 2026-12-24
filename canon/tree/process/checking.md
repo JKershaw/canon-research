@@ -29,7 +29,8 @@ So before the lines are checked, somebody who has seen no page gets the thing as
 - [Faults](faults.md) says what to do with a "not true", and [What to say](messages.md) has a message for the one who checks.
 - "Can't tell" is about the page. Say it so that somebody can try it, or leave it to the owner.
 - The one who checks sees the description and the thing, and not what its builder says about it. Another AI can do it.
-- Try the check itself first, on something you know is wrong.
+- **One go finds what shows when somebody does what the line says.** It rarely finds what needs two things to happen at once, and a second one with the same task misses the same. We had 16 faults planted to see that.
+- So where something must never be lost, or money or a password is at stake, somebody else goes after the first. They get the list of what is known, and look only for [what was missed](messages.md#to-somebody-who-checks-after-somebody-else).
 - The builder goes by the same lines while it works, and writes down what it saw. That doesn't replace the check by somebody else.
 - For what is firm, and for what has to go on working, write tests as well. Somebody who builds nothing writes them from the pages, before anything is built, and the builders don't see them. They cost nothing to run again. What they found unclear is worth as much as the tests, because whoever writes a test has to ask exactly. So settle it before the building begins.
 - If something like it exists already, such as the program that yours takes the place of, run the tests on that first. A test that fails there is wrong. If two builds that were made separately fail the same test, look at the test and the page before you look at the builds.

@@ -38,7 +38,17 @@ When it answers, look whether every line has something in `seen` or `open`, and 
 >
 > Give one of three answers for each line. **True**: you tried it, and it is so. **Not true**: you tried it, and it isn't so. Say what you did and what you saw, so that somebody else can see it too, and take a picture if there is something to see. **Can't tell**: say why. Try something again before you call it "not true", and ask yourself whether your way of trying is at fault.
 >
+> Most things are true when somebody tries them once and calmly. So look for the moment when a line stops being true: right below and right above any limit that it names, and while something else is going on.
+>
 > After that, use it once for what it is there for, from beginning to end. Answer with a table that starts with the lines that aren't true, then with how using it was, in at most five sentences.
+
+## To somebody who checks after somebody else
+
+> Somebody has made THE THING from its description, and somebody else has gone down its lines and tried each once or twice. They found this, so leave it alone: KNOWN. They called all the other lines true.
+>
+> Your task is what they missed. For each of these lines, think first about what would have to happen so that it stops being true, and what the first one probably didn't do: LINES. Two things at once, the same thing twice before the first is over, going away and coming back, very long and empty and odd contents, something that it needs being slow or gone. Then do that. Don't decide from reading its code, and don't change it.
+>
+> Say for each line what you tried, also where it held. Answer with what is new, each with what you did, what you saw and how often.
 
 ## To somebody who has never seen it
 

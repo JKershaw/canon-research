@@ -24,7 +24,8 @@ First find out why it came out wrong, and change what caused that. Only then is 
 
 When the pages are right, there are two ways to get software that follows them. It is the same whether somebody has found a fault or has changed what a page says.
 
-- **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends). When a page has changed, they get the old words and the new ones.
+- **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works.
+  - The message for it is [here](messages.md#to-somebody-who-mends). When a page has changed, they get the old words and the new ones.
 - **Built again** from nothing, as the first time.
 
 When a finished part takes the place of another one, whatever uses it is tried again, also what was true before. We put a better picture into our own window. It looked right, and nobody noticed until the old tests ran that pressing a line didn't lead to its answer any more.

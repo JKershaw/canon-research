@@ -16,7 +16,10 @@ It isn't only for screens. Whatever one can ask about a project can lie on it:
 ## From far away, and close up
 
 - **[The picture](picture.md) is the bench from far away.** Held to the light, it shows at a glance which parts of a project are clear, and where the words are loose.
-- **Close up, a page opens into its things**, a few for each page, the loosest first. What one sees lies where it is on the screen, cut out, each builder's sign upon the original's sign. Where the builders have only said what they would make, their words lie there. What happens goes step by step, together as far as the builders agree, and then apart. For all else, their answers lie on each other: what they have in common is there once and sharp, and where they part one sees each way.
+- **Close up, a page opens into its things**, a few for each page, the loosest first.
+  - What one sees lies where it is on the screen, cut out, each builder's sign upon the original's sign.
+  - Where the builders have only said what they would make, their words lie there. What happens goes step by step, together as far as the builders agree, and then apart.
+  - For all else, their answers lie on each other: what they have in common is there once and sharp, and where they part one sees each way.
 - **What all agree on stays small and quiet.** One looks at what is loose or red. A page where everything is still can be seen to be so without reading it.
 
 ## What one can rely on
@@ -34,7 +37,10 @@ It is made for a finger first. On a phone nothing has sides, so the sheets lie o
 
 Like [ink on a light table](workbench/ink.jpg) and [sheets under one's hands](workbench/hands.jpg), which are from two sketches with invented data. Where they differ from the words here, the words win.
 
-- The original is printed in blue and each builder's sheet in red, in transparent ink. If there is no original, because nothing is built yet or it is about an idea, there is nothing to compare with, and the sheets are grey. So where they agree it turns dark and sharp by itself, and no difference has to be painted in. Blue that stays alone is something only the original has. Several reds beside each other are the builders not agreeing. A single strong red is all of them agreeing on something else.
+- The original is printed in blue and each builder's sheet in red, in transparent ink.
+  - If there is no original, because nothing is built yet or it is about an idea, there is nothing to compare with, and the sheets are grey. So where they agree it turns dark and sharp by itself, and no difference has to be painted in.
+  - Blue that stays alone is something only the original has. Several reds beside each other are the builders not agreeing.
+  - A single strong red is all of them agreeing on something else.
 - What has come to rest, and is as it really is, gets its own colours back. So a page that is quite clear looks just like the original.
 - The same ink writes the words of things that one can't see.
 - It is light and quiet around it, or dark if the window is, where the sheets glow instead. Nothing flickers, and somebody whose computer asks for less movement gets still sheets.
