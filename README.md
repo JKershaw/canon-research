@@ -40,6 +40,10 @@ This is an experiment by one person and AIs of one family. It is a few weeks old
 - **Whether it works for others.** Nearly all pages so far were written by an AI, for one owner.
 - **How far a checker's answers can be trusted.** The one who builds, the one who checks and the one who writes the tests are AIs of one family, and share what they overlook.
 
+## What is near it
+
+Others make software from descriptions too, and some do parts of it better. [StrongDM's Software Factory](https://factory.strongdm.ai/), [CodeSpeak](https://codespeak.dev/) and [ClarifyGPT](https://arxiv.org/abs/2310.10996) are the nearest that we know of. [What is the same and what isn't](research/near.md).
+
 ## The research
 
 - [The record](research/record.md) lists every trial, with what it shows and what it leaves open.

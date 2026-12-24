@@ -7,7 +7,7 @@ The one list of what waits for the owner. Everything on it can be answered with 
 - **What can be on it:**
   - a line that isn't true, when it isn't plain whether the words are wrong or the software
   - a line that nobody could tell, because only a person can judge it
-  - what a builder had to decide, if somebody would notice it: "Yes, keep that" or "No, rather …"
+  - what a builder had to decide, if its owner may well want it otherwise, or if it can't be changed later without losing something: "Yes, keep that" or "No, rather …". At most three of these are on the list at a time. All others are one sentence below, "Eight more things were decided for you", which opens them
   - two lines that contradict each other, side by side
   - a sentence for something that others understood differently, from the [workbench](../workbench.md)
   - what came of something that somebody [said in their own words](say.md)

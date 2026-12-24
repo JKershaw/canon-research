@@ -8,6 +8,6 @@ Somebody uses the software, notices something, and says it as they would to a fr
   - **No page says it.** It shows the line that it would add or change, and where.
   - **It would go against something that a page says.** It shows both, and asks which one holds.
   - **It was a question.** It answers, and leads to the page.
-- What somebody has said stays on record until it is settled. When it is, the app says so: "On Monday you said that the window keeps coming back. That is right now." It counts as right when its line has been tried and is true, or when the person says so.
+- What somebody has said stays on record until it is settled. When it is, the app says so: "On Monday you said that the window keeps coming back. That is right now." It counts as right when every line that was added or changed for it has been tried since and is true, or when the person says so.
 - Several things can be said at once, or a longer text pasted in, such as the remarks of ten people. Each becomes a thing of its own.
 - Whoever is reading a line can also press **This isn't so** there, and say what they saw.

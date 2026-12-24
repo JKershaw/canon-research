@@ -71,7 +71,7 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
   - If nothing has changed and somebody wants it built all the same, it is made from nothing too.
   - A person can always choose the other way, and sees what each may cost.
   - What was changed becomes a build of its own like any other, and can be put back.
-- When a line was only changed to say what the software does already, it needs checking and not building. The app asks which of the two it is, if somebody changes a line that isn't true. If it is this, the page as it is then goes into `also_fits` of the build. A page has changed since if its hash is neither there nor in `made_from`.
+- When a line was only changed to say what the software does already, it needs checking and not building. The app asks which of the two it is, if somebody changes a line that isn't true. If it is this, the page as it is then goes into `also_fits` of the build. That is so only if nothing else on the page has changed since it was built. Otherwise the part still needs building, whichever was answered last. A page has changed since if its hash is neither there nor in `made_from`.
 - An answer that says `mend` makes its part need building, until the next build.
 - When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.
 - A part needs checking when it was built and some line of its pages has no answer that counts.
