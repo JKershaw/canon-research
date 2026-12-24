@@ -49,6 +49,18 @@ The app in use doesn't have that fault. The team had been given a finished pictu
 
 The same check found that the app sets aside the whole limit for each piece of work, so that $36 weren't enough to check six parts that cost about two dollars each.
 
+## Do the pages still hold it after many changes?
+
+A larger project of 13 parts had been changed in four releases within a day, always the pages first. A reviewer then compared the two, and found twelve things that one part uses of another and that were on no page. They went onto the pages. After that two of the parts were made anew from nothing, by builders who saw only the pages, and put beside the eleven others. Beforehand we wrote down what we expected: 15 to 40 hidden checks that aren't right at first, and three to eight real faults behind them.
+
+- **It ran at the first start.** 563 of 583 hidden checks were right.
+- **15 of the 20 others were the test's fault.** They expected how the old version had solved something that no page asks for.
+- **Two mistakes were in the pages, and one was a mistake of the builder.** One of the two mattered: a field for signing in could be read by an AI in the same program, because the mark that hides it stood on no page. The old version had it, and nobody had known that it was one of the things to write down.
+- **It was cheap.** The large part cost $7.09 and took 28 minutes, the small one $0.48 and 2 minutes. Mending cost $1.57, and going through the 20 checks $5.20.
+- **It put something right.** The old version of the small part had done something wrong since it was first built, and four releases had passed over it. The page had been right all the time.
+
+So making a part anew from time to time tells you two things that reading doesn't: what the pages have forgotten, and what the software has never done. Both times it was the parts that we chose, and both had good pages. Nobody has made all 13 anew since.
+
 ## Changing what is there, and not making it anew
 
 Since December 24, 2026, the app has a part changed when no more than a third of its lines are new, changed or wrong. A worker gets what is in use, with the old and the new words. Two parts have been through it so far.
