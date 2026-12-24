@@ -35,6 +35,14 @@ The team's app was then mended by somebody new, with its 6 faults and 26 new lin
 
 It was done once, with one kind of AI, so the difference between the two may be chance.
 
+## Tests that are tried on the real thing first
+
+In December 2026 something was going to be built that has to do what an existing program does. Whoever wrote the hidden tests for it was asked to try them on that program first, through a small stand-in with the same calls. 14 of the first 55 tests failed there, because they had guessed wrong about the real thing, and were mended. In the end there were 183 tests, for $4.83 in 42 minutes, and all were right on the real thing. Then the stand-in was broken in 35 places, and the tests noticed each.
+
+Without that, about a quarter of the tests would have called something right wrong. That is close to what happened to [the two builds above](#one-builder-and-a-team), where nothing real was there to ask, and 24 of the 49 tests that failed were wrong.
+
+The same person listed about thirty things that the pages didn't say. Somebody who has to write a test asks more exactly than somebody who reads.
+
 ## Which packs a builder takes
 
 We tried three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.
