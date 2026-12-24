@@ -45,7 +45,7 @@ A new build takes the place of the one before, with everything in its folder. So
 
 ## Lines
 
-A line that can be checked is one point of a list, one row of a table except its heading, or one paragraph. A point under another one is a line of its own, and the upper one's text goes without it. The text of a row is its cells with `: ` between them. A quote or a block of code belongs to the paragraph before it. A page's title, headings and lines that only name packs aren't lines. 
+A line that can be checked is one point of a list, one row of a table except its heading, or one paragraph. A point under another one is a line of its own, and the upper one's text goes without it. The text of a row is its cells with `: ` between them. A quote or a block of code belongs to the paragraph or the point before it, and is a line of its own if there is none before it under the same heading. A page's title, headings and lines that only name packs aren't lines. 
 
 A line is firm if it says "This is firm", or ends with "Firm." If it says "All of this is firm", so is every line after it, up to the next heading of the same or a higher level. Under the title, that is the whole page. Nothing else makes a line firm.
 

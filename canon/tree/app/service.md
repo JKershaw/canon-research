@@ -61,9 +61,12 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `answer` | `{ part, line, [text], … }` | If the line with this number has another text now, it is refused as `changed`. `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
 | `decide` | `{ number, answer, [changes] }` | Answers one of the things to decide |
 | `pack` | `{ name, [parts], [keep], [from], [update] }` | `keep: true` puts it on the pages of these parts and copies it here, and `false` puts it there as not wanted. `from` is the place to get it from |
-| `new` | `{ sentence }` | Makes the first page |
+| `new` | `{ sentence }` or `{ pages: true }` | Makes the first page, or takes over the pages that lie loose in this folder |
+| `choose` | | Opens the computer's own window for choosing a folder, and answers `{ place }`, or `null` if somebody changed their mind. Where there is none, it is refused as `not_found` |
+| `folder` | `{ at, name }` | Makes a new folder there, and answers `{ place }` |
+| `copy` | `{ [name] }` | Makes a copy of one's own from a project that is for looking, and answers `{ place }` |
 | `first` | `{ page }` | Says which page is about the whole |
-| `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. `parts` are as in `canon.json`, and are written there. Without `parts`, it answers with a suggestion and changes nothing |
+| `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. Checking software that was there before its description says the same. `parts` are as in `canon.json`, and are written there. Without `parts`, it answers with a suggestion and changes nothing |
 | `seen` | | Takes the marks of what is new away |
 | `looked` | | Somebody has read what has happened. The next time it begins from here |
 | `budget` | `{ dollars, [agreed] }` | What may be spent from now on. `null` ends it. More than is left of the last one is refused as `cost`, unless `agreed` holds that |
