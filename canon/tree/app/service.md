@@ -79,7 +79,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `open`, `close` | `{ part, [number], [agreed] }` | Starts what was made, or ends it. `open` answers `{ port, address, printed }`. `address` is `null` if it has none |
 | `share` | `{ folder, [agreed] }` | Writes a [copy to show](window/copy.md) |
 
-What is in `offer`, `start`, `stop`, `open`, `close`, `share` and `visit` is Work's. All else is Keeper's.
+What is in `offer`, `start`, `stop`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
 
 ## An offer
 
