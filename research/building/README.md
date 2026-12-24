@@ -35,6 +35,18 @@ The team's app was then mended by somebody new, with its 6 faults and 26 new lin
 
 It was done once, with one kind of AI, so the difference between the two may be chance.
 
+## What 274 tests didn't notice
+
+The team's app was to replace the one in use. 273 of 274 hidden tests were right on it, and the last one compared with a file that had changed since. Then the app checked itself: somebody who hadn't built it went down the lines, one after the other, and looked. It said that 10 of the 31 lines about the picture weren't true. On a wide screen the parts stood in a row with much empty paper, where the page says that they lie around the middle and fill it.
+
+The app in use doesn't have that fault. The team had been given a finished picture, copied by hand, and since then the picture had been made again. So the new version would have brought back the old one. Nobody had written a test for it, because the tests ask what something does, and the line says how it looks.
+
+- Whoever goes down the lines with their eyes finds other things than tests do. It cost $2.06 for the 31 lines.
+- What had gone wrong was a step by hand, between two builds. The app hands over finished parts by itself, and takes the one in use.
+- Comparing the new version with the one in use, side by side, would have shown it in a minute. That is on the page about [letting something out](../../canon/tree/process/letting-out.md) now.
+
+The same check found that the app sets aside the whole limit for each piece of work, so that $36 weren't enough to check six parts that cost about two dollars each.
+
 ## Tests that are tried on the real thing first
 
 In December 2026 something was going to be built that has to do what an existing program does. Whoever wrote the hidden tests for it was asked to try them on that program first, through a small stand-in with the same calls. 14 of the first 55 tests failed there, because they had guessed wrong about the real thing, and were mended. In the end there were 183 tests, for $4.83 in 42 minutes, and all were right on the real thing. Then the stand-in was broken in 35 places, and the tests noticed each.
