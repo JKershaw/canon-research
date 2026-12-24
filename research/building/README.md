@@ -64,13 +64,13 @@ We had to step in three times. The app took for granted that the software does a
 
 ## Canon goes down its own lines
 
-On the same day the app tried every line of Canon's own description on itself, for $29.79 in about two and a half hours. 467 of 515 lines were true, 29 weren't, and 19 nobody could tell. 270 hidden tests had passed on the same version.
+On the same day the app tried every line of Canon's own description on itself, for about $29 in 71 minutes. 467 of 515 lines were true, 29 weren't, and 19 nobody could tell. 270 hidden tests had passed on the same version.
 
 - Two of the 29 were crashes. Whoever reported something that the page says already got an error each time, and so did whoever asked for the list of decisions while a round was waiting. The tests hadn't tried these two together.
 - Six showed that the page was unclear, or that two lines contradicted each other. The app asked about them, with the words that it would write, and most went onto the pages as it had written them.
 - The rest were small faults, mostly about a phone or about something that fails halfway.
 
-It took two goes and $9.99 to mend them.
+It took two goes and $10.14 to mend them.
 
 ## Tests that are tried on the real thing first
 
