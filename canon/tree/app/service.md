@@ -69,6 +69,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `adopt` | `{ [parts] }` | Says that what is there was built from the pages as they are now. Checking software that was there before its description says the same. `parts` are as in `canon.json`, and are written there. Without `parts`, it answers with a suggestion and changes nothing |
 | `seen` | | Takes the marks of what is new away |
 | `looked` | | Somebody has read what has happened. The next time it begins from here |
+| `looks` | `{ view }` | Remembers whether this project was seen last as `plain` or as `picture` |
 | `budget` | `{ dollars, [agreed] }` | What may be spent from now on. `null` ends it. More than is left of the last one is refused as `cost`, unless `agreed` holds that |
 | `fetch` | | Gets the newest, if the project is for looking |
 | `forget` | `{ place }` | Takes a project off the list |
