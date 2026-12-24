@@ -1,0 +1,9 @@
+[
+"I'd like a small web page for our shared flat that shows who owes whom. There are four of us: Ada, Ben, Chidi and Dana. We note who paid what, for whom, and how much. It runs on my computer with Node, and the others open it on their phones in our wifi. No accounts.",
+"Nice, we use it. Two things. Ben moves out: he should stay in the old entries, but not be offered for new ones, and somebody new, Eli, moves in. We will want to do that ourselves next time. And we write amounts with a comma, like 12,50, which should work as well as 12.50.",
+"The list gets long. Show only this month, with the older ones one press away. And I want to settle up: one button that says who pays whom, with as few payments as possible, and then a press on each that it is paid.",
+"Sometimes somebody has a guest, so one person counts double for one entry. And yesterday Dana deleted an entry by mistake. I want to be able to get it back, also the next day.",
+"Forget the thing with this month. I'd rather have one list, grouped by month, with what we spent in each month. And the cents must add up: 10 euros for three people leaves a cent over. Whoever paid bears it.",
+"Chidi can't tell red from green, and didn't see who owes and who gets money. And can I have all of it as a file for a spreadsheet?",
+"My computer won't be here any more from next month. Make it one HTML file without a server, that I can put on a memory stick and open by double click, and take what we have written so far with us. Everything else stays as it is."
+]

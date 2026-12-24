@@ -35,7 +35,7 @@ This is an experiment by one person and AIs of one family. It is a few weeks old
 
 ## What we don't know
 
-- **Whether it beats simply asking an AI** and then asking for changes. Nobody has compared the two yet. [One small trial](research/engine/README.md) comes near. Asking an AI once, for 14 cents, was as good in everyday use as an engine of ours for $2.69, a little better on the program's own tests, and worse where somebody types odd things.
+- **Where it beats simply asking an AI.** For one small program it hardly did. [In the one trial](research/chat/README.md) Canon got 36 of 38 things right and asking got 35, but Canon cost $32.52 against $3.35, and took 157 minutes against 17. We expect it to pay off where something is too large for one conversation, or is built anew. Nobody has shown that yet.
 - **Whether the pages still hold a program** that has been changed many times. They fall behind, and we are finding out how far.
 - **Whether it works for others.** Nearly all pages so far were written by an AI, for one owner.
 - **How far a checker's answers can be trusted.** The one who builds, the one who checks and the one who writes the tests are AIs of one family, and share what they overlook.
@@ -47,6 +47,7 @@ Others make software from descriptions too, and some do parts of it better. [Str
 ## The research
 
 - [The record](research/record.md) lists every trial, with what it shows and what it leaves open.
+- [What was still done by hand](research/by-hand.md), and what the app should take over.
 - [If we lost the code](VISION.md) is the idea behind it.
 - [How we work](research/methodology.md), and [what an AI should know before it helps](AGENTS.md).
 - [The first generation](research/first-generation.md): tracing code back to rules, with the original experiments in [`lab/`](lab/) and [`archives/`](archives/).
