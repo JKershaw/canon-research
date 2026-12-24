@@ -18,6 +18,23 @@ Until December 2026 we only built again. Then we mended three things. Nothing th
 
 A few small points more, given to the same mender while it still knew everything, cost about a dollar each time. Canon's app has been mended in seven goes by now, from the same session, for $12.90 together. That is as much as it cost to build, and the last go passed 161 of 164 hidden tests, with the other three known to be wrong. So seven small goes weren't too many. Nobody has tried yet whether an app that was built again from the same pages would be better.
 
+## One builder and a team
+
+Four of the six parts of Canon's app, from 14 pages with 354 lines, were made twice from nothing on 23 December 2026: by one builder, and by four with a part each. Both had the same pages, the same finished parts beside them and the same kind of AI. One page says how the parts meet. Three of the four worked at the same time, and the fourth began when they were done and put it together. Nobody saw the hidden tests.
+
+| | Time | Dollars | Hidden tests | Real faults | Lines of code |
+| --- | --- | --- | --- | --- | --- |
+| One builder | 97 minutes | 26.10 | 199 of 238 | 11 | about 4,400 |
+| Four builders | 63 minutes | 30.82 | 203 of 238 | 6 | about 9,000 |
+
+49 different tests failed in one or both. Somebody who had built nothing went through them for $5.09, in 19 minutes, and tried each thing by hand. In 24 the test was wrong. In 8 the page could be read in two ways, and usually each app had taken one of them. In 17 the software was wrong, with 12 different faults behind them. 5 faults were in both apps, 2 of them in the finished parts that both had been given.
+
+So a hidden test that fails says that something is worth looking at, and no more. The five places on the pages would hardly have been found with one build.
+
+The team's app was then mended by somebody new, with its 6 faults and 26 new lines from the pages, for $10.88 in 21 minutes. It passed 231 of the corrected 238 tests then, and most of the other seven are older than the pages.
+
+It was done once, with one kind of AI, so the difference between the two may be chance.
+
 ## Which packs a builder takes
 
 We tried three descriptions of one sentence each, in December 2026. For a page about houseplants, the builder took Static page, Storage, Calm page and Plain words. For a guest book it took Node, Storage, Calm page and Plain words, and wrote down why Logins didn't fit. For a command in Rust it took only Rust.
