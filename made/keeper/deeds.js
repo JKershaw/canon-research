@@ -61,6 +61,9 @@ async function write(k, m, pages, { by = 'app', fits, more = [], config, files =
         if (!(id in from) && !part.pages.includes(id) && !shared(after).includes(id)) continue
         const v = text === null ? null : after.pages.get(id).hash, had = Array.isArray(also[id]) ? also[id] : also[id] === undefined ? [] : [also[id]]
         if (from[id] === v || had.includes(v)) continue
+        // Only if nothing else on the page has changed since it was built. Otherwise the part still needs building, whatever was answered last.
+        const before = m.pages.get(id)?.hash ?? null
+        if (!(before === (from[id] ?? null) || had.includes(before))) continue
         also[id] = [...had, v]; some = true
       }
       if (some) jobs.push(work.jobFile(k, { ...use, also_fits: also }))
@@ -409,7 +412,12 @@ export function stands(m, o, i) {
     return !!l && !l.accepted && !l.mend && (i.kind === 'not_true' ? l.answer === false : l.answer === null)
   })
 }
-export function openThings(m, o) {
+/** Of what builders had to decide, at most three are on the list at a time. */
+const AT_ONCE = 3
+export function openThings(m, o) { let n = 0; return waiting(m, o).filter(i => i.kind !== 'decided' || (!i.aside && n++ < AT_ONCE)) }
+/** The others, which were decided for the owner and can be looked at. */
+export function decidedForThem(m, o) { const shown = new Set(openThings(m, o)); return waiting(m, o).filter(i => i.kind === 'decided' && !shown.has(i)) }
+function waiting(m, o) {
   const lines = new Map(o.list.flatMap(s => s.lines).map(l => [l.page + '\n' + l.text, l]))
   const first = i => { const hit = i.about?.map(a => lines.get(a.page + '\n' + a.line)).filter(Boolean) ?? []; return hit.some(l => l.firm && l.answer === false && !l.accepted) ? 0 : 1 }
   return m.decide.filter(i => i.state === 'open' && stands(m, o, i)).map((i, n) => [i, first(i), i.job ? 0 : 1, i.job ? n : WEIGHT[i.kind] ?? 9, n]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3] || a[4] - b[4]).map(x => x[0])
@@ -477,7 +485,7 @@ all.decide = async (k, { number, answer, changes, fits }, m) => {
   if (!text) refuse('bad_input', 'There is no answer.', 'Give the letter of one, later, drop, or words of your own.')
   const letter = text.toLowerCase()
   const save = (more, files = [], list) => k.commit([{ at: own(k, 'decide.json'), data: toJson((list ?? m.decide).map(i => (i.number === item.number ? { ...i, ...more } : i))) }, ...files])
-  if (letter === 'later' || letter === 'drop') { save({ state: letter === 'later' ? 'later' : 'dropped' }, letter === 'drop' ? saidIs(k, m, item, { state: 'settled', settled: new Date().toISOString() }) : []); work.sweep(k, await k.model()); return { ...item, state: letter === 'later' ? 'later' : 'dropped' } }
+  if (letter === 'later' || letter === 'drop') { save({ state: letter === 'later' ? 'later' : 'dropped' }, letter === 'drop' ? saidIs(k, m, item, { state: 'settled' }) : []); work.sweep(k, await k.model()); return { ...item, state: letter === 'later' ? 'later' : 'dropped' } }
   const chosen = item.answers?.find(a => a.letter.toLowerCase() === letter)
   if (!chosen && /^[a-z]$/.test(letter)) refuse('bad_input', `There is no answer ${text}.`, 'These are there: ' + (item.answers ?? []).map(a => a.letter).join(', '))
   const does = chosen?.does ?? null, now = { state: 'settled', answer: chosen ? chosen.letter : text }
@@ -522,17 +530,19 @@ all.decide = async (k, { number, answer, changes, fits }, m) => {
   // What somebody said is on its way once it was decided.
   const m2 = await k.model()
   if (item.kind === 'said') {
-    const goes = does === 'build' || (does === 'change' && list.length > 0)
-    // The line that came of it: the first new row of what was written.
-    const had = new Set((list[0]?.old ?? '').split('\n').map(row => row.trim())), row = list[0]?.new.split('\n').map(row => row.trim()).find(row => row && !had.has(row))
-    const put = does === 'change' && row ? { about: { page: list[0].page, line: parse('- ' + row.replace(/^([-*+]|\d+\.)\s+/, '')).lines[0]?.text ?? null } } : {}
-    k.commit(saidIs(k, m2, item, goes ? { state: 'to_build', ...put } : { ...put, state: 'settled', settled: new Date().toISOString() }))
+    // Every line that was added or changed for it. It is right once all of them have been tried from now on.
+    const lines = list.flatMap(c => { const had = new Set(rowsOf(c.old)); return rowsOf(c.new).filter(row => !had.has(row)).map(row => ({ page: c.page, line: parse('- ' + row.replace(/^([-*+]|\d+\.)\s+/, '')).lines[0]?.text ?? null })).filter(a => a.line) })
+    const goes = does === 'build' || lines.length > 0, since = new Date().toISOString()
+    // Without a line of its own, only the person can say that it is right. What makes no difference to them is settled without a word.
+    k.commit(saidIs(k, m2, item, goes ? { state: 'to_build', since, ...(lines.length ? { about: lines.length === 1 ? lines[0] : lines } : {}) } : { state: 'settled', ...(does === 'right' ? { settled: since } : {}) }))
   }
   work.sweep(k, m2)
   // What follows from it: words that are so already only have to be tried, and what is new has to be built.
   const about = new Set(list.map(c => c.page)), built = m2.parts.some(p => p.pages.some(id => about.has(id)) && inUse(m2, p.name))
   const changed = m2.parts.some(p => p.pages.some(id => about.has(id)) && standing(m2, p).state === 'changed')
   if (same) return { ...m2.decide.find(i => i.number === item.number), already: true, needs: changed ? 'build' : null }
+  // It does that already, but something else on the page has changed, so it has to be built all the same.
+  if (list.length && built && changed && (fits ?? does === 'keep')) return { ...m2.decide.find(i => i.number === item.number), needs: 'build', besides: true }
   return { ...m2.decide.find(i => i.number === item.number), needs: does === 'build' || (list.length && !(fits ?? does === 'keep')) ? 'build' : list.length && built && item.kind !== 'packs' ? 'check' : null }
 }
 

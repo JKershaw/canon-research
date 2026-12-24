@@ -299,7 +299,6 @@ export async function round(work, t) {
   async function end() {
     const after = async (state, why) => {
       if (held) await t.keep('sorted', { decide: [...held.things, ...leftOver()], other: held.other, job: held.job.number })
-      await t.settleSaid()
       return finishAll(state, [why, ...remarks].filter(Boolean).join(' ') || null)
     }
     if (!best.size) return after(plan.parts.length ? 'failed' : 'done', plan.parts.length ? 'Nothing new was finished. What was in use stays in use.' : null)

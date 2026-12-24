@@ -90,7 +90,7 @@ const picture = (what, file) => what.place && path.isAbsolute(what.place) ? path
 function show(address) {
   const [program, ...args] = process.platform === 'darwin' ? ['open'] : process.platform === 'win32' ? ['cmd', '/c', 'start', ''] : ['xdg-open']
   return new Promise(done => {
-    const child = spawn(program, [...args, address], { detached: true, stdio: 'ignore' })
+    const child = spawn(program, [...args, address], { detached: !inBrowser(), stdio: 'ignore' })
     // Some of these stay for as long as the browser does.
     const timer = setTimeout(() => done(true), 1500), end = good => { clearTimeout(timer); done(good) }
     child.on('error', () => end(false)).on('exit', code => end(code === 0))
@@ -103,7 +103,8 @@ all.canon = async (project, { options, terminal }) => {
   try { await ready(project, options, { empty: true }) } catch (error) { if (!error.choose) throw error; unclear = error }
   await project.start()
   const { address } = project.app
-  const opens = terminal && !inBrowser()
+  // With WebContainers, whoever shows the window learns the secret word only from what is handed to `xdg-open`.
+  const opens = terminal || (inBrowser() && !options.json)
   print(project.says)
   print(opens ? 'The window opens by itself in your browser. If it doesn\'t, put this address into one:' : 'This is the window. Put this address into a browser:')
   print(address, 'If you are an AI, or want to stay in the terminal: canon guide')
@@ -252,7 +253,7 @@ function ordered(kind, options, more = {}) {
   return { kind, ...more, ...(options.max ? { dollars: options.max } : {}), ...(options.minutes ? { minutes: options.minutes } : {}), ...(worker ? { worker } : {}), ...(options.model ? { model: options.model } : {}) }
 }
 /** Work and Keeper say in their own words that there is nothing left to do. That isn't a mistake. */
-const nothingToDo = error => error.code === 'bad_input' && /^(Nothing needs building|Every line has an answer|Nothing was found that|Everything is built and tried|Somebody has looked at every page)/.test(error.message)
+const nothingToDo = error => error.code === 'bad_input' && /^(Nothing needs building|Every line has an answer|Nobody has called a line true|Nothing was found that|Everything is built and tried|Somebody has looked at every page)/.test(error.message)
 
 /** Starts work and waits for it: { jobs, round, code } or, with --no-wait, only what was started. */
 async function works(project, input, options, name) {
@@ -313,7 +314,7 @@ all.check = async (project, { args, options }) => {
   if (!parts.length && before.parts.every(part => part.state === 'never_built' || (part.state === 'unknown' && (what.looking || part.name === '*')))) throw new Refusal('bad_input', what.own ? `There is no second one yet that could be tried. ${before.parts[0].why}` : 'Nothing is built yet, so there is nothing to try.', 'Have it built first: canon build')
   let lines
   if (options.lines) lines = options.lines.split(',').map(one => one.trim()).filter(Boolean).map(one => number(one, '--lines', 'check', { whole: true }))
-  const input = ordered('check', options, { ...(parts.length ? { parts } : {}), ...(options.again ? { again: true } : {}), ...(lines ? { lines } : {}) })
+  const input = ordered('check', options, { ...(parts.length ? { parts } : {}), ...(options.again ? { again: true } : {}), ...(options.missed ? { missed: true } : {}), ...(lines ? { lines } : {}) })
   const result = await works(project, input, options, name)
   if (result.left) return { answer: { jobs: result.jobs, decide: await decided(project, result) }, code: result.code, stays: result.stays }
   const { parts: now } = await partsOf(project, what)
@@ -608,7 +609,10 @@ all.decide = async (project, { args, options, terminal }) => {
   if (!args.length) {
     const answer = await project.ask('decide', options.old ? { old: true } : {})
     if (answer.happened.length) print('What has happened:', answer.happened.map(one => `  ${plain(one)}`))
+    const more = answer.more ?? [], n = more.length
     print(answer.list.flatMap(one => thingRows(one, what)))
+    if (options.all && n) print('', 'Decided for you:', more.flatMap(one => thingRows(one, what)))
+    else if (n) print('', `${n === 1 ? 'One more thing was' : `${n} more things were`} decided for you. \`canon decide --all\` shows ${n === 1 ? 'it' : 'them'}.`)
     if (!answer.list.length) print(answer.happened.length ? '' : null, 'Nothing is waiting for you.')
     else print('', 'Answer with `canon decide NUMBER LETTER`, `later`, `drop`, or words of your own in quotes.')
     const again = parts.filter(part => part.again || part.state === 'never_built').filter(part => part.name !== '*' && !status.working.some(job => job.kind === 'build' && job.part === part.name))
@@ -628,6 +632,7 @@ all.decide = async (project, { args, options, terminal }) => {
   else print(chosen ? `${answer.number} is decided: ${plain(chosen.text)}` : `${answer.number} is answered in your own words. They wait for the next AI that goes through what is to be decided.`)
   if (chosen && !changes.length) print('No page was changed.')
   else if (answer.already) print(`These words are on the page already, so nothing had to be changed.${answer.needs ? ' It has changed since it was built.' : ''}`)
+  else if (answer.besides) print('The software does that already, but something else on the page has changed, so it has to be built.')
   else if (changes.length && answer.needs) print(answer.needs === 'check' ? 'The software does that already, so it only has to be checked.' : 'That is something new for the software, so it has to be built.')
   if (chosen?.does === 'build') { const its = parts.filter(part => part.name !== '*' && part.lines.some(line => one.about?.some(about => about.page === line.page && about.line === line.text))).map(part => quote(part.name)); print(`Nothing was started. Next: canon build${its.length ? ' ' + its.join(' ') : ''}`) }
   else { const next = (await project.ask('status')).next; print(`Next: ${next.text}`, command(next, what, name) && `  ${command(next, what, name)}`) }

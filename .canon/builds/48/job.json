@@ -1,0 +1,14 @@
+{
+  "number": 48,
+  "kind": "sort",
+  "part": null,
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-24T08:29:25.864Z",
+  "ended": "2026-12-24T08:32:02.521Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.22469,
+  "dollars": 2,
+  "minutes": 10
+}

@@ -45,6 +45,10 @@ It is a module for the part Work, not a program of its own. The pages name Node,
 - **`.gitignore`** is only written over if it is word for word what an earlier version wrote.
 - **`pages/` of a job** share their files on the disk with the job before, if they are the same. Only `canon.json` is always written anew.
 - **An answer whose words are there already** (`saysAlready`) is taken and gives `already: true`. If the old words are others now, it is refused once as `changed`, and the thing to decide is written anew for the row that is most like them (`broughtUp`), or as a new line. So the same answer works the next time, in the window and in the terminal.
+- **`also_fits`** only gets the page as it is if it fitted before the answer. Otherwise the answer is `needs: build` with `besides: true`, because something else on the page has changed.
+- **`said.json`**: `about` holds every line that was added or changed, `since` when it was decided. `saidFile` settles it in the one place where answers are written, once each of them was tried after `since`, with what is in use, and is true.
+- **What builders decided**: three are on the list (`openThings`), the others are `more` in `ask('decide')`. What a sorter left out of its list gets `aside` and stands there too.
+- **`missed`** at a check: only `answer: false` becomes a new answer. A line that held gets `twice: true` at the answer that it has.
 - **Question marks** in the picture are the open things to decide, each on the first page that it is about. Lines that aren't true have their own sign.
 - A sorter puts what a builder asked in other words. If several of them fit one page, only the one that is most alike counts as answered.
 - `started` is `null` while a job waits.

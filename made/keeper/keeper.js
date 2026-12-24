@@ -268,11 +268,11 @@ class Keeper {
 
   async ask_decide({ old } = {}) {
     const m = await this.model()
-    if (m.kind !== 'described') return { happened: [], list: [] }
+    if (m.kind !== 'described') return { happened: [], list: [], more: [] }
     const o = overview(m), open = deeds.openThings(m, o), now = new Set(open.slice(0, 10))
     const list = [...[...now, ...m.decide.filter(i => i.state === 'later' && deeds.stands(m, o, i))].slice(0, 10), ...(old ? m.decide.filter(i => ['settled', 'dropped'].includes(i.state)) : [])]
     const there = await this.pictures(m, list.map(i => i.picture)), shown = i => (i.picture ? { ...i, picture: there.has(path.basename(i.picture)) ? path.basename(i.picture) : null } : i)
-    return { happened: happened(m, o, this.entry()?.looked), list: list.map(shown) }
+    return { happened: happened(m, o, this.entry()?.looked), list: list.map(shown), more: deeds.decidedForThem(m, o) }
   }
   /** Which of these pictures are here. They stay on the computer on which they were taken, so in a clone, or in somebody else's project, most are missing and aren't named. */
   async pictures(m, names) {

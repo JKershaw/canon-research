@@ -55,7 +55,7 @@ export function engine({ p, keeper, changed, notify }) {
   async function begin(work, piece, message) {
     const { worker } = piece
     const { number, folder: kept } = await keep('begin', {
-      kind: piece.kind, part: piece.part ?? null, pages: piece.pages, lines: piece.lines?.map(line => line.number), message, from: piece.from ?? undefined, about: piece.about, state: 'waiting',
+      kind: piece.kind, part: piece.part ?? null, pages: piece.pages, lines: piece.lines?.map(line => line.number), message, from: piece.from ?? undefined, about: piece.about, missed: piece.missed, state: 'waiting',
       worker: worker.name, model: worker.model, dollars: piece.dollars, minutes: piece.minutes, round: work.round?.round,
     })
     const job = { number, kept, kind: piece.kind, part: piece.part ?? null, piece, work, worker, dollars: piece.dollars, minutes: piece.minutes, message, lines: piece.lines?.map(({ number, page, text, firm }) => ({ number, page, text, firm })), round: work.round?.round, foreign: work.plan.foreign?.[piece.part], cost: 0, unknown: false, used: 0, handles: [], runs: new Set(), said: new Set([message]), stopped: false, state: 'waiting' }
@@ -342,7 +342,7 @@ export function engine({ p, keeper, changed, notify }) {
     building: isBuilding,
     inRound: () => [...works.values()].some(work => work.plan.kind === 'round' && !work.over),
     settling: number => settling.has(number),
-    settle: t.settleSaid, lastCheck: t.lastCheck,
+    lastCheck: t.lastCheck,
     keep,
   }
 }

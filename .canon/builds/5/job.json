@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T01:43:44.679Z",
   "made_from": {
     "app/picture.md": "345c31b4448f16cd41c948991ceb779e792e7cdfa55b52eb0e20da66d8ea3dbb",
@@ -59,5 +59,6 @@
       "8fdb6743f98912b97acd9a9426613607a2408010fa57aa0924a4efbe34f3a52c",
       "b7302e570dff8111d5183b94c34d508ac90b757ad488617290eeb63f83948a57"
     ]
-  }
+  },
+  "was_in_use": "2026-12-24T07:08:30.991Z"
 }

@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T01:43:44.719Z",
   "made_from": {
     "app/workbench.md": "9a7b5db6b4924dbf8731eab2812a7b334c69bec99bb77654a582cdb59d5c11d9",
@@ -55,5 +55,6 @@
       "dc86174e59ef09574883a3719e37c317fe6198b729a633835bba5234eabcba75",
       "6b8c8a9c1851be0414cb31eb774a8dfe5a3e68815ce4ff242fd25695fa2aa996"
     ]
-  }
+  },
+  "was_in_use": "2026-12-24T07:08:31.033Z"
 }

@@ -1,0 +1,25 @@
+{
+  "number": 36,
+  "kind": "check",
+  "part": "*",
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-24T07:08:40.886Z",
+  "ended": "2026-12-24T07:14:06.107Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.40218,
+  "dollars": 1.68,
+  "minutes": 60,
+  "made_from": {
+    "canon.md": "7882306a76fbf73ab76464d4b098f922598d2dc1dfb32549f438ad8d26d52742",
+    "app/service.md": "0a962fb27ab64f7d100b5913cc608daa05abff15f73dbea84c4be2384c48cdd0",
+    "parts/website": "8b95635e8f50292cf6692524dce41b296b6b37ad46b4d5510f63e2863c7f6756",
+    "parts/picture": "58eba9ff7a5c68c273fb0add8ea5509e187a0197c0bd84b74e095f7e2bb0554f",
+    "parts/workbench": "327ebe86fff2dc06f797f58f18aba8677f3baf621bb074d54dd264036a005070",
+    "parts/keeper": "b69a69819bf144835ada8783543875bd01acd62d330ea10ed05b3613691e471a",
+    "parts/work": "b62d78aa960d7d742e9a55904cbf62af79541c236a89915468008ed9a66efcd9",
+    "parts/window": "b170546f2f098a390a8a420293c97d190834675b5de078e5bcd3c29261313e44",
+    "parts/command": "9fff82f5f3f3e00630fa9eba9ba017f6fa8377ae0dd74f4a331ede954c4b49be"
+  }
+}

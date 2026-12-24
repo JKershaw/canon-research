@@ -4,7 +4,7 @@ export class Refused extends Error { constructor(o) { super(o?.message || 'That 
 const KEY = 'canon-word ' + location.pathname
 let word = ''
 const base = new URL('.', location.href.split('#')[0].split('?')[0])
-export const link = { copy: null, state: 'on' } // state: on, gone (the app has ended), out (the word isn't right), old (the app is from before an update)
+export const link = { copy: null, state: 'on' } // state: on, gone (the app has ended), out (the word isn't right), away (something else answers in its place), old (the app is from before an update)
 const watchers = new Set()
 export const watch = f => watchers.add(f)
 const tell = names => { for (const f of watchers) f(names) }
@@ -34,6 +34,19 @@ function state(s) { if (link.state === s) return; const was = link.state; link.s
 // This window and the app are the same version, or nothing is done between them. The app says which one it is.
 let version = 'new'
 const headers = () => ({ 'X-Canon': word, 'X-Canon-Version': version })
+/** Whether the app has answered. With WebContainers a web page comes in its place, with the status 200, while it is busy or gone. */
+const ours = r => !!r.headers.get('X-Canon-Version') || (!!r.headers.get('Cross-Origin-Resource-Policy') && /json|event-stream/.test(r.headers.get('Content-Type') || ''))
+const PATIENCE = 5000
+let since = 0 // when the first answer came that wasn't the app's, and none of its own after it
+/** Remembers whether the app has answered. After a while without, the window says so. */
+function heard(r) {
+  if (ours(r)) { since = 0; return true }
+  since ||= Date.now()
+  if (Date.now() - since >= PATIENCE) state('away')
+  return false
+}
+const sleep = ms => new Promise(done => setTimeout(done, ms))
+
 /** Looks which version has answered. An older app is told apart by what it does send. False if nothing may be done with it. */
 function fits(r) {
   const theirs = r.headers.get('X-Canon-Version')
@@ -46,7 +59,14 @@ function fits(r) {
 
 async function send(path, options = {}) {
   let r
-  try { r = await fetch(new URL(path, base), { cache: 'no-store', ...options, headers: { ...headers(), ...options.headers } }) } catch { if (path.length > 12000) throw new Refused({ code: 'too_large', message: 'This is too long to be sent at once.', next: 'Say it in two goes.' }); state('gone'); throw new Refused({ code: 'gone', message: 'The app has ended, so this couldn’t be done.', next: 'Type canon in the folder of the project. Nothing that you wrote is lost.' }) }
+  for (; ;) {
+    try { r = await fetch(new URL(path, base), { cache: 'no-store', ...options, headers: { ...headers(), ...options.headers } }) } catch { if (path.length > 12000) throw new Refused({ code: 'too_large', message: 'This is too long to be sent at once.', next: 'Say it in two goes.' }); state('gone'); throw new Refused({ code: 'gone', message: 'The app has ended, so this couldn’t be done.', next: 'Type canon in the folder of the project. Nothing that you wrote is lost.' }) }
+    if ([413, 414, 431].includes(r.status) || heard(r)) break
+    // What was to be done may have been done, so it isn't sent a second time.
+    if (options.method === 'POST') { listen(); throw new Refused({ code: 'unsure', message: 'Canon isn’t answering, so it isn’t known whether this was done.', next: 'Look whether it was before you try it again.' }) }
+    if (link.state === 'away') throw new Refused({ code: 'away', message: 'Canon isn’t answering.', next: 'This window goes on by itself when it does.' })
+    await sleep(700)
+  }
   if (r.status === 401 || r.status === 403) { state('out'); throw new Refused({ code: 'out', message: 'The app doesn’t let this window in.', next: 'Type canon in the folder of the project.' }) }
   if (!fits(r)) throw new Refused({ code: 'gone', message: 'The app was updated, so this wasn’t done.', next: 'Type canon in the folder of the project. Nothing that you wrote is lost.' })
   if ([413, 414, 431].includes(r.status)) throw new Refused({ code: 'too_large', message: 'This is too long to be sent at once.', next: 'Say it in two goes.' })
@@ -79,13 +99,16 @@ export function picture(name) { // light/FILE or seen/FILE, and nothing else
 }
 
 let timer = 0
-function again() { clearTimeout(timer); timer = setTimeout(listen, link.state === 'on' ? 0 : 1500) }
+// A window that isn't let in gets the word by being loaded again, so asking often is of no use.
+function again() { clearTimeout(timer); timer = setTimeout(listen, link.state === 'out' ? 30000 : link.state !== 'on' ? 1500 : since ? 700 : 0) }
 let stop = null
 export async function listen() {
   if (link.copy) return
   stop?.abort(); const mine = stop = new AbortController()
   try {
     const r = await fetch(new URL('news', base), { headers: headers(), cache: 'no-store', signal: mine.signal })
+    if (stop !== mine) return
+    if (!heard(r)) return again()
     if (r.status === 401 || r.status === 403) { state('out'); return again() }
     if (!fits(r)) return again()
     if (!r.ok) throw 0
@@ -100,5 +123,5 @@ export async function listen() {
   } catch {}
   if (stop !== mine) return
   // The line was cut. Is the app still there?
-  try { if (!fits(await fetch(new URL('ask/settings', base), { headers: headers(), cache: 'no-store' }))) return again(); clearTimeout(timer); timer = setTimeout(async () => { await listen() }, 1000); tell(null) } catch { if (link.state === 'gone') again(); else state('gone') }
+  try { const r = await fetch(new URL('ask/settings', base), { headers: headers(), cache: 'no-store' }); if (!heard(r) || !fits(r)) return again(); clearTimeout(timer); timer = setTimeout(async () => { await listen() }, 1000); tell(null) } catch { if (link.state === 'gone') again(); else state('gone') }
 }

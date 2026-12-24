@@ -38,6 +38,10 @@ Quiet tool is named by my page. Phone, Plain words and Node are named by the pag
 - **After an update**, a window that was open loads itself again if it knows its version. One that meets an app from before the update says so and does nothing until that is gone.
 - **An empty folder** is drawn like the picture. A folder with software keeps the card, because there is more to say.
 - **After an answer** that writes onto a page, the window says whether the software only has to be checked or has to be built.
+- **What is tried** can be chosen for a check that has been done: what nobody has tried yet, all of it again, or what was missed.
+- **Messages** have room of their own: `room()` measures them and the strip, and `--notes` and `--under` make the picture and an open surface smaller by that much. They lie above the strip on a phone. The same text is there once, and one about the connection goes when the app is back.
+- **Whether the app has answered** is told by its headers (`ours` in `api.js`). Anything else counts as no answer: a question is asked again until 5 seconds are over (`away`), and something to be done isn't sent twice, because it may have been done.
+- **A window that isn't let in** asks every 30 seconds. It gets the word by being loaded again or by `hashchange`.
 - **What it can cost** stands beside Build and Check, from an offer that is asked for once and not started.
 - **What "Is it clear?" and "On the bench" are for** is said in one sentence above the buttons on a wide screen, until somebody has used one of them in this browser. On a phone there is no room for it.
 - **Keys** go to the picture when nothing else has them, so Escape and the arrows work without pressing in it first.

@@ -127,13 +127,23 @@ export async function agreeing(call, agreed = [], { opens, budget } = {}) {
 export const PAID = () => h('p.paid', 'This is what the worker reports. With a subscription, such as Claude Pro, you don’t pay it on top: it counts towards that, and isn’t charged.')
 export const withPaid = (...texts) => texts.some(t => /\$\s?\d/.test(String(t ?? ''))) ? PAID() : null
 
+const AWAY = ['Canon isn’t answering.', 'This window goes on by itself when it does, and nothing that you wrote is lost.']
 /* ---------- short messages ---------- */
-export function say(text, more, { bad, stays } = {}) {
+export function say(text, more, { bad, stays, link: about } = {}) {
+  // The same message isn't shown twice, but once, for as long as it holds.
+  const same = JSON.stringify([text, typeof more === 'object' && more ? more.textContent : more]); for (const old of [...$('notes').children]) if (old.same === same) old.remove()
   const n = h('div.note' + (bad ? '.bad' : ''), h('div', h('p', text), more && h(typeof more === 'string' ? 'p.soft' : 'div', more)), h('button.x', { 'aria-label': 'Close this message', press: () => n.remove() }, '×'))
+  n.same = same; if (about) n.dataset.link = ''
   while ($('notes').children.length > 1) $('notes').firstChild.remove()
-  $('notes').append(n); if (!bad && !stays) setTimeout(() => n.remove(), typeof more === 'object' && more ? 20000 : 7000)
+  $('notes').append(n); $('notes').scrollTop = $('notes').scrollHeight; if (!bad && !stays) setTimeout(() => n.remove(), typeof more === 'object' && more ? 20000 : 7000)
 }
-export const wrong = e => { if (!(e instanceof Refused)) { console.error(e); e = { message: 'Something went wrong in the window.', next: 'Load the page again.' } } say(e.message, typeof e.next === 'string' ? e.next : e.next?.text, { bad: true }) }
+/** Makes room for the messages, so that they never lie over a button or over the next step: above the strip on a phone, and below everything else. */
+function room() {
+  const set = (name, n) => document.documentElement.style.setProperty(name, n + 'px'), high = parseInt(document.documentElement.style.getPropertyValue('--high')) || innerHeight, tall = $('notes').children.length ? $('notes').offsetHeight : 0
+  set('--under', innerHeight - high + (S.phone && !S.show ? $('margin').offsetHeight : 0)); set('--notes', tall && tall + (S.phone ? 16 : 32))
+}
+const roomy = new ResizeObserver(room); roomy.observe($('notes')); roomy.observe($('margin'))
+export const wrong = e => { if (e.code === 'away') return S.project && margin(); if (!(e instanceof Refused)) { console.error(e); e = { message: 'Something went wrong in the window.', next: 'Load the page again.' } } say(e.message, typeof e.next === 'string' ? e.next : e.next?.text, { bad: true, link: ['gone', 'out'].includes(e.code) }) }
 export const press = f => async b => { // a press is felt at once, and counts once
   if (b.disabled) return
   b.disabled = true; b.classList.add('busy')
@@ -290,10 +300,10 @@ export function margin() {
   const up = crumbs.length > 1 ? crumbs.at(-2).title : 'the whole'
   const goBack = !home && S.project.pages.length > 1 && h('button.back', { 'aria-label': 'Back to ' + up, 'data-key': 'back', press: () => { endTour(); P.back() } }, arrow())
   const main = s.main && button({ ...s.main, label: row ? s.main.short || s.main.label : s.main.label, act: s.main.act }, s.main.thin ? 'btn' : 'btn.main')
-  const gone = link.state !== 'on' && h('div.gone', { role: 'alert' }, h('p.say', link.state === 'old' ? 'The app was updated, and the one from before is still running.' : link.state === 'gone' ? 'The app has ended.' : 'The app doesn’t let this window in.'), h('p', 'In the project’s folder, type ', h('code', 'canon'), link.state === 'gone' ? '. This window goes on by itself when it is back, and nothing that you wrote is lost.' : '. It opens a window that works.'))
+  const gone = link.state === 'away' ? h('div.gone', { role: 'status' }, h('p.say', AWAY[0]), h('p', AWAY[1])) : link.state !== 'on' && h('div.gone', { role: 'alert' }, h('p.say', link.state === 'old' ? 'The app was updated, and the one from before is still running.' : link.state === 'gone' ? 'The app has ended.' : 'The app doesn’t let this window in.'), h('p', 'In the project’s folder, type ', h('code', 'canon'), link.state === 'gone' ? '. This window goes on by itself when it is back, and nothing that you wrote is lost.' : '. It opens a window that works.'))
   const copy = S.copy && h('p.copy', `A copy to look at, from ${day(S.copy.day)}. `, h('a', { href: 'https://github.com/JKershaw/canon-research', target: '_blank', rel: 'noopener' }, 'Get Canon'))
   if (row) {
-    const text = gone ? (link.state === 'old' ? 'The app was updated' : link.state === 'gone' ? 'The app has ended' : 'This window isn’t let in') : s.text
+    const text = gone ? (link.state === 'away' ? AWAY[0] : link.state === 'old' ? 'The app was updated' : link.state === 'gone' ? 'The app has ended' : 'This window isn’t let in') : s.text
     box.replaceChildren(...[h('div.one', goBack, h('button.short', { 'aria-expanded': 'false', 'data-key': 'more', press: () => { S.more = true; layout(); margin() } }, h('span', text), chevron(true)), main), copy, S.status?.working?.length ? work(true) : null].filter(Boolean))
   } else {
     const name = h('button.name', { 'aria-haspopup': 'dialog', 'aria-expanded': String(S.show === 'menu'), 'data-key': 'name', press: () => S.show === 'menu' ? close() : show('menu') }, emblem(), h('b', S.project.name), chevron(S.show === 'menu'))
@@ -416,7 +426,7 @@ export function layout() {
   const v = window.visualViewport, w = innerWidth, hgt = innerHeight
   S.phone = w < 760 || (hgt < 480 && w < 960); S.low = S.phone && w > hgt && hgt < 480
   document.body.classList.toggle('phone', S.phone); document.body.classList.toggle('finding', S.show === 'find' && !S.phone)
-  document.documentElement.style.setProperty('--high', (v && v.scale < 1.05 ? Math.round(v.height) : hgt) + 'px')
+  document.documentElement.style.setProperty('--high', (v && v.scale < 1.05 ? Math.round(v.height) : hgt) + 'px'); room()
 }
 let sized = 0
 const resized = () => { cancelAnimationFrame(sized); sized = requestAnimationFrame(() => { const was = S.phone + ' ' + S.low; layout(); if (was !== S.phone + ' ' + S.low) margin() }) }
@@ -532,11 +542,13 @@ async function begin() {
 }
 function cannot(e) {
   if (S.project) return wrong(e)
+  S.starting = true // so that what is said here goes when the project can be shown after all
   document.body.className = 'starting'; $('start').hidden = false
-  $('start').replaceChildren(h('div.lonely', h('p.say', link.state === 'old' ? 'The app was updated, and the one from before is still running.' : e.code === 'out' ? 'The app doesn’t let this window in.' : e.code === 'gone' ? 'The app has ended.' : e.message || 'This couldn’t be shown.'), h('p', e.code === 'out' ? ['In the folder of the project, type ', h('code', 'canon'), '. It opens this window with the secret word that it needs.'] : e.code === 'gone' ? ['In the folder of the project, type ', h('code', 'canon'), '. This window goes on by itself when it is back.'] : typeof e.next === 'string' ? e.next : '')))
+  $('start').replaceChildren(h('div.lonely', h('p.say', link.state === 'old' ? 'The app was updated, and the one from before is still running.' : e.code === 'away' ? AWAY[0] : e.code === 'out' ? 'The app doesn’t let this window in.' : e.code === 'gone' ? 'The app has ended.' : e.message || 'This couldn’t be shown.'), h('p', e.code === 'away' ? AWAY[1] : e.code === 'out' ? ['In the folder of the project, type ', h('code', 'canon'), '. It opens this window with the secret word that it needs.'] : e.code === 'gone' ? ['In the folder of the project, type ', h('code', 'canon'), '. This window goes on by itself when it is back.'] : typeof e.next === 'string' ? e.next : '')))
 }
 watch(async names => {
-  if (names && !names.length) { if (S.project) { if (S.starting) { if (link.state !== 'on') say('The app has ended.', 'In the folder, type canon. This window goes on by itself.', { bad: true }) } else margin() } else if (link.state !== 'on') cannot({ code: link.state }); return }
+  if (link.state === 'on') for (const n of document.querySelectorAll('.note[data-link]')) n.remove()
+  if (names && !names.length) { if (S.project) { if (S.starting) { if (link.state === 'away') say(...AWAY, { stays: true, link: true }); else if (link.state !== 'on') say('The app has ended.', 'In the folder, type canon. This window goes on by itself.', { bad: true, link: true }) } else margin() } else if (link.state !== 'on') cannot({ code: link.state }); return }
   const has = (...l) => !names || l.some(n => names.includes(n))
   try {
     if (has('project', 'status')) await load(); else if (has('job') && S.status?.working?.length) { const j = S.status.working[0], r = await ask('job', { number: j.number }); S.files = { number: j.number, files: r?.files || [] }; margin() }

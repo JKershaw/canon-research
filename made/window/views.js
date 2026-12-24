@@ -111,7 +111,7 @@ const decide = {
     const at = Math.max(0, all.findIndex(x => x.number === this.at)), t = all[at]
     if (t) {
       const about = list(t.about).filter(a => a.line), words = new Map(list(t.answers).map(a => [a.letter, list(a.changes).map(c => ({ ...c }))])), edited = new Set(), later = async answer => { this.at = all[at + 1]?.number; await act('decide', { number: t.number, answer }) }
-      const give = async answer => { this.changed = null; for (const n of document.querySelectorAll('#notes .note')) n.remove(); this.at = all[at + 1]?.number; try { const r = await act('decide', { number: t.number, answer, ...(edited.has(answer) && { changes: words.get(answer) }) }); if (r?.already) say('These words are on the page already, so nothing had to be changed.'); else if (words.get(answer)?.length && r?.needs) say(r.needs === 'check' ? 'The page says now what the software does already. It only has to be checked.' : 'The page asks for something new now, so the software has to be built.') } catch (e) { if (e.code !== 'changed') throw e; this.changed = this.at = t.number } renew(true, { top: true }) }
+      const give = async answer => { this.changed = null; for (const n of document.querySelectorAll('#notes .note')) n.remove(); this.at = all[at + 1]?.number; try { const r = await act('decide', { number: t.number, answer, ...(edited.has(answer) && { changes: words.get(answer) }) }); if (r?.already) say('These words are on the page already, so nothing had to be changed.'); else if (r?.besides) say('It does that already, but something else on the page has changed, so it has to be built.'); else if (words.get(answer)?.length && r?.needs) say(r.needs === 'check' ? 'The page says now what the software does already. It only has to be checked.' : 'The page asks for something new now, so the software has to be built.') } catch (e) { if (e.code !== 'changed') throw e; this.changed = this.at = t.number } renew(true, { top: true }) }
       const own = h('input', { placeholder: 'Or in your own words', 'aria-label': 'Your own answer', autocomplete: 'off', on: { keydown: e => { if (e.key === 'Enter') { e.preventDefault(); e.target.nextSibling.click() } } } })
       out.push(h('article.thing', h('p.soft', all.length > 1 ? `${upper(count(at + 1))} of ${count(all.length)}` : 'The only thing'), h('p.say', plain(t.text)), withPaid(t.text, t.seen),
         about.map(a => { const l = pageOf(a.page)?.lines?.find(l => l.text === a.line); return h('blockquote', rich(a.line), h('small', link_(titleOf(a.page), goLine(a.page, l?.number)))) }), !about.length && list(t.about)[0]?.page ? h('p.soft', 'It is about ', link_(titleOf(t.about[0].page), goLine(t.about[0].page))) : null,
@@ -120,6 +120,8 @@ const decide = {
         can() ? h('div.answers', list(t.answers).map((a, i) => h('div.answer', h('button.btn' + (i ? '' : '.main'), { press: press(() => give(a.letter)) }, a.text), words.get(a.letter).map(c => { const box = h('div', difference({ was: c.old || undefined, is: c.new })); const edit = h('textarea', { rows: 3, 'aria-label': 'The new words', value: c.new }); edit.oninput = () => { c.new = edit.value; edited.add(a.letter); box.replaceChildren(difference({ was: c.old || undefined, is: c.new })) }; return h('div.change', h('small', 'On ' + titleOf(c.page)), box, h('details', h('summary', 'Change the new words first'), edit)) }), !words.get(a.letter).length && h('small', (a.does === 'build' ? 'It is marked to be built again. Nothing starts yet, and no' : 'No') + ' page changes.'))),
           h('div.own', own, h('button.btn', { press: press(() => own.value.trim() ? give(own.value.trim()) : own.focus()) }, 'Answer')), h('div.row', link_('Leave it for later', press(async () => { await later('later'); renew(true, { top: true }) })), link_('Throw it away', press(async () => { await later('drop'); renew(true, { top: true }) })), all.length > 1 && link_('Look at the next one', () => { this.at = all[(at + 1) % all.length].number; renew(true, { top: true }) }))) : [list(t.answers).length ? h('ul', t.answers.map(a => h('li', a.text))) : null, all.length > 1 && h('button.btn.main', { press: () => { this.at = all[(at + 1) % all.length].number; renew(true, { top: true }) } }, 'The next one')]))
     } else out.push(h('p.say', 'Nothing is waiting for you.'))
+    const more = list(d?.more)
+    if (more.length) out.push(h('details.more', { open: this.open, on: { toggle: e => { this.open = e.target.open } } }, h('summary', more.length === 1 ? 'One more thing was decided for you' : `${upper(count(more.length))} more things were decided for you`), more.map(x => h('div.answer', h('p', plain(x.text)), can() && h('div.row', list(x.answers).map(a => h('button.btn', { press: press(async () => { await act('decide', { number: x.number, answer: a.letter }); renew(true) }) }, a.text)))))))
     const again = list(S.status?.parts).filter(p => p.again)
     if (again.length && can()) out.push(h('section', h('p', `${and(again.map(p => partName(p.name)))} only ${again.length === 1 ? 'has' : 'have'} to be built again.`), h('button.btn', { press: () => show('offer', { kind: 'build', parts: again.map(p => p.name) }) }, again.length === 1 ? 'Build it again' : 'Build them again')))
     return out
@@ -162,7 +164,7 @@ const opened = {
 
 /* ---------- what it would cost, and Start ---------- */
 const KIND = { sort: 'Make the list to decide once more', build: 'Build', check: 'Check', round: 'Until it’s right', light: 'Ask others about', explain: 'Have it explained', read: 'Have the pages read', say: 'Say it' }
-const offerName = a => a.kind === 'light' ? `Ask others about ${list(a.pages).map(titleOf).join(', ') || 'these pages'}` : ['build', 'check', 'round'].includes(a.kind) ? `${KIND[a.kind]}${a.kind === 'round' ? ':' : ''} ${list(a.parts).length ? and(a.parts.map(partName)) : S.project.name}` : KIND[a.kind] || 'The work'
+const offerName = a => a.missed ? 'Look for what was missed' + (list(a.parts).length ? ' in ' + and(a.parts.map(partName)) : '') : a.kind === 'light' ? `Ask others about ${list(a.pages).map(titleOf).join(', ') || 'these pages'}` : ['build', 'check', 'round'].includes(a.kind) ? `${KIND[a.kind]}${a.kind === 'round' ? ':' : ''} ${list(a.parts).length ? and(a.parts.map(partName)) : S.project.name}` : KIND[a.kind] || 'The work'
 const jobName = j => ({ build: j.from != null ? 'Change' : 'Build', check: 'Check', sort: 'Sort what came out', read: 'Read the pages', light: 'Ask others', explain: 'Explain', say: 'Read what you said' }[j.kind] || j.kind) + (j.part != null ? ' ' + partName(j.part) : '')
 const offer = {
   title: offerName, names: [],
@@ -210,6 +212,9 @@ const offer = {
       }))
       if (had) [...ways.querySelectorAll('input')].find(i => i.dataset.way === had)?.focus()
     }
+    // A check that has been done already can be done anew, or somebody goes after the last one.
+    const mine = list(S.status?.parts).filter(p => !list(arg.parts).length || arg.parts.includes(p.name)).flatMap(p => list(p.lines)), done = arg.kind === 'check' && mine.some(l => l.answer === true && !l.accepted), open = mine.some(l => l.answer === undefined && !l.accepted || l.stale || l.carried === 'untried')
+    const which = done ? h('fieldset.how', h('legend', 'What is tried'), [open && ['', 'What nobody has tried yet'], ['again', 'All of it again'], ['missed', 'Look for what was missed']].filter(Boolean).map(([k, t], i, all) => { const on = arg.again ? k === 'again' : arg.missed ? k === 'missed' : open ? !k : k === 'again'; if (on) { delete now.again; delete now.missed; if (k) now[k] = true } return h('label.pick', h('input', { type: 'radio', name: 'what', checked: on, on: { change: () => { delete now.again; delete now.missed; if (k) now[k] = true; get() } } }), t) })) : null
     const go = h('button.btn.main', { press: start }), roundBox = h('div', h('p', 'It is built, tried by somebody else and built again until nothing is left that can be mended without you, or the money is used. What is in use stays until then.'), h('div.two', field('At most, in dollars', amount), field('Builders for each part', builders, 'With more than one, the best is taken.')))
     const paint = () => {
       const by = o ? [...new Set(list(o.jobs).map(j => `${j.worker || 'an AI'}${j.model ? ', ' + j.model : ''}`))].join(' and ') : state.kind === 'command' ? state.command || 'another command' : 'Claude Code'
@@ -221,7 +226,7 @@ const offer = {
       if (missing()) box.append(h('button.btn', { press: press(async () => { const s = await ask('settings'); Object.assign(settings, s); get() }) }, 'I have it now'))
     }
     get(); paint()
-    return [once, ways, roundBox, box, problem, h('div.row', go, h('button.btn', { press: back }, 'Not now')), worker]
+    return [once, which, ways, roundBox, box, problem, h('div.row', go, h('button.btn', { press: back }, 'Not now')), worker]
   },
 }
 

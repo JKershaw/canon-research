@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T01:43:44.833Z",
   "made_from": {
     "app/keeper.md": "e7a5f0f01f20aa06de077d1dc8b019a45029d68b77ecafa5057d531bcc4ef98e",
@@ -63,5 +63,6 @@
       "dc86174e59ef09574883a3719e37c317fe6198b729a633835bba5234eabcba75",
       "6b8c8a9c1851be0414cb31eb774a8dfe5a3e68815ce4ff242fd25695fa2aa996"
     ]
-  }
+  },
+  "was_in_use": "2026-12-24T07:08:31.109Z"
 }

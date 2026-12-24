@@ -124,6 +124,8 @@ export function offers({ p, keeper, engine }) {
   /** Says which of the two is done, and why. What each may cost stands beside its piece. */
   const saysWay = (piece, way) => `${name(piece.part)} is ${piece.from != null ? 'changed and not made anew' : 'built from nothing'}${way.chosen ? `, as you have chosen. ${way.why[0].toUpperCase()}${way.why.slice(1)}` : `: ${way.why}`}.`
 
+  const isTrue = line => line.answer === true && !line.accepted
+
   /** The parts in the order in which they are needed. */
   function inOrder(cfg, names) {
     const done = []
@@ -213,7 +215,7 @@ export function offers({ p, keeper, engine }) {
 
     if (kind === 'check') {
       const named = choose(parts, input.parts)
-      const chosen = named ?? parts.filter(part => (part.name === '*' ? parts.some(canTry) : canTry(part)) && (input.again || part.lines.some(line => !answered(line))))
+      const chosen = named ?? parts.filter(part => (part.name === '*' ? parts.some(canTry) : canTry(part)) && (input.missed ? part.lines.some(isTrue) : input.again || part.lines.some(line => !answered(line))))
       const unbuilt = chosen.filter(part => part.name === '*' ? !parts.some(canTry) : !canTry(part))
       if (unbuilt.length) throw nothing(`There is nothing to try yet: ${unbuilt[0].why ?? `${name(unbuilt[0].name)} was never built.`}`, 'Build first.')
       let todo
@@ -222,18 +224,21 @@ export function offers({ p, keeper, engine }) {
         const from = named ?? (parts.length === 1 ? parts : null)
         if (from?.length !== 1) throw new Refusal('bad_input', 'It isn\'t clear which part these lines belong to.', 'Name one part together with the lines.')
         const lines = [...new Set(input.lines.map(Number))].map(number => from[0].lines.find(line => line.number === number) ?? (() => { throw new Refusal('not_found', `${name(from[0].name)} has no line ${number}.`, `Its lines go from 1 to ${from[0].lines.length}.`) })())
-        todo = [{ part: from[0], lines }]
-      } else todo = chosen.map(part => ({ part, lines: input.again ? part.lines : part.lines.filter(line => !answered(line)) })).filter(one => one.lines.length)
+        todo = [{ part: from[0], lines: input.missed ? lines.filter(isTrue) : lines }].filter(one => one.lines.length)
+      } else if (input.missed) todo = chosen.map(part => ({ part, lines: part.lines.filter(isTrue) })).filter(one => one.lines.length)
+      else todo = chosen.map(part => ({ part, lines: input.again ? part.lines : part.lines.filter(line => !answered(line)) })).filter(one => one.lines.length)
+      if (!todo.length && input.missed) throw nothing('Nobody has called a line true here yet, so nothing can have been missed.', 'Have it checked first.')
       if (!todo.length) throw nothing('Every line has an answer already.', 'To have them all tried again, by somebody new, say `--again`.')
       adopting(plan, says, todo.map(one => one.part))
       const worker = await crew.role('check')
       const limits = p.limitsFor('check', cfg.limits)
       const checks = checkPieces(todo, { worker, limits, jobs, minutes: input.minutes })
+      if (input.missed) for (const piece of checks) Object.assign(piece, { missed: true, known: todo.find(one => one.part.name === piece.part).part.lines.filter(line => line.accepted || line.answer === false || line.answer === null) })
       const sorter = { kind: 'sort', part: null, worker, ...helper, last: lastOf(jobs, 'sort', null), after: true }
       plan.pieces = [...checks, sorter]
       plan.tests = cfg.tests
       commandsOf.push(worker)
-      says.push(`${todo.map(one => `${many(one.lines.length, 'line')} of ${name(one.part.name)}`).join(', ')} ${todo.length === 1 && todo[0].lines.length === 1 ? 'is' : 'are'} tried by somebody who didn't make it. After that an AI goes through what came of it, and writes down what is yours to decide.`)
+      says.push(`${todo.map(one => `${many(one.lines.length, 'line')} of ${name(one.part.name)}`).join(', ')} ${todo.length === 1 && todo[0].lines.length === 1 ? 'is' : 'are'} ${input.missed ? 'gone through once more by somebody who knows what the last one found, and looks only for what was missed' : 'tried by somebody who didn\'t make it'}. After that an AI goes through what came of it, and writes down what is yours to decide.`)
     }
 
     if (kind === 'sort') {

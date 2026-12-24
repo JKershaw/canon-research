@@ -7,7 +7,7 @@ import { load, isThere, partNamed, inUse, namedPacks, above, shared, changedFrom
 import { neighbours, madeWith, hashAt, hashOf, isLitter, KEY } from './parts.js'
 import { ownWords, withWords } from './decide.js'
 import { refuse, exists, readText, readJson, toJson, walk, copyTree } from './store.js'
-import { sha, parse, packName, relative } from './pages.js'
+import { sha, parse, alike, packName, relative } from './pages.js'
 import { Mapped } from './sources.js'
 import { onLine } from './packs.js'
 import { message } from './messages.js'
@@ -29,7 +29,7 @@ export function ownJobs(k) { return numbersOf(k).sort((a, b) => a - b).map(n => 
 // ---- a job begins
 
 export async function begin(k, input = {}) {
-  const { kind, worker = null, model = null, dollars = null, minutes = null, round, from } = input
+  const { kind, worker = null, model = null, dollars = null, minutes = null, round, from, missed } = input
   if (!KINDS.includes(kind)) refuse('bad_input', `"${kind}" is no kind of work.`, 'It can be one of these: ' + KINDS.join(', '))
   if (k.looking && kind !== 'explain') k.onlyLooking()
   return k.locked(async () => {
@@ -50,6 +50,7 @@ export async function begin(k, input = {}) {
     const lines = all.filter(l => !want || want.has(l.number)).map(l => ({ number: l.number, page: l.page, line: l.text, seen: null, open: null }))
     const job = { number, kind, part: part?.name ?? null, worker: worker && typeof worker === 'object' ? worker.name ?? worker.kind ?? null : worker, model, started: input.state === 'waiting' ? null : stamp(), ended: null, state: input.state ?? 'running', why: null, cost: null, dollars, minutes }
     if (round != null) job.round = round
+    if (missed) job.missed = true
     if (from != null) { if (kind !== 'build' || m.job(from)?.part !== job.part || !madeBy(k, m, from)) refuse('not_found', `What build ${from} made isn't kept, so it can't be changed.`, 'Have that part made anew.'); job.from = Number(from) }
     if (kind === 'light' || (Array.isArray(input.pages) && !part)) job.pages = (input.pages ?? then.order).map(p => k.pageOf(then, p).id)
     if (part) {
@@ -501,7 +502,12 @@ export function sweep(k, m) {
 
 /** said.json as it is once these lines have been answered, if that settles something. */
 export function saidFile(k, m, entries) {
-  const list = m.said.map(s => (['to_build', 'to_decide'].includes(s.state) && s.about && [s.about].flat().every(a => a.line && entries.some(e => e.page === a.page && e.line === a.line && e.answer === true)) ? { ...s, state: 'settled', settled: stamp() } : s))
+  // The last answer to each of its lines, given or found since it was decided, about what is in use.
+  const last = (a, since) => {
+    const own = entries.findLast(e => e.page === a.page && e.line === a.line); if (own) return own.answer === true
+    return Object.entries(m.answers).some(([part, l]) => { const e = l.findLast(e => e.page === a.page && e.line === a.line); return e?.answer === true && (e.when ?? '') >= since && (e.build == null || e.build === inUse(m, part)?.number) })
+  }
+  const list = m.said.map(s => { const about = [s.about ?? []].flat(); return s.state === 'to_build' && about.length && about.every(a => a.line && last(a, s.since ?? s.when)) ? { ...s, state: 'settled', settled: stamp() } : s })
   return JSON.stringify(list) === JSON.stringify(m.said) ? [] : [{ at: own(k, 'said.json'), data: toJson(list) }]
 }
 
@@ -519,7 +525,10 @@ export const tried = (k, number, answers) => act(k, async m => {
   let decide = [...m.decide], next = Math.max(0, ...decide.map(i => i.number)) + 1
   const last = new Map(answers.filter(a => a && lines.has(Number(a.line)) && [true, false, null].includes(a.answer)).map(a => [Number(a.line), a]))
   for (const [n, a] of [...last].sort((x, y) => x[0] - y[0])) {
-    const l = lines.get(n), firm = now.find(x => x.page === l.page && x.text === l.line)?.firm
+    const l = lines.get(n)
+    // Whoever looks for what was missed gives a new answer only where something isn't true. The others keep theirs, and it is remembered that somebody has looked twice.
+    if (job.missed && a.answer !== false) { const e = a.answer && list.findLast(x => x.page === l.page && x.line === l.line && x.build === build); if (e) list[list.indexOf(e)] = { ...e, twice: true }; continue }
+    const firm = now.find(x => x.page === l.page && x.text === l.line)?.firm
     const pic = picture(k, job.number, a.picture, 'seen')
     if (pic) pictures[n] = pic
     const e = { page: l.page, line: l.line, answer: a.answer, ...(a.saw != null ? { saw: String(a.saw) } : {}), ...(pic ? { picture: pic } : {}), by: job.worker ?? 'an AI', build, check: job.number, when: stamp() }
@@ -584,7 +593,9 @@ export const sorted = (k, { decide: found = [], other = [], job, again } = {}) =
   const key = i => JSON.stringify([i.kind, (i.about ?? []).map(a => [a.page, a.line ?? null])]), numbers = []
   // The sorter has looked at everything that the app had put on the list by itself.
   const sorts = !by || by.kind === 'sort'
-  if (sorts) list = list.map(i => (i.state === 'open' && !i.job && ['not_true', 'cannot_tell', 'decided'].includes(i.kind) ? { ...i, state: 'dropped' } : i))
+  if (sorts) list = list.map(i => (i.state === 'open' && !i.job && ['not_true', 'cannot_tell'].includes(i.kind) ? { ...i, state: 'dropped' } : i))
+  // What builders decided and the sorter left out isn't lost. It can be looked at below the list.
+  if (sorts) list = list.map(i => (i.state === 'open' && !i.job && i.kind === 'decided' ? (found.some(f => f.kind === 'decided' && alike(String(f.text), i.text) > 0.35) ? { ...i, state: 'dropped' } : { ...i, aside: true }) : i))
   // A list that is made once more takes the place of the one that was made of the same things before.
   if (again) list = list.map(i => (i.state === 'open' && i.job && m.job(i.job)?.kind === 'sort' ? { ...i, state: 'dropped' } : i))
   for (const f of found) {

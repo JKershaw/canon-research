@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T01:43:44.959Z",
   "made_from": {
     "app/command.md": "748d550dcd09b7de9da0e9f1ccd1298619ebb5dcd12214e8a002c5478185daf3",
@@ -54,5 +54,6 @@
       "1da179521a5fd0a1860cd74562362fb82bc909bd71c57410a3daab5ad6d8f443",
       "fdec18496976681d779a0005331b4e7fbf72a3188b1b9d3b088ecd99a118b1a3"
     ]
-  }
+  },
+  "was_in_use": "2026-12-24T07:08:31.218Z"
 }

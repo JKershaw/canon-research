@@ -218,7 +218,7 @@ export function answered(m, part) {
     const out = { number: l.number, page: l.page, line: l.number, text: l.text, firm: l.firm, row: l.row }
     if (now) {
       if (!(kept && now.accepted)) out.answer = now.answer ?? null
-      for (const k of ['saw', 'picture', 'by', 'accepted']) if (now[k] !== undefined && now[k] !== null) out[k] = now[k]
+      for (const k of ['saw', 'picture', 'by', 'accepted', 'twice']) if (now[k] !== undefined && now[k] !== null) out[k] = now[k]
       if (now.mend) out.mend = true
       const when = now.when ?? m.job(now.check)?.ended ?? m.job(now.check)?.started
       if (when) out.when = when

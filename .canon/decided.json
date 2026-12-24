@@ -18,7 +18,8 @@
       "page": "website/example.md",
       "line": "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well.",
       "asked": "Where do \"Build it again\" and \"Start again\" go when they don't fit beside the three style names?",
-      "decided": "Into a row of their own below the names. This is so from 641 to 929 pixels wide and from 1180 to 1279. Between 1180 and 1279 the website's panel is 52 pixels lower, so that everything stays in the first view."
+      "decided": "Into a row of their own below the names. This is so from 641 to 929 pixels wide and from 1180 to 1279. Between 1180 and 1279 the website's panel is 52 pixels lower, so that everything stays in the first view.",
+      "answer": "keep"
     }
   ]
 }

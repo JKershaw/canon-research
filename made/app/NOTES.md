@@ -20,6 +20,7 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - If the first page isn't clear, `canon` opens the window anyway, where it can be chosen, and names the pages. Every other command that needs the project stops there.
 - For "everything the window can do" I added what the table doesn't have: `use --day DAY`, a build's number after `open PART` and `close PART`, and `budget none`. Renaming and throwing away pages has no command, because pages are changed with an editor.
 - **Changing a page**: `back`, `pack --keep`, `--without`, `--update` and `use --pages` show the old and the new words first, and in a terminal they ask. Without one, having typed it counts. For all but `back`, the new words come from trying it on a copy.
+- `decide --all` also shows what else was decided for the owner. The pages want a line with how to see them, and don't name the option.
 - `decide` shows its changes beside each answer and doesn't ask again. What has happened counts as read only when it was shown in a terminal, not when an AI asked for it.
 - `round` without anything goes on with one that waited for answers. If that would now be another worker than the one it began with, it says so and doesn't start, although the page says "without agreeing again".
 - Without a part, `notes` shows the part that was built last and names the others.
@@ -50,6 +51,7 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 ## Not true, or not tried
 
 - A tab that is open already isn't brought forward (line 35).
+- With WebContainers `canon` hands the address to `xdg-open`, also without a terminal, but not with `--json`.
 - WebContainers was only pretended, by setting `process.versions.webcontainer`. Mac and Windows weren't tried.
 - No real repository could be fetched, because the internet is closed here. Canon's own address was tried and showed the pages that came with the app. `--branch` was only seen to be refused.
 - Work was done by a pretend worker, and by a pretend `claude`. **By mistake one test started the real Claude Code for 41 seconds**, limited to $7.35, before it was stopped. What it cost isn't known.

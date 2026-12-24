@@ -119,13 +119,6 @@ export function reading(t) {
     return done
   }
 
-  /** What somebody said is settled when its line has been tried and is true. */
-  async function settleSaid() {
-    const lines = (await p.parts()).flatMap(part => part.lines)
-    await saidList(list => list.map(one => one.state !== 'to_build' || !one.about?.line ? one
-      : lines.some(line => line.page === one.about.page && line.text === one.about.line && line.answer === true) ? { ...one, state: 'settled' } : one))
-  }
-
   async function explaining(work) {
     const [piece] = work.plan.pieces
     const changes = (await keeper.ask('changes').catch(() => []) ?? []).slice(0, 10)
@@ -146,5 +139,5 @@ export function reading(t) {
     }
   }
 
-  return { reading, saying, settleSaid, explaining }
+  return { reading, saying, explaining }
 }

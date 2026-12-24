@@ -1375,7 +1375,7 @@
     ],
     "text": "When somebody reports a fault that the description already speaks of, the app fails with \"It isn't clear what the answer is\", and the fault isn't marked anywhere. One part of the app sends \"this isn't so\" and \"the software is wrong\" together, another takes only one of them, and the page about how the parts meet doesn't say that both may come at once.",
     "seen": "`to_build` is never reached. A remark that the worker sorts as `what: \"not_done\"` with a line and `saw`, just as the app's own message asks, ends every time with \"reading what was said: failed ... Something went wrong in the app: It isn't clear what the answer is.\" The remark stays {\"state\":\"waiting\",\"about\":null}, the line isn't marked and nothing says to build. Tried 5 times, with and without `answers`, with a picture, before and after a check (`canon say \"It is square\"` with a pretend worker). Calling the keeper's `answer` with both is:false and mend:true, as Work does, is refused with the same words; mend:true alone works. waiting, to_decide and settled do work.\nThe sorted list comes out, but what somebody says doesn't go in when the page says it already. `canon say \"The list is gone\"` with a worker that answers in the form its message asks for (what: not_done, about shop/list.md 'Three teas are listed.', saw) failed each of 4 times, in two projects: 'Something went wrong in the app: It isn't clear what the answer is.' The line wasn't marked and nothing came onto the list. Something new, and a question, did go in.\nPretend AI answered in the form that the message asks for: \"what\": \"not_done\", with the line and what was seen. Every time: \"reading what was said: failed. Something went wrong in the app: It isn't clear what the answer is.\" Six tries in two projects, with and without answers, with firm and plain lines. The line stays true, nothing is on the list, and the next step is to say it again.\nanswer with an old text: refused as changed, with the text it has now. accept:'It is fine' made the line accepted and the part done; mend:true made it not true with 'somebody has said that the software is wrong'; is:true / is:false with saw showed as by person with what was seen.",
-    "picture": "/tmp/canon-worker-8P1Eid/tries/window2.png",
+    "picture": null,
     "answers": [
       {
         "letter": "a",
@@ -1395,8 +1395,8 @@
         "does": "build"
       }
     ],
-    "state": "open",
-    "answer": null,
+    "state": "settled",
+    "answer": "a",
     "job": 22
   },
   {
@@ -1423,17 +1423,17 @@
         "changes": [
           {
             "page": "app/service.md",
-            "old": "`say`, `light` or `explain`, and with it go",
+            "old": "Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `missed`, `everything`, `new` and `change`, which choose for these parts whether they are made anew or changed, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.",
             "new": "`say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go"
           },
           {
             "page": "app/command.md",
-            "old": "With `--old` also those that are settled",
+            "old": "| `canon decide [NUMBER ANSWER]` | What is [the owner's to decide](work/decide.md), or an answer to one of these. With `--all` also what was decided for the owner beyond the first three, and with `--old` also those that are settled. `--again` has the list made once more from what the last check found, for example when that failed |",
             "new": "With `--old` also those that are settled. `--again` has the list made once more from what the last check found, for example when that failed"
           },
           {
             "page": "app/command.md",
-            "old": "`say`, `light` and `explain`. `--yes` agrees",
+            "old": "  - `--yes` agrees to the cost beforehand, and to nothing else.",
             "new": "`say`, `light` and `explain`, and for `decide --again`. `--yes` agrees"
           }
         ]
@@ -1468,7 +1468,7 @@
     ],
     "text": "Two lines contradict each other. One says that a project from the internet is fetched every five minutes while you look at it, the other that after a failure the app doesn't try again until somebody presses. Now it goes on trying every few minutes, and signs in each time.",
     "seen": "This is my last answer to 97. After a failed fetch the app tries again without anybody pressing. First time: failed 02:19:56, asked my server again by itself at 02:24:51, with the credentials. Second time, with another repository: failed 02:26:51 after \"Get the newest\", asked again at 02:29:46, and I had pressed nothing. It is the fetch every five minutes of line 89, so the two lines contradict each other here. The rest of the line held: git's own sign-in works, git can't ask, the message has git's words and what to do, and the password in bob:hunter2@ was neither shown nor kept.\nsave, draft, answer, pack, build, check and open were refused as only for looking. First sentence: \"This is Pears, from localhost:8443/pears, as it was on 24 December 2026, and it is only for looking.\" Make my own copy made ~/pears with history and origin, and without git a plain copy. It was fetched at each command, by the button, and 5 minutes after that in an open window; branch trunk came first, and other could be chosen by typing its name.",
-    "picture": "/tmp/canon-worker-MCXpQT/tries/u18-again.png",
+    "picture": null,
     "answers": [
       {
         "letter": "a",
@@ -1488,8 +1488,8 @@
         "does": "accept"
       }
     ],
-    "state": "open",
-    "answer": null,
+    "state": "settled",
+    "answer": "a",
     "job": 22
   },
   {
@@ -1503,7 +1503,7 @@
     ],
     "text": "If you type `canon` while its window is open already, a second tab opens instead of the first one being shown. There is no way to bring an open tab forward that works in every browser, so the page promises too much.",
     "seen": "All but one thing is so: `canon` starts the app, opens the browser, prints the address, the sentence with `canon guide` under it, and ends; without a terminal no browser is called. But if the window is open already, a second one is opened instead of showing it: in a real Chrome under Xvfb, `canon` typed three times in one folder gave 1, then 2, then 3 tabs with the same address, each a window of the same project.",
-    "picture": "/tmp/canon-worker-xSAtMT/tries/two-tabs.png",
+    "picture": null,
     "answers": [
       {
         "letter": "a",
@@ -1528,8 +1528,8 @@
         "does": "accept"
       }
     ],
-    "state": "open",
-    "answer": null,
+    "state": "settled",
+    "answer": "a",
     "job": 22
   },
   {
@@ -1552,7 +1552,7 @@
         "changes": [
           {
             "page": "app/window.md",
-            "old": "The first time that something is started in a project, the app says in one plain sentence what is about to run and that an AI wrote it, and asks.",
+            "old": "  - The first time that a command is started in a project, the app says in one plain sentence what is about to run and that an AI wrote it, and asks.",
             "new": "The first time that a command is started in a project, the app says in one plain sentence what is about to run and that an AI wrote it, and asks. What is only a web page opens at once, because in a browser it can't read or change the files on this computer."
           }
         ]
@@ -2009,11 +2009,12 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
-    "answer": null,
+    "state": "settled",
+    "answer": "a",
     "job": null,
     "part": "website",
-    "asked": "Where do \"Build it again\" and \"Start again\" go when they don't fit beside the three style names?"
+    "asked": "Where do \"Build it again\" and \"Start again\" go when they don't fit beside the three style names?",
+    "aside": true
   },
   {
     "number": 59,
@@ -2044,7 +2045,7 @@
         "does": "accept"
       }
     ],
-    "state": "open",
+    "state": "settled",
     "answer": null,
     "job": null
   },
@@ -2077,8 +2078,1674 @@
         "does": "accept"
       }
     ],
-    "state": "open",
+    "state": "settled",
     "answer": null,
     "job": null
+  },
+  {
+    "number": 61,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "website/example.md",
+        "line": "Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last."
+      }
+    ],
+    "text": "This line isn't true: \"Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last.\"",
+    "seen": "At 1280x800, Calm page: Build it again twice, ten lines added, wheel down 500 (Add the next line still in full view), then pressed it. 'It tells you how to get there.' lit up in the description, but the new directions were above the visible part, 0% on screen, and the page didn't move. The next two lines went the same way (0%, then at most 8%). Same in Fairground poster; at 1366x768 a scroll of 400 left 16%, 5% and 43%. On a 568x320 phone lying down, without any scrolling of mine, the first line's changed sentence 'We are open now' was off screen too (the sign was visible). If the page is left where it opens, or where the last press put it, new line and change were both in view in 20 window sizes from 320x480 to 3840x2160, all styles, but for up to a quarter of a highlight at 320x480. Each line did change something and was outlined for about 2.6 seconds.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 62,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "website/explorer.md",
+        "line": "Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page."
+      }
+    ],
+    "text": "This line isn't true: \"Every page has its own web address, starting `#/` and then its path, such as `#/packs/rust.md`, so that people can send one to a friend. The back button works. An address that leads nowhere says so and offers the top page.\"",
+    "seen": "Pages put into a copy of the site. I pressed Explorer in the top bar, where Canon's page is shown, followed the link Mechanics in its text, then pressed the browser's Back. The address went back to #explorer, but the page shown, the trail and the tree still said Mechanics, not Canon. Same with Rust instead of Mechanics. Between two #/ pages Back and Forward work, and so does Back to an address without #. The rest holds: #/packs/rust.md opens directly, and #/nope.md, #/packs/Rust.md and #/%E0%A4%A say 'There is no page here' and offer the top page.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 63,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around.\"",
+    "seen": "What can be tried held: zooming in leads from names to sheets to readable words, and zooming out ends at the whole. But whether a stranger gets it in ten seconds, or people open it just to look around, needs people. Two blemishes: while it moves, the words of a page's sentence fly across each other and can't be read, and zooming into the empty part of the Window circle gives a screen with nothing on it.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 64,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "**The first look is full.** The parts lie close around the middle and fill the picture, so that there is more colour than empty paper. Each has its name, and all but the smallest have their sentence, on a phone too."
+      }
+    ],
+    "text": "This line isn't true: \"**The first look is full.** The parts lie close around the middle and fill the picture, so that there is more colour than empty paper. Each has its name, and all but the smallest have their sentence, on a phone too.\"",
+    "seen": "Fine at 1200x864, 390x780 and 430x932. On smaller phones it fails: at 360x640 and at 320x568, and on a phone held sideways (844x390), Website and Mechanics have only their name, so with Readme three of the six parts have no sentence. Only the smallest may lack it.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 65,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted."
+      }
+    ],
+    "text": "This line isn't true: \"Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.\"",
+    "seen": "Canon's own six parts have six colours, with stronger tones deeper in and plain edges. But only twelve colours exist: in a project of 14 parts, part 13 has the same colour as part 1 (p.colour gives #a9d1ff for both) and part 14 the same as part 2 (#f8bd6a).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 66,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "Nothing is drawn across words: no road, no ring, and no edge of a circle that lies deeper. What lies deeper in a part is only a breath of its colour until somebody goes there."
+      }
+    ],
+    "text": "This line isn't true: \"Nothing is drawn across words: no road, no ring, and no edge of a circle that lies deeper. What lies deeper in a part is only a breath of its colour until somebody goes there.\"",
+    "seen": "Roads and edges are left out behind words, but rings are not: p.show([{page:'website.md',line:1},{page:'app/window.md',line:3}]) at 1200x864 draws a yellow ring straight across the name and sentence of Window. Happened each time I tried it, also with another set of lines, where it crossed Website too.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 67,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "While somebody reads, the page is one column of a comfortable width, and the names at the other ends of its roads stand beside it, or above it on a phone, with the words that lead there."
+      }
+    ],
+    "text": "This line isn't true: \"While somebody reads, the page is one column of a comfortable width, and the names at the other ends of its roads stand beside it, or above it on a phone, with the words that lead there.\"",
+    "seen": "Wide it is so, and on a phone of 430x932 too. On a phone of 390x780, reading Window (app/window.md) and What it knows (app/keeper/files.md) shows only names above the sheet, 13 of them at What it knows, all without the words that lead there. Faults, with 8 names, does have them.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 68,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/workbench.md",
+        "line": "Several builders get only the words. What they make of them is laid over what is really there, sheet upon sheet. Where they all understood the same, the sheets fall together into one sharp picture. Where they didn't, it is loose and sways. You say one sentence, and that place comes to rest. When everything is still, it turns round: what is red now may be wrong in the software, and not in the words. Somebody who has never heard of Canon looks at it for ten seconds and understands what a description does, and what it leaves out."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"Several builders get only the words. What they make of them is laid over what is really there, sheet upon sheet. Where they all understood the same, the sheets fall together into one sharp picture. Where they didn't, it is loose and sways. You say one sentence, and that place comes to rest. When everything is still, it turns round: what is red now may be wrong in the software, and not in the words. Somebody who has never heard of Canon looks at it for ten seconds and understands what a description does, and what it leaves out.\"",
+    "seen": "What can be seen holds: agreeing sheets are one sharp picture, others are loose and sway, sentences bring places to rest from round to round, and 'Who is right?' comes when a thing is still and red. That a stranger understands it in ten seconds I can't try, because I'm no stranger to it. The showing takes about 12 seconds to reach today, and after ten it is still on its way.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 69,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/workbench.md",
+        "line": "It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest."
+      }
+    ],
+    "text": "This line isn't true: \"It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest.\"",
+    "seen": "The showing by itself dies when new information comes. Called bench() with the bakery and, 2 seconds later, without any touch, b.update() with the very same view. It stayed at round 1, all red and blue, for the 17 seconds I watched. With the update after 7.5 seconds it stayed at round 4. Without an update it reached round 8 in about 12 seconds. So somebody who hasn't touched it never sees it come to rest. The rest holds: sheets lie on the original on a phone, no scores, and it works with a finger.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 70,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/workbench.md",
+        "line": "This takes a few minutes and costs 15 to 30 cents for a page, so it can be done for every page. The other way is to have them really build it, and then compare what they made. That costs more, brings drawings of what each made, and also shows what was understood and still came out wrong. Both come in the same form, and [Settling](../process/settling.md) says how to go on from there."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"This takes a few minutes and costs 15 to 30 cents for a page, so it can be done for every page. The other way is to have them really build it, and then compare what they made. That costs more, brings drawings of what each made, and also shows what was understood and still came out wrong. Both come in the same form, and [Settling](../process/settling.md) says how to go on from there.\"",
+    "seen": "I didn't have real builders do it, as that costs money, so I can't say what a page costs or how long it takes. My pretend ones took 2 seconds.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 71,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/workbench.md",
+        "line": "`b.update(view)` shows new information, and what somebody is looking at stays where it is."
+      }
+    ],
+    "text": "This line isn't true: \"`b.update(view)` shows new information, and what somebody is looking at stays where it is.\"",
+    "seen": "A thing that is being read moves. In a 1200x420 element with 'Try it', scrolled down by 220, called b.update() with one more round in which 'Correcting the result' had become loose. That moved to the top, and what I was reading was pushed down: 'Copying the message' from 235 to 336 px, 'The visitor's own sentence' from 314 to 414, which is out of sight. The scroll position stayed at 220 with room to 408, so it could have followed. The same in 'Checking': all moved by 77 px. What does stay: the opened thing, half-typed words, the chosen round, pulled sheets and a lit line.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 72,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/keeper.md",
+        "line": "Only the Keeper writes into `.canon/`, into the pages, and into the folder for what was built."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"Only the Keeper writes into `.canon/`, into the pages, and into the folder for what was built.\"",
+    "seen": "Not something that use can show in full: every page, build and .canon/ change I made through the keeper appeared there, but whether another part also writes there can't be seen from outside.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 73,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/keeper.md",
+        "line": "Only [Work](work.md) uses these:"
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"Only [Work](work.md) uses these:\"",
+    "seen": "Who uses these functions can't be seen from outside without reading the code.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 74,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`settings.json`: `{ workers, messages }`, which goes before what a project says about workers"
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"`settings.json`: `{ workers, messages }`, which goes before what a project says about workers\"",
+    "seen": "The form { workers, messages } is so. Whether it goes before the project's workers couldn't be seen: in a worker's folder the app only starts a worker given with --worker.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 75,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`parts`: a list of `{ name, page, folder, needs }`, for something that is cut into [parts](../../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another. `needs` are the names of parts that this one is made with. If those are being built too, it waits for them."
+      }
+    ],
+    "text": "This line isn't true: \"`parts`: a list of `{ name, page, folder, needs }`, for something that is cut into [parts](../../process/large/parts.md). `folder` is inside the folder for what was built. Without `parts`, there is one, with the name and the page of the whole. A page belongs to the nearest part above it, so the page of one part can lie inside another. `needs` are the names of parts that this one is made with. If those are being built too, it waits for them.\"",
+    "seen": "needs is only waited for within one command. a and b, b with needs [a], a worker that takes 4 s: `canon build a --no-wait`, one second later `canon build b --no-wait`. status showed both going on, b ran 07:30:27.8 to 31.8 while a was still being built (07:30:26.6 to 30.7), and b was given no parts/a. Same in a second project. In one `canon build`, b did wait. The rest of the line held (nearest part, folder inside, one part without `parts`).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 76,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused."
+      }
+    ],
+    "text": "This line isn't true: \"`made`: the folder for what was built. It and the parts' folders are inside this folder, and neither the folder itself nor in `canon/`, `.canon/` or `.git/`. Anything else is refused.\"",
+    "seen": "A link gets round it. With `ln -s canon lnk` and \"made\": \"lnk/built\", `canon build` said 'In use now' and wrote canon/built/index.html and NOTES.md into the description; the same with a link to .git/ (keeper: begin, folder, keep, use). Written plainly, '.', '..', '../x', '/tmp/x', canon, Canon, canon/built, .canon/x, .git/x, x/../canon and '../other' for a part were all refused, and so was a link that leads out of the folder.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 77,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`workers`: see [Workers](../work/workers.md)"
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"`workers`: see [Workers](../work/workers.md)\"",
+    "seen": "It only points to another page, and the app starts no worker named in canon.json from a worker's folder.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 78,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`MADE` names a folder with everything that was built, the new part in its place, and `DATA_DIR` an empty one. It ends with 0 if all is well, and every line it prints that begins with `not ok` is shown beside the answers."
+      }
+    ],
+    "text": "This line isn't true: \"`MADE` names a folder with everything that was built, the new part in its place, and `DATA_DIR` an empty one. It ends with 0 if all is well, and every line it prints that begins with `not ok` is shown beside the answers.\"",
+    "seen": "A `not ok` line isn't always shown beside the answers. With a tests command that prints 'ok 1' and 'not ok 2 zero exit' and ends with 0, `canon build` printed the line once, but `canon status`, its --json and the window (after a check, too) show nothing of it; job.json has passed: true and the line in not_ok. Same in three projects. Ended with 1 or 3 it is shown, also when nothing was printed. MADE held everything with the new part in place, and DATA_DIR was empty.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 79,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "While there is one, the part that was just built is `not_true`, or the whole if it ran before a check."
+      }
+    ],
+    "text": "This line isn't true: \"While there is one, the part that was just built is `not_true`, or the whole if it ran before a check.\"",
+    "seen": "Same case as line 44: with a `not ok` line in the last run but an end with 0, the part just built was 'built and not checked', and after a check 'done', not not_true. When the command ended with 1 or 3, the part just built was not_true, and the whole (*) after a run before a check; both went away once the tests passed (tried with the part).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 80,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": "`build` and `check` are the numbers of the build that was tried and of the check."
+      }
+    ],
+    "text": "This line isn't true: \"`build` and `check` are the numbers of the build that was tried and of the check.\"",
+    "seen": "A check that ends after another build came into use writes the new build's number. tries/p12, with a pretend worker: 'canon check nine --no-wait' on build 1, 'canon build nine --new' finished meanwhile. The checker's made/ was build 1 (same stamp in server.js), but answers.json says build 3, check 2, and status shows build 3 as '4 of 5 true, 1 not true' though nobody ever tried it. The same twice, also with 'canon use nine 1' during a check of build 2 (tries/p11): build 1 got the answers and build 2 stood as not checked. Without such an overlap the numbers are right.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 81,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/keeper/projects.md",
+        "line": "For a project that is for looking, the worker is Claude Code, which may only read and search there, or the person's own command, and never one that the project names."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"For a project that is for looking, the worker is Claude Code, which may only read and search there, or the person's own command, and never one that the project names.\"",
+    "seen": "The app starts no Claude Code from inside a worker's folder, and I did not go round that. My own command was used for a project for looking, and the commands that the project's canon.json names never ran. Whether Claude Code may only read and search there I couldn't see.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 82,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/projects.md",
+        "line": "Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses or an hour has gone by. No password that is in an address is shown or kept."
+      }
+    ],
+    "text": "This line isn't true: \"Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses or an hour has gone by. No password that is in an address is shown or kept.\"",
+    "seen": "One firm part isn't so: it tries again by itself. A project from an https git server that had begun to ask for a password, open in the window: the fetch at opening (07:45:15) failed, 'The newest couldn't be fetched'. Nobody pressed anything, and 300 s later the server got the next request, not after an hour. A second project, whose repository had gone, was also asked again without a press (times in tries/s/git.log). The rest holds: a private one worked with git's own sign-in, git couldn't ask ('terminal prompts disabled'), the app said what git said and what to do, and the password in an address was in no message and no file.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 83,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/packs.md",
+        "line": "When the original of a copied pack has changed, or Canon's own has with a new version of the app, the app says so and shows what is different. Taking it over is one press. It never does that by itself, and it doesn't touch what somebody has changed here."
+      }
+    ],
+    "text": "This line isn't true: \"When the original of a copied pack has changed, or Canon's own has with a new version of the app, the app says so and shows what is different. Taking it over is one press. It never does that by itself, and it doesn't touch what somebody has changed here.\"",
+    "seen": "A copied pack whose original had changed, in the window: the list says 'There is a newer one', but the pack's page only has the button Take over what has changed and the old words. Pressing it asks 'Take over the newer one?' and still doesn't show what is different. It also takes a second press, Take it over. Seen in two runs. In the terminal, canon pack tea does show the lines that differ, --update takes them over in one go, and lines changed here stayed.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 84,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": "It writes nothing into a project itself. It has the [Keeper](keeper.md) do that."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"It writes nothing into a project itself. It has the [Keeper](keeper.md) do that.\"",
+    "seen": "Everything that was written came out right, but the Keeper and Work run in one program, so that using it doesn't show which of them wrote. Only the code would tell.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 85,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": "With WebContainers it doesn't run in the background, because there nobody would find it again. Whoever builds this can't try it there, so somebody else has to. The command that started it stays, and ending that ends the app."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"With WebContainers it doesn't run in the background, because there nobody would find it again. Whoever builds this can't try it there, so somebody else has to. The command that started it stays, and ending that ends the app.\"",
+    "seen": "I have no WebContainer here, and the page itself says that whoever is outside can't try it.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 86,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "`workers` in `canon.json` holds `build` and `check`, each `{ kind, command, name, model, effort }`, all of them optional. `kind` is `claude` or `command`. If it is missing, it is `command` if there is one, and otherwise `claude`. Whoever reads, sorts, explains, or takes in what somebody said is the one that checks. What somebody chooses in the window is kept for them, and goes before what `canon.json` says. The command finds `model` in the environment, as `CANON_MODEL`, and how much to think as `CANON_EFFORT`, if that was chosen. For the light, the reader is the one that checks. `workers.others` is a list of two to six of the same form, for those who are asked. Without it there are four. With Claude Code they are its two smallest models, each of them once with little thinking and once with more. With any other command they are all the same. Without any setting, the app looks for Claude Code on the computer and uses that. If there is none, it says what to install, or that any other command will do."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"`workers` in `canon.json` holds `build` and `check`, each `{ kind, command, name, model, effort }`, all of them optional. `kind` is `claude` or `command`. If it is missing, it is `command` if there is one, and otherwise `claude`. Whoever reads, sorts, explains, or takes in what somebody said is the one that checks. What somebody chooses in the window is kept for them, and goes before what `canon.json` says. The command finds `model` in the environment, as `CANON_MODEL`, and how much to think as `CANON_EFFORT`, if that was chosen. For the light, the reader is the one that checks. `workers.others` is a list of two to six of the same form, for those who are asked. Without it there are four. With Claude Code they are its two smallest models, each of them once with little thinking and once with more. With any other command they are all the same. Without any setting, the app looks for Claude Code on the computer and uses that. If there is none, it says what to install, or that any other command will do.\"",
+    "seen": "Only partly to be tried: this is a worker's folder, so no command from canon.json or settings may be started. True as far as it went: a command without kind is 'command'; kind claude runs Claude Code; an unknown kind is refused; CANON_MODEL and CANON_EFFORT reach the command; with a pretend claude the four others were haiku and sonnet, each low and high; without claude it says what to install or that any other command will do. Not tried: which of canon.json and the settings goes first, and workers.others.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 87,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "A kind is one file that can start work, stop it, and tell how it is going. It gets the folder, the message and the limits, and gives back the answer, the cost and how it ended. The next one we expect hands the work to a service on another computer, such as one with the [Dispatch API](../../packs/dispatch-api.md), and gets the folder back when it is done. So nothing outside that file may count on the worker being here, or on it finishing while the app is open. Work somewhere else goes on when the app is closed, and is fetched at the next start."
+      }
+    ],
+    "text": "This line isn't true: \"A kind is one file that can start work, stop it, and tell how it is going. It gets the folder, the message and the limits, and gives back the answer, the cost and how it ended. The next one we expect hands the work to a service on another computer, such as one with the [Dispatch API](../../packs/dispatch-api.md), and gets the folder back when it is done. So nothing outside that file may count on the worker being here, or on it finishing while the app is open. Work somewhere else goes on when the app is closed, and is fetched at the next start.\"",
+    "seen": "In a copy of the app I added one file work/kinds/far.js (start, stop, rejoin) whose pretend service runs apart from the app. A single build, and a single check, went on after the app was ended and were fetched at the next start. But with a round, and with 'read', ending the app told the far work to end, and the next start says 'Building Big was cut off: The app was ended while this was going on' and 'Reading Big was cut off…'. Seen once each, with builds and checks running beside them that did survive. So work somewhere else goes on only for a build or check outside a round.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 88,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/round.md",
+        "line": "**Read.** If nothing was built yet, or more than one part needs building, somebody first only reads all the pages, and lists what contradicts itself, what a builder would have to guess, what can't work, and whether it is too large for one builder. That costs little and finds most of the gaps. If something there can't be left to a builder, the round stops and asks, and keeps what is left of its money. When the last of these is answered, the next step is to go on with it, with what is left of its money and without agreeing again."
+      }
+    ],
+    "text": "This line isn't true: \"**Read.** If nothing was built yet, or more than one part needs building, somebody first only reads all the pages, and lists what contradicts itself, what a builder would have to guess, what can't work, and whether it is too large for one builder. That costs little and finds most of the gaps. If something there can't be left to a builder, the round stops and asks, and keeps what is left of its money. When the last of these is answered, the next step is to go on with it, with what is left of its money and without agreeing again.\"",
+    "seen": "The reader is started before a first build and when two parts need building, not for one. But when it finds one thing that must be decided and one that needn't (`must: false`), the round says \"1 thing can't be left to a builder, and is yours to decide first. Then the round goes on\". I answered exactly that one: next step was \"One thing is yours to decide\", and `canon round` refused: \"Round 1 waits for 1 answer from you: 2\", the harmless one. `later` on it doesn't help either. Seen in 3 projects. When everything is answered, it goes on with the rest of its money and without agreeing again.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 89,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/decide.md",
+        "line": "The one list of what waits for the owner. Everything on it can be answered with one press, because the change to the page is written already."
+      }
+    ],
+    "text": "This line isn't true: \"The one list of what waits for the owner. Everything on it can be answered with one press, because the change to the page is written already.\"",
+    "seen": "A round whose new build is worse says \"that is yours to choose\", and `canon status` says \"What is in use stays until you decide\", but `canon decide` says \"Nothing is waiting for you\" (or lists only other things). So something that waits for the owner isn't on the one list, and can only be done with `canon use --round 2`. Seen in 3 projects (failing test, fewer true lines, broken line). What is on the list is answered with one press.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 90,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/decide.md",
+        "line": "If the page has changed in the meantime, it shows the words again as they are now."
+      }
+    ],
+    "text": "This line isn't true: \"If the page has changed in the meantime, it shows the words again as they are now.\"",
+    "seen": "A list line was changed on the page after the thing was made (green to dark green). Answering is refused as changed and the words are shown again, but with a doubled mark: \"- - The window is dark green.\" / \"+ The window is teal.\" Choosing it again then writes \"The window is teal.\" WITHOUT its \"- \", so the point falls out of the list and the page is damaged. Seen in 2 projects (also \"3 minutes\" to \"6 minutes\"). The other answers of the same thing still show the old words, \"The timer starts at 3 minutes.\"",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 91,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/decide.md",
+        "line": "If something else was seen, or if the line is firm, it is shown again after a new build, with the reason that was given, and doesn't count as accepted until then."
+      }
+    ],
+    "text": "This line isn't true: \"If something else was seen, or if the line is firm, it is shown again after a new build, with the reason that was given, and doesn't count as accepted until then.\"",
+    "seen": "A firm line that I accepted (\"a click is fine\") isn't accepted any more after a new build, but it isn't shown again with my reason: `canon decide` says \"Nothing is waiting for you\" (or shows the sorter's thing), and nowhere there or in `canon status` (\"Not true: 10 … (firm) Seen: a click\") does the reason stand. Tried in 4 projects, with the sorter naming nothing, naming it as to be built again, and making a thing of it. Only when the sorter fails is it shown with \"You had accepted it, because: a click is fine\". For a line that isn't firm the reason is shown.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 92,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/say.md",
+        "line": "What somebody has said stays on record until it is settled. When it is, the app says so: \"On Monday you said that the window keeps coming back. That is right now.\" It counts as right when every line that was added or changed for it has been tried since and is true, or when the person says so."
+      }
+    ],
+    "text": "This line isn't true: \"What somebody has said stays on record until it is settled. When it is, the app says so: \"On Monday you said that the window keeps coming back. That is right now.\" It counts as right when every line that was added or changed for it has been tried since and is true, or when the person says so.\"",
+    "seen": "What was said stays until it is settled, but it isn't always told. \"No bell\" was built, tried and true, and \"What has happened\" never said \"On Thursday you said …\", neither in the terminal nor in the window (2 projects); only the small list under \"Say it\" had \"That is right now\". Two things settled by one check: only the first was told. After 2 of 13 pasted remarks were done and 11 undecided, it said of the whole pasted text \"That is right now\". One thing about one new line is told properly.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 93,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one."
+      }
+    ],
+    "text": "This line isn't true: \"For example: \"App is built. Open it.\", \"Three things are yours to decide. Look at the first one.\" or \"You changed three lines since this was built. Build it again.\" The button goes there, and to the next one.\"",
+    "seen": "The first two sentences come word for word and their buttons lead there. The third never came. I changed three lines of a built page: 'Snake.md has changed since it was built. Build Snake again.' With one line changed, and with one changed and one added, it said the same. It doesn't say how many lines or that it was I, and names a file.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 94,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"The worker and the model can be changed there. If there is no Claude Code, it says how to get it, and another command can be typed instead. It is remembered for the next time.\"",
+    "seen": "Worker, model and thinking can be changed there, another command can be typed, and it was remembered in another project. How to get Claude Code I couldn't see: this is a worker's folder, so without Claude Code the app showed only that no other worker is started from here. The settings said just 'Claude Code isn't on this computer', not how to get it.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 95,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "Beside it are **What is different**, which opens the one before as well and says which lines were true there and aren't now, and **Put the earlier one back**, with its day."
+      }
+    ],
+    "text": "This line isn't true: \"Beside it are **What is different**, which opens the one before as well and says which lines were true there and aren't now, and **Put the earlier one back**, with its day.\"",
+    "seen": "Built Shop twice and had both checked; \"There are three kinds of bread.\" was true at the first build and not true at the second (canon status: \"it was true before\"). In the window, Shop > \"What is different\" opened both builds in their own tabs, and \"Put the earlier one back, from today\" was there with its day. But the panel said \"No line that was true before is wrong now.\" and named no line. Tried twice, with a fresh page and a wait of 3 s.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 96,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: \"There are pages here: Bakery and Opening hours. Are they your description?\" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. Then it says once that from now on the pages in `canon/` are the ones that count. It never says that there is no description when somebody has written one."
+      }
+    ],
+    "text": "This line isn't true: \"In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: \"There are pages here: Bakery and Opening hours. Are they your description?\" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. Then it says once that from now on the pages in `canon/` are the ones that count. It never says that there is no description when somebody has written one.\"",
+    "seen": "With bakery.md and sub/hours.md it asked exactly \"There are pages here: Bakery and Opening hours. Are they your description?\", copied both with the folder, left the old ones, and said once that canon/ counts from now on; readme and licence were left out. But not any Markdown file is found: a folder with kettle.md and cup.markdown named only Kettle, and a folder with only cup.markdown said \"This folder … has nothing to do with software\" and no word about the page. .MD in capitals was found.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 97,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "When the window is low, the margin can be moved up and down, and nothing in it lies on anything else."
+      }
+    ],
+    "text": "This line isn't true: \"When the window is low, the margin can be moved up and down, and nothing in it lies on anything else.\"",
+    "seen": "In low windows (1280 by 480, 360 and 300) the margin moved up and down and nothing was on top of anything. But at 640 by 480, and at 390 by 700, pressing Open at Shop left the message \"Shop is open in another tab. Open it again / End it\" lying on the sentence and on half of the filled button \"Look at the first one\"; 12 seconds later it was still there. \"Build Shop: it has begun.\" lay on the box of the work and its Look and Stop in the same way.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 98,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them."
+      }
+    ],
+    "text": "This line isn't true: \"It leaves out the workers' commands, the messages to them, the paths on this computer, and who made a change. Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.\"",
+    "seen": "Most of it holds: no names, addresses or second lines of commits, no messages, \"~/bakery\" and \"~\" for the home folder (not for /home/patricia), \"…\" for a worker’s folder, pages word for word, and the hint to read them first. But the worker’s command isn’t always left out: after a check with the command tries/secretagent.sh, which could not be started, the copy says \"Checking tool failed: /bin/sh: 1: …/tries/secretagent.sh: Permission denied\", three times in project.json, as next step and in the list of work.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 99,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "If it isn't clear which page is about the whole, `canon` opens the window all the same, where it can be chosen. It and every other command name the pages to choose from, and the others end there. `--first PAGE` chooses one and writes it down."
+      }
+    ],
+    "text": "This line isn't true: \"If it isn't clear which page is about the whole, `canon` opens the window all the same, where it can be chosen. It and every other command name the pages to choose from, and the others end there. `--first PAGE` chooses one and writes it down.\"",
+    "seen": "In a folder with apple.md and pear.md and nothing that says which is first, canon opened the window, where both can be chosen, and named them; --first pear.md was written into canon.json; and most commands named both and ended with 1. But \"canon budget 5 --yes\" set a budget, \"canon budget\" printed \"$5.00 may still be spent on this project.\" and \"canon stop\" said \"Nothing was going on.\", all with exit 0 and without naming the pages. Tried twice.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 100,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`, and for `decide --again`."
+      }
+    ],
+    "text": "This line isn't true: \"Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`, and for `decide --again`.\"",
+    "seen": "All eight ask, and say the total. But what round says for its pieces is not so. Two parts never built, \"round --max 12.5\": \"building counter: ... at most $0.00\", \"building garden: ... at most $0.00\". After --yes each was built, for $0.50, and the builders were given CANON_DOLLARS=4.49 and 3.59. The same $0.00 came with --max 11.9 and 12. With --max 25 it said at most $6.17 for each of the two, and the builders were given 3.25 and 9.77; with 13.5 it said $0.42 each and gave 0.52 and 1.58. The total was kept. The other commands said what they gave.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 101,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "With WebContainers, `canon` stays until it is ended, as [Work](work.md) says. If there is a `PORT` in the environment, it listens there."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"With WebContainers, `canon` stays until it is ended, as [Work](work.md) says. If there is a `PORT` in the environment, it listens there.\"",
+    "seen": "There are no WebContainers here. With Node made to say that it is one (process.versions.webcontainer set), canon stayed (\"This command stays, because the app ends with it\"), listened on the PORT 43117 that I had named, and Ctrl+C or killing it ended the app. How it is in a real one I could not try.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 102,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "When the builder says that it is finished, the app looks whether every line has something in one of them, and whether what was made starts. If not, the builder goes on in the same folder, twice at most, with what is left of its limits."
+      }
+    ],
+    "text": "When an AI has built something that still doesn't start after two more tries, the app puts it in use all the same, in place of the one that worked. The description doesn't say what should happen then, and the builder of the app chose this.",
+    "seen": "Pretend builder left one line without 'seen': it was called again in the same folder with the list of lines, twice, limits shrinking $3 -> 2.88 -> 2.76, then the build ended and said that 1 line had nothing seen. A builder whose program crashes ('node s.js ended with 3') was also called three times in all.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Keep what works in use, and only offer me the new one",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/workers.md",
+            "old": "If not, the builder goes on in the same folder, twice at most, with what is left of its limits.",
+            "new": "If not, the builder goes on in the same folder, twice at most, with what is left of its limits. If what was made still doesn't start then, it is kept but not put in use. What was in use before stays, and the app says so and offers the new one."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Put the new one in use anyway, and tell me what is wrong with it",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/work/workers.md",
+            "old": "If not, the builder goes on in the same folder, twice at most, with what is left of its limits.",
+            "new": "If not, the builder goes on in the same folder, twice at most, with what is left of its limits. After that it is put in use all the same, also if it doesn't start, and the build says what is missing."
+          }
+        ]
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 103,
+    "kind": "contradiction",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`, and for `decide --again`."
+      },
+      {
+        "page": "app/work/round.md",
+        "line": "What is left is handed out as for any [command](../command.md), so what is shown for the single steps never adds up to more than the whole."
+      },
+      {
+        "page": "app/command.md",
+        "line": "What one doesn't use goes to those that come after it."
+      }
+    ],
+    "text": "Before a whole round of building and checking, the app names the most that each step can cost, and that is wrong: it said $0.00 for steps that then cost $0.50. The total was always kept, but the description wants a fixed most for each step and also lets a step use what others leave over, and both can't hold.",
+    "seen": "All eight ask, and say the total. But what round says for its pieces is not so. Two parts never built, \"round --max 12.5\": \"building counter: ... at most $0.00\", \"building garden: ... at most $0.00\". After --yes each was built, for $0.50, and the builders were given CANON_DOLLARS=4.49 and 3.59. The same $0.00 came with --max 11.9 and 12. With --max 25 it said at most $6.17 for each of the two, and the builders were given 3.25 and 9.77; with 13.5 it said $0.42 each and gave 0.52 and 1.58. The total was kept. The other commands said what they gave.\nI added up the steps shown for rounds of $7.50, $8, $8.69, $9, $20, $30, $40 and $50: never more than the whole, for $8, $9 and $7.50 exactly or just under it.\nWith one at a time and --max 4: the first builder got $1 and used 0.05, the second then got 3.95 instead of 3.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Only the total is a promise, and each step shows its share, never $0.00",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/round.md",
+            "old": "so what is shown for the single steps never adds up to more than the whole.",
+            "new": "so what is shown for the single steps never adds up to more than the whole. What is shown for a step is its share. It is never nothing for a step that will be done, and it can become more when others use less. Only the amount for the whole is the most that it can cost."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Each step keeps to its own amount too, and what is left over waits for the next turn",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/round.md",
+            "old": "so what is shown for the single steps never adds up to more than the whole.",
+            "new": "so what is shown for the single steps never adds up to more than the whole. What is shown for a step is also the most that this step can cost, and it is never nothing for a step that will be done."
+          },
+          {
+            "page": "app/command.md",
+            "old": "What one doesn't use goes to those that come after it.",
+            "new": "What one doesn't use goes to those that come after it. In a round it is kept for the next turn instead."
+          }
+        ]
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 104,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "If it isn't clear which page is about the whole, `canon` opens the window all the same, where it can be chosen. It and every other command name the pages to choose from, and the others end there. `--first PAGE` chooses one and writes it down."
+      }
+    ],
+    "text": "If the app can't tell which page of a description is the main one, every command is to stop and ask for it. Stopping work and setting a budget go ahead without asking, which seems sensible, because neither needs to know.",
+    "seen": "In a folder with apple.md and pear.md and nothing that says which is first, canon opened the window, where both can be chosen, and named them; --first pear.md was written into canon.json; and most commands named both and ended with 1. But \"canon budget 5 --yes\" set a budget, \"canon budget\" printed \"$5.00 may still be spent on this project.\" and \"canon stop\" said \"Nothing was going on.\", all with exit 0 and without naming the pages. Tried twice.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Right, stopping and the budget should always work",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/command.md",
+            "old": "It and every other command name the pages to choose from, and the others end there.",
+            "new": "It and every other command that needs to know it name the pages to choose from, and the others end there. `stop` and `budget` don't need it, and work all the same."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "No, these two should ask for the main page first as well",
+        "does": "build"
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 105,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/decide.md",
+        "line": "The one list of what waits for the owner. Everything on it can be answered with one press, because the change to the page is written already."
+      }
+    ],
+    "text": "When a round of building ends with something worse than what you had, the old one stays and the choice is yours. But that choice isn't on your list, which says that nothing is waiting for you, and you need a typed command to take the new one.",
+    "seen": "A round whose new build is worse says \"that is yours to choose\", and `canon status` says \"What is in use stays until you decide\", but `canon decide` says \"Nothing is waiting for you\" (or lists only other things). So something that waits for the owner isn't on the one list, and can only be done with `canon use --round 2`. Seen in 3 projects (failing test, fewer true lines, broken line). What is on the list is answered with one press.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Put it on my list, with a button for each of the two",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/decide.md",
+            "old": "  - what came of something that somebody [said in their own words](say.md)",
+            "new": "  - what came of something that somebody [said in their own words](say.md)\n  - a round whose result is worse than what is in use: what is worse, and whether the old one stays or the new one takes its place"
+          },
+          {
+            "page": "app/keeper/files.md",
+            "old": "`light`, `packs` or `said`. `about` is",
+            "new": "`light`, `packs`, `said` or `round`, for a round whose result is worse than what is in use. `about` is"
+          },
+          {
+            "page": "app/keeper/files.md",
+            "old": "`build`, which says that the software is wrong, `accept` or `nothing`.",
+            "new": "`build`, which says that the software is wrong, `use`, which puts the builds of that round in use, `accept` or `nothing`."
+          },
+          {
+            "page": "app/keeper/files.md",
+            "old": "After `keep` the part needs checking, and after `change` and `build` it needs building. None of them starts anything.",
+            "new": "After `keep` the part needs checking, and after `change` and `build` it needs building. None of them starts any work."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "It is enough that the app says so after the round, with the command",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/work/decide.md",
+            "old": "The one list of what waits for the owner.",
+            "new": "The one list of what waits for the owner, except for a round whose result is worse than what is in use. About that the app says what is worse when the round is over, and which command puts it in use all the same."
+          }
+        ]
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 106,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/packs.md",
+        "line": "When the original of a copied pack has changed, or Canon's own has with a new version of the app, the app says so and shows what is different. Taking it over is one press. It never does that by itself, and it doesn't touch what somebody has changed here."
+      }
+    ],
+    "text": "A pack is a page of advice for the AI that builds, often copied from somebody else. When a newer one is out, the window offers to take it over but doesn't show what is different, so you agree to words that you haven't seen; only the typed command shows them.",
+    "seen": "A copied pack whose original had changed, in the window: the list says 'There is a newer one', but the pack's page only has the button Take over what has changed and the old words. Pressing it asks 'Take over the newer one?' and still doesn't show what is different. It also takes a second press, Take it over. Seen in two runs. In the terminal, canon pack tea does show the lines that differ, --update takes them over in one go, and lines changed here stayed.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Show me in the window what is different, before I take it over",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/service.md",
+            "old": "`newer` is true if it has changed where it came from.",
+            "new": "`newer` is true if it has changed where it came from, and then `different` holds the lines that would change here, as `[{ was, is }]`."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "It is enough that the typed command shows it",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/keeper/packs.md",
+            "old": "the app says so and shows what is different. Taking it over is one press.",
+            "new": "the app says so. `canon pack NAME` shows what is different, and the window doesn't. In the window it is taken over by pressing, and agreeing once more."
+          }
+        ]
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 107,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/service.md",
+        "line": "A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. A picture in an answer is `light/FILE` or `seen/FILE`. The window asks for it under that name, with the word as `?word=`. One that is given to `offer` is a `data:` address, and is kept in `seen/`."
+      }
+    ],
+    "text": "You can add a picture when you tell the app what is wrong. The builder's notes say that it is shrunk to about 280 to 400 dots wide on its way, so small writing in a screenshot can hardly be read by the AI that gets it.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It should arrive large enough to be read",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/service.md",
+            "old": "`GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON.",
+            "new": "`GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `POST /ask/NAME` with the input as JSON does the same as the `GET`, for an input that is too long for an address, such as one with a picture."
+          },
+          {
+            "page": "app/service.md",
+            "old": "One that is given to `offer` is a `data:` address, and is kept in `seen/`.",
+            "new": "One that is given to `offer` is a `data:` address, and is kept in `seen/`. It arrives as large as somebody gave it, or 1280 wide if it was wider."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Small pictures are good enough",
+        "does": "accept"
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
+  },
+  {
+    "number": 108,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/picture.md",
+        "line": "**The first look is full.** The parts lie close around the middle and fill the picture, so that there is more colour than empty paper. Each has its name, and all but the smallest have their sentence, on a phone too."
+      }
+    ],
+    "text": "The first picture of a project shows its parts as circles, each with a name and a sentence. On small phones, and on a phone held sideways, about half of them have only the name, because the sentences don't fit at the present size of the letters.",
+    "seen": "Fine at 1200x864, 390x780 and 430x932. On smaller phones it fails: at 360x640 and at 320x568, and on a phone held sideways (844x390), Website and Mechanics have only their name, so with Readme three of the six parts have no sentence. Only the smallest may lack it.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Fine, on small screens as many sentences as fit are enough",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/picture.md",
+            "old": "all but the smallest have their sentence, on a phone too.",
+            "new": "all but the smallest have their sentence, also on a phone from 390 by 780 that is held upright. On a smaller one, or one held sideways, as many have it as there is room for, and the others have it when somebody comes closer."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Show all the sentences there too, in smaller letters",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/picture.md",
+            "old": "all but the smallest have their sentence, on a phone too.",
+            "new": "all but the smallest have their sentence, on every phone too, from 320 wide and also held sideways. Where there is little room, the letters of the sentences are smaller."
+          }
+        ]
+      }
+    ],
+    "state": "settled",
+    "answer": "a",
+    "job": 48
   }
 ]

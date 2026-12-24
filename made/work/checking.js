@@ -24,6 +24,7 @@ export function checking(t) {
   }
 
   async function checkMessage(plan, piece, builds) {
+    if (piece.missed) return say.missed({ thing: plan.cfg.parts && piece.part !== '*' ? `the part ${piece.part} of ${plan.project.name}` : plan.project.name, how: await howToStart(plan, builds), lines: piece.lines, known: piece.known, limits: piece })
     return say.check({ thing: plan.cfg.parts && piece.part !== '*' ? `the part ${piece.part} of ${plan.project.name}` : plan.project.name, how: await howToStart(plan, builds), lines: piece.lines, limits: piece })
   }
 
@@ -45,6 +46,7 @@ export function checking(t) {
       // The worker's folder goes away. From now on a picture is the one that was kept.
       for (const answer of job.answers) answer.picture = pictures[answer.number] ?? null
     }
+    else if (state[0] === 'done' && job.piece?.missed && job.answer) return state
     else if (state[0] === 'done') state = ['failed', `It has answered no line.${job.answer ? ` It said: ${job.answer.slice(0, 400)}` : ''}`]
     const rest = job.lines.length - job.answers.length
     if (state[0] === 'done' && rest) state = ['done', `${many(rest, 'line')} ${rest === 1 ? 'wasn\'t' : 'weren\'t'} tried.`]
@@ -67,8 +69,9 @@ export function checking(t) {
         await guarded(job, async () => { await topUp(job, piece => checkMessage(plan, piece)); await finish(job, job.stopped ? stateOf(job, { how: 'stopped' }) : await check(job), job.tests ? { tests: job.tests } : {}) }, free)
       }))
       if (sorter) spare(sorter)
-      if (sorter && !work.stopped) await t.sorting(work, sorter, jobs.flatMap(job => (job.answers ?? []).map(answer => ({ ...answer, part: job.part }))), { before, tests: jobs[0]?.tests })
-      await t.settleSaid()
+      // Of somebody who looked for what was missed, only what isn't true is new.
+      const found = jobs.flatMap(job => (job.answers ?? []).map(answer => ({ ...answer, part: job.part }))).filter(answer => !plan.input.missed || answer.answer === false)
+      if (sorter && !work.stopped && (found.length || !plan.input.missed)) await t.sorting(work, sorter, found, { before, tests: jobs[0]?.tests })
     }
   }
 

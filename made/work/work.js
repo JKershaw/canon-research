@@ -115,7 +115,6 @@ export async function service({ keeper, place: given, home: homeGiven, shelf, wi
       return mine[name](input)
     }
     const answer = await keeper.do(name, input)
-    if (name === 'answer' || name === 'decide') await work.settle()
     return answer
   }
 
