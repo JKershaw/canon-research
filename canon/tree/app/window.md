@@ -2,7 +2,8 @@
 
 Where somebody reads a description, changes it, and sees how far it is true.
 
-- **[The picture](picture.md)** fills the window when a project is opened, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is. A description of one page opens with its words.
+- It has two views of the same project: the **[plain view](window/plain.md)**, with lists and text, which it opens with, and **[the picture](picture.md)**. One switch goes from one to the other and stays at the same place.
+- In the picture view, the picture fills the window, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is.
 - **Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.
 - **The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light.
   - For example: "App is built. Open it.", "Three things are yours to decide. Look at the first one." or "You changed three lines since this was built. Build it again." The button goes there, and to the next one.
@@ -58,7 +59,7 @@ In a folder that has software and no description, it says that first, and that n
 
 ## How it looks
 
-It looks as the pack [Quiet tool](../packs/quiet-tool.md) says. The picture is the book, and the window is its margin. Like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.
+It looks as the pack [Quiet tool](../packs/quiet-tool.md) says, in both views, with the same signs, colours and words. In the picture view the picture is the book, and the window is its margin. That one is like this, each wide and on a phone: [just opened](window/open.jpg), [a line that isn't true](window/read.jpg), [on the workbench](window/light.jpg), [the project's name pressed](window/menu.jpg) and [an empty folder](window/empty.jpg). They are drawings with invented data. Where they differ from the words here, the words win.
 
 - The margin has the colour of the part that somebody is in, as the picture gives it, only softer, and that of sand at the whole.
 - From the top there is the project's name, the way back and where one is, one sentence, and the button. **Find**, **Say it** and **Is it clear?** are at the bottom, and work that is going on is above them.
@@ -73,5 +74,7 @@ All of this is firm.
 - It is a folder of plain files with an `index.html`, which any server can serve at any address. It knows the project only through [Asking and doing](service.md), over the network, with the secret word that stands behind the `#` in its address. It keeps the word for as long as the tab is open, and takes it out of the address.
 - The [picture](picture.md) lies beside it in `picture/` and the [workbench](workbench.md) in `workbench/`. It uses them as they are. They aren't in its own folder, because the server puts them there.
 - If the app has ended, the window says so, and what to type, and goes on by itself when it is back.
+- An answer that isn't from the app counts as none. With WebContainers, an address whose program is busy or gone answers with a web page and the status 200. Then the window goes on trying, and only after 5 seconds without an answer does it say quietly, where it says how things stand, that Canon isn't answering. It never shows the words of a program's error, such as "Unexpected token".
+- A message never lies over a button or over the sentence that tells the next step, on a phone either. The same message isn't shown twice, but once, for as long as it holds.
 - Beside `project.json` it is [a copy to show](window/copy.md).
 - A page, a note or an answer is shown as text. Nothing in it can run.

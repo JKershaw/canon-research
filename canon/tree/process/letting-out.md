@@ -14,6 +14,6 @@ Before:
 
 After:
 
-- Somebody gets it from its public address on a computer that has never had it, uses it once for what it is there for, and gets rid of it again.
+- Somebody gets it from its public address on a computer that has never had it, uses it once for what it is there for, and gets rid of it again. If it is meant for several kinds of places, that is done in each of them, and a pretended one doesn't count.
 - Everything that needs a key or a setting on the server is pressed there once. It worked before with other keys, and that says nothing about these.
 - What the owner finds in the first ten minutes goes to [Faults](faults.md), and so does the question why nobody found it before.

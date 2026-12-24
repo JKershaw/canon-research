@@ -68,4 +68,4 @@ This part also makes the package that people install. `node pack.js FOLDER` puts
 
 - `package.json` has the name `canon-app`, the licence MIT of "The Canon authors" from 2026, no dependencies, and the command `canon`, which is this part.
 - The folders `keeper/`, `work/`, `window/`, `picture/` and `workbench/` are the other parts, copied in unchanged. No part holds a copy of another before that. `canon/` holds Canon's own pages with the shelf of packs, and what is known about them from `.canon/`, as far as a git repository gets it.
-- With WebContainers, `canon` stays until it is ended, as [Work](work.md) says. If there is a `PORT` in the environment, it listens there.
+- With WebContainers, `canon` stays until it is ended, as [Work](work.md) says. If there is a `PORT` in the environment, it listens there. It opens its window there as everywhere, by handing the whole address to `xdg-open`, also when it wasn't started from a terminal. Whoever shows the window there sees that something listens on a port, but learns the secret word only in this way, and without it the window isn't let in.

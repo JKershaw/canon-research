@@ -3,7 +3,7 @@
 Canon on your own computer: read and write a description, have it built and checked, and see what isn't true yet.
 
 - Installing it gives one command, `canon`. In a folder with a description, `canon` opens a **[window](app/window.md)** in the browser.
-- The window opens on **[the picture](app/picture.md)** of the whole project.
+- The window shows the project in two ways: **[plainly](app/window/plain.md)**, as lists and text for every day, and as **[a picture](app/picture.md)** of the whole, for looking around.
 - What waits for the owner is on **[one list](app/work/decide.md)**, with the changes already written. What somebody notices while they use the software, they **[say in their own words](app/work/say.md)**.
 - Building, trying and building again can be ordered as **[a whole round](app/work/round.md)**, within one amount of money.
 - Any page can be put on the **[workbench](app/workbench.md)** and held to the light: what would others make of these words, and is that what is really there?
