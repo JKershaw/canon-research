@@ -12,6 +12,8 @@
 | Telling somebody that a line needs a second look, by somebody else | Once | Since 1.3, `canon check --missed` |
 | Finding the other pages that a change makes wrong | Twice in two days, both times after the release. One page said that something works now, another still said that it doesn't, and the software showed the old words to its users | No. It could: whoever changes a line is shown the lines elsewhere that speak of the same thing |
 | Letting it out, and trying it again where people use it | At every release | No, and it shouldn't. Each project does that in its own way |
+| Trying a release with somebody's real project before letting it out | Once so far, with 1.4. It found a broken table that 335 hidden tests hadn't, because all of them use small examples | No. It could ask for it, and remember whether it was done |
+| Finding out what a service outside allows, and writing it on a page | Once, and wrong at first. A page said that the service refuses something, from an error message and a search. The service's own page said something else, and it was read only after the owner had met the error a second time | No. A page can't tell what was read at its source from what somebody concluded. It could name the source and the day |
 | Writing down what it cost and what came of it | Every time | In part. It knows what each piece of work cost |
 | Mending the app when it stood in its own way | Five times | It was at fault each time, and each is on the pages now |
 
