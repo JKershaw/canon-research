@@ -58,7 +58,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `move`, `remove` | `{ page, [to], [try] }` | Renames a page or moves it into another one, or throws it away. Answers `{ changed }`, the pages whose links it changed. With `try` it only says so. The first page, and one that `canon.json` names for a part, can't be thrown away: that is refused as `bad_input`, and it says why |
 | `back` | `{ page, when }` | Puts back a version of a page |
 | `use` | `{ [part], [number], [round], [before], [day], [pages] }` | Puts an earlier build in use: the one that was in use before, or the one with this number. With `round`, all builds of that round together, and with `before` everything that was in use before it. With `day`, everything that was in use at the end of that day. With `pages`, the pages that it was made from as well |
-| `answer` | `{ part, line, [text], … }` | If the line with this number has another text now, it is refused as `changed`. `accept: WHY` accepts the line with this number, `mend: true` says that the software is wrong, and `is: true` or `false`, with `[saw]`, is somebody's own answer |
+| `answer` | `{ part, line, [text], … }` | If the line with this number has another text now, it is refused as `changed`. `accept: WHY` accepts the line with this number, `is: true` or `false`, with `[saw]`, is somebody's own answer, and `mend: true`, also with `[saw]`, says that the line isn't so because the software is wrong. `mend: true` can come alone or together with `is: false`, and means the same both times |
 | `decide` | `{ number, answer, [changes] }` | Answers one of the things to decide |
 | `pack` | `{ name, [parts], [keep], [from], [update] }` | `keep: true` puts it on the pages of these parts and copies it here, and `false` puts it there as not wanted. `from` is the place to get it from |
 | `new` | `{ sentence }` or `{ pages: true }` | Makes the first page, or takes over the pages that lie loose in this folder |
@@ -83,6 +83,6 @@ What is in `offer`, `start`, `stop`, `open`, `close`, `share`, `visit` and `choo
 
 ## An offer
 
-Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light` or `explain`, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
+Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
 
 The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes }], dollars, minutes, last, needs, says }`. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.

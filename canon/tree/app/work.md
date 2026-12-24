@@ -27,7 +27,7 @@ All of this is firm.
 
 All of this is firm.
 
-`node work/app.js PLACE [BRANCH]` is the app for one project. It finds its Keeper beside it, in `../keeper/`, writes its file in `running/`, and ends by itself as described above. If two are started at once, the second one sees that file and ends. A command, and `visit`, start it in the background, and wait until `find` finds it.
+`node work/app.js PLACE [BRANCH]` is the app for one project. It finds its Keeper beside it, in `../keeper/`, writes its file in `running/`, and ends by itself as described above. If two are started at once, the second one sees that file and ends. A command, and `visit`, start it in the background, and wait until `find` finds it. If the one that is running is another version, as after an update, it is ended and the new one takes its place. While it has work going on, it stays until that is finished, and whoever asks for something is told so and what to do, and nothing is done halfway between the two.
 
 `import { service, find } from './work.js'`
 
