@@ -41,3 +41,13 @@ The last one had been there since the first version, and none of the three befor
 Both had asked for a list, so it got a page of its own, 25 lines long, and `canon build` made a small app from it in 17 minutes for $3.61, with one builder. It saves by itself, has boxes to tick, and keeps plain Markdown files. Its builder tried it in the real runtime and wrote down what the pages had left out: nobody puts it in.
 
 One thing they reported wasn't there. The buttons had become smaller after they had opened a program with a page. That was the pretended phone: Chromium stops being one when a page from another site appears inside. So one more thing to ask about every finding is whether the place where it was tried made it.
+
+## The fifth, with an app that passed everything
+
+24 December 2026. The next version of the Canon app had passed all of its 303 hidden tests. Before it went out, somebody who had never seen it got it on a computer of their own with seven wishes. Among them were to write down an idea and learn what it would cost, to understand a project that a friend had sent, and to decide something in it. They got all seven, in about five minutes for $1.77, and found twelve things that they stumbled over.
+
+- **One was a fault that no test had looked for.** They chose an answer from the list of things to decide, and were told that the page had changed and that they should look again. They looked, chose the same, and were told the same. The new words were on the page already, because somebody had written them there earlier. The app only knew that the old words were gone.
+- **Two were missing from the pages.** Nothing on the first screen said how to begin something new. And they didn't dare to press "Build", because nothing said that it would ask before it cost anything.
+- **Some were small:** a sum that didn't add up, a complaint before anything was typed, and signs that vanished too early.
+
+The app had been put together from Canon's own project, and that showed one more thing, before the stranger came: what is known about a project that is checked often had grown to 184 MB, most of it old copies and pictures. No line of the pages had said what may be thrown away. Now one does.
