@@ -1,0 +1,64 @@
+# Working on Canon now
+
+For whoever makes the next change. It was true on 24 December 2026, with Canon app 1.4.0. If something here is wrong, mend it in the same commit as your change.
+
+## What is current, and what is history
+
+| Where | What |
+| --- | --- |
+| [`canon/tree/`](canon/tree/canon.md) | The pages, 58 of them. They are the source. [`canon/canon.json`](canon/canon.json) says which page is which part |
+| [`made/`](made/) | What was built from them: `keeper`, `work`, `window`, `picture`, `workbench`, `app` (the command) and `website`. Don't mend it by hand. Each part's `NOTES.md` is from its builder |
+| `.canon/` | Canon's own record of what was built, tried and decided. Its big files aren't in git |
+| `docs/` | The public site. `docs/canon-app.tgz` is what people install, `docs/demo/` the demo. **A push to `main` publishes it** |
+| `research/`, `lab/`, `archives/`, `CANON.md`, `VISION.md`, the rest of `canon/` | The research. `CANON.md` describes an earlier engine and not the app. Keep it as it is |
+
+How to say things to a builder or a checker is on [What to say](canon/tree/process/messages.md). [Checking](canon/tree/process/checking.md), [Faults](canon/tree/process/faults.md) and [Letting it out](canon/tree/process/letting-out.md) say how the work goes.
+
+## Package it and open it
+
+You need Node 22 or later. This writes only to a new folder:
+
+```bash
+T=$(mktemp -d) && node made/app/pack.js $T/pkg && (cd $T/pkg && npm pack --silent --pack-destination ..) && npm install --prefix $T/inst $T/canon-app-1.4.0.tgz && export PATH=$T/inst/node_modules/.bin:$PATH CANON_HOME=$T/home && canon --version && cmp $T/canon-app-1.4.0.tgz docs/canon-app.tgz && echo "the same as the public one"
+```
+
+`CANON_HOME` keeps it apart from a Canon that you use yourself. In the same terminal, `canon` opens the window for the folder that you are in. `CANON_NO_BROWSER=1` only prints the address. `canon stop --all` ends it.
+
+## Change something
+
+1. **Work in a copy:** `git clone . ../canon-copy && cd ../canon-copy`.
+2. **Change the page,** in the window or with an editor. `canon changes` shows the old and the new words.
+3. **Have it built:** `canon build PART --max DOLLARS`. It says first what it can cost, and asks. Without a terminal it can't ask, and needs `--yes`. In a fresh checkout it also wants `--replace`, because it can't know there that the files are its own.
+4. **Have it checked** by somebody who didn't build it: `canon check PART --max DOLLARS`, then `canon status` and `canon decide`.
+5. **Go back** if it is worse: `canon use PART` puts the build before in its place, and `canon back PAGE DAY` the words of that day.
+6. **Bring it over:** commit the pages, `made/` and `.canon/` together in the copy. Then, in the first folder, `git pull ../canon-copy BRANCH`.
+
+Building and checking are done by an AI and cost money. `--worker COMMAND --trust` takes a stand-in instead, which costs nothing. [Workers](canon/tree/app/work/workers.md) says what it gets and has to give back. If a line isn't true, or the worker can't tell, `canon check` ends with 1.
+
+Two things about going back:
+
+- What earlier builds made isn't in git. From a fresh checkout, take the files from a commit: `git checkout COMMIT -- made/FOLDER` (the part `command` lies in `made/app/`). 1.3 is `6feee93`, and `git show 6feee93:docs/canon-app.tgz` is its package.
+- A fault, found on 24 December 2026 and not mended: if somebody has replaced the files of a part by hand, `canon use PART NUMBER` with the build that Canon still thinks is there says "is in use now" and changes nothing. All parts but the website are in that state, because of how 1.4.0 was put in place. Use git there.
+
+## What was tried, and what wasn't
+
+There are three kinds of checks, and none stands for another:
+
+- **Canon's own,** line by line, by an AI. The answers are in `.canon/answers.json`, and `canon status` shows them.
+- **The hidden tests of the app,** 335, by somebody who saw only the pages. They aren't in this repository, because no builder may see them. Ask the owner. (The "311 of 335" in the [README](README.md) is about another program, and the same number by chance.)
+- **The tests in `research/`.** They belong to their experiments and say nothing about the app. `made/app/test/` in the git history was replaced by the hidden tests.
+
+As it stands:
+
+- **1.4.0 is committed and in use.** `docs/canon-app.tgz` can be made again from this commit, the same to the byte, and the public address gives that file.
+- **Canon's record is older than the app.** 1.4.0 was built outside Canon and put in place by hand. The record ends with 1.3. Of the 636 lines that belong to a part or to the whole it says that 545 are true, one was accepted, 28 aren't true, 12 nobody could tell and 50 weren't tried. (The window counts all 1,052 lines on all pages.) It also says that four parts have changed since they were built, and three perhaps. 1.4.0's builder says that 26 of the 28 are mended. Canon hasn't had that looked at, so nobody should call them true. `canon adopt` would only make the message go away.
+- **Two decisions are open,** 43 and 46 in `canon decide`.
+- **The site has the words of 1.3** on three pages: `app/service.md`, `app/window.md` and `app/window/plain.md`. `node canon/site.mjs made/website/index.html docs/index.html` would bring them up to date.
+- **The three bakeries** in `docs/bakery/` differ from those in `made/website/bakery/`, on purpose. `docs/` has the ones that count, as the page about the [example](canon/tree/website/example.md) says.
+- **`made/app/NOTES.md` says version 0.1.0.** The number is `VERSION` in `made/app/pack.js`.
+- **`app/picture.json`,** the example for the picture, has the words of three pages as they were before 1.4.
+- **Nobody has tried** the app on Windows, on a Mac, in Safari or Firefox. Its owner has used it on a phone.
+
+## Ask the owner first
+
+About money for an AI's work, a push to `main`, a new version, anything that is sent to other projects, and the two open decisions. The package says MIT, but this repository has no licence file, and that is the owner's to decide as well.

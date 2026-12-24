@@ -1,4 +1,8 @@
-# Working on Canon research
+# Working on Canon
+
+This repository holds two things. The **Canon app** is what is used now: pages in `canon/tree/`, built into `made/`, published from `docs/`. To change it, start with [Working on Canon now](WORKING.md), and you need nothing else to begin. The **research** is what led there. The rest of this page is about how we do that, and its rules about evidence, licences, private things and hidden tests hold for the app too.
+
+## The research
 
 This is an experimental research repository, not a production platform. Read README.md, research/methodology.md and the relevant experiment record before working. Keep experiments bounded and the core minimal. Do not add an orchestration system, DSL, database or model runtime without a measured need.
 
