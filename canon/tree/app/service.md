@@ -83,6 +83,6 @@ What is in `offer`, `start`, `stop`, `open`, `close`, `share`, `visit` and `choo
 
 ## An offer
 
-Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
+Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `everything`, `new` and `change`, which choose for these parts whether they are made anew or changed, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
 
 The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes }], dollars, minutes, last, needs, says }`. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.

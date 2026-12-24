@@ -16,7 +16,7 @@ What belongs to a person and not to a project is in `~/.canon-app/`, or where `C
 - `settings.json`: `{ workers, messages }`, which goes before what a project says about workers
 - `agreed.json`: which commands somebody has agreed to run, and where
 - `places.json`: for each project the port of the app and those of its parts, and its budget as `{ dollars, since }`
-- `running/`: one file for each project that is open, `{ place, pid, address, word }`
+- `running/`: one file for each project that is open, `{ place, pid, address, word, version }`, with the version that it was when it started, because an update changes the files under a running app
 - `repositories/`: the copies of repositories, and `packs/`, the packs that were taken from elsewhere
 
 `canon.json` holds, each of them optional:
@@ -60,7 +60,7 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
 ## What needs building and checking
 
 - A part needs building when it never was, or when one of its pages or a pack that it was made with has changed since, whether a page names it or the builder chose it. A pack that was only taken from the shelf, and is in no page yet, is an exception: when a new version of the app brings another one, the app says so and leaves the part as it is.
-- **Changed or made anew.** When no more than a third of a part's lines are new, changed, gone or marked with `mend` since the build in use, building it means that a worker gets what is in use, with the old words and the new ones of these lines, and [changes it](../../process/faults.md#mended-or-built-again). Otherwise it is made from nothing. So it is when a pack has changed, when the old words can't be had any more, or when it was changed that way five times in a row, because only making it anew shows whether the pages still say everything. If nothing has changed and somebody wants it built all the same, it is made from nothing too. A person can always choose the other way, and sees what each may cost. What was changed becomes a build of its own like any other, and can be put back.
+- **Changed or made anew.** When what is new, changed, gone or marked with `mend` since the build in use is no more than a third of the lines that the part has now, building it means that a worker gets what is in use, with the old words and the new ones of these lines, and [changes it](../../process/faults.md#mended-or-built-again). Otherwise it is made from nothing. So it is when a pack has changed, when the old words can't be had any more, or when it was changed that way five times in a row, because only making it anew shows whether the pages still say everything. If nothing has changed and somebody wants it built all the same, it is made from nothing too. A person can always choose the other way, and sees what each may cost. What was changed becomes a build of its own like any other, and can be put back.
 - When a line was only changed to say what the software does already, it needs checking and not building. The app asks which of the two it is, if somebody changes a line that isn't true. If it is this, the page as it is then goes into `also_fits` of the build. A page has changed since if its hash is neither there nor in `made_from`.
 - An answer that says `mend` makes its part need building, until the next build.
 - When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.
