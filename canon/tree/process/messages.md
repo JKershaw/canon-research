@@ -68,7 +68,7 @@ For somebody with a phone, the third sentence is: "You have it on your phone, on
 >
 > Put together what has the same cause. For each, find out what has to change. If the page says it clearly, nothing on the page does, and the software only has to be mended or built again. Otherwise it is a line on a page, a line on the page about how the parts meet, or a pack if every project of this kind would run into it. Whoever tried it may be wrong as well: say so if you think that. Write the rule and not the one case, and write what somebody sees or gets, not how to do it.
 >
-> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, the old words and the new ones with their page, and two or three answers to choose from. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.
+> For each thing give one or two plain sentences that somebody understands who hasn't read the pages, and two or three answers to choose from. With each answer that would make the page say something else, give the old words and the new ones with their page. Two answers that mean different things need different words, and an answer that the page says already needs none. What the owner has said already, and what makes no difference to anybody, isn't on the list. If somebody has only asked something, answer it in two sentences and name the page. Don't change the pages.
 
 The same message does for what somebody has [said in their own words](../app/work/say.md), with that alone as the findings.
 
