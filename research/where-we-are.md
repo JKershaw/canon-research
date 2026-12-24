@@ -34,5 +34,6 @@ Canon can hold a real program. A program with thirteen parts was built from page
 1. **Use the app for our own work.** The large program is still kept by hand beside it. Until the app keeps it, we improve something that we don't use ourselves.
 2. **Put the stranger with a wish into the app.** It has found more that matters than anything else, and it costs a dollar or two.
 3. **Try it in the real place before letting out,** as a step that the app asks for and remembers, and not as a sentence that somebody has to think of.
-4. **Do less for small things.** Build once, check only what changed, and mend rather than build again. Then repeat the comparison with simply asking.
-5. **The large test:** the whole large program from nothing, by an AI that has seen none of this, with only the app and the pages. We count each time that somebody has to step in.
+4. **When a line changes, show the others that speak of the same thing.** Twice in two days a page went on saying the opposite of a new one, and the software told its users so.
+5. **Do less for small things.** Build once, check only what changed, and mend rather than build again. Then repeat the comparison with simply asking.
+6. **The large test:** the whole large program from nothing, by an AI that has seen none of this, with only the app and the pages. We count each time that somebody has to step in.

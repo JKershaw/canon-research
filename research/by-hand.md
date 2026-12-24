@@ -10,6 +10,7 @@
 | Hidden tests: having them written, running them, and finding out whether the test or the software is wrong | At every release. In one case 22 of 24 failed tests were wrong themselves, in another 15 of 20, and in a third 10 of 21 | No |
 | Looking at the old and the new version side by side | At every release | No. It keeps both, but doesn't show them together |
 | Telling somebody that a line needs a second look, by somebody else | Once | Since 1.3, `canon check --missed` |
+| Finding the other pages that a change makes wrong | Twice in two days, both times after the release. One page said that something works now, another still said that it doesn't, and the software showed the old words to its users | No. It could: whoever changes a line is shown the lines elsewhere that speak of the same thing |
 | Letting it out, and trying it again where people use it | At every release | No, and it shouldn't. Each project does that in its own way |
 | Writing down what it cost and what came of it | Every time | In part. It knows what each piece of work cost |
 | Mending the app when it stood in its own way | Five times | It was at fault each time, and each is on the pages now |
@@ -18,4 +19,5 @@
 
 - **A stranger with a wish belongs in the app.** Somebody writes three wishes, or takes those that the app suggests from the pages, and gets back who got what and where they had to guess. That would be the next thing to build.
 - **We should use our own app for our own work.** The larger program ought to be kept by it, before somebody new builds it from nothing.
+- **A change has to look around.** A page that was right becomes wrong because of a change on another one, and nobody who works on the change reads it. Checking every line against every other is dear. Looking only for what speaks of the same thing isn't.
 - **Hidden tests cost more than they look.** About half of what they report is their own fault, and somebody has to find out which half. They still caught real faults at each release, so we go on. But for a small project the lines and a stranger may be enough.
