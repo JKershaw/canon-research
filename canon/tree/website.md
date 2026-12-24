@@ -4,7 +4,7 @@ One page that explains Canon to somebody who has never heard of it and shows it 
 
 - A visitor who reads only the first screen can say what Canon is.
 - On a computer, the introduction and the working example are both in view as soon as the page opens, down to a window of 1280 by 800. The visitor can add a line and see the website change without having scrolled. On a phone the example comes straight after the introduction.
-- It has five parts, in this order: the introduction, the [example](website/example.md), [try it](website/try-it.md), the [app](website/app.md) and the [explorer](website/explorer.md). A visitor can jump between them from anywhere on the page.
+- It has five parts, in this order: the introduction, the [example](website/example.md), [try it](website/try-it.md), the [app](website/app.md) and the [explorer](website/explorer.md), whose pages come from [a small command](website/site.md). A visitor can jump between them from anywhere on the page.
 - All of this is firm. The builder uses the wording below exactly, and adds only the short labels and messages that the controls need. Those follow [Plain words](packs/plain-words.md).
 
 Made with [Static page](packs/static-page.md), [Calm page](packs/calm-page.md) and [Plain words](packs/plain-words.md).
@@ -15,7 +15,7 @@ Heading: Canon
 
 > Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.
 >
-> You save the description. When you want to change the software, you edit the description and the AI writes all the code again.
+> You save the description. When you want to change the software, you edit the description, and the AI changes the code or writes it again.
 >
 > You need some text files and an AI that can write code. There is also an app that makes it easier.
 

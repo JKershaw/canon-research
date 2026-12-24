@@ -16,6 +16,7 @@ First find out why it came out wrong, and change what caused that. Only then is 
 
 - Find out first whether the test, or whoever checked, is wrong. They often are.
 - Write down the rule and not the one case, or only that case will come out right. Say what somebody sees or gets, and leave the way to do it to the builder.
+- **Before you add a line,** ask who would miss it if it weren't so, and whether somebody who never saw the fault could try it in one go. If nobody would miss it, or only you understand it, it is a note, and belongs into the record of the fault with its date and its story. Look as well for the line that the new one replaces.
 - If a line turns out to make no difference, take it out again. Otherwise the description slowly turns into the code.
 - When a fault comes and goes, compare the place where it was seen with another one. The place is often the cause, and then it shows what will happen to somebody whose computer is like that.
 
@@ -30,4 +31,4 @@ When a finished part takes the place of another one, whatever uses it is tried a
 
 Mending is for a few lines in software that is good otherwise, or for new and changed lines that are no more than a third of the part. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.
 
-Mending has cost a quarter to a third of building again so far. 42 changed lines of a large program cost $11.67, and building all of it about $45. It broke nothing that its builder or the tests noticed. Nobody knows yet how often one can mend before building it again would have been better.
+Mending once has cost between a quarter and three fifths of building again. It adds up: mending one large program through four releases, with what was new in them, cost as much as building all of it. Nobody knows yet how often one can mend before building it again would have been better.

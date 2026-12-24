@@ -1,6 +1,6 @@
 # Compare
 
-Asks several builds the same questions and shows where they differ. It is for step 2 of [Settling](../../process/settling.md).
+Asks several builds the same questions and shows where they differ. It is for step 2 of [Settling](../../canon/tree/process/settling.md).
 
 `node canon/compare.mjs QUESTIONS RUNNER BUILD...`
 

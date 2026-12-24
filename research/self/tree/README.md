@@ -23,9 +23,9 @@ We gave the text of the page to four AI models with no other information and ask
 
 ## Four tools
 
-[Build](../../../canon/tree/mechanics/tools/build.md), [Compare](../../../canon/tree/mechanics/tools/compare.md) and [Site](../../../canon/tree/mechanics/tools/site.md) replace scripts we had written by hand. Each was built twice from its page, and all six builds passed [checks](tools/check.mjs) written before they were run. The first of each is in `canon/`. Site made the current website, Build sent the requests for websites 5 and 6, and Compare gave the same 264 answers as [our own script](../../settling/errands/ask.mjs) in the [settling trial](../../settling/README.md).
+[Build](../../tools/build.md), [Compare](../../tools/compare.md) and [Site](../../../canon/tree/website/site.md) replace scripts we had written by hand. Each was built twice from its page, and all six builds passed [checks](tools/check.mjs) written before they were run. The first of each is in `canon/`. Site made the current website, Build sent the requests for websites 5 and 6, and Compare gave the same 264 answers as [our own script](../../settling/errands/ask.mjs) in the [settling trial](../../settling/README.md).
 
-[Engine](../../../canon/tree/mechanics/tools/engine.md) came later, for the [engine trial](../../engine/README.md). Its page was rewritten three times after we saw it run, and each time it was built again from the page. The last time, two builders each wrote it once, and both passed [its own checks](tools/check-engine-3.mjs) first time. One of them is in `canon/`.
+[Engine](../../tools/engine.md) came later, for the [engine trial](../../engine/README.md). Its page was rewritten three times after we saw it run, and each time it was built again from the page. The last time, two builders each wrote it once, and both passed [its own checks](tools/check-engine-3.mjs) first time. One of them is in `canon/`.
 
 ## Three real bakeries
 

@@ -1,6 +1,6 @@
 # Engine
 
-Writes the description of an existing project, and spends a budget on finding out what the description still leaves out. It does the [Settling](../../process/settling.md) steps by itself.
+Writes the description of an existing project, and spends a budget on finding out what the description still leaves out. It does the [Settling](../../canon/tree/process/settling.md) steps by itself.
 
 `node canon/engine.mjs FOLDER`
 

@@ -12,4 +12,5 @@ How to cut large software into parts that are built apart from each other.
 - With stand-ins, all parts can be built at the same time, and the order doesn't matter. That saves time and not money: a team costs more than one builder who makes the parts one after the other, as [Building agent](../../packs/building-agent.md) says. Cutting pays when the whole is too large for one, and later, when only one part has to be made again.
 - A part that another one shows or works with all the time is better built first. Whoever makes the other one then gets the finished one to try with, and doesn't change it. That is worth the wait when the two have to look like one thing.
 - When a part is built again, it may be quite different inside. If another part notices, a line is missing on the page about how they meet.
+- **Whoever mends a part and lets another part use something new of it says so,** and it goes onto that page before it goes out. A program can list what the parts call of each other, and show which of it the page doesn't name.
 - When that page changes, build again the parts that offer or use what changed, and check the others.
