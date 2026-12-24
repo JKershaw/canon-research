@@ -22,8 +22,9 @@ What builders often don't know:
 - An iPhone enlarges the whole page when somebody types into a field with letters under 16.
 - The browser's bar comes and goes while somebody scrolls, so "as high as the screen" changes. `100dvh` follows it, and `100vh` doesn't. The space for the phone's own bar is `env(safe-area-inset-bottom)`, and needs `viewport-fit=cover`.
 - On an iPhone the keyboard lies over the page and doesn't make it shorter. `visualViewport` tells how much is left.
+- When something opens under a finger that is held, lifting that finger can press what lies there by then. It happens now and then, and more often when the phone is busy.
 - Safari can delete what a page has saved when nobody has used it for seven days. Something that matters isn't kept only there.
 
 Try it at 320 by 568, 390 by 844 and 844 by 390, with touch in place of a mouse and with letters twice as large. Do the whole of what somebody came for, and don't only look at the first screen. A browser on a computer can pretend to be a phone, and finds most faults. Chromium stops pretending as soon as the page shows a page of another site inside it, and says from then on that it has a mouse, so tell it again (seen in December 2026). It has no thumb, no keyboard that covers things, and isn't Safari, so let a real phone use it once.
 
-The four facts are from December 2026, from what others have published. We haven't tried them on a real iPhone.
+The one about a held finger we have seen ourselves, in Chromium in December 2026. The other four are from the same month, from what others have published, and we haven't tried them on a real iPhone.

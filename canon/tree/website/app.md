@@ -3,7 +3,7 @@
 Shows what the [Canon app](../app.md) looks like, and says how to get it.
 
 - **Demo** opens the folder `demo/` next to this page. That is the app itself, as [a copy to show](../app/window/copy.md), with Canon's own description open in it as it was on the day the website was published.
-- What has to be typed can be copied with one press.
+- The command that installs the app and the one that starts it can each be copied with one press. The one that removes it is only there to read.
 
 ## Wording
 

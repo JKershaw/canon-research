@@ -49,6 +49,29 @@ The app in use doesn't have that fault. The team had been given a finished pictu
 
 The same check found that the app sets aside the whole limit for each piece of work, so that $36 weren't enough to check six parts that cost about two dollars each.
 
+## Changing what is there, and not making it anew
+
+Since December 24, 2026, the app has a part changed when no more than a third of its lines are new, changed or wrong. A worker gets what is in use, with the old and the new words. Two parts have been through it so far.
+
+| | Made anew | Changed | Not true before | Not true after |
+| --- | --- | --- | --- | --- |
+| A small app for notes | $3.61, 17 minutes | $2.17, 13 minutes | 1 of 16, and 7 lines had changed | 1 of 17, in a rarer case |
+| Canon's own website | $2.46, 17 minutes | $1.39, 6 minutes | 2 of 60 | 1 of 60, where the page wasn't clear |
+
+Both times all other lines were still true. So for a few lines it costs a little more than half, and it doesn't lose what was good. How a part looks after five changes in a row, nobody has seen yet. The app makes it anew then.
+
+We had to step in three times. The app took for granted that the software does already whatever an answer writes onto a page. It couldn't change a part of which it didn't know what it was built from. And after it had been told, it forgot what had been seen before. Each is on the pages now.
+
+## Canon goes down its own lines
+
+On the same day the app tried every line of Canon's own description on itself, for $29.79 in about two and a half hours. 467 of 515 lines were true, 29 weren't, and 19 nobody could tell. 270 hidden tests had passed on the same version.
+
+- Two of the 29 were crashes. Whoever reported something that the page says already got an error each time, and so did whoever asked for the list of decisions while a round was waiting. The tests hadn't tried these two together.
+- Six showed that the page was unclear, or that two lines contradicted each other. The app asked about them, with the words that it would write, and most went onto the pages as it had written them.
+- The rest were small faults, mostly about a phone or about something that fails halfway.
+
+It took two goes and $9.99 to mend them.
+
 ## Tests that are tried on the real thing first
 
 In December 2026 something was going to be built that has to do what an existing program does. Whoever wrote the hidden tests for it was asked to try them on that program first, through a small stand-in with the same calls. 14 of the first 55 tests failed there, because they had guessed wrong about the real thing, and were mended. In the end there were 183 tests, for $4.83 in 42 minutes, and all were right on the real thing. Then the stand-in was broken in 35 places, and the tests noticed each.
@@ -56,6 +79,8 @@ In December 2026 something was going to be built that has to do what an existing
 Without that, about a quarter of the tests would have called something right wrong. That is close to what happened to [the two builds above](#one-builder-and-a-team), where nothing real was there to ask, and 24 of the 49 tests that failed were wrong.
 
 The same person listed about thirty things that the pages didn't say. Somebody who has to write a test asks more exactly than somebody who reads.
+
+Then somebody else built the first version from the pages alone, in two hours, for $31.63. 148 of the 155 tests for it were right at the first try. Two of the other seven came from one line that could be read in two ways, and one from something that the pages didn't say. In the existing program's own tests, which the builder had to try things with, 1,521 of 1,628 passed. It is the largest thing so far that somebody built in one go, and what helped most is that there was something real to ask whenever the pages were silent.
 
 ## Which packs a builder takes
 
