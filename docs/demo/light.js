@@ -20,7 +20,7 @@ export function openBench(side, page, thing) {
 }
 function lit(lines) {
   now.lit = !!lines?.length
-  P.show(lines?.length ? lines.map(line => ({ page: now.page, line })) : [])
+  P?.show(lines?.length ? lines.map(line => ({ page: now.page, line })) : [])
 }
 export function closeBench(side) { if (!now) return; if (now.lit) P?.show(); now = null; side.replaceChildren() }
 export function showOnBench(thing) { if (now) { now.thing = thing; if (now.b) now.b.show(thing) } }

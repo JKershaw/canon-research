@@ -1,6 +1,7 @@
 // Writing: the words of a page as plain text, and what isn't saved yet.
-import { S, can, pageOf, titleOf, lineOf, show, close, goTo, load, say, wrong, press, agree, back, margin } from './window.js'
+import { plainView, stillHere, S, can, pageOf, titleOf, lineOf, show, close, goTo, load, say, wrong, press, agree, back, margin } from './window.js'
 import { ask, act, link } from './api.js'
+import { editLine, savedPage, cancelPage } from './plain.js'
 import { h, add, changed, difference, merge, sha, upper, many } from './help.js'
 
 const KEY = 'canon-drafts ' + location.pathname
@@ -9,7 +10,7 @@ let mine = {}; try { mine = JSON.parse(localStorage.getItem(KEY)) || {} } catch 
 const put = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)) } catch {} }
 const unix = s => s.replace(/\r\n/g, '\n')
 
-function draftOf(page) {
+export function draftOf(page) {
   const p = pageOf(page), m = mine[page], theirs = typeof p?.draft === 'string' ? p.draft : null
   if (m && p && m.sent && Date.now() - m.sent > 3000) { // the app has it, and another window may have gone on with it
     if (theirs == null) { delete mine[page]; put(); return null }
@@ -24,13 +25,13 @@ export function drafts() {
   return [...ids].map(page => ({ page, d: draftOf(page) })).filter(x => x.d && x.d.text !== (x.d.base ?? ''))
 }
 let timer = {}
-function keep(page, d) { // on this computer at once, and in the app a moment later
+export function keep(page, d) { // on this computer at once, and in the app a moment later
   mine[page] = { ...d, sent: 0 }; put(); clearTimeout(timer[page])
   timer[page] = setTimeout(() => send(page), 600)
 }
 async function send(page) { const d = mine[page], text = d?.text; if (!d) return; try { await act('draft', { page, text }); if (mine[page]?.text === text) { mine[page].sent = Date.now(); put() } } catch (e) { if (e.code !== 'gone' && e.code !== 'out') wrong(e) } }
 export const fitting = () => { for (const p in mine) if (!mine[p].sent) send(p) }
-async function drop(page) { clearTimeout(timer[page]); delete mine[page]; put(); const p = pageOf(page); if (p) delete p.draft; try { await act('draft', { page, text: null }) } catch (e) { if (e.code !== 'not_found') throw e } }
+export async function drop(page) { clearTimeout(timer[page]); delete mine[page]; put(); const p = pageOf(page); if (p) delete p.draft; try { await act('draft', { page, text: null }) } catch (e) { if (e.code !== 'not_found') throw e } }
 
 function insert(text, sentence, rows) { // after the lines that it is about, or after the last point of the page
   const all = text.split('\n'), point = r => /^(\s*)([-*]|\d+\.)\s+/.exec(all[r] || '')
@@ -42,9 +43,10 @@ function insert(text, sentence, rows) { // after the lines that it is about, or 
   if (p) { const sign = /\d/.test(p[2]) ? parseInt(p[2]) + 1 + '.' : p[2]; all.splice(end, 0, `${p[1]}${sign} ${sentence}`); return { text: all.join('\n'), row: end + 1 } }
   all.splice(end, 0, '', sentence); return { text: all.join('\n'), row: end + 2 }
 }
-export function openEdit(page, { line, sentence, after = [], title, fits } = {}) {
+export function openEdit(page, { line, sentence, after = [], title, fits, row = null } = {}) {
   if (!can()) return
-  const p = pageOf(page); let d = draftOf(page), row = null
+  const p = pageOf(page); let d = draftOf(page)
+  if (plainView() && line != null && !sentence && !d && editLine(page, line)) return
   if (!d) d = { text: p ? unix(p.text) : `# ${title || titleOf(page)}\n\n`, base: p ? unix(p.text) : null }
   if (line != null) { const l = lineOf(page, line); row = l?.row; if (row && d.text !== d.base) { const w = (d.base || '').split('\n')[row - 1], i = d.text.split('\n').indexOf(w); if (i >= 0) row = i + 1 } }
   if (sentence) {
@@ -61,7 +63,7 @@ export const editView = {
     if (!can()) return h('p', 'This can’t be changed here.')
     let fits = d.fits
     body.dataset.dirty = ''
-    const ta = h('textarea.words', { 'aria-label': 'The words of the page', spellcheck: 'true', autofocus: true, value: d.text })
+    const inPlain = plainView(), ta = h('textarea.words' + (inPlain ? '.ta' : ''), { 'aria-label': 'The words of the page', spellcheck: 'true', autofocus: true, value: d.text })
     const what = h('div.what'), choice = h('div'), clash = h('div'), state = h('p.soft', { role: 'status' })
     const save = h('button.btn.main', { press: press(() => go()) }, 'Save')
     const untrue = list => list.some(c => c.row && p?.lines?.some(l => l.row === c.row && lineOf(page, l.number)?.answer === false && lineOf(page, l.number)?.accepted == null))
@@ -73,7 +75,13 @@ export const editView = {
       else if (!choice.firstChild) choice.replaceChildren(h('fieldset', h('legend', 'What do the new words say?'), ...[[true, 'What the software does already. It only has to be checked.'], [false, 'What it should do. It has to be built again.']].map(([v, t]) => h('label.pick', h('input', { type: 'radio', name: 'fits', checked: fits === v, on: { change: () => { fits = v; mine[page] && (mine[page].fits = v, put()) } } }), t))))
       return { list, ask }
     }
-    async function go(over) {
+    async function go() { // pressed twice, it is saved once
+      if (editView.now?.saving) return
+      const now = editView.now; if (now) now.saving = true
+      try { return await saveIt() } finally { if (now) now.saving = false }
+    }
+    async function saveIt() {
+      const here = stillHere()
       const { ask: needs } = look(), text = ta.value
       if (needs && fits == null) { choice.scrollIntoView({ block: 'nearest' }); choice.querySelector('input').focus(); state.textContent = 'Say first what the new words say.'; return }
       const back = pageOf(page)?.text?.includes('\r\n') ? text.replace(/\n/g, '\r\n') : text
@@ -82,11 +90,12 @@ export const editView = {
       clearTimeout(timer[page]); delete mine[page]; put(); const q = pageOf(page); if (q) delete q.draft
       act('draft', { page, text: null }).catch(() => {})
       delete body.dataset.dirty
-      await load().catch(() => {}); goTo(S.page === page && !isNew ? S.at : page); say(isNew ? 'The page is there now.' : 'Saved.')
+      await load().catch(() => {}); if (inPlain && !isNew) return savedPage(page, changed(d.base ?? '', text))
+      if (here()) goTo(S.page === page && !isNew ? S.at : page); say(isNew ? 'The page is there now.' : 'Saved.')
     }
     function both(e) { // somebody else has changed it, and neither version is lost
       const theirs = unix(String(e.text ?? pageOf(page)?.text ?? '')), together = merge(d.base ?? '', ta.value, theirs)
-      const take = (text, save) => { d.base = theirs; d.raw = String(e.text ?? theirs); d.text = ta.value = text; keep(page, d); clash.replaceChildren(); look(); if (save) return go() }
+      const take = (text, save) => { d.base = theirs; d.raw = String(e.text ?? theirs); d.text = ta.value = text; keep(page, d); clash.replaceChildren(); look(); if (save) return saveIt() }
       clash.replaceChildren(h('div.clash', { role: 'alert' }, h('p.say', 'Somebody else has changed this page in the meantime.'), h('p', 'Neither version is lost. This is what they changed:'), changed(d.base ?? '', theirs).slice(0, 12).map(difference),
         h('div.row', together != null && h('button.btn.main', { press: press(() => take(together, true)) }, 'Save both together'), h('button.btn' + (together == null ? '.main' : ''), { press: press(() => take(ta.value, true)) }, 'Save mine'), h('button.btn', { press: press(async () => { await drop(page); delete body.dataset.dirty; await load(); goTo(S.page === page ? S.at : page) }) }, 'Keep theirs')),
         h('p.soft', '“Save mine” replaces theirs, which stays under “As it was”. “Keep theirs” throws yours away.')))
@@ -95,9 +104,13 @@ export const editView = {
     ta.addEventListener('input', () => { d.text = ta.value; if (d.text === d.base) { drop(page).catch(() => {}); state.textContent = '' } else { keep(page, d); state.textContent = 'Not saved yet. It is kept, also when the window is closed.' } look() })
     ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'Enter')) { e.preventDefault(); save.click() } })
     look(); if (d.text !== (d.base ?? '')) state.textContent = 'Not saved yet. It is kept, also when the window is closed.'
-    if (row) setTimeout(() => { const all = ta.value, from = all.split('\n').slice(0, row - 1).join('\n').length + (row > 1 ? 1 : 0), to = all.indexOf('\n', from); ta.value = all.slice(0, from); ta.style.cssText = 'flex:none;height:0;min-height:0'; const y = ta.scrollHeight; ta.style.cssText = ''; ta.value = all; ta.setSelectionRange(from, to < 0 ? all.length : to); ta.scrollTop = Math.max(0, y - ta.clientHeight * .4) }, 30)
+    editView.now = { page, save: () => go(), words: () => ({ text: ta.value, base: d.base }) }
+    if (inPlain) {
+      const begin = () => { if (!ta.isConnected) return; const box = document.getElementById('plain'), all = ta.value, from = row > 1 ? all.split('\n').slice(0, row - 1).join('\n').length + 1 : 0; ta.style.height = '0'; ta.value = all.slice(0, from); const y = ta.scrollHeight; ta.value = all; ta.style.height = ta.scrollHeight + 3 + 'px'; ta.setSelectionRange(from, from); ta.focus({ preventScroll: true }); box.scrollTop = from ? box.scrollTop + ta.getBoundingClientRect().top - box.getBoundingClientRect().top + y - 140 : 0 }
+      document.getElementById('plain').addEventListener('filled', begin, { once: true })
+    } else if (row) setTimeout(() => { const all = ta.value, from = all.split('\n').slice(0, row - 1).join('\n').length + (row > 1 ? 1 : 0), to = all.indexOf('\n', from); ta.value = all.slice(0, from); ta.style.cssText = 'flex:none;height:0;min-height:0'; const y = ta.scrollHeight; ta.style.cssText = ''; ta.value = all; ta.setSelectionRange(from, to < 0 ? all.length : to); ta.scrollTop = Math.max(0, y - ta.clientHeight * .4) }, 30)
     const more = p && page !== S.project.first
-    return h('div.editor', clash, ta, h('div.under', h('div.row', save, h('button.btn', { press: back }, 'Look at the page'), h('button.link', { press: press(async () => { if (d.text !== d.base && !await agree({ title: 'Throw away what you wrote?', says: ['The page stays as it was.'], yes: 'Throw it away', no: 'Keep it' })) return; await drop(page); delete body.dataset.dirty; close(); margin() }) }, 'Don’t change it'), more && h('button.link', { press: () => show('move', { page }) }, 'Rename or move'), more && h('button.link', { press: () => show('remove', { page }) }, 'Throw the page away')), state, choice, what))
+    return h('div.editor', inPlain && h('div.tools', h('span.crumbs'), h('button.btn', { press: () => cancelPage() }, 'Cancel'), h('button.btn.main', { press: press(() => go()) }, 'Save')), inPlain && h('p.soft', 'A line that begins with “-” can be tried. “##” makes a heading.'), clash, ta, h('div.under', h('div.row', save, h('button.btn', { press: back }, 'Look at the page'), h('button.link.quit', { press: press(async () => { if (d.text !== d.base && !await agree({ title: 'Throw away what you wrote?', says: ['The page stays as it was.'], yes: 'Throw it away', no: 'Keep it' })) return; await drop(page); delete body.dataset.dirty; close(); margin() }) }, 'Don’t change it'), more && h('button.link', { press: () => show('move', { page }) }, 'Rename or move'), more && h('button.link', { press: () => show('remove', { page }) }, 'Throw the page away')), state, choice, what))
   },
 }
 

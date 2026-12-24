@@ -1,8 +1,9 @@
 // Everything that opens as a surface over the picture.
-import { S, P, can, pageOf, titleOf, partOf, partName, inPart, lineOf, below, show, close, back, goTo, load, say, wrong, press, agree, agreeing, withPaid, PAID, openPart, putBack, swatch, news, placeOf, doing, VERB, margin, svg, renew, follow } from './window.js'
+import { stillHere, S, P, can, pageOf, titleOf, partOf, partName, inPart, lineOf, below, show, close, back, goTo, load, say, wrong, press, agree, agreeing, withPaid, PAID, openPart, putBack, swatch, news, placeOf, doing, VERB, margin, svg, renew, follow } from './window.js'
 import { ask, act, picture, Refused } from './api.js'
 import { h, add, plain, rich, cut, upper, many, count, dollars, minutes, day, on, clock, span, difference, changed } from './help.js'
 import { drafts, openEdit, editView, moveView, removeView } from './edit.js'
+import { openBench } from './light.js'
 import { start, projects, visit, ownCopy } from './open.js'
 
 /* ---------- signs ---------- */
@@ -15,7 +16,7 @@ const SIGN = {
   done: '<circle cx="9" cy="9" r="7.500" class="f good"/><path d="m5.500 9.300 2.400 2.400 4.700-5" class="w"/>', unknown: '<path d="M5 9h8" class="o"/>',
 }
 /** How something stands, in a few words. What was there before the app was made by somebody, and isn't called "never built". */
-const saysOf = st => st === 'never_built' && S.project.own ? 'your own stays as it is' : st === 'unknown' && can() ? 'there already, nobody has tried it' : SAYS[st]
+export const saysOf = st => st === 'never_built' && S.project.own ? 'your own stays as it is' : st === 'unknown' && can() ? 'there already, nobody has tried it' : SAYS[st]
 export const sign = state => { const s = svg('0 0 18 18'); s.classList.add('sign'); s.innerHTML = SIGN[state] || ''; return s }
 const stateOf = id => { const all = below(id).map(p => p.state).filter(Boolean); return STATES.find(s => all.includes(s)) || null } // counts everything below a page
 
@@ -23,12 +24,12 @@ const stateOf = id => { const all = below(id).map(p => p.state).filter(Boolean);
 const link_ = (label, f, more) => h('button.link', { press: f, ...more }, label)
 const item = (title, soft, f, before) => h(f ? 'button.item' : 'div.item', f ? { press: f } : {}, before, h('span', h('b', title), soft && h('small', soft)))
 const lines = p => p.lines?.length ?? 0
-const howPart = p => {
+export const howPart = p => {
   const n = lines(p), t = (p.true || 0) + (p.accepted || 0)
   if (p.state === 'never_built') return [S.project.own ? 'Your own stays as it is, and there is no second one yet' : 'Never built']
   if (p.state === 'unknown') return [can() ? 'It was there already, and nobody has tried it yet' : 'It isn’t known what was built and what is true']
   const said = [p.not_true ? `${p.not_true} of ${n} ${n === 1 ? 'line' : 'lines'} ${p.not_true === 1 ? 'isn’t' : 'aren’t'} true` : p.cannot_tell ? `Nobody could tell about ${many(p.cannot_tell, 'line')}` : n && t === n ? (p.accepted ? `${p.true} of ${n} lines are true, and ${p.accepted === 1 ? 'one was' : count(p.accepted) + ' were'} accepted` : n === 1 ? 'Its line is true' : `All ${n} lines are true`) : t ? `${t} of ${n} lines are true, the others weren’t tried` : 'Built, and nobody has tried it yet']
-  if (p.state === 'changed') said.push('Changed since it was built'); if (p.state === 'perhaps_changed') said.push(list(p.replaced).length ? `${upper(and(p.replaced.map(partName)))}, which it uses, ${p.replaced.length === 1 ? 'is another one' : 'are others'} now` : 'The page about the whole has changed since')
+  if (p.state === 'changed') said.push('Changed since it was built'); if (p.state === 'perhaps_changed') said.push(list(p.replaced).length ? `${upper(someParts(p.replaced))}, which it uses, ${p.replaced.length === 1 ? 'is another one' : 'are others'} now` : 'The page about the whole has changed since')
   return said
 }
 const goLine = (page, number) => () => goTo(number != null ? `${page}:${number}` : page)
@@ -59,13 +60,15 @@ const menu = {
     return [h('div.columns', out), !copy && h('p.last', 'To take Canon off this computer, type ', h('code', 'canon remove'), '.')]
   },
 }
+/** Parts in a sentence: up to three by name, and more than that only counted. */
+const someParts = names => names.length > 3 ? `${count(names.length)} parts` : and(names.map(partName))
 const and = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1)
 function costOf(jobs, s) {
   const m = new Date().toISOString().slice(0, 7), now = jobs.filter(j => String(j.started).startsWith(m)), n = k => now.filter(j => j.kind === k).length, sum = now.reduce((a, j) => a + (j.cost || 0), 0), what = [n('build') && many(n('build'), 'build'), n('check') && many(n('check'), 'check')].filter(Boolean)
   const month = new Date().toLocaleDateString('en-GB', { month: 'long' }), unknown = now.some(j => j.cost == null && j.state === 'done')
   return [s.cost != null && `${dollars(s.cost)} in all. `, sum ? `${dollars(sum)} of it in ${month}${what.length ? ', for ' + and(what) : ''}. ` : '', unknown && 'What some of the work cost isn’t known. ', s.left != null && `${dollars(s.left)} may still be spent.`]
 }
-const branches = () => { const b = h('input', { placeholder: 'The name of a branch', autocomplete: 'off', autocapitalize: 'none' }); return h('div', h('button.btn', { press: press(async () => { await act('fetch'); say('This is the newest.') }) }, 'Get the newest'), field('Another branch', b), h('button.btn', { press: press(() => b.value.trim() ? visit(S.project.place, { branch: b.value.trim() }) : b.focus()) }, 'Show this branch')) }
+const branches = () => { const b = h('input', { placeholder: 'The name of a branch', autocomplete: 'off', autocapitalize: 'none' }); return h('div', h('button.btn', { press: press(async () => { await act('fetch'); S.unfetched = false; say('This is the newest.') }) }, 'Get the newest'), field('Another branch', b), h('button.btn', { press: press(() => b.value.trim() ? visit(S.project.place, { branch: b.value.trim() }) : b.focus()) }, 'Show this branch')) }
 
 /* ---------- finding ---------- */
 const find = {
@@ -103,6 +106,8 @@ function mark(text, words) {
 }
 
 /* ---------- yours to decide ---------- */
+/** What an answer means for the software, in one sentence, or null if there is nothing to say. */
+export const tellAnswer = (r, changes) => r?.already ? 'These words are on the page already, so nothing had to be changed.' : r?.besides ? 'It does that already, but something else on the page has changed, so it has to be built.' : changes && r?.needs ? r.needs === 'check' ? 'The page says now what the software does already. It only has to be checked.' : 'The page asks for something new now, so the software has to be built.' : null
 const decide = {
   title: 'Yours to decide', names: ['decide', 'status'],
   async render(arg) {
@@ -111,7 +116,7 @@ const decide = {
     const at = Math.max(0, all.findIndex(x => x.number === this.at)), t = all[at]
     if (t) {
       const about = list(t.about).filter(a => a.line), words = new Map(list(t.answers).map(a => [a.letter, list(a.changes).map(c => ({ ...c }))])), edited = new Set(), later = async answer => { this.at = all[at + 1]?.number; await act('decide', { number: t.number, answer }) }
-      const give = async answer => { this.changed = null; for (const n of document.querySelectorAll('#notes .note')) n.remove(); this.at = all[at + 1]?.number; try { const r = await act('decide', { number: t.number, answer, ...(edited.has(answer) && { changes: words.get(answer) }) }); if (r?.already) say('These words are on the page already, so nothing had to be changed.'); else if (r?.besides) say('It does that already, but something else on the page has changed, so it has to be built.'); else if (words.get(answer)?.length && r?.needs) say(r.needs === 'check' ? 'The page says now what the software does already. It only has to be checked.' : 'The page asks for something new now, so the software has to be built.') } catch (e) { if (e.code !== 'changed') throw e; this.changed = this.at = t.number } renew(true, { top: true }) }
+      const give = async answer => { this.changed = null; for (const n of document.querySelectorAll('#notes .note')) n.remove(); this.at = all[at + 1]?.number; try { const r = await act('decide', { number: t.number, answer, ...(edited.has(answer) && { changes: words.get(answer) }) }); const told = tellAnswer(r, words.get(answer)?.length); if (told) say(told) } catch (e) { if (e.code !== 'changed') throw e; this.changed = this.at = t.number } renew(true, { top: true }) }
       const own = h('input', { placeholder: 'Or in your own words', 'aria-label': 'Your own answer', autocomplete: 'off', on: { keydown: e => { if (e.key === 'Enter') { e.preventDefault(); e.target.nextSibling.click() } } } })
       out.push(h('article.thing', h('p.soft', all.length > 1 ? `${upper(count(at + 1))} of ${count(all.length)}` : 'The only thing'), h('p.say', plain(t.text)), withPaid(t.text, t.seen),
         about.map(a => { const l = pageOf(a.page)?.lines?.find(l => l.text === a.line); return h('blockquote', rich(a.line), h('small', link_(titleOf(a.page), goLine(a.page, l?.number)))) }), !about.length && list(t.about)[0]?.page ? h('p.soft', 'It is about ', link_(titleOf(t.about[0].page), goLine(t.about[0].page))) : null,
@@ -123,7 +128,7 @@ const decide = {
     const more = list(d?.more)
     if (more.length) out.push(h('details.more', { open: this.open, on: { toggle: e => { this.open = e.target.open } } }, h('summary', more.length === 1 ? 'One more thing was decided for you' : `${upper(count(more.length))} more things were decided for you`), more.map(x => h('div.answer', h('p', plain(x.text)), can() && h('div.row', list(x.answers).map(a => h('button.btn', { press: press(async () => { await act('decide', { number: x.number, answer: a.letter }); renew(true) }) }, a.text)))))))
     const again = list(S.status?.parts).filter(p => p.again)
-    if (again.length && can()) out.push(h('section', h('p', `${and(again.map(p => partName(p.name)))} only ${again.length === 1 ? 'has' : 'have'} to be built again.`), h('button.btn', { press: () => show('offer', { kind: 'build', parts: again.map(p => p.name) }) }, again.length === 1 ? 'Build it again' : 'Build them again')))
+    if (again.length && can()) out.push(h('section', h('p', `${upper(someParts(again.map(p => p.name)))} only ${again.length === 1 ? 'has' : 'have'} to be built again.`), h('button.btn', { press: () => show('offer', { kind: 'build', parts: again.map(p => p.name) }) }, again.length === 1 ? 'Build it again' : 'Build them again')))
     return out
   },
 }
@@ -148,7 +153,7 @@ const different = {
   title: name => 'What is different in ' + partName(name), names: ['status'],
   async render(name) {
     const p = partOf(name), jobs = await ask('jobs'), old = list(jobs).filter(j => j.kind === 'build' && j.part === name && !j.in_use && j.was_in_use).sort((a, b) => a.was_in_use < b.was_in_use ? 1 : -1)[0]
-    const lost = list(p?.lines).filter(l => l.before?.answer === true && l.answer !== true), won = list(p?.lines).filter(l => l.before && l.before.answer !== true && l.answer === true), tried = list(p?.lines).some(l => l.answer !== undefined)
+    const lost = list(p?.lines).filter(l => l.before === true && l.answer !== true), won = list(p?.lines).filter(l => l.before !== undefined && l.before !== true && l.answer === true), tried = list(p?.lines).some(l => l.answer !== undefined)
     const group = (t, l) => l.length ? h('section', h('h3', t), l.map(x => h('button.hit', { press: goLine(x.page, x.number) }, h('span', cut(x.text, 200), x.saw && h('small', cut(x.saw, 200)))))) : null
     return [h('p', old ? `The one before was in use until ${day(old.was_in_use)}. Open both and lay them side by side.` : 'The one before isn’t kept any more.'), h('div.row', h('button.btn.main', { press: press(() => openPart(name)) }, 'Open the one in use'), old && h('button.btn', { press: press(() => openPart(name, old.number)) }, 'Open the one before'), old && h('button.btn', { press: press(() => putBack(name)) }, `Put it back, from ${day(old.was_in_use)}`)),
       group('True before, and not now', lost), group('True now, and not before', won), !lost.length && h('p', tried ? 'No line that was true before is wrong now.' : 'Nobody has tried the new one yet. Check it, and this says which lines were true before and aren’t now.')]
@@ -164,7 +169,7 @@ const opened = {
 
 /* ---------- what it would cost, and Start ---------- */
 const KIND = { sort: 'Make the list to decide once more', build: 'Build', check: 'Check', round: 'Until it’s right', light: 'Ask others about', explain: 'Have it explained', read: 'Have the pages read', say: 'Say it' }
-const offerName = a => a.missed ? 'Look for what was missed' + (list(a.parts).length ? ' in ' + and(a.parts.map(partName)) : '') : a.kind === 'light' ? `Ask others about ${list(a.pages).map(titleOf).join(', ') || 'these pages'}` : ['build', 'check', 'round'].includes(a.kind) ? `${KIND[a.kind]}${a.kind === 'round' ? ':' : ''} ${list(a.parts).length ? and(a.parts.map(partName)) : S.project.name}` : KIND[a.kind] || 'The work'
+const offerName = a => a.missed ? 'Look for what was missed' + (list(a.parts).length ? ' in ' + someParts(a.parts) : '') : a.kind === 'light' ? `Ask others about ${list(a.pages).map(titleOf).join(', ') || 'these pages'}` : ['build', 'check', 'round'].includes(a.kind) ? `${KIND[a.kind]}${a.kind === 'round' ? ':' : ''} ${list(a.parts).length ? someParts(a.parts) : S.project.name}` : KIND[a.kind] || 'The work'
 const jobName = j => ({ build: j.from != null ? 'Change' : 'Build', check: 'Check', sort: 'Sort what came out', read: 'Read the pages', light: 'Ask others', explain: 'Explain', say: 'Read what you said' }[j.kind] || j.kind) + (j.part != null ? ' ' + partName(j.part) : '')
 const offer = {
   title: offerName, names: [],
@@ -181,11 +186,11 @@ const offer = {
       try { const r = await ask('offer', want); if (me === turn) { o = r; lacks = false; problem.replaceChildren(); chosenBy(); paint() } } catch (e) { if (me === turn) { o = null; lacks = settings.found === null && e.code === 'not_found' && /Claude Code/.test(e.message); if (lacks) worker.open = true; paint(); problem.replaceChildren(...(lacks ? [] : [h('p.bad', e.message, ' ', typeof e.next === 'string' ? e.next : '')])) } }
     }
     const start = press(async () => {
-      const mine = o
+      const mine = o, here = stillHere()
       let r; try { r = await agreeing(agreed => act('start', { offer: mine.offer, agreed }), list(mine.needs).includes('cost') ? ['cost'] : []) } catch (e) { if (e.code === 'not_found' || e.code === 'changed') { await get(); return problem.replaceChildren(h('p.bad', 'The pages have changed, so this was worked out anew. Look at it and press Start again.')) } throw e }
       if (!r) return
       if (JSON.stringify(state) !== first) remember()
-      delete body.dataset.dirty; await load(); close(); say(`${offerName(now)}: it has begun.`)
+      delete body.dataset.dirty; await load(); if (here()) close(); say(`${offerName(now)}: it has begun.`)
     })
     const remember = () => { const w = { ...known }; for (const k of ['kind', 'command', 'model', 'effort']) if (state[k]) w[k] = state[k]; else delete w[k]; if (state.kind === 'claude') { delete w.command; delete w.name } const workers = { ...settings.workers, [role]: w }; if (now.kind === 'round') workers.check = { ...settings.workers?.check, kind: w.kind, ...(w.command ? { command: w.command } : {}) }; act('settings', { workers, messages: settings.messages }).then(() => { S.settings = { ...settings, workers } }).catch(wrong) }
     const amount = h('input', { inputmode: 'decimal', autocomplete: 'off' }), builders = h('select', [1, 2, 3, 4].map(n => h('option', { value: n }, n === 1 ? 'one' : count(n))))
@@ -222,7 +227,7 @@ const offer = {
       if (o) paintWays()
       go.disabled = !o; go.textContent = o ? `Start, for at most ${dollars(o.dollars)}` : 'Start'
       const last = o?.last, lastText = last == null ? 'Nothing like this was done here before.' : typeof last === 'object' ? `Last time it was ${dollars(last.dollars ?? last.cost)} and ${last.minutes != null ? minutes(last.minutes) : 'a time that isn’t known'}.` : typeof last === 'number' ? `Last time it was ${dollars(last)}.` : String(last)
-      box.replaceChildren(); add(box, (o ? [h('p.say', `At most ${dollars(o.dollars)} and ${minutes(o.minutes)}.`), h('p', lastText), PAID(), list(o.jobs).length > 0 && h('table', h('tbody', o.jobs.map(j => h('tr', h('td', jobName(j)), h('td', [j.worker, j.model].filter(Boolean).join(', ')), h('td', dollars(j.dollars)), h('td', minutes(j.minutes)))))), list(o.says).map(s => h('p', s))] : missing() ? [h('p.say', 'Claude Code isn’t on this computer.'), h('p', 'It is the AI that does the work. To get it, type this in a terminal, and then ', h('code', 'claude'), ' once, to sign in:'), h('pre.code', 'npm install -g @anthropic-ai/claude-code'), h('p', 'Or choose another command below.')] : []))
+      box.replaceChildren(); add(box, (o ? [h('p.say', `At most ${dollars(o.dollars)} and ${minutes(o.minutes)}.`), h('p', lastText), PAID(), list(o.jobs).length > 0 && h('table.costs', h('tbody', o.jobs.map(j => h('tr', h('td', jobName(j)), h('td', [j.worker, j.model].filter(Boolean).join(', ')), h('td', dollars(j.dollars)), h('td', minutes(j.minutes)))))), list(o.says).map(s => h('p', s))] : missing() ? [h('p.say', 'Claude Code isn’t on this computer.'), h('p', 'It is the AI that does the work. To get it, type this in a terminal, and then ', h('code', 'claude'), ' once, to sign in:'), h('pre.code', 'npm install -g @anthropic-ai/claude-code'), h('p', 'Or choose another command below.')] : []))
       if (missing()) box.append(h('button.btn', { press: press(async () => { const s = await ask('settings'); Object.assign(settings, s); get() }) }, 'I have it now'))
     }
     get(); paint()
@@ -232,11 +237,10 @@ const offer = {
 
 /* ---------- saying something ---------- */
 const SAY = 'canon-say ' + location.pathname
-// A picture as a data: address. An offer is asked for in an address, and those can only be so long. Nothing says how long,
-// so the picture is sent as large as the app takes it: first well readable, and smaller each time that it is refused.
-const SIZES = [[1600, .85], [1000, .7], [760, .5], [560, .35], [400, .3], [280, .25]]
+// A picture as a data: address. It is as large as somebody gave it, or 1280 wide if it was wider, and smaller only if the app refuses that.
+const SIZES = [[1280, .85], [1000, .7], [760, .5], [560, .35], [400, .3], [280, .25]]
 const load_ = file => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(file); i.onload = () => { URL.revokeObjectURL(u); ok(i) }; i.onerror = () => no(new Refused({ message: 'This picture can’t be read.', next: 'Try another one.' })); i.src = u })
-function sized(i, [most, q]) { const k = Math.min(1, most / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); const w = c.toDataURL('image/webp', q); return w.startsWith('data:image/webp') ? w : c.toDataURL('image/jpeg', q) }
+function sized(i, [most, q]) { const k = Math.min(1, most / (most === 1280 ? i.naturalWidth : Math.max(i.naturalWidth, i.naturalHeight))), c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); const w = c.toDataURL('image/webp', q); return w.startsWith('data:image/webp') ? w : c.toDataURL('image/jpeg', q) }
 let fitsAt = 0
 async function offerSaid(text, pic) {
   if (!pic) return ask('offer', { kind: 'say', text })
@@ -259,11 +263,11 @@ const saying = {
     body.onpaste = e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); have(f) } }; file.onchange = () => have(file.files[0])
     go.onclick = () => press(async () => {
       if (!words.value.trim()) { bad.replaceChildren(h('p.bad', 'Say in your own words what is wrong, or what you would like.')); return words.focus() }
-      clearTimeout(t); turn++
+      clearTimeout(t); turn++; const here = stillHere()
       const r = await offerSaid(words.value.trim(), pic)
       if (r.dollars > (shownAt ?? 0)) { o = r; paint(); return bad.replaceChildren(h('p.bad', 'It can cost more than the button said. Look at it and press again.')) }
       if (!await agreeing(agreed => act('start', { offer: r.offer, agreed }), list(r.needs).includes('cost') ? ['cost'] : [])) return
-      try { localStorage.removeItem(SAY) } catch {} delete body.dataset.dirty; words.value = ''; await load(); close(); say('An AI reads it now, together with the pages.', 'What comes of it stands under Yours to decide in a minute or two.')
+      try { localStorage.removeItem(SAY) } catch {} delete body.dataset.dirty; words.value = ''; await load(); if (here()) close(); say('An AI reads it now, together with the pages.', 'What comes of it stands under Yours to decide in a minute or two.')
     })(go)
     get()
     const said = list(await ask('said').catch(() => null))
@@ -276,7 +280,7 @@ const notso = {
   render({ page, line }) {
     const l = lineOf(page, line); if (!l) return h('p', 'This line isn’t there any more.')
     const saw = h('textarea', { rows: 4, id: 'saw', autofocus: true })
-    return [h('blockquote', rich(l.text)), h('label.say', { for: 'saw' }, 'What did you see?'), saw, h('button.btn.main', { press: press(async () => { await act('answer', { part: l.part, line, text: l.text, is: false, saw: saw.value.trim() }); saw.blur(); await load(); goTo(`${page}:${line}`); say('This line is marked as not true.') }) }, 'Mark it as not true'), h('p.soft', 'This costs nothing.')]
+    return [h('blockquote', rich(l.text)), h('label.say', { for: 'saw' }, 'What did you see?'), saw, h('button.btn.main', { press: press(async () => { const here = stillHere(); await act('answer', { part: l.part, line, text: l.text, is: false, saw: saw.value.trim() }); saw.blur(); await load(); if (here()) goTo(`${page}:${line}`); say('This line is marked as not true.') }) }, 'Mark it as not true'), h('p.soft', 'This costs nothing.')]
   },
 }
 const accept = {
@@ -284,12 +288,12 @@ const accept = {
   render({ page, line }) {
     const l = lineOf(page, line); if (!l) return h('p', 'This line isn’t there any more.')
     const why = h('textarea', { rows: 3, id: 'why', autofocus: true })
-    return [h('blockquote', rich(l.text)), l.saw && h('p', h('b', 'Seen: '), plain(l.saw)), h('label.say', { for: 'why' }, 'Why is it fine like this?'), why, h('button.btn.main', { press: press(async () => { if (!why.value.trim()) return why.focus(); await act('answer', { part: l.part, line, text: l.text, accept: why.value.trim() }); why.blur(); await load(); goTo(`${page}:${line}`); say('Accepted. Whoever reads the page can see why.') }) }, 'Accept it')]
+    return [h('blockquote', rich(l.text)), l.saw && h('p', h('b', 'Seen: '), plain(l.saw)), h('label.say', { for: 'why' }, 'Why is it fine like this?'), why, h('button.btn.main', { press: press(async () => { if (!why.value.trim()) return why.focus(); const here = stillHere(); await act('answer', { part: l.part, line, text: l.text, accept: why.value.trim() }); why.blur(); await load(); if (here()) goTo(`${page}:${line}`); say('Accepted. Whoever reads the page can see why.') }) }, 'Accept it')]
   },
 }
 
 /* ---------- what has changed, and as it was ---------- */
-const changeName = c => c.what?.split('\n')[0] || (c.id == null ? 'Not in git yet' : list(c.pages).map(p => titleOf(p.page)).slice(0, 3).join(', ') || 'A change')
+export const changeName = c => c.what?.split('\n')[0] || (c.id == null ? 'Not in git yet' : list(c.pages).map(p => titleOf(p.page)).slice(0, 3).join(', ') || 'A change')
 const changeWhen = c => [upper(day(c.when)), list(c.pages).length === 1 ? titleOf(c.pages[0].page) : list(c.pages).length ? many(c.pages.length, 'page') : '', c.made && 'What was built changed too'].filter(Boolean).join('. ')
 const changes = {
   title: 'What has changed', names: ['changes', 'project'],
@@ -339,10 +343,11 @@ const pack = {
     const p = list(await ask('packs', { name }))[0]; if (!p) return h('p', 'This pack isn’t known.')
     const here = !!pageOf(`packs/${name}.md`), parts = list(S.status?.parts).filter(x => x.name !== '*'), used = list(p.used_by).map(u => typeof u === 'string' ? { page: u } : u), again = new Set(used.map(u => u.page && !u.project && inPart(u.page)?.name).filter(Boolean)), sel = h('select', parts.map(x => h('option', { value: x.name }, partName(x.name))))
     const which = () => parts.length > 1 ? [sel.value] : parts.map(x => x.name)
-    return [plain(p.about || '') && h('p.say', plain(p.about)), p.from && h('p.soft', S.copy ? '' : `From ${p.from}.`),
+    const newer = p.newer && p.different && h('section', h('h3', 'It has changed where it came from'), p.different.slice(0, 60).map(difference), can() && h('div.row', h('button.btn.main', { press: press(async () => { await act('pack', { name, update: true }); say('It is the newest now.'); renew(true) }) }, 'Take over what has changed')), h('p.soft', 'What somebody has changed here stays.'))
+    return [plain(p.about || '') && h('p.say', plain(p.about)), newer, p.from && h('p.soft', S.copy ? '' : `From ${p.from}.`),
       used.length ? h('section', h('h3', 'What uses it'), h('ul', used.map(u => h('li', u.page && pageOf(u.page) ? link_(titleOf(u.page), goLine(u.page)) : u.page || '', u.project ? ` in ${u.project}` : ''))), again.size && can() ? h('p', `If it is changed, ${many(again.size, 'part')} ${again.size === 1 ? 'has' : 'have'} to be built again.`) : null) : null,
       list(p.made_with).length ? h('section', h('h3', 'It leads to'), h('ul', p.made_with.map(m => h('li', link_(S.shelf.find(x => x.name === m)?.title || m, () => show('pack', m)))))) : null,
-      can() && h('div', parts.length > 1 && field('For which part', sel), h('div.row', h('button.btn' + (here ? '' : '.main'), { press: press(async () => { await act('pack', { name, keep: true, parts: which() }); say(`${p.title} is kept. Every builder uses it from now on.`) }) }, 'Keep it'), h('button.btn', { press: press(async () => { await act('pack', { name, keep: false, parts: which() }); say(`The page says now that it is made without ${p.title}.`) }) }, 'Not wanted'), p.newer && h('button.btn', { press: press(async () => { if (await agree({ title: 'Take over the newer one?', says: ['What has changed where it came from takes the place of the words below. What somebody has changed here isn’t touched.'], yes: 'Take it over' })) { await act('pack', { name, update: true }); say('It is the newest now.') } }) }, 'Take over what has changed'))),
+      can() && h('div', parts.length > 1 && field('For which part', sel), h('div.row', h('button.btn' + (here ? '' : '.main'), { press: press(async () => { await act('pack', { name, keep: true, parts: which() }); say(`${p.title} is kept. Every builder uses it from now on.`) }) }, 'Keep it'), h('button.btn', { press: press(async () => { await act('pack', { name, keep: false, parts: which() }); say(`The page says now that it is made without ${p.title}.`) }) }, 'Not wanted'), p.newer && !p.different && h('button.btn', { press: press(async () => { await act('pack', { name, update: true }); say('It is the newest now.') }) }, 'Take over what has changed'))),
       h('section', h('h3', 'What it says'), h('div.text', p.text || ''))]
   },
 }
@@ -358,7 +363,7 @@ const jobs = {
     const all = list(await ask('jobs')), rounds = list(await ask('rounds').catch(() => null)), s = S.status || {}, max = h('input', { inputmode: 'decimal', autocomplete: 'off', value: s.left != null ? String(s.left) : '' }), bad = all.find(j => j.state === 'failed'), latest = bad && !all.some(j => j.number > bad.number && j.kind === bad.kind && j.part === bad.part)
     return [latest && can() ? h('section', h('p.say', `${kindName(bad)}: that failed.`), h('p', bad.why), h('p', advice(bad.why)), h('div.row', retry(bad, true), h('button.btn', { press: () => show('job', bad.number) }, 'Look at it'))) : null,
       h('p', costOf(all, s)), PAID(),
-      rounds.length ? h('section', h('h3', 'Until it’s right'), h('div.items', rounds.slice().reverse().map(r => h('div.item', h('span', h('b', list(r.parts).map(partName).join(', ') || S.project.name), h('small', `${ENDED[r.state] || r.state}, ${day(r.ended || r.started)}, ${dollars(r.spent)} of ${dollars(r.dollars)}${r.why ? '. ' + r.why : ''}`), can() && h('span.row', r.state === 'asking' && link_('Go on with it', () => show('offer', { kind: 'round', round: r.round })), link_('Put all of it in use', press(() => whole(r, false))), link_('Put back what was before it', press(() => whole(r, true))))))))) : null,
+      rounds.length ? h('section', h('h3', 'Until it’s right'), h('div.items', rounds.slice().reverse().map(r => h('div.item', h('span', h('b', someParts(list(r.parts)) || S.project.name), h('small', `${ENDED[r.state] || r.state}, ${day(r.ended || r.started)}, ${dollars(r.spent)} of ${dollars(r.dollars)}${r.why ? '. ' + r.why : ''}`), can() && h('span.row', r.state === 'asking' && link_('Go on with it', () => show('offer', { kind: 'round', round: r.round })), link_('Put all of it in use', press(() => whole(r, false))), link_('Put back what was before it', press(() => whole(r, true))))))))) : null,
       all.length ? h('section', h('h3', 'Each of them'), h('div.items', all.map(jobRow))) : h('p', 'Nothing has been done here yet.'),
       can() ? h('section', h('h3', 'A budget'), h('p', 'What may be spent from now on. What fits into it needs no asking on the command line, and what doesn’t is refused.'), field('In dollars', max), h('div.row', h('button.btn', { press: press(async () => { const n = parseFloat(max.value.replace(',', '.')); if (!(n >= 0)) return max.focus(); if (await agreeing(agreed => act('budget', { dollars: n, ...(agreed.length && { agreed }) }), [], { budget: n })) { max.blur(); await load(); renew(true); say(`${dollars(n)} may be spent from now on.`) } }) }, 'Set it'), s.left != null && h('button.btn', { press: press(async () => { await act('budget', { dollars: null }); await load(); renew(true); say('There is no budget any more.') }) }, 'End it'))) : null]
   },
@@ -398,4 +403,7 @@ const settings = {
   },
 }
 
-export const views = { start, menu, find, decide, part, different, opened, offer, say: saying, notso, accept, changes, versions, packs, pack, jobs, rounds: jobs, job, explained, projects, settings, edit: editView, move: moveView, remove: removeView, said: saying, status: menu, project: menu }
+/* ---------- the workbench, where the plain view shows it ---------- */
+const bench = { title: a => titleOf(a.page) + ', held to the light', names: [], render({ page, thing }, body) { const el = h('div.benchbox'); body.append(el); openBench(el, page, thing) } }
+
+export const views = { start, bench, menu, find, decide, part, different, opened, offer, say: saying, notso, accept, changes, versions, packs, pack, jobs, rounds: jobs, job, explained, projects, settings, edit: editView, move: moveView, remove: removeView, said: saying, status: menu, project: menu }

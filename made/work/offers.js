@@ -8,6 +8,8 @@ const KINDS = ['round', 'read', 'build', 'check', 'say', 'light', 'explain', 'so
 export const MOST_LINES = 60
 const MOST_PAGES = 12
 export const name = part => part === '*' ? 'the whole' : part
+/** Parts in a sentence: up to three by name, and more than that only counted. */
+export const someParts = (parts, all = parts.filter(part => part !== '*')) => all.length > 3 ? `${all.length} parts${all.length < parts.length ? ' and the whole' : ''}` : parts.map(name).join(', ')
 
 /** Whether nobody has to try a line. It has to be tried again if a part that this one uses is another one since.
  *  What the owner has said about an earlier build holds on, and is tried all the same, so that somebody can see whether it is still the same. */
@@ -82,7 +84,7 @@ export function offers({ p, keeper, engine }) {
   /** Notes which parts were there before the app, so that they count as built from the pages when they are tried. */
   function adopting(plan, says, parts) {
     plan.adopt = parts.filter(isThere).map(part => part.name)
-    if (plan.adopt.length) says.push(`${plan.adopt.join(', ')} ${plan.adopt.length === 1 ? 'was' : 'were'} there already. From now on ${plan.adopt.length === 1 ? 'it counts' : 'they count'} as made from the pages as they are. Nothing in ${plan.adopt.length === 1 ? 'it' : 'them'} is changed.`)
+    if (plan.adopt.length) says.push(`${someParts(plan.adopt)} ${plan.adopt.length === 1 ? 'was' : 'were'} there already. From now on ${plan.adopt.length === 1 ? 'it counts' : 'they count'} as made from the pages as they are. Nothing in ${plan.adopt.length === 1 ? 'it' : 'them'} is changed.`)
   }
 
   function choose(parts, names) {
@@ -188,7 +190,7 @@ export function offers({ p, keeper, engine }) {
       else chosen = need.build
       plan.parts = inOrder(cfg, chosen.map(part => part.name))
       plan.before = parts
-      if (!input.everything && !named && need.perhaps.length) says.push(`${[...new Set(need.perhaps.map(part => part.replaced?.length ? `${listed(part.replaced)} ${part.replaced.length === 1 ? 'is another one' : 'are others'} now than when ${part.name} was built or last checked.` : 'The page about the whole has changed, or the one that says how the parts meet.'))].join(' ')} That may matter for ${need.perhaps.map(part => part.name).join(', ')}. ${need.perhaps.length === 1 ? 'It is' : 'They are'} not built unless you name ${need.perhaps.length === 1 ? 'it' : 'them'}.`)
+      if (!input.everything && !named && need.perhaps.length) says.push(`${[...new Set(need.perhaps.map(part => part.replaced?.length ? `${part.replaced.length > 3 ? someParts(part.replaced) : listed(part.replaced)} ${part.replaced.length === 1 ? 'is another one' : 'are others'} now than when ${part.name} was built or last checked.` : 'The page about the whole has changed, or the one that says how the parts meet.'))].join(' ')} That may matter for ${someParts(need.perhaps.map(part => part.name))}. ${need.perhaps.length === 1 ? 'It is' : 'They are'} not built unless you name ${need.perhaps.length === 1 ? 'it' : 'them'}.`)
       if (input.builders != null && !(Number.isInteger(input.builders) && input.builders >= 1 && input.builders <= 10)) throw new Refusal('bad_input', '`builders` is a whole number from 1 to 10.', 'Name how many should build each part.')
       if (kind === 'build' && input.builders > 1) throw new Refusal('bad_input', 'Several builders for one part are only possible in a whole round, where each result is tried and the best one is taken.', 'Order a round with so many builders.')
       if (kind === 'build' && !plan.parts.length) throw nothing('Nothing needs building.' + (says.length ? ' ' + says.join(' ') : ''), 'Name a part to build it all the same, or check what is there.')
@@ -238,7 +240,7 @@ export function offers({ p, keeper, engine }) {
       plan.pieces = [...checks, sorter]
       plan.tests = cfg.tests
       commandsOf.push(worker)
-      says.push(`${todo.map(one => `${many(one.lines.length, 'line')} of ${name(one.part.name)}`).join(', ')} ${todo.length === 1 && todo[0].lines.length === 1 ? 'is' : 'are'} ${input.missed ? 'gone through once more by somebody who knows what the last one found, and looks only for what was missed' : 'tried by somebody who didn\'t make it'}. After that an AI goes through what came of it, and writes down what is yours to decide.`)
+      says.push(`${todo.length > 3 ? `${todo.reduce((sum, one) => sum + one.lines.length, 0)} lines of ${someParts(todo.map(one => one.part.name))}` : todo.map(one => `${many(one.lines.length, 'line')} of ${name(one.part.name)}`).join(', ')} ${todo.length === 1 && todo[0].lines.length === 1 ? 'is' : 'are'} ${input.missed ? 'gone through once more by somebody who knows what the last one found, and looks only for what was missed' : 'tried by somebody who didn\'t make it'}. After that an AI goes through what came of it, and writes down what is yours to decide.`)
     }
 
     if (kind === 'sort') {
@@ -398,9 +400,9 @@ export function offers({ p, keeper, engine }) {
     const steps = []
     if (plan.read) steps.push('an AI reads all the pages, and the round stops and asks if something can\'t be left to a builder')
     const changed = plan.parts.filter(part => plan.ways[part].way === 'change'), anew = plan.parts.filter(part => !changed.includes(part))
-    const doneTo = [changed.length && `${changed.join(', ')} ${changed.length === 1 ? 'is' : 'are'} changed`, anew.length && `${anew.join(', ')} ${anew.length === 1 ? 'is' : 'are'} built from nothing`].filter(Boolean).join(', and ')
+    const doneTo = [changed.length && `${someParts(changed)} ${changed.length === 1 ? 'is' : 'are'} changed`, anew.length && `${someParts(anew)} ${anew.length === 1 ? 'is' : 'are'} built from nothing`].filter(Boolean).join(', and ')
     if (plan.parts.length) steps.push(`${doneTo}${builders > 1 ? `, by ${builders} each, and the best one is taken` : ''}`)
-    steps.push(`${plan.check.map(name).join(', ')} ${plan.check.length === 1 ? 'is' : 'are'} tried by somebody else`, 'an AI goes through what came out wrong')
+    steps.push(`${someParts(plan.check)} ${plan.check.length === 1 ? 'is' : 'are'} tried by somebody else`, 'an AI goes through what came out wrong')
     steps.push('what the pages say clearly is mended if it is a few lines, and otherwise built again, and tried again, as long as the money lasts')
     says.push(`First ${steps.join('. Then ')}. What is left is yours to decide.`)
     // Why, and the other way, are only worth a word where there is something that could be changed.
@@ -409,16 +411,20 @@ export function offers({ p, keeper, engine }) {
   }
 
   /** What is shown for each step, handed out as the round does it. All of them together are never more than the whole. */
-  function shown({ pieces, dollars }, aside) {
+  function shown({ pieces, dollars, waiting }, aside) {
     const down = amount => Math.floor(amount * 100 + 1e-6) / 100, sum = list => list.reduce((all, one) => all + one.dollars, 0)
     const builds = pieces.filter(one => one.kind === 'build'), others = pieces.filter(one => one.kind !== 'build')
+    for (const one of pieces) one.limit = one.dollars
     if (sum(pieces) > dollars) {
       // First what is set aside for trying and sorting, and then the rest for building.
       for (const one of others) if (one.kind !== 'read') one.dollars = down(aside(one.dollars, one.last))
       const rest = Math.max(0, dollars - sum(others)), each = divide(builds.map(one => ({ kind: 'build', limit: one.dollars, weight: Math.max(1, one.about?.length ?? 1), before: one.last?.dollars ?? null })), rest)
       builds.forEach((one, at) => { one.dollars = each[at] ?? down(rest / builds.length) })
+      // If that leaves too little for a builder, all of them get a share by what they need at the least. No step that will be done costs nothing.
+      const least = pieces.map(one => Math.max(0.01, lowest({ kind: one.kind, limit: one.limit, weight: Math.max(1, one.about?.length ?? one.weight ?? one.lines?.length ?? 1), before: one.last?.dollars ?? null })))
+      if (builds.some(one => one.dollars < least[pieces.indexOf(one)])) { const by = Math.min(1, dollars / least.reduce((all, one) => all + one, 0)); pieces.forEach((one, at) => { one.dollars = Math.max(0.01, down(least[at] * by)) }) ; const rest = dollars - sum(pieces); if (rest > 0) for (const one of builds) one.dollars = Math.min(one.limit, down(one.dollars + rest / builds.length)) }
       const over = sum(pieces) / dollars
-      if (over > 1) for (const one of pieces) one.dollars = down(one.dollars / over)
+      if (over > 1) for (const one of pieces) one.dollars = Math.max(0.01, down(one.dollars / over))
     }
   }
 
@@ -428,7 +434,7 @@ export function offers({ p, keeper, engine }) {
   /** Does what was offered. Whoever starts the same offer at almost the same moment gets what the first one got. */
   function start(input = {}) {
     const one = chain.then(async () => {
-      if (latest && latest.offer === input.offer && Date.now() - latest.when < 10000) return latest.answer
+      if (latest && input?.offer && latest.offer === input.offer && Date.now() - latest.when < 10000) return latest.answer
       const plan = await take(input)
       if (plan.adopt?.length) await keeper.do('adopt', { parts: plan.cfg.parts ? plan.adopt : [] })
       const answer = await engine.start(plan)
@@ -441,6 +447,7 @@ export function offers({ p, keeper, engine }) {
 
   /** What somebody agrees to, for `start`. */
   async function take(input = {}) {
+    if (typeof input?.offer !== 'string' || !input.offer) throw new Refusal('bad_input', 'It isn\'t said what to start.', 'Ask for an offer first, and start that one by its name.')
     const plan = kept.get(input.offer)
     if (!plan || Date.now() - plan.made > 3600000) throw new Refusal('not_found', 'This offer doesn\'t hold any more. An offer holds for an hour.', 'Ask for a new one.')
     if (await p.print() !== plan.print) { kept.delete(plan.id); throw new Refusal('changed', 'The pages have changed since this was offered.', 'Look at the new offer, and start that.', { text: '' }) }

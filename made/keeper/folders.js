@@ -56,14 +56,14 @@ export function sort(dir) {
   return 'elsewhere'
 }
 
-const NO_PAGE = /^(readme|licen[cs]e)([._-].*)?\.md$/i
+const NO_PAGE = /^(readme|licen[cs]e)([._-].*)?\.(md|markdown)$/i
 /** The pages that lie loose in a folder and not in `canon/`: [{ file, title, text }]. */
 export function loosePages(dir, except = []) {
   if (isHome(dir)) return []
   const out = []
   const into = (at, deep) => {
     const here = list(path.join(dir, at)), name = e => (at ? at + '/' : '') + e.name
-    for (const e of here) if (e.isFile() && /\.md$/i.test(e.name) && !NO_PAGE.test(e.name) && out.length < 500) { const text = readText(path.join(dir, name(e))) ?? ''; out.push({ file: name(e), title: parse(text).title ?? e.name.replace(/\.md$/i, ''), text }) }
+    for (const e of here) if (e.isFile() && /\.(md|markdown)$/i.test(e.name) && !NO_PAGE.test(e.name) && out.length < 500) { const text = readText(path.join(dir, name(e))) ?? ''; out.push({ file: name(e), title: parse(text).title ?? e.name.replace(/\.(md|markdown)$/i, ''), text }) }
     if (deep < 5) for (const e of here) if (e.isDirectory() && !LITTER.test(e.name) && !(at === '' && ['canon', 'made', 'data', ...except].includes(e.name)) && out.length < 500) into(name(e), deep + 1)
   }
   into('', 0)

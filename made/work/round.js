@@ -3,7 +3,7 @@ import { sleep, now, money, many, cents } from './util.js'
 import { passes } from './jobs.js'
 import { fewEnough, numbersIn } from './building.js'
 import { divide, lowest as lowestOf, together, changeCosts } from './money.js'
-import { MOST_LINES, answered } from './offers.js'
+import { MOST_LINES, answered, someParts } from './offers.js'
 
 /** So often in a row a build is changed, as in the Keeper's `since`. */
 const IN_A_ROW = 5
@@ -78,7 +78,7 @@ export async function round(work, t) {
 
   async function finishAll(state, why) {
     if (work.cutOff) [state, why] = ['cut_off', 'The app was ended while this round was going on. What was in use stays in use.']
-    else if (work.stopped) [state, why] = ['stopped', `Somebody stopped it. What was in use stays in use.${best.size ? ` Finished and kept: ${[...best].map(([part, job]) => `${part} (build ${job.number})`).join(', ')}. \`canon use --round ${kept.round}\` puts that in use.` : ''}`]
+    else if (work.stopped) [state, why] = ['stopped', `Somebody stopped it. What was in use stays in use.${best.size ? ` Finished and kept: ${best.size > 3 ? `${best.size} parts` : [...best].map(([part, job]) => `${part} (build ${job.number})`).join(', ')}. \`canon use --round ${kept.round}\` puts that in use.` : ''}`]
     await tell({ state, why, ended: state === 'asking' ? null : now() })
     if (!work.cutOff && !work.stopped) t.notify(state === 'asking' ? `${plan.project.name}: the round needs you. ${why}` : `${plan.project.name}: the round is over. ${why ?? ''}`.trim())
   }
@@ -132,6 +132,7 @@ export async function round(work, t) {
     await Promise.all([...all].map(async ([part, list]) => {
       const needs = plan.cfg.parts?.find(one => one.name === part)?.needs ?? []
       await Promise.all(needs.filter(need => all.has(need) && need !== part && !t.waitsFor(plan.cfg, need, part)).flatMap(need => all.get(need)).map(job => job.done))
+      await Promise.all(t.buildersOf(needs.filter(need => !all.has(need) && !t.waitsFor(plan.cfg, need, part)), work).map(job => job.done))
       await Promise.all(list.map(async job => {
         const leave = await t.slot(job)
         await t.guarded(job, async () => {
@@ -201,8 +202,8 @@ export async function round(work, t) {
       let parts = queue
       while (parts.length && free() < setAside(checkedWith(parts)) + parts.reduce((sum, part) => sum + lowest(part), 0)) parts = parts.slice(0, -1)
       const leftOut = queue.filter(part => !parts.includes(part))
-      if (queue.length && !parts.length) { remarks.push(`The money wasn't enough to build ${queue.join(', ')}${turn ? ' again' : ''}.`); break }
-      if (turn && !fitsTime()) { remarks.push(`The time wasn't enough to build ${queue.join(', ')} again.`); break }
+      if (queue.length && !parts.length) { remarks.push(`The money wasn't enough to build ${someParts(queue)}${turn ? ' again' : ''}.`); break }
+      if (turn && !fitsTime()) { remarks.push(`The time wasn't enough to build ${someParts(queue)} again.`); break }
       if (turn && !parts.length) break
       const winners = await building(parts)
       if (work.stopped) { for (const [part, [job]] of winners) best.set(part, job); break }
@@ -312,7 +313,10 @@ export async function round(work, t) {
     if (is < was) worse.push(`${is} lines are true, and it was ${was} before`)
     const failing = testsBefore && testsNow ? testsNow.not_ok.filter(line => !testsBefore.not_ok.includes(line)) : []
     if (failing.length) worse.push(`${many(failing.length, 'test')} ${failing.length === 1 ? 'fails' : 'fail'} that didn't before (${failing.slice(0, 3).join('; ')})`)
-    const builds = [...best].map(([part, job]) => `${part} as build ${job.number}`).join(', ')
+    for (const [part, job] of best) if (job.asleep) worse.push(`${part} doesn't start`)
+    const builds = best.size > 3 ? `${best.size} parts` : [...best].map(([part, job]) => `${part} as build ${job.number}`).join(', ')
+    // It is the owner's to choose, so it is on the list of what waits for them.
+    if (worse.length) await t.keep('sorted', { decide: [{ kind: 'round', round: kept.round, about: [], text: `What round ${kept.round} has made is worse than what is in use: ${worse.join(', and ')}.`, seen: `It is kept: ${builds}.`, answers: [{ text: 'Keep the old one', does: 'nothing' }, { text: 'Use the new one all the same', does: 'use' }] }], other: [], job: [...best.values()][0].number, beside: true })
     if (worse.length) return after('done', `The new whole is worse than the old one: ${worse.join(', and ')}. So it hasn't taken its place, and that is yours to choose. It is kept: ${builds}. \`canon use --round ${kept.round}\` puts it in use.`)
     const kept_back = await t.use([...best.values()])
     if (kept_back) return after('done', kept_back)

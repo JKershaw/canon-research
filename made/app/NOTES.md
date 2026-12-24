@@ -20,6 +20,7 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - If the first page isn't clear, `canon` opens the window anyway, where it can be chosen, and names the pages. Every other command that needs the project stops there.
 - For "everything the window can do" I added what the table doesn't have: `use --day DAY`, a build's number after `open PART` and `close PART`, and `budget none`. Renaming and throwing away pages has no command, because pages are changed with an editor.
 - **Changing a page**: `back`, `pack --keep`, `--without`, `--update` and `use --pages` show the old and the new words first, and in a terminal they ask. Without one, having typed it counts. For all but `back`, the new words come from trying it on a copy.
+- `README.md` lies here and goes to the top of the package. Its number is `VERSION` in `pack.js`.
 - `decide --all` also shows what else was decided for the owner. The pages want a line with how to see them, and don't name the option.
 - `decide` shows its changes beside each answer and doesn't ask again. What has happened counts as read only when it was shown in a terminal, not when an AI asked for it.
 - `round` without anything goes on with one that waited for answers. If that would now be another worker than the one it began with, it says so and doesn't start, although the page says "without agreeing again".

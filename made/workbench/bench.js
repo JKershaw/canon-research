@@ -669,6 +669,7 @@ export function bench(element, view, options) {
       return el;
     }));
     if (focus) [...texts.children].find(e => e._thing === focus)?.focus({ preventScroll: true });
+    stayThere();
     if (fly && !still.matches) for (const e of texts.children) {
       const b = before.get(e._thing), n = e.getBoundingClientRect();
       if (b && Math.abs(b.top - n.top) > 2) e.animate([{ transform: `translateY(${b.top - n.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'ease-in-out' });
@@ -1220,18 +1221,34 @@ export function bench(element, view, options) {
   watch.observe(root); seen.observe(root);
   frameId = requestAnimationFrame(tick);
 
+  function readingAt() { // the first thing in words whose beginning is in view, and where it stands
+    const box = scroll.getBoundingClientRect();
+    for (const e of [...texts.children, ...scroll.querySelectorAll('[data-thing]')]) { const r = e.getBoundingClientRect(); if (r.top >= box.top - 4 && r.top < box.bottom) return { id: e.dataset.thing, y: r.top }; }
+    return null;
+  }
+  function stayThere() { // the words can follow a moment later, when the new round has come nearer
+    if (!S.hold || S.open || performance.now() > S.hold.until) return;
+    const e = [...scroll.querySelectorAll('[data-thing]')].find(x => x.dataset.thing === S.hold.id);
+    if (e) scroll.scrollTop += e.getBoundingClientRect().top - S.hold.y;
+  }
+  for (const what of ['wheel', 'pointerdown', 'touchstart', 'keydown']) root.addEventListener(what, () => { S.hold = null; }, { capture: true, passive: true });
   return {
     update(next) {
       const atEnd = S.goal >= S.rounds.length - 1, number = at(near())?.number, litText = S.lines.find(l => l.number === S.lit)?.text;
       const had = new Map([...S.said].map(([id]) => [id, S.rounds.filter(r => r.map.has(id)).length])), top = scroll.scrollTop;
-      if (S.intro) { S.intro = null; S.unrest = 0; }
+      // For somebody who hasn't touched it, it goes on coming to rest, also when something new has come.
+      const intro = S.intro && !S.intro.held ? S.intro : null, part = intro ? S.rounds.length : 0; S.intro = null; if (!intro) S.unrest = 0;
+      const seen = readingAt();
       take(next);
       for (const [id, n] of had) if (S.rounds.filter(r => r.map.has(id)).length > n || !S.ids.includes(id)) S.said.delete(id);
       const end = Math.max(0, S.rounds.length - 1), same = S.rounds.findIndex(r => r.number === number);
       if (atEnd) { S.goal = end; S.pos = same >= 0 && !S.open && !still.matches ? same : end; } else S.pos = S.goal = same >= 0 ? same : end;
       if (S.lit != null) S.lit = S.lines.find(l => l.text === litText)?.number ?? null;
       if (S.open && !thingIn(S.open, near())) { if (thingIn(S.open, end)) S.pos = S.goal = end; else leave(true); }
+      if (intro && S.rounds.length >= part) { S.intro = intro; if (S.rounds.length > part) { const n = S.rounds.length, hold = part > 1 ? 3 : 1.6, each = clamp(9 / part, 0.7, 1.5), next = clamp(9 / n, 0.7, 1.5); intro.t = intro.t <= hold ? intro.t : (n > 1 ? 3 : 1.6) + (intro.t - hold) / each * next; } S.dirty = true; }
       size(); scroll.scrollTop = top;
+      // What was in view stays where it was, also when something else has moved above it.
+      S.hold = seen && { ...seen, until: performance.now() + 3000 }; stayThere();
     },
     show(what) {
       if (S.intro) endIntro();

@@ -22,6 +22,17 @@ const HUES = [
   ['#a5d6ae', '#57a868'], ['#dccdf5', '#a489d8'], ['#cdbb98', '#9c8453'], ['#c5eef0', '#6bbfc6'],
 ]
 const SAND = ['#eee6d9', '#c9b690']
+// More parts than that get tones of their own, made in the same way: light and warm, and far enough from all before them.
+const hsl = (h, s, l) => { const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0') }; return '#' + f(0) + f(8) + f(4) }
+const apart = (a, b) => { const x = rgb(a), y = rgb(b); return Math.hypot(...x.map((v, i) => v - y[i])) }
+function hueOf(i) {
+  for (let far = 34, n = 0; HUES.length <= i; n++) {
+    const h = (n * 137.508 + 20) % 360, l = [.8, .7, .87][n % 3], next = [hsl(h, .52, l), hsl(h, .45, l - .25)]
+    if (![SAND, ...HUES].some(x => apart(x[0], next[0]) < far)) HUES.push(next)
+    if (n % 40 === 39) far *= .8
+  }
+  return HUES[i]
+}
 const LIGHT = {
   dark: false, around: '#f3eee8', ground: '#fffef9', edge: '#d9d2c8', ink: '#211c2b', soft: '#5f586b', sheet: '#fffefb',
   bar: '#211c2b', road: '#5b4e6b', link: '#1a55a3', red: '#bf2318', redSoft: '#fdeae6', lit: '#ffe58a', litEdge: '#b98a00',
@@ -768,7 +779,7 @@ export function picture(element, project, options = {}) {
     for (const [k, v] of Object.entries({ ink: C.ink, soft: C.soft, sheet: C.sheet, code: C.code, line: C.line, redsoft: C.redSoft, focus: C.link })) box.style.setProperty('--' + k, v)
     box.style.background = C.around; box.style.color = C.ink
   }
-  const hue = (n) => n === model.root ? SAND : HUES[n.top % HUES.length]
+  const hue = (n) => n === model.root ? SAND : hueOf(n.top)
   const tone = (n, deeper = 0) => {
     const [a, b] = hue(n), t = 1 - Math.pow(.74, Math.max(0, n.depth - 1) + deeper)
     if (!C.dark) return mix(a, b, t)
@@ -791,7 +802,7 @@ export function picture(element, project, options = {}) {
     const sheet = wide ? clamp(W - 2 * 200 * b, 440 * b, 690 * b) : Math.min(W - 12, 640 * b)
     M = {
       b, wide, w: sheet, pl: (wide ? 52 : 40) * Math.min(b, 1.3), pr: (wide ? 36 : 14) * Math.min(b, 1.2), pt: (wide ? 34 : 22) * b, fs: (wide ? 17 : 16) * b, lh: 1.6,
-      h1: (wide ? 36 : 28) * b, s: Math.min(b, 1.3), name: (W < 600 ? 15 : 17) * soft, says: (W < 385 ? 13 : W < 600 ? 13.5 : H < 940 ? 14 : 15) * soft, small: (wide ? 14.5 : 14) * b,
+      h1: (wide ? 36 : 28) * b, s: Math.min(b, 1.3), name: (W < 600 ? 15 : 17) * soft, says: (W < 600 && H < 660 ? 12 : W < 385 ? 13 : W < 600 ? 13.5 : H < 940 ? 14 : 15) * soft, small: (wide ? 14.5 : 14) * b,
       side: wide ? 200 * b : 0, bead: (wide ? 9 : 8.5) * Math.min(b, 1.3),
     }
   }
@@ -1535,6 +1546,9 @@ export function picture(element, project, options = {}) {
   }
 
   // The lines that somebody wanted to see, also where their sheets are still too small.
+  function besideWords() { // whatever is drawn after this leaves out the words
+    for (const l of labels) if (l.s.a > .3 && l.box) for (const b of l.rows || [l.box]) { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(l.X + b[0] - 3, l.Y + b[1] - 1, b[2] - b[0] + 6, b[3] - b[1] + 2); ctx.clip('evenodd') }
+  }
   function drawLit() {
     const taken = labels.filter(l => l.box && l.s.a > .5).map(l => [l.X + l.box[0], l.Y + l.box[1], l.X + l.box[2], l.Y + l.box[3]])
     for (const [id, nums] of lit) {
@@ -1544,7 +1558,7 @@ export function picture(element, project, options = {}) {
       ctx.globalAlpha = dim
       if (!l || l.paper < .9) {
         const beads = sheetOf(n).beads, on = beads.map((b, i) => [b, i]).filter(([b]) => nums.has(b.line.number))
-        ctx.beginPath(); ctx.arc(X, Y, Math.max(R, 5) + 2, 0, TAU); ctx.strokeStyle = C.litEdge; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = C.lit; ctx.lineWidth = 3.5; ctx.stroke()
+        ctx.save(); besideWords(); ctx.beginPath(); ctx.arc(X, Y, Math.max(R, 5) + 2, 0, TAU); ctx.strokeStyle = C.litEdge; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = C.lit; ctx.lineWidth = 3.5; ctx.stroke(); ctx.restore()
         on.forEach(([b, i]) => { const a = -Math.PI / 2 + (i + .5) / beads.length * TAU, r = Math.max(R, 5) + 2; bead(X + Math.cos(a) * r, Y + Math.sin(a) * r, R < 16 ? 3 : 5, b.line, true) })
       }
       if (!l || l.s.a < .5) { // whose lines they are
@@ -1834,7 +1848,7 @@ export function picture(element, project, options = {}) {
       const lay = (cols) => share(cols).map(([c, part]) => { c.classList.add('cnv-rows'); c.replaceChildren(...part); Object.assign(c.style, { left: '8px', width: W - 16 + 'px', gridTemplateColumns: `repeat(${Math.max(1, Math.min(cols, part.length))},1fr)` }); return c })
       // All of them in sight, with as many of the words as there is room for. Where there are many, they stand closer, and the names come before the words.
       let all = null
-      for (const [cols, lines] of [[usual, 4], [usual, 3], [usual, 2], [most, 3], [usual, 1], [most, 2], [most, 1], [usual, 0], [most, 0]]) {
+      for (const [cols, lines] of [[usual, 4], [usual, 3], [usual, 2], [most, 3], [usual, 1], [most, 2], [most, 1], [usual, 0], [most, 0]].filter(([, lines]) => lines || !reading)) { // whoever reads sees with each name the words that lead there
         const both = lay(cols)
         for (const c of both) { c.classList.toggle('cnv-close', lines < 2 || cols > usual); if (c.children.length) fewer(c, lines) }
         if (both.every(c => !c.children.length || c.scrollHeight <= room)) { all = cols; break }
@@ -1847,7 +1861,7 @@ export function picture(element, project, options = {}) {
           // As many as fit, and none of them cut off.
           const w = W - 96, n = Math.max(1, Math.floor((w + 8) / (118 * M.b + 8)))
           Object.assign(c.style, { left: '48px', width: w + 'px', gridAutoColumns: `calc((100% - ${(n - 1) * 8}px) / ${n})` })
-          for (const [rows, lines] of [[2, 2], [2, 1], [2, 0], [1, 3], [1, 2], [1, 1], [1, 0]]) { c.style.gridTemplateRows = `repeat(${rows},auto)`; fewer(c, lines); if (c.offsetHeight <= room) break }
+          for (const [rows, lines] of [[2, 2], [2, 1], [2, 0], [1, 3], [1, 2], [1, 1], [1, 0]].filter(([, lines]) => lines || !reading)) { c.style.gridTemplateRows = `repeat(${rows},auto)`; fewer(c, lines); if (c.offsetHeight <= room) break }
         }
         const h = c.offsetHeight
         if (reading) above = h + 6

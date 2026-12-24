@@ -97,10 +97,10 @@ export function server({ service, word, window, picture, olderWindows }) {
       request.on('close', () => { end(); clearInterval(beat); listeners.delete(one); lastSeen = Date.now() })
       return
     }
-    if (kind === 'ask' && request.method !== 'GET') return void response.writeHead(405, { Allow: 'GET' }).end()
+    if (kind === 'ask' && !['GET', 'POST'].includes(request.method)) return void response.writeHead(405, { Allow: 'GET, POST' }).end()
     if (kind === 'do' && request.method !== 'POST') return void response.writeHead(405, { Allow: 'POST' }).end()
     try {
-      const input = inputOf(kind === 'ask' ? url.searchParams.get('input') : await body(request))
+      const input = inputOf(kind === 'ask' && request.method === 'GET' ? url.searchParams.get('input') : await body(request))
       json(response, 200, await service[kind](name, input))
     } catch (error) {
       if (!error.code) console.error(error)

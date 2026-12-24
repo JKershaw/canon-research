@@ -6,6 +6,24 @@ import * as found from './findings.js'
 export function reading(t) {
   const { p, keep, keeper, changed, begin, slot, guarded, folder, send, finish, stateOf } = t
 
+  /** Takes over what somebody found who has read all the pages, and gives what can't be left to a builder. */
+  async function wasRead(job, state) {
+    const value = await found.result(job.folder, job.answer)
+    const pages = found.pagesIn(path.join(job.folder, 'canon'))
+    const lines = (await p.parts()).flatMap(part => part.lines)
+    const things = []
+    for (const one of Array.isArray(value?.things) ? value.things : []) {
+      const item = await found.thing(one, { pages, lines, kind: 'contradiction', job: job.number })
+      if (item) things.push({ item, must: one.must === true })
+    }
+    const must = things.filter(one => one.must).map(one => one.item)
+    const all = [...must, ...things.filter(one => !one.must).map(one => ({ ...one.item, must: false }))].slice(0, Math.max(10, must.length))
+    if (all.length) await keep('sorted', { decide: all, other: [], job: job.number })
+    if (value?.fits === false) state[1] = `One builder probably can't make it within its limits. ${found.words(value.size) ?? ''}`.trim()
+    if (!value) state[1] = 'It said what it found in its answer, and not in a form that the app can put on the list.'
+    return must
+  }
+
   /** Has somebody read before anything is built. Gives what the owner has to decide. */
   async function reading(work, piece, sender = send) {
     const { cfg, project } = work.plan
@@ -21,19 +39,7 @@ export function reading(t) {
         job.answer = result.answer
         const state = stateOf(job, result)
         if (state[0] === 'done') {
-          const value = await found.result(job.folder, job.answer)
-          const pages = found.pagesIn(path.join(job.folder, 'canon'))
-          const lines = (await p.parts()).flatMap(part => part.lines)
-          const things = []
-          for (const one of Array.isArray(value?.things) ? value.things : []) {
-            const item = await found.thing(one, { pages, lines, kind: 'contradiction', job: job.number })
-            if (item) things.push({ item, must: one.must === true })
-          }
-          must = things.filter(one => one.must).map(one => one.item)
-          const all = [...must, ...things.filter(one => !one.must).map(one => one.item)].slice(0, Math.max(10, must.length))
-          if (all.length) await keep('sorted', { decide: all, other: [], job: job.number })
-          if (value?.fits === false) state[1] = `One builder probably can't make it within its limits. ${found.words(value.size) ?? ''}`.trim()
-          if (!value) state[1] = 'It said what it found in its answer, and not in a form that the app can put on the list.'
+          must = await wasRead(job, state)
         }
         await finish(job, state)
       }, free)
@@ -139,5 +145,5 @@ export function reading(t) {
     }
   }
 
-  return { reading, saying, explaining }
+  return { wasRead, reading, saying, explaining }
 }

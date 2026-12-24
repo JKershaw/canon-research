@@ -8,13 +8,21 @@ import { KEY, replaced } from './parts.js'
 import { ownWords } from './decide.js'
 
 /** A path inside the project that holds what was built or saved, or a refusal. */
-export function inside(text, what) {
+export function inside(text, what, root) {
   const p = path.posix.normalize(String(text).replace(/\\/g, '/')).replace(/\/+$/, '')
   const no = why => refuse('failed', `In canon.json, "${what}" is "${text}", and that ${why}.`, 'Name a folder inside this one, such as made, and none of canon/, .canon/ and .git/.')
   if (typeof text !== 'string' || !text.trim()) no('names no folder')
   if (path.isAbsolute(p) || p === '..' || p.startsWith('../') || /^[a-z]:/i.test(p)) no('lies outside this folder')
   if (p === '.') no('is this folder itself')
   if (/^(canon|\.canon|\.git)(\/|$)/i.test(p)) no('lies where something else is kept')
+  // A link can lead somewhere else than its name says.
+  if (root) {
+    let at = path.join(root, p); while (!fs.existsSync(at) && at !== root) at = path.dirname(at)
+    const real = path.relative(fs.realpathSync(root), path.join(fs.realpathSync(at), path.relative(at, path.join(root, p)))).split(path.sep).join('/')
+    if (real === '..' || real.startsWith('../') || path.isAbsolute(real)) no('leads outside this folder')
+    if (real === '') no('leads to this folder itself')
+    if (/^(canon|\.canon|\.git)(\/|$)/i.test(real)) no('leads to where something else is kept')
+  }
   return p
 }
 const within = (a, b) => a === b || a.startsWith(b + '/')
@@ -47,8 +55,10 @@ export async function load(source, { first: asked } = {}) {
   await read(source, index, ids.map(id => base + '/' + id))
   get = p => (index.has(p) ? cache.get(source).get(p) ?? null : null)
   const m = { source, index, config, base, get, looking: source.looking, place: source.place, sig: names.map(p => p + index.get(p).sig).join() }
-  m.made = inside(config.made ?? 'made', 'made')
-  m.data = inside(config.data ?? 'data', 'data')
+  const root = !source.looking && typeof source.place === 'string' && path.isAbsolute(source.place) ? source.place : null
+  m.disk = root
+  m.made = inside(config.made ?? 'made', 'made', root)
+  m.data = inside(config.data ?? 'data', 'data', root)
   if (within(m.data, m.made)) refuse('failed', 'In canon.json, "data" lies inside the folder for what was built, so the next build would replace what was saved.', 'Name a folder of its own for "data".')
 
   m.pages = new Map()
@@ -112,7 +122,7 @@ function cut(m) {
       if (!p || typeof p.name !== 'string' || !/^[^\s/\\*][^/\\]*$/.test(p.name) || p.name.startsWith('.')) bad(`is called "${p?.name}", which can't be a name`)
       if (seen.has(p.name.toLowerCase())) bad(`has a name that another has too, "${p.name}"`)
       seen.add(p.name.toLowerCase())
-      const folder = inside(m.made + '/' + (p.folder ?? p.name), 'folder')
+      const folder = inside(m.made + '/' + (p.folder ?? p.name), 'folder', m.disk)
       if (!folder.startsWith(m.made + '/')) bad(`has the folder "${p.folder}", which isn't inside the one for what was built`)
       if (m.parts.some(o => within(o.at, folder) || within(folder, o.at))) bad(`has a folder that lies in that of another, "${p.folder}"`)
       m.parts.push({ name: p.name, page: p.page, folder: folder.slice(m.made.length + 1), at: folder, needs: Array.isArray(p.needs) ? p.needs : [], pages: [] })
@@ -243,11 +253,12 @@ const names = list => list.slice(0, 3).join(', ') + (list.length > 3 ? ` and ${l
  *  is about the whole, and that is the only part if there are no others. */
 function failingTests(m, part, use) {
   const all = m.jobs.filter(j => j.tests && (j.kind === 'check' || j.in_use)), last = all.at(-1)
-  if (!last || last.tests.passed) return []
+  const well = t => t.passed && !t.not_ok?.length
+  if (!last || well(last.tests)) return []
   const whole = part.whole || !m.whole
   const ran = all.findLast(j => j.kind === 'build' ? j.number === use?.number : whole)
   // Whatever ran after it and went well had everything in it.
-  return ran && !ran.tests.passed && !all.some(j => j.number > ran.number && j.tests.passed) ? ran.tests.not_ok ?? [] : []
+  return ran && !well(ran.tests) && !all.some(j => j.number > ran.number && well(j.tests)) ? ran.tests.not_ok ?? [] : []
 }
 
 /** How a part stands: { state, why, pages: Map of page to state, lines, use, replaced }. */

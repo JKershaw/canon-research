@@ -251,7 +251,7 @@ export function engine({ p, keeper, changed, notify }) {
   }
 
   /** Whether a worker goes on somewhere else without the app, so that the next start can fetch what it made. */
-  const goesOn = async (kind, handle, job) => Boolean((await kindOf(kind).catch(() => null))?.rejoin && handle && ['build', 'check'].includes(job.kind) && job.round == null)
+  const goesOn = async (kind, handle, job) => Boolean((await kindOf(kind).catch(() => null))?.rejoin && handle && ['build', 'check', 'read'].includes(job.kind))
 
   /** Stops everything on this computer, because the app ends. What was going on was cut off, except for what goes on somewhere else. */
   async function end() {
@@ -261,7 +261,8 @@ export function engine({ p, keeper, changed, notify }) {
     const left = [...works.values()].filter(work => work.jobs.some(job => job.left))
     for (const work of works.values()) if (!left.includes(work)) work.cutOff = true
     // Of a work with something that goes on, only the others are ended.
-    await Promise.all(left.map(async work => { work.stopped = true; const others = work.jobs.filter(job => !job.over && !job.left); await Promise.all(others.map(halt)); await Promise.all(others.map(job => job.done)) }))
+    // A round itself doesn't go on without the app. What it has on its way elsewhere does, and is fetched.
+    await Promise.all(left.map(async work => { work.stopped = true; if (work.round) work.cutOff = true; const others = work.jobs.filter(job => !job.over && !job.left); await Promise.all(others.map(halt)); await Promise.all(others.map(job => job.done)) }))
     for (const work of left) works.delete(work.id)
     await stop()
     await record()
@@ -316,11 +317,17 @@ export function engine({ p, keeper, changed, notify }) {
       if (result.cost == null) job.unknown = true; else job.cost = result.cost
       let state = stateOf(job, result)
       if (job.kind === 'check') return finish(job, await t.tried(job, state))
+      if (job.kind === 'read') { if (state[0] === 'done') await t.wasRead(job, state); return finish(job, state) }
       if (await t.hasMade(job)) await keep('keep', job.number, job.folder)
       else if (state[0] === 'done') state = ['failed', 'It left nothing in the folder for what it makes.']
+      // Of a round, only all of it together takes its place, so this is kept and offered.
+      if (job.round != null) return finish(job, state)
       await t.finishBuild(job, state)
     }).then(() => { work.over = true; works.delete(work.id) })
   }
+
+  /** Whoever builds what a part is made with, in other work that is going on. */
+  const buildersOf = (parts, not) => [...active.values()].filter(job => job.kind === 'build' && parts.includes(job.part) && job.work !== not && !job.over && !job.stopped)
 
   /** What is promised to work that is going on, and not yet spent. */
   const reserved = () => [...works.values()].reduce((sum, work) => sum + Math.max(0, work.dollars - work.spent), 0)
@@ -330,7 +337,7 @@ export function engine({ p, keeper, changed, notify }) {
     : (plan.pieces ?? []).some(piece => piece.kind === 'build' && piece.part === part) && !jobs.some(job => job.part === part && job.over))) || [...active.values()].some(job => job.kind === 'build' && job.part === part)
 
   // Everything that a kind of work needs. Each adds what the others may use.
-  const t = { p, keeper, keep, changed, notify, begin, topUp, slot, guarded, folder, send, finish, stateOf, settling, record, spentOf, NOTES }
+  const t = { buildersOf: (...args) => buildersOf(...args), p, keeper, keep, changed, notify, begin, topUp, slot, guarded, folder, send, finish, stateOf, settling, record, spentOf, NOTES }
   for (const part of [building, checking, sorting, reading, light]) Object.assign(t, part(t))
 
   return {

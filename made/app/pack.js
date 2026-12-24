@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const VERSION = '1.3.0'
+const VERSION = '1.4.0'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), BESIDE = path.dirname(HERE)
 /** Each part with a file that it can't be without. */
 const PARTS = { keeper: 'keeper.js', work: 'app.js', window: 'index.html', picture: 'picture.js', workbench: 'bench.js' }
@@ -97,9 +97,12 @@ try {
   await takeAlong(path.join(fresh, 'canon'))
   fs.writeFileSync(path.join(fresh, 'package.json'), JSON.stringify({
     name: 'canon-app', version: VERSION, description: 'Make software by describing it in plain English and having an AI write the code.',
+    homepage: 'https://www.jkershaw.com/canon-research/', repository: { type: 'git', url: 'git+https://github.com/JKershaw/canon-research.git' },
     license: 'MIT', author: 'The Canon authors', type: 'module', bin: { canon: 'app/canon.js' }, engines: { node: '>=22' },
   }, null, 2) + '\n')
   fs.writeFileSync(path.join(fresh, 'LICENSE'), LICENSE)
+  // The readme lies beside this file, and belongs at the top of the package.
+  if (fs.existsSync(path.join(HERE, 'README.md'))) fs.copyFileSync(path.join(HERE, 'README.md'), path.join(fresh, 'README.md'))
   fs.chmodSync(path.join(fresh, 'app', 'canon.js'), 0o755)
   const aside = `${fresh}-old`
   if (fs.existsSync(goal)) fs.renameSync(goal, aside)

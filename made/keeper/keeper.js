@@ -201,6 +201,8 @@ class Keeper {
     const base = { name: this.name(m), first: m.first, pages: [], place: this.place, looking: m.looking, as_of: m.looking ? this.source.asOf ?? null : null, kind: m.kind }
     if (m.kind !== 'described') return { ...base, ...(m.kind === 'unclear' ? { choose: m.choose } : {}), ...(m.loose.length ? { loose: m.loose.map(({ file, title }) => ({ file, title })) } : {}) }
     if (m.own) base.own = true
+    if (m.looking && this.source.problem) base.problem = this.source.problem.message
+    const view = readJson(path.join(this.home, 'views.json'), {})[this.place]; if (view) base.view = view
     const o = overview(m), fresh = await this.fresh(m), open = deeds.openThings(m, o)
     const known = new Map(o.list.flatMap(s => s.lines).map(l => [l.page + ':' + l.number, l]))
     base.pages = m.order.map(id => {
@@ -237,19 +239,23 @@ class Keeper {
     // Lines that aren't true wait for the owner if they are on the list. All others are clear, and only have to be built.
     const waits = new Set(m.decide.filter(i => ['open', 'later'].includes(i.state)).flatMap(i => (i.about ?? []).map(a => a.page + '\n' + a.line)))
     const needsBuild = s => !!s.use && (s.state === 'changed' || s.lines.some(l => lineState(l) === 'not_true' && (l.mend || !waits.has(l.page + '\n' + l.text))))
+    // Which lines are others than when it was built. Whoever only wants to know how it stands doesn't wait for more than that.
+    const others = new Map()
+    for (const s of o.list) if (s.state === 'changed' && !s.part.whole && s.use?.worker) { const d = await since(this, m, s.part.name).catch(() => null); if (d && !d.adopt) others.set(s.part.name, d.rows.filter(r => !r.wrong)) }
+    const changes = (part, l) => others.get(part)?.some(r => r.page === l.page && r.number === l.number)
     const there = await this.pictures(m, o.list.flatMap(s => s.lines).map(l => l.picture))
     const parts = o.list.map(s => {
       const n = f => s.lines.filter(f).length
       const back = s.part.whole ? null : this.previous(m, s.part.name)
       const files = s.part.whole || m.looking || s.state === 'unknown' ? [] : work.foreign(this, m, s.part).map(f => s.part.at + '/' + f)
       return {
-        name: s.part.name, page: s.part.page, state: s.state, why: s.why + (files.length ? ` Something was saved or changed in ${s.part.at}/, and the next build won't have it: ${files.slice(0, 3).join(', ')}${files.length > 3 ? ' and more' : ''}. The pack Storage says how to keep such things outside.` : ''), lines: s.lines.map(({ row, check, ...l }) => (l.picture ? { ...l, picture: there.has(l.picture) ? 'seen/' + l.picture : undefined } : l)),
+        name: s.part.name, page: s.part.page, state: s.state, why: s.why + (files.length ? ` Something was saved or changed in ${s.part.at}/, and the next build won't have it: ${files.slice(0, 3).join(', ')}${files.length > 3 ? ' and more' : ''}. The pack Storage says how to keep such things outside.` : ''), lines: s.lines.map(({ row, check, ...l }) => (changes(s.part.name, l) ? { ...l, changed: true } : l)).map(l => (l.picture ? { ...l, picture: there.has(l.picture) ? 'seen/' + l.picture : undefined } : l)),
         true: n(l => l.answer === true && !l.accepted), not_true: n(l => l.answer === false && !l.accepted), cannot_tell: n(l => l.answer === null && !l.accepted), accepted: n(l => l.accepted),
         cost: cost(m.jobs.filter(j => j.part === s.part.name)), built: s.use ? s.use.ended ?? s.use.started ?? null : null, back: back ? back.ended ?? back.started ?? null : null,
         uses: s.part.whole ? [] : neighbours(m, s.part), ...(needsBuild(s) ? { again: true } : {}), ...(files.length ? { files } : {}), ...(s.tests ? { tests: s.tests } : {}), ...(s.replaced.length ? { replaced: s.replaced } : {}),
       }
     })
-    return { first: m.first, next: nextStep(m, o, { page, fresh: await this.fresh(m), open, problem: this.source.problem }), parts, working: m.jobs.filter(j => ['waiting', 'running'].includes(j.state)), decide: open.length, ...more }
+    return { first: m.first, next: nextStep(m, o, { page, fresh: await this.fresh(m), open, problem: this.source.problem, others }), parts, working: m.jobs.filter(j => ['waiting', 'running'].includes(j.state)), decide: open.length, ...more }
   }
 
   async ask_bench({ page }) {
@@ -432,7 +438,7 @@ class Keeper {
       if (WORKS.includes(name)) refuse('bad_input', `"${name}" needs the app, which hands out work.`, 'Ask the part Work for it.')
       if (!Object.hasOwn(deeds.all, name)) refuse('bad_input', `Nobody knows how to do "${name}".`, 'It can be one of these: ' + Object.keys(deeds.all).join(', '))
       if (input === null || typeof input !== 'object') refuse('bad_input', 'What goes with it is an object.', 'Leave it out if there is nothing to say.')
-      if (this.looking && !['first', 'seen', 'looked', 'fetch', 'forget', 'settings', 'budget', 'folder', 'copy'].includes(name)) this.onlyLooking()
+      if (this.looking && !['first', 'seen', 'looked', 'fetch', 'forget', 'settings', 'looks', 'budget', 'folder', 'copy'].includes(name)) this.onlyLooking()
       if (['fetch', 'settings', 'forget', 'folder', 'copy'].includes(name)) return this.inTurn(() => deeds.all[name](this, input))
       return this.locked(async () => deeds.all[name](this, input, await this.model()))
     })

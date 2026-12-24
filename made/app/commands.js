@@ -379,7 +379,7 @@ all.round = async (project, { args, options }) => {
   if (waiting && (waiting.state === 'asking' || waiting.asking)) {
     // What came of reading the pages has no job beside it, but it is the only thing of that kind.
     const jobs = new Set((await project.ask('jobs')).filter(job => job.round === waiting.round).map(job => job.number))
-    const open = (await project.ask('decide')).list.filter(one => ['open', 'later'].includes(one.state) && (one.job == null ? one.kind === 'contradiction' : jobs.has(one.job)))
+    const open = (await project.ask('decide')).list.filter(one => ['open', 'later'].includes(one.state) && one.must !== false && one.kind !== 'round' && (one.job == null ? one.kind === 'contradiction' : jobs.has(one.job)))
     if (open.length) throw new Refusal('bad_input', `Round ${waiting.round} waits for ${many(open.length, 'answer')} from you: ${list(open.map(one => String(one.number)))}.`, 'Look at them with `canon decide`. After the last answer, `canon round` goes on with what is left of the money. `canon round --max DOLLARS` begins another one.')
     input = { ...input, round: waiting.round }
     // Somebody agreed to the money for one worker, and another one isn't put in its place without a word.
@@ -615,8 +615,8 @@ all.decide = async (project, { args, options, terminal }) => {
     else if (n) print('', `${n === 1 ? 'One more thing was' : `${n} more things were`} decided for you. \`canon decide --all\` shows ${n === 1 ? 'it' : 'them'}.`)
     if (!answer.list.length) print(answer.happened.length ? '' : null, 'Nothing is waiting for you.')
     else print('', 'Answer with `canon decide NUMBER LETTER`, `later`, `drop`, or words of your own in quotes.')
-    const again = parts.filter(part => part.again || part.state === 'never_built').filter(part => part.name !== '*' && !status.working.some(job => job.kind === 'build' && job.part === part.name))
-    if (again.length) print('', `${list(again.map(part => name(part.name)))} only ${again.length === 1 ? 'has' : 'have'} to be built: canon build ${again.map(part => quote(part.name)).join(' ')}`)
+    const again = parts.filter(part => part.again || (part.state === 'never_built' && !what.own)).filter(part => part.name !== '*' && !status.working.some(job => job.kind === 'build' && job.part === part.name))
+    if (again.length) print('', `${again.length > 3 ? `${again.length} parts` : list(again.map(part => name(part.name)))} only ${again.length === 1 ? 'has' : 'have'} to be built: canon build ${again.map(part => quote(part.name)).join(' ')}`)
     // A person has read it now. An AI that reads it for them hasn't told them yet.
     if (terminal && answer.happened.length) await project.do('looked')
     return answer

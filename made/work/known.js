@@ -37,6 +37,14 @@ export function cleaner({ place, home, keep = new Set() }) {
     ]
     // The project may lie in a folder for temporary files itself, so it comes first.
     rules.sort((a, b) => b[0].source.length - a[0].source.length)
+    // How somebody starts their workers is their own business, also where it stands in a fault.
+    const words = [], from = async file => { try { return Object.values(JSON.parse(await fs.readFile(file, 'utf8')).workers ?? {}).map(one => one?.command).filter(one => typeof one === 'string' && one.trim()) } catch { return [] } }
+    for (const command of [...(place ? await from(path.join(place, 'canon', 'canon.json')) : []), ...await from(path.join(homeOf(home), 'settings.json'))]) {
+      const program = command.trim().split(/\s+/)[0]
+      words.push(command.trim(), ...(/[\\/]/.test(program) ? [place && path.resolve(place, program), program, path.basename(program)] : []))
+    }
+    const own = [...new Set(words.filter(one => one && one.length > 3))].sort((a, b) => b.length - a.length).map(one => [new RegExp(`(?<![\\w-])${plain(one)}(?![\\w-])`, 'g'), '…'])
+    rules.unshift(...own)
     const text = one => keep.has(one) ? one : rules.reduce((now, [from, to]) => now.replace(from, to), one)
     const deep = value => typeof value === 'string' ? text(value) : Array.isArray(value) ? value.map(deep) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, one]) => [key, deep(one)])) : value
     return deep

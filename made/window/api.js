@@ -63,7 +63,7 @@ async function send(path, options = {}) {
     try { r = await fetch(new URL(path, base), { cache: 'no-store', ...options, headers: { ...headers(), ...options.headers } }) } catch { if (path.length > 12000) throw new Refused({ code: 'too_large', message: 'This is too long to be sent at once.', next: 'Say it in two goes.' }); state('gone'); throw new Refused({ code: 'gone', message: 'The app has ended, so this couldn’t be done.', next: 'Type canon in the folder of the project. Nothing that you wrote is lost.' }) }
     if ([413, 414, 431].includes(r.status) || heard(r)) break
     // What was to be done may have been done, so it isn't sent a second time.
-    if (options.method === 'POST') { listen(); throw new Refused({ code: 'unsure', message: 'Canon isn’t answering, so it isn’t known whether this was done.', next: 'Look whether it was before you try it again.' }) }
+    if (options.method === 'POST' && !path.startsWith('ask/')) { listen(); throw new Refused({ code: 'unsure', message: 'Canon isn’t answering, so it isn’t known whether this was done.', next: 'Look whether it was before you try it again.' }) }
     if (link.state === 'away') throw new Refused({ code: 'away', message: 'Canon isn’t answering.', next: 'This window goes on by itself when it does.' })
     await sleep(700)
   }
@@ -87,7 +87,9 @@ const copied = {
 }
 export async function ask(name, input = {}) {
   if (link.copy) { const a = link.copy.ask; return (copied[name] ? copied[name](a, input) : a[name]) ?? null }
-  return send('ask/' + name + (Object.keys(input).length ? '?input=' + encodeURIComponent(JSON.stringify(input)) : ''))
+  const text = Object.keys(input).length ? JSON.stringify(input) : ''
+  if (text.length > 4000) return send('ask/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text })
+  return send('ask/' + name + (text ? '?input=' + encodeURIComponent(text) : ''))
 }
 export async function act(name, input = {}) {
   if (link.copy) throw new Refused({ message: 'This is a copy to look at. Nothing can be changed here.', next: '' })

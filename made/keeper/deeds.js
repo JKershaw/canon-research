@@ -232,7 +232,7 @@ async function usePages(k, m) {
   if (m.pages.size) refuse('bad_input', 'There is a description in this folder already.', 'Copy the page into it yourself.')
   if (!m.loose.length) refuse('bad_input', `There are no pages in ${k.root}.`, 'Say in a sentence what you would like to make.')
   const files = picturesOf(k.root, m.loose).map(p => ({ at: file(k, m, p), data: fs.readFileSync(path.join(k.root, p)) }))
-  const after = await write(k, m, new Map(m.loose.map(p => [pageName(k, m, p.file.replace(/\.md$/i, '.md')), p.text])), { files })
+  const after = await write(k, m, new Map(m.loose.map(p => [pageName(k, m, p.file.replace(/\.(md|markdown)$/i, '.md')), p.text.replace(/(\]\([^)#\s:]+)\.markdown(?=[)#])/gi, '$1.md')])), { files })
   await k.list(after)
   return { page: after.first, pages: [...after.pages.keys()], says: `From now on the pages in ${m.base}/ are the ones that count. The old ones are still where they were, and nobody reads them any more.` }
 }
@@ -402,6 +402,7 @@ all.answer = async (k, { part: name, line, text, accept, mend, is, saw }, m) => 
 const WEIGHT = { not_true: 1, contradiction: 2, said: 3, light: 4, cannot_tell: 5, packs: 6, decided: 7 }
 /** Whether a thing to decide is still about something that is there. */
 export function stands(m, o, i) {
+  if (i.kind === 'round') return !m.jobs.some(j => j.round === i.round && j.kind === 'build' && (j.in_use || j.was_in_use))   // somebody has put it in use in another way
   if (i.job) return true           // a sorter wrote it
   if (i.kind === 'packs') return true
   return (i.about ?? []).every(a => {
@@ -438,6 +439,9 @@ function broughtUp(text, change) {
   // What only added something after the old words adds it after those that stand there now, and doesn't bring back the old ones.
   const more = now.length > old.length && old.every((row, i) => row === now[i]) ? change.new.split('\n').slice(-(now.length - old.length)).join('\n') : null
   if (!near) return { ...change, old: null, new: (more ?? change.new).trim() }
+  // A change that names only the words, without the sign of the point, leaves that sign where it is.
+  const mark = /^\s*(?:[-*+]|\d+[.)])\s+/, bare = mark.test(near) && !mark.test(change.old ?? '') ? near.replace(mark, '') : null
+  if (bare !== null) return { ...change, old: bare, new: more === null ? change.new.replace(mark, '') : bare + '\n' + more }
   return { ...change, old: near, new: more === null ? change.new : near + '\n' + more }
 }
 
@@ -477,7 +481,7 @@ function saidIs(k, m, item, more) {
   return at < 0 ? [] : [{ at: own(k, 'said.json'), data: toJson(m.said.map((s, i) => (i === at ? { ...s, ...more } : s))) }]
 }
 
-all.decide = async (k, { number, answer, changes, fits }, m) => {
+all.decide = async (k, { number, answer, changes, fits, agreed }, m) => {
   const item = m.decide.find(i => i.number === Number(number))
   if (!item) refuse('not_found', number == null ? 'It isn\'t said which thing is decided.' : `There is nothing to decide with the number ${number}.`, 'The list has the numbers.')
   if (['settled', 'dropped'].includes(item.state)) refuse('bad_input', `That was ${item.state === 'settled' ? 'decided' : 'thrown away'} already.`, 'Change the page if you see it differently now.')
@@ -492,6 +496,7 @@ all.decide = async (k, { number, answer, changes, fits }, m) => {
   // Only the words of this answer, or those that somebody has put in their place, go onto a page.
   const list = !chosen || chosen.changes || does === 'change' || does === 'keep' ? changes ?? chosen?.changes ?? [] : []
   const lines = (item.about ?? []).flatMap(a => { for (const [name, l] of m.lines) { const hit = l.find(l => l.page === a.page && l.text === a.line); if (hit && (name === '*' || m.parts.some(p => p.name === name))) return [{ part: partNamed(m, name), l: hit }] } return [] })
+  if (does === 'use' && item.kind === 'round') { const r = await all.use(k, { round: item.round, agreed }, m); m = await k.model(); save(now); work.sweep(k, await k.model()); return { ...item, ...now, needs: null, used: r } }
   let same = false
   const files = [], answers = structuredClone(m.answers)
   const say = more => { for (const { part, l } of lines) (answers[part.name] ??= []).push(answerEntry(m, part, l, more)) }
@@ -519,7 +524,9 @@ all.decide = async (k, { number, answer, changes, fits }, m) => {
       // It was agreed to for other words than those that stand there now. From now on it is shown for these, and can be answered.
       if (error.code === 'changed' && chosen && m.pages.has(error.page)) {
         const up = list.map(c => { const text = m.pages.get(c.page)?.text; if (text === undefined) return c; try { apply(m, [c]); return c } catch { return broughtUp(text, c) } })
-        save({ answers: item.answers.map(a => (a === chosen ? { ...a, changes: up } : a)) })
+        // The other answers to it are about the same words, so they are brought up to date too.
+        const fit = c => { const text = m.pages.get(c.page)?.text; if (text === undefined) return c; try { apply(m, [c]); return c } catch { return broughtUp(text, c) } }
+        save({ answers: item.answers.map(a => (a === chosen ? { ...a, changes: up } : a.changes ? { ...a, changes: a.changes.map(fit) } : a)) })
       }
       throw error
     }
@@ -667,6 +674,12 @@ all.forget = async (k, { place }) => {
   await k.personal('projects.json', k.start(), all => { const left = all.filter(p => ![place, at, full].includes(p.place)); gone = all.length - left.length; return left })
   if (!gone) refuse('not_found', `${place} isn't on the list.`, 'The list of projects has the places.')
   return { place }
+}
+/** Which of its two views of this project the window showed last. */
+all.looks = async (k, { view }) => {
+  if (!['plain', 'picture'].includes(view)) refuse('bad_input', 'The view is plain or picture.', 'Name one of them.')
+  await k.personal('views.json', {}, s => ({ ...s, [k.place]: view }))
+  return { view }
 }
 all.settings = async (k, { workers, messages }) => {
   if (workers !== undefined && workers !== null && typeof workers !== 'object') refuse('bad_input', 'Workers are an object, as in canon.json.', 'For example { "build": { "kind": "claude" } }.')

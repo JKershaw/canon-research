@@ -46,6 +46,12 @@ It is a module for the part Work, not a program of its own. The pages name Node,
 - **`pages/` of a job** share their files on the disk with the job before, if they are the same. Only `canon.json` is always written anew.
 - **An answer whose words are there already** (`saysAlready`) is taken and gives `already: true`. If the old words are others now, it is refused once as `changed`, and the thing to decide is written anew for the row that is most like them (`broughtUp`), or as a new line. So the same answer works the next time, in the window and in the terminal.
 - **`also_fits`** only gets the page as it is if it fitted before the answer. Otherwise the answer is `needs: build` with `besides: true`, because something else on the page has changed.
+- **`changed`** at a line in `status`: it is another one than when its part was built. It comes from `since`, only for parts that have changed.
+- **`round`** on the list to decide: a round whose result is worse. Its answer `use` puts the builds of that round in use. It goes from the list if somebody does that in another way.
+- **`with`** in `about.json` of a check: the builds that were in use when it began. Its answers belong to those, whatever comes into use meanwhile.
+- **`must: false`** at something that a reader found: the round doesn't wait for it.
+- **`reason`** at something to decide: what the owner had accepted a line for. A sorter doesn't take such a thing off the list.
+- **`made`, `data` and the folders of parts** are looked at with their links followed (`inside`).
 - **`said.json`**: `about` holds every line that was added or changed, `since` when it was decided. `saidFile` settles it in the one place where answers are written, once each of them was tried after `since`, with what is in use, and is true.
 - **What builders decided**: three are on the list (`openThings`), the others are `more` in `ask('decide')`. What a sorter left out of its list gets `aside` and stands there too.
 - **`missed`** at a check: only `answer: false` becomes a new answer. A line that held gets `twice: true` at the answer that it has.

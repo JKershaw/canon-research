@@ -3,7 +3,7 @@ Packs: quiet-tool, phone, plain-words, node
 
 # Notes
 
-Plain files without a build step. `window.js` is the state, the margin and the ways to go. `views.js` holds every surface, `open.js` starting with nothing and opening another project, `edit.js` the writing, `light.js` the workbench, `api.js` asking and doing, `help.js` small things and what is different. It only runs behind the app's server, which puts `picture/` and `workbench/` beside it, or as a copy beside `project.json`.
+Plain files without a build step. `window.js` is the state, the margin and the ways to go. `plain.js` is the plain view. `views.js` holds every surface, `open.js` starting with nothing and opening another project, `edit.js` the writing, `light.js` the workbench, `api.js` asking and doing, `help.js` small things and what is different. It only runs behind the app's server, which puts `picture/` and `workbench/` beside it, or as a copy beside `project.json`.
 
 ## Packs
 
@@ -12,6 +12,13 @@ Quiet tool is named by my page. Phone, Plain words and Node are named by the pag
 ## The decisions that the rest stands on
 
 - **One place at a time.** Where somebody is, which surface is open and whether the light is on are one entry in the browser's history. So Back works everywhere. The place stands in the address as `?at=`, because `#` belongs to the secret word.
+- **Two views, one state.** `S.view` is `plain` or `picture`, and part of each entry in the history. Both use the same place (`S.at`), step, answers and surfaces. In the plain view a surface takes the place of the page (`inPlace`), and only an offer opens over it. The picture is there from the beginning, also while it isn't seen, because the colours are its to say. The window uses only what the page about the picture names, so another one can be put in its place. That is why `markdown.js` reads the pages for the plain view.
+- **Which view was last** is kept by the browser, and by the app with `do looks`, because the browser forgets it when the address gets another number.
+- **Nothing moves in the plain view.** Before it is drawn anew, it remembers which line is at the top and puts it back there. Where somebody was reading is kept with each entry in the history (`y`). While somebody types, it isn't drawn anew.
+- **Styles for one place** name that place: `.costs` is the table of an offer, `.tablebox` a table on a page, `div.choice` a choice in the margin, `.how.choice` the two ways of building. A bare `table` or `td` reaches the pages too.
+- **A table on a page** is as wide as the column. Long addresses get places where they may break (`breaks`), so that only words decide how narrow a column can be. What belongs to an open row keeps the width of the column, also when the table moves sideways.
+- **What is finished late** leaves people where they are. Whoever begins something that takes a moment asks `stillHere()` first, and goes on to a place only if it still says so. `drawPlain` and `chrome` do nothing while the picture is shown.
+- **One line is changed in place** by replacing its rows in the text of the page. If somebody else changed another line meanwhile, it is written again onto the newest text. If it was the same line, the whole page opens with both.
 - **The Keeper says the next step**, and the window shows its sentence and its button. In a copy, or where the button isn't possible, the window works one out from the lines.
 - **Everything shown comes from the last answers.** When `news` names something it is asked for again. A surface in which somebody is typing isn't drawn anew.
 - **What somebody writes is kept twice**: in the browser at once and as a `draft` 0.6 seconds later. So nothing is lost if the app ends.

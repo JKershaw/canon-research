@@ -58,6 +58,7 @@ export function building(t) {
     for (let again = 0; state[0] === 'done'; again++) {
       const open = await openLines(job), happened = await starts(job)
       if (job.stopped) { state = stateOf(job, { how: 'stopped' }); break }
+      job.asleep = !!happened
       if (!open.length && !happened) { remark = null; break }
       remark = [open.length && `${many(open.length, 'line')} had nothing seen and no reason beside ${open.length === 1 ? 'it' : 'them'}`, happened && `when it was started: ${happened.split('\n')[0]}`].filter(Boolean).join('; ')
       remark = `The AI said that it was finished, but ${remark}`.replace(/([^.])$/, '$1.')
@@ -88,7 +89,7 @@ export function building(t) {
     await fs.rm(data, { recursive: true, force: true })
     if (!inside(p.place, made)) await fs.rm(made, { recursive: true, force: true })
     const not_ok = out.split('\n').filter(line => line.startsWith('not ok'))
-    const passed = how === 'ended' && code === 0
+    const passed = how === 'ended' && code === 0 && !not_ok.length
     if (!passed && !not_ok.length) not_ok.push(how === 'time' ? 'not ok: the time for the tests was up' : `not ok: the tests ended with ${code}${err.trim() ? `: ${err.trim().split('\n').at(-1).slice(0, 300)}` : ''}`)
     return { passed, not_ok }
   }
@@ -139,6 +140,8 @@ export function building(t) {
       await Promise.all([...jobs.values()].map(async job => {
         const needs = plan.cfg.parts?.find(part => part.name === job.part)?.needs ?? []
         await Promise.all(needs.map(need => jobs.get(need)).filter(one => one && one !== job && !waitsFor(plan.cfg, one.part, job.part)).map(one => one.done))
+        // It can also be on its way in work that was started before this one.
+        await Promise.all(t.buildersOf(needs.filter(need => !waitsFor(plan.cfg, need, job.part)), work).map(one => one.done))
         const free = await slot(job)
         await guarded(job, async () => {
           await topUp(job, message)
@@ -154,7 +157,8 @@ export function building(t) {
     try {
       await finish(job, state, job.tests ? { tests: job.tests } : {})
       if (state[0] !== 'done') return
-      const kept = await use([job])
+      // What doesn't start isn't put in use. What was there before stays, and this one is offered.
+      const kept = job.asleep ? `It is kept, but not in use, because it doesn't start. \`canon use ${job.part} ${job.number}\` puts it in use all the same.` : await use([job])
       if (kept) { job.why = [state[1], kept].filter(Boolean).join(' '); await keep('job', job.number, { why: job.why }) }
     } finally { if (settling.delete(job.number)) changed('status', 'jobs', 'job') }
   }

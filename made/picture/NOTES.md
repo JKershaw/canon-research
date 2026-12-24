@@ -5,6 +5,8 @@ What is here: `picture.js` (the module), `index.html` (shows the example), `pict
 
 A neighbourhood is either closed or open (`opened` in `look`), and only the way from one to the other is drawn half. So nobody can come to rest where circles are drawn and have no names. At the edge of the view, words move aside within their circle (`intoView`), and roads and edges leave out every word. Where not all names fit, as many stand there as fit, with an arrow on each side that leads on. On a phone the names at the ends of roads stand in three columns where there are many, and the names come before the words. How much larger a part with much more to read is comes before how large the largest is. With seven parts and all their sentences on 390 by 740, one with 3.3 times as much gets 1.4 times the area.
 
+- After twelve parts, `hueOf` makes more colours that are far enough from all before.
+
 ## Packs
 
 - Named by the page: Clear picture, Plain words.

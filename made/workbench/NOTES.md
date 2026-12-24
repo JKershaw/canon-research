@@ -5,6 +5,8 @@ To look at it, serve this folder (`npx serve` or `python3 -m http.server`) and o
 
 - While the opening show runs, a press holds it, and it ends when the press has reached what lies under it.
 
+- After `update`, the first thing in view is held where it was for three seconds, because the words follow a moment later. A press ends that. The show at the beginning goes on over an `update`.
+
 ## Packs
 
 - Named by the page: Clear picture, Plain words.

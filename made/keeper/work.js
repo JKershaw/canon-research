@@ -195,7 +195,7 @@ export function folder(k, number, { builds = [] } = {}) {
       if (more.length) put('decided.json', toJson({ ...m.decided, ...Object.fromEntries(more.map(([p, l]) => [p, [...(m.decided[p] ?? []).filter(d => d.answer), ...l]])) }))
     }
     const about = aboutOf(k, job.number)
-    k.commit([{ at: at(k, job.number, 'about.json'), data: toJson({ ...about, folders: [...(about.folders ?? []), dir], builds: builds.map(Number) }) },
+    k.commit([{ at: at(k, job.number, 'about.json'), data: toJson({ ...about, folders: [...(about.folders ?? []), dir], builds: builds.map(Number), ...(job.kind === 'check' ? { with: Object.fromEntries(m.parts.map(p => [p.name, builds.map(b => m.job(b)).find(b => b?.part === p.name)?.number ?? inUse(m, p.name)?.number ?? null])) } : {}) }) },
       ...(along.length ? [jobFile(k, { ...job, made_from: { ...job.made_from, ...madeWith(finished(along)) } })] : [])])
     return dir
   })
@@ -520,7 +520,7 @@ export const tried = (k, number, answers) => act(k, async m => {
   if (!Array.isArray(answers)) refuse('bad_input', 'What a checker found is a list.', 'Give one entry for each line.')
   const lines = new Map(readJson(at(k, job.number, 'lines.json'), []).map(l => [l.number, l])), pictures = {}
   const part = partNamed(m, job.part), about = aboutOf(k, job.number), builds = (about.builds ?? []).map(b => m.job(b)).filter(Boolean)
-  const build = part.whole ? null : builds.find(b => b.part === part.name)?.number ?? inUse(m, part.name)?.number ?? null
+  const build = part.whole ? null : builds.find(b => b.part === part.name)?.number ?? about.with?.[part.name] ?? inUse(m, part.name)?.number ?? null
   const now = m.lines.get(part.name), list = [...(m.answers[part.name] ?? [])], entries = []
   let decide = [...m.decide], next = Math.max(0, ...decide.map(i => i.number)) + 1
   const last = new Map(answers.filter(a => a && lines.has(Number(a.line)) && [true, false, null].includes(a.answer)).map(a => [Number(a.line), a]))
@@ -550,7 +550,7 @@ export const tried = (k, number, answers) => act(k, async m => {
     const answersTo = kind === 'not_true'
       ? [{ letter: 'a', text: 'The words are right, so build it again', does: 'build' }, { letter: 'b', text: 'It is all right as it is', does: 'accept' }, { letter: 'c', text: 'It is so, I have looked', does: 'right' }]
       : [{ letter: 'a', text: 'It is so, I have looked', does: 'right' }, { letter: 'b', text: 'It isn\'t so, build it again', does: 'build' }, { letter: 'c', text: 'It is all right as it is', does: 'accept' }]
-    const item = { number: own?.number ?? next++, kind, about: [{ page: l.page, line: l.line }], text, seen: e.saw ?? null, picture: pic, answers: answersTo, state: own?.state ?? 'open', answer: null, job: null }
+    const item = { ...(decision?.accepted ? { reason: decision.accepted } : {}), number: own?.number ?? next++, kind, about: [{ page: l.page, line: l.line }], text, seen: e.saw ?? null, picture: pic, answers: answersTo, state: own?.state ?? 'open', answer: null, job: null }
     decide = own ? decide.map(i => (i === own ? item : i)) : [...decide, item]
   }
   // What a sorter wrote about lines that are all true now is settled as well.
@@ -558,7 +558,8 @@ export const tried = (k, number, answers) => act(k, async m => {
   decide = decide.map(i => (['open', 'later'].includes(i.state) && ['not_true', 'cannot_tell', 'said'].includes(i.kind) && i.about?.length && i.about.every(a => a.line && good(a.page, a.line)) ? { ...i, state: 'settled' } : i))
   const files = [{ at: own(k, 'answers.json'), data: toJson({ ...m.answers, [part.name]: list }) }]
   if (JSON.stringify(decide) !== JSON.stringify(m.decide)) files.push({ at: own(k, 'decide.json'), data: toJson(decide) })
-  k.commit([...files, ...saidFile(k, m, entries)])
+  // What was tried on a build that isn't in use any more says nothing about the one that is.
+  k.commit([...files, ...saidFile(k, m, part.whole || build === (inUse(m, part.name)?.number ?? null) ? entries : [])])
   sweep(k, await k.model())
   const n = v => [...last.values()].filter(a => a.answer === v).length
   return { answered: last.size, true: n(true), not_true: n(false), cannot_tell: n(null), missing: [...lines.keys()].filter(x => !last.has(x)), pictures }
@@ -587,20 +588,22 @@ export const lit = (k, round) => act(k, async m => {
   return { number }
 })
 
-export const sorted = (k, { decide: found = [], other = [], job, again } = {}) => act(k, async m => {
+export const sorted = (k, { decide: found = [], other = [], job, again, beside } = {}) => act(k, async m => {
   const by = m.job(job) ?? m.jobs.findLast(j => ['sort', 'say'].includes(j.kind)), from = by?.number ?? job ?? 0
   let list = [...m.decide], next = Math.max(0, ...list.map(i => i.number)) + 1
   const key = i => JSON.stringify([i.kind, (i.about ?? []).map(a => [a.page, a.line ?? null])]), numbers = []
   // The sorter has looked at everything that the app had put on the list by itself.
-  const sorts = !by || by.kind === 'sort'
-  if (sorts) list = list.map(i => (i.state === 'open' && !i.job && ['not_true', 'cannot_tell'].includes(i.kind) ? { ...i, state: 'dropped' } : i))
+  const sorts = !beside && (!by || by.kind === 'sort')
+  // A line that the owner had accepted with a reason is shown to them again, with that reason, whatever a sorter makes of it.
+  const meant = (f, i) => [f.about ?? []].flat().some(a => a.page === i.about?.[0]?.page && a.line === i.about?.[0]?.line), reminds = i => i.reason && !found.some(f => meant(f, i))
+  if (sorts) list = list.map(i => (i.state === 'open' && !i.job && ['not_true', 'cannot_tell'].includes(i.kind) && !reminds(i) ? { ...i, state: 'dropped' } : i))
   // What builders decided and the sorter left out isn't lost. It can be looked at below the list.
   if (sorts) list = list.map(i => (i.state === 'open' && !i.job && i.kind === 'decided' ? (found.some(f => f.kind === 'decided' && alike(String(f.text), i.text) > 0.35) ? { ...i, state: 'dropped' } : { ...i, aside: true }) : i))
   // A list that is made once more takes the place of the one that was made of the same things before.
   if (again) list = list.map(i => (i.state === 'open' && i.job && m.job(i.job)?.kind === 'sort' ? { ...i, state: 'dropped' } : i))
   for (const f of found) {
-    const kind = ['not_true', 'cannot_tell', 'decided', 'contradiction', 'light', 'packs', 'said'].includes(f.kind) ? f.kind : by?.kind === 'say' ? 'said' : 'not_true'
-    const item = { number: 0, kind, about: [f.about ?? []].flat().map(a => ({ page: a.page, line: a.line ?? null })), text: String(f.text ?? ''), seen: f.seen ?? null, picture: keptPicture(k, from, f.picture), answers: ownWords(f).answers.map((a, i) => withWords({ ...a, letter: a.letter ?? String.fromCharCode(97 + i), text: a.text, does: a.does ?? 'nothing' }, a.changes)), state: 'open', answer: null, job: from || null }
+    const kind = ['not_true', 'cannot_tell', 'decided', 'contradiction', 'light', 'packs', 'said', 'round'].includes(f.kind) ? f.kind : by?.kind === 'say' ? 'said' : 'not_true'
+    const item = { number: 0, kind, about: [f.about ?? []].flat().map(a => ({ page: a.page, line: a.line ?? null })), text: String(f.text ?? '') + (m.decide.filter(i => i.state === 'open' && !i.job && i.reason && meant(f, i)).map(i => ` You had accepted it, because: ${i.reason}`)[0] ?? ''), ...(kind === 'round' ? { round: f.round } : {}), ...(f.must === false ? { must: false } : {}), seen: f.seen ?? null, picture: keptPicture(k, from, f.picture), answers: ownWords(f).answers.map((a, i) => withWords({ ...a, letter: a.letter ?? String.fromCharCode(97 + i), text: a.text, does: a.does ?? 'nothing' }, a.changes)), state: 'open', answer: null, job: from || null }
     // What was on the list before is brought up to date. Of what is found now, and of what people have said, each is a thing of its own.
     const old = kind === 'said' ? -1 : list.findIndex(i => ['open', 'later'].includes(i.state) && i.job && !numbers.includes(i.number) && key(i) === key(item) && item.about.some(a => a.line))
     if (old >= 0) { item.number = list[old].number; item.state = list[old].state; list[old] = item } else { item.number = next++; list.push(item) }
