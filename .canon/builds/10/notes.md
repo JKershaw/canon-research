@@ -1,0 +1,54 @@
+Start: node canon.js help
+Packs: node, plain-words, claude-code, storage, background-jobs
+
+For example `node canon.js status --in FOLDER`. `node pack.js FOLDER` makes the package that people install.
+
+## Packs
+
+The page about the app names Node, Plain words and Claude Code, and also Quiet tool and Phone, which are about screens and say nothing about this part. I chose Storage (the package replaces an earlier one only when it is whole) and Background jobs (work goes on without the command) myself.
+
+## The decisions that the rest stands on
+
+- **One table** in `options.js` holds every command with its options. The reading of what was typed, the help and the guide all come from it.
+- **Only the firm ways in** are used: `find`, `service`, `node work/app.js`, `keeper`, and what Asking and doing lists. Without the app a command asks the Keeper itself. It starts the app for `canon`, for work, for `open`, and when work stands as going on although no app is there.
+- **The package lies as the parts lie here**, with this part in `app/`. So `../keeper/` and the others are found in both.
+- **Somebody is there** when input and output are both a terminal and there is no `--json`. Only then is anything asked.
+
+## Left open by the pages, and decided
+
+- `canon --json` starts the app too, opens no browser, and prints `status`, which doesn't hold the address.
+- If the first page isn't clear, `canon` opens the window anyway, where it can be chosen, and names the pages. Every other command that needs the project stops there.
+- For "everything the window can do" I added what the table doesn't have: `use --day DAY`, a build's number after `open PART` and `close PART`, and `budget none`. Renaming and throwing away pages has no command, because pages are changed with an editor.
+- **Changing a page**: `back`, `pack --keep`, `--without`, `--update` and `use --pages` show the old and the new words first, and in a terminal they ask. Without one, having typed it counts. For all but `back`, the new words come from trying it on a copy.
+- `decide` shows its changes beside each answer and doesn't ask again. What has happened counts as read only when it was shown in a terminal, not when an AI asked for it.
+- `round` without anything goes on with one that waited for answers. If that would now be another worker than the one it began with, it says so and doesn't start, although the page says "without agreeing again".
+- Without a part, `notes` shows the part that was built last and names the others.
+- When there is nothing to do, that isn't a mistake: 0, and `{ "jobs": [] }`. `check` gives 1 then if something known isn't true.
+- Leaving work with Ctrl+C gives 1. `wait` for a check gives 0 when the check was finished, whatever it found.
+- `settings` knows `build`, `check`, `others`, `messages`, and `build.model`, `build.effort`, `build.name` and the same for `check`. `none` takes one away.
+- `find`, `changes`, `projects`, `back` and `pack` give a list with `--json`, because that is the answer in Asking and doing. `help` and `guide` give `{ text }`.
+- `everywhere.js` holds what is about all projects: `stop --everywhere` and `remove`. `remove` deletes only what it knows to be the app's in the person's folder, and leaves anything else that lies there. Without a terminal, no `.canon/` is deleted.
+- **What is known goes along**: `pack.js` puts it into `canon/.canon/` of the package. `known.js` in Work says which files somebody else may see, and takes the paths out of them. Work that is still going on stays here. `canon.json` goes along without its commands, because the names of the parts are needed to read the rest.
+- `projects` also prints what is nearby and wasn't opened yet.
+- `stop --all` stops the work, then ends the process named in `running/`. Work makes the new secret word.
+- The package has the version 0.1.0. The pages name none.
+
+## Wrong, missing or impossible in the pages
+
+- **"If one is open already, that one is shown"**: a program can't bring a tab forward that is open already. The same address is opened again, and it belongs to the same app.
+- **The secret word stands in the address that is opened**, so other people on the same computer can see it in the list of processes for a moment. A file that leads there would avoid it, but the page says that the address is what is opened.
+- An offer doesn't say which command or which files need an agreement. Only the refusal of `start` does, so the command asks for that first.
+- "Nothing needs building" and the like come as `bad_input`, as real mistakes do. I recognise them by their first words. If Work says them differently, they become mistakes with 1.
+- After a check, nothing says that sorting follows as a job of its own. The command waits for it for about three seconds.
+- With WebContainers `--no-wait` can't end, because the app would end with it. It prints the number and stays.
+- `*` for the whole is replaced by a shell. The project's name does the same and is what is shown.
+
+## Not true, or not tried
+
+- A tab that is open already isn't brought forward (line 35).
+- WebContainers was only pretended, by setting `process.versions.webcontainer`. Mac and Windows weren't tried.
+- No real repository could be fetched, because the internet is closed here. Canon's own address was tried and showed the pages that came with the app. `--branch` was only seen to be refused.
+- Work was done by a pretend worker, and by a pretend `claude`. **By mistake one test started the real Claude Code for 41 seconds**, limited to $7.35, before it was stopped. What it cost isn't known.
+- If the app was killed by force and the computer never clears away dead processes, as in this container, Work takes the dead app for a living one, and `wait` waits on. Where they are cleared away, it was seen to say "cut off".
+- I didn't wait to see an app end by itself after ten idle minutes. That is Work's.
+- Nobody but me has used it, and no AI that has never heard of Canon has tried the guide.

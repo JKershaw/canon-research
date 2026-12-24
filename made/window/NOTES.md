@@ -1,0 +1,66 @@
+Start: index.html
+Packs: quiet-tool, phone, plain-words, node
+
+# Notes
+
+Plain files without a build step. `window.js` is the state, the margin and the ways to go. `views.js` holds every surface, `open.js` starting with nothing and opening another project, `edit.js` the writing, `light.js` the workbench, `api.js` asking and doing, `help.js` small things and what is different. It only runs behind the app's server, which puts `picture/` and `workbench/` beside it, or as a copy beside `project.json`.
+
+## Packs
+
+Quiet tool is named by my page. Phone, Plain words and Node are named by the page about the app. I chose none myself. The two fonts in `fonts/` are copies from Quiet tool, with their licences.
+
+## The decisions that the rest stands on
+
+- **One place at a time.** Where somebody is, which surface is open and whether the light is on are one entry in the browser's history. So Back works everywhere. The place stands in the address as `?at=`, because `#` belongs to the secret word.
+- **The Keeper says the next step**, and the window shows its sentence and its button. In a copy, or where the button isn't possible, the window works one out from the lines.
+- **Everything shown comes from the last answers.** When `news` names something it is asked for again. A surface in which somebody is typing isn't drawn anew.
+- **What somebody writes is kept twice**: in the browser at once and as a `draft` 0.6 seconds later. So nothing is lost if the app ends.
+- **Text goes in as text.** The page also has a rule (CSP) that lets only its own scripts run.
+
+## What the pages left open, and what I decided
+
+- What is agreed to is always shown first. `cost` is agreed to by the button with the amount on it, `trust` and `replace` in a question of their own.
+- Saving shows what is different under the text. If a line that isn't true was changed, it asks what the new words say, and Save waits for that.
+- If somebody else changed the page too, both are saved together where they touch different lines. Otherwise one chooses.
+- "The software is wrong" writes `mend` for the line and opens the offer to build. Not going on with the offer leaves the `mend`.
+- The sign of a page in the tree is the first state, in the order of What it knows, among the page and all below it.
+- Another project opens in the same tab, what was built opens in a new one.
+- On a phone held sideways the strip is always one row.
+- Rename or move, and throwing a page away, are in the editor. "This isn't so" is a button of each line.
+- For a project that is only for looking, the window asks for the newest every five minutes while it can be seen.
+
+- **Who does the work** is asked of the offer and not worked out here, because `canon.json` can name a command that the window never sees.
+- **A description of one page** counts as the whole and as a page, so it can go on the workbench.
+- **Make my own copy** stands at the whole and at every page of a project that is only for looking, and in the project's menu. The copy opens at the same page.
+- **Places** in the picture are what it gives: an `id`, `id:7`, or `id@` and more. The window reads them only until the picture has arrived and says itself where somebody is.
+- **What to do about a line** stands in the margin alone, as soon as its sign is pressed. The buttons below what was seen are those that don't answer it: Edit and On the bench. "This isn't so" isn't offered at a line that is known not to be true.
+- **Changed or made anew** is a choice for each part in what is shown before Start, only where both are possible. What each may cost stands there, and the sentence below says why.
+- **After an update**, a window that was open loads itself again if it knows its version. One that meets an app from before the update says so and does nothing until that is gone.
+- **An empty folder** is drawn like the picture. A folder with software keeps the card, because there is more to say.
+- **After an answer** that writes onto a page, the window says whether the software only has to be checked or has to be built.
+- **What it can cost** stands beside Build and Check, from an offer that is asked for once and not started.
+- **What "Is it clear?" and "On the bench" are for** is said in one sentence above the buttons on a wide screen, until somebody has used one of them in this browser. On a phone there is no room for it.
+- **Keys** go to the picture when nothing else has them, so Escape and the arrows work without pressing in it first.
+- **Opening**: what is nearby and what was opened before are one list at the start, with three in sight, and two lists under the project's name.
+- Whether this is WebContainers is seen from `stays` in the status. Addresses are put into the form that is used there (`reach` in `help.js`).
+- If a project can't be fetched, that stands folded up below the sentence that says what it is.
+
+## Wrong, missing or impossible in the pages
+
+
+- **A picture with Say it.** `offer` is asked with GET, so the picture would stand in an address, and a Node server refuses more than about 16 KB there. The window sends it as large as the app takes it, and smaller each time it is refused. With the usual limit it becomes about 280 to 400 points wide, which is hard to read. `offer` should be possible with POST.
+- `packs` doesn't say what is different in a newer pack. The window can only say that there is a newer one, and take it over.
+- `status` doesn't say which build a part has in use or had before. The window finds it in `jobs`, which holds only the last hundred.
+- Nothing says whether a draft of a page that doesn't exist yet comes back in `project`. The browser's own copy covers that, but only in the same browser.
+- `open` for something without an address: the window tells people to type `canon open PART`, and shows the builder's `Start:` line.
+- `canon share` itself is made by Work, and so is what a copy holds and leaves out.
+
+## Not true, or only partly
+
+- For a pack with a newer version, what is different isn't shown.
+
+## Not tried
+
+- WebContainers were only pretended, by a status that says so.
+- Only Chromium, with a pretended phone. No real phone and keyboard, no Safari or Firefox, no screen reader, and not in WebContainers.
+- Whether somebody who has never heard of Canon finds their way.

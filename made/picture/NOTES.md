@@ -2,6 +2,9 @@
 
 What is here: `picture.js` (the module), `index.html` (shows the example), `picture.json` (copied unchanged), `inter.woff2` with `inter-licence.txt`. The page has to come from a web server, for example `npx serve`. Opened as a file, it says so.
 
+
+A neighbourhood is either closed or open (`opened` in `look`), and only the way from one to the other is drawn half. So nobody can come to rest where circles are drawn and have no names. At the edge of the view, words move aside within their circle (`intoView`), and roads and edges leave out every word. Where not all names fit, as many stand there as fit, with an arrow on each side that leads on. On a phone the names at the ends of roads stand in three columns where there are many, and the names come before the words. How much larger a part with much more to read is comes before how large the largest is. With seven parts and all their sentences on 390 by 740, one with 3.3 times as much gets 1.4 times the area.
+
 ## Packs
 
 - Named by the page: Clear picture, Plain words.
@@ -25,6 +28,8 @@ What is here: `picture.js` (the module), `index.html` (shows the example), `pict
 - Dark follows the computer, or `color-scheme` of the element.
 - Decided questions stand at the end of the sheet, without a sign from afar.
 - With letters twice as large, the words of a page are twice as large and the names in the picture one and a half times.
+
+- **Changed afterwards, by somebody else**: code that is set in by four spaces is shown as code, because it counts so on What it knows. While a page is read, the signs of the circles around and behind it aren't drawn, because they lay on its words. They stand at the top of the sheet. A line that somebody has pressed is where they are: `moved` gives `id:7`, or `id:7@4.250000` when they have read on, until they press it again, press beside it, or leave it behind. At a line that isn't true, or that nobody could tell, no note comes up, because what was seen stands below it already. It is in view together with the line, also when the picture gets smaller. Tried in Chromium at 1440 by 900, 1200 by 860 and 390 by 844, light and dark, in the window.
 
 ## What was wrong, missing or impossible in the pages
 

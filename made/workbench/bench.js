@@ -5,6 +5,8 @@ const PAGE = 1000;                       // places are given on a page that is t
 const BLUE = [0.10, 0.47, 0.62];         // what each ink lets through, on paper
 const RED = [0.80, 0.13, 0.12];
 const GREY = [0.17, 0.15, 0.17];
+// In the dark the inks are light on a dark sheet: what each of them adds. Together they are as white as what is the same.
+const GLOW = { blue: [0.47, 0.80, 0.95], red: [1, 0.54, 0.48], grey: [0.95, 0.95, 0.92] };
 const benches = new WeakMap();
 let everTouched = false;                 // somebody has touched a bench since the window was opened
 
@@ -170,11 +172,11 @@ function upon(place, box) {
 // ---------------------------------------------------------------- how it looks
 
 const CSS = `
-.cb{--bg:#e9e7de;--bg2:#f1efe7;--text:#2a2225;--soft:#5d574f;--line:#c9c4b6;--paper:#fdfaf1;--blue:#12678b;--card:#fffdf6;--shade:rgba(60,50,30,.16);--mark:#12678b;--redsolid:#b3231c;--lit:rgba(18,103,139,.13);
+.cb{--bg:#e9e7de;--bg2:#f1efe7;--text:#2a2225;--soft:#5d574f;--line:#c9c4b6;--paper:#fdfaf1;--tag:rgba(253,250,241,.92);--tagtext:#4d473f;--blue:#12678b;--card:#fffdf6;--shade:rgba(60,50,30,.16);--mark:#12678b;--redsolid:#b3231c;--lit:rgba(18,103,139,.13);
  position:relative;display:grid;width:100%;height:100%;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--bg2),var(--bg));color:var(--text);
  font:16px/1.4 Georgia,"Iowan Old Style","Palatino Linotype","Liberation Serif",serif;text-align:left;-webkit-text-size-adjust:100%;letter-spacing:normal;
  grid-template:minmax(0,1fr) auto/minmax(0,1fr);-webkit-tap-highlight-color:transparent}
-.cb.cb-dark{--bg:#12222a;--bg2:#1a303a;--text:#f3f3ec;--soft:#a9bbbf;--line:#3d5560;--paper:#f6f1e3;--blue:#79cdf2;--card:#1f3742;--shade:rgba(0,0,0,.45);--mark:#79cdf2;--redsolid:#ff9185;--lit:rgba(121,205,242,.17)}
+.cb.cb-dark{--bg:#12222a;--bg2:#1a303a;--text:#f3f3ec;--soft:#a9bbbf;--line:#3d5560;--paper:#0d1a20;--tag:rgba(13,26,32,.9);--tagtext:#d5d9d2;--blue:#79cdf2;--card:#1f3742;--shade:rgba(0,0,0,.45);--mark:#79cdf2;--redsolid:#ff9185;--lit:rgba(121,205,242,.17)}
 .cb :where(:not(style,svg,svg *)){all:revert}
 .cb *,.cb *::before,.cb *::after{box-sizing:border-box}
 .cb button{all:unset;box-sizing:border-box;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
@@ -190,13 +192,12 @@ const CSS = `
 .cb.cb-dark .cb-paper,.cb.cb-dark .cb-slot{box-shadow:0 0 46px rgba(246,241,227,.20)}
 .cb .cb-paper canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cb .cb-spot{position:absolute!important;border-radius:6px}
-.cb .cb-paper .cb-spot:focus-visible{outline-color:#12678b}
-.cb .cb-spot.cb-lit{box-shadow:0 0 0 2px #12678b}
-.cb .cb-tag{position:absolute;width:max-content;pointer-events:none;display:flex;gap:0 4px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:13px;line-height:1.15;color:#4d473f;white-space:nowrap;transform:translate(-50%,-20%);background:rgba(253,250,241,.92);border-radius:9px;padding:2px 6px}
-.cb .cb-tag.cb-asks{color:#a11a14;font-weight:700}
+.cb .cb-spot.cb-lit{box-shadow:0 0 0 2px var(--mark)}
+.cb .cb-tag{position:absolute;width:max-content;pointer-events:none;display:flex;gap:0 4px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:13px;line-height:1.15;color:var(--tagtext);white-space:nowrap;transform:translate(-50%,-20%);background:var(--tag);border-radius:9px;padding:2px 6px}
+.cb .cb-tag.cb-asks{color:var(--redsolid);font-weight:700}
 .cb .cb-hole,.cb .cb-pin{flex:none;display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
 .cb .cb-pin{background:var(--mark);border-color:var(--mark);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18),1px 3px 3px var(--shade)}
-.cb .cb-paper .cb-pin{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);background:#12678b;border-color:#12678b;pointer-events:none}
+.cb .cb-paper .cb-pin{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);background:var(--mark);border-color:var(--mark);pointer-events:none}
 .cb .cb-texts{display:flex;flex-direction:column;gap:12px;margin-top:22px;max-width:680px}
 .cb .cb-paper[hidden]+.cb-texts{margin:0 auto}
 .cb .cb-thing{display:block;width:100%;padding:8px 10px;border-radius:8px;transition:opacity .3s,background .3s}
@@ -285,6 +286,7 @@ const CSS = `
 .cb .cb-card .cb-from{font-size:14px;font-weight:700;line-height:1.25;color:var(--edge)}
 .cb .cb-card .cb-from small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .cb .cb-card .cb-pic{height:112px;background:#fdfaf1;border-radius:4px;display:grid;place-items:center;padding:6px;overflow:hidden}
+.cb.cb-dark .cb-card .cb-pic.cb-drawn{background:var(--paper)}.cb.cb-dark .cb-card .cb-pic.cb-drawn img{filter:invert(1) hue-rotate(180deg)}
 .cb .cb-card .cb-pic img{max-width:100%;max-height:100px;object-fit:contain;display:block}
 .cb .cb-card .cb-gave{font-size:15px;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
 .cb .cb-card .cb-lead{margin-top:auto;font-size:15px;line-height:1.35;border-top:1px solid var(--line);padding-top:7px;overflow-wrap:anywhere}
@@ -394,9 +396,36 @@ export function bench(element, view, options) {
     }
     return p;
   }
+  // Whether a picture is drawn in dark on light, or on nothing. In the dark it is shown the other way round, or nobody could see it.
+  // A photograph, or anything else that is mostly of middling brightness, stays as it is.
+  const drawn = new Map();
+  function isDrawn(src) {
+    if (drawn.has(src)) return drawn.get(src);
+    const p = pic(src); if (!p.ok) return true;
+    const c = make('canvas'), n = 48; c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(p.img, 0, 0, n, n);
+    let there = 0, middling = 0, is = true;
+    try { const d = g.getImageData(0, 0, n, n).data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { there++; const l = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255; if (l > .25 && l < .82) middling++; } is = !(there > n * n * .6 && middling > there * .6); } catch {}
+    drawn.set(src, is); return is;
+  }
+  // The original in its own colours, turned from dark on light to light on dark: only the brightness changes, not the hue.
+  function atNight(src) {
+    const id = src + '|night', had = inks.get(id); if (had) return had;
+    const p = pic(src); if (!p.ok) return null;
+    if (!isDrawn(src)) return p.img;
+    const c = make('canvas'), w = p.img.naturalWidth || 300, h = p.img.naturalHeight || 150, k = Math.min(1, 900 / w);
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(p.img, 0, 0, c.width, c.height);
+    try {
+      const d = g.getImageData(0, 0, c.width, c.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const turn = 255 - Math.max(a[i], a[i + 1], a[i + 2]) - Math.min(a[i], a[i + 1], a[i + 2]); a[i] += turn; a[i + 1] += turn; a[i + 2] += turn; }
+      g.putImageData(d, 0, 0);
+    } catch {}
+    inks.set(id, c); return c;
+  }
   // The picture printed in one ink: what is dark in it lets only the ink's colour through, what is light stays paper.
   function ink(src, colour, share) {
-    const id = src + '|' + colour + '|' + share, had = inks.get(id);
+    const id = src + '|' + colour + '|' + share + '|' + S.dark, had = inks.get(id);
     if (had) return had;
     const p = pic(src);
     if (!p.ok) return null;
@@ -407,8 +436,10 @@ export function bench(element, view, options) {
     g.drawImage(p.img, 0, 0, c.width, c.height);
     all('color', '#fff');
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.6; g.drawImage(c, 0, 0); g.globalAlpha = 1;
-    const rgb = { blue: BLUE, red: RED, grey: GREY }[colour].map(x => Math.round(255 * Math.pow(x, share)));
-    all('screen', `rgb(${rgb})`);
+    if (S.dark) { // the other way round: light where the picture is dark, and nothing where it is paper
+      all('difference', '#fff');
+      all('multiply', `rgb(${GLOW[colour].map(x => Math.round(255 * (1 - Math.pow(1 - Math.min(x, .985), share))))})`);
+    } else all('screen', `rgb(${{ blue: BLUE, red: RED, grey: GREY }[colour].map(x => Math.round(255 * Math.pow(x, share)))})`);
     inks.set(id, c);
     return c;
   }
@@ -454,7 +485,7 @@ export function bench(element, view, options) {
   function draw(g, W, H, dpr, k, ox, oy, only) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.fillStyle = S.dark ? '#f6f1e3' : '#fdfaf1'; g.fillRect(0, 0, W * dpr, H * dpr);
+    g.fillStyle = S.dark ? '#0d1a20' : '#fdfaf1'; g.fillRect(0, 0, W * dpr, H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.imageSmoothingQuality = 'high';
     const lit = S.lit != null && !only ? holds(S.lit) : null;
@@ -468,7 +499,7 @@ export function bench(element, view, options) {
     S.off.forEach((o, i) => {
       const x = o.at * W * 1.15 + pull(i, 1);
       if (Math.abs(x) < W * 0.2 || o.at > 0.98) return;
-      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.5; g.fillStyle = '#fff'; g.fillRect(x, 0, W, H);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = S.dark ? 0.08 : 0.5; g.fillStyle = '#fff'; g.fillRect(x, 0, W, H);
       g.globalAlpha = 0.35; g.fillStyle = '#8b8577'; g.fillRect(x - 1, 0, 1, H); g.fillRect(x + W, 0, 1, H);
     });
     const reach = clamp(W / 24, 11, 22);
@@ -477,8 +508,8 @@ export function bench(element, view, options) {
       if (!p.box) continue;
       const strength = lit ? (lit.has(id) ? 1 : 0.16) : only && only !== id ? 0.2 : 1, seed = seedOf(id), n = S.off.length || 1;
       for (const e of p.list) {
-        if (e.kind === 'own') { const q = pic(e.src); g.globalCompositeOperation = 'source-over'; if (q.ok) image(q.img, e.box, 0, 0, e.weight * strength); continue; }
-        g.globalCompositeOperation = 'multiply';
+        if (e.kind === 'own') { const q = pic(e.src), its = S.dark ? atNight(e.src) : q.img; g.globalCompositeOperation = S.dark && its !== q.img ? 'screen' : 'source-over'; if (q.ok) image(its, e.box, 0, 0, e.weight * strength); continue; }
+        g.globalCompositeOperation = S.dark ? 'screen' : 'multiply';
         const focus = only === id && S.focus != null;
         if (e.ink === 'blue') { image(ink(e.src, 'blue', 1), e.box, 0, 0, e.weight * strength * (focus ? (S.focus === 0 ? 1 : 0.45) : 1)); continue; }
         const o = S.off[e.sheet], moving = Math.max(o.at > 0 && o.at < 1 ? Math.min(1, 6 * o.at) : 0, Math.min(1, Math.abs(S.x[e.sheet]) / 40));
@@ -611,7 +642,7 @@ export function bench(element, view, options) {
       else if (w.asks && today() && !S.said.has(t.id) && !S.intro) tag('cb-asks', ...(linesOf(t.id).length ? ['Who is right?'] : [make('span', 'cb-hole'), 'Nobody has said this.', make('span', '', 'Who is right?')]));
       else if (!linesOf(t.id).length && w.n && !S.intro) {
         if (loners.length <= 3) tag('', make('span', 'cb-hole'), 'Nobody has said this');
-        else { const p = make('span', 'cb-hole'); p.style.cssText = `position:absolute;left:${clamp(b[0] + b[2], 0, 975) * k}%;top:${b[1] / S.high * 100}%;transform:translate(-50%,-50%);color:#6b655c;background:#fdfaf1;pointer-events:none;z-index:99`; kids.push(p); }
+        else { const p = make('span', 'cb-hole'); p.style.cssText = `position:absolute;left:${clamp(b[0] + b[2], 0, 975) * k}%;top:${b[1] / S.high * 100}%;transform:translate(-50%,-50%);color:var(--soft);background:var(--paper);pointer-events:none;z-index:99`; kids.push(p); }
       }
     }
     spots.replaceChildren(...kids);
@@ -659,7 +690,7 @@ export function bench(element, view, options) {
     const held = holds(l.number), on = inOpen || (S.open ? linesOf(S.open).includes(l.number) : S.lit === l.number);
     const el = make('button', 'cb-line' + (on ? ' cb-lit' : '') + (held.size ? '' : ' cb-idle') + (!inOpen && !on && (S.open ? linesOf(S.open).length : S.lit != null) ? ' cb-dim' : ''), make('span', held.size ? 'cb-pin' : 'cb-hole'), make('span', '', ...rich(l.text)));
     el.dataset.line = l.number; el.setAttribute('aria-pressed', String(S.lit === l.number));
-    el.onclick = () => { const again = S.lit === l.number; if (S.open) leave(true); light(again ? null : l.number); };
+    el.onclick = () => { const again = S.lit === l.number; if (S.open) leave(true); light(again ? null : l.number); if (touched) touched({ thing: null, lines: again ? [] : [l.number] }); };
     return el;
   }
   function lineList(compact) {
@@ -681,7 +712,7 @@ export function bench(element, view, options) {
     wordsBtn.setAttribute('aria-expanded', String(!drawer.hidden));
     if (wide) wordsBox.replaceChildren(make('h3', '', 'What the page says'), ...lineList());
     else if (S.words) {
-      const close = make('button', 'cb-do', 'Close'); close.onclick = () => { S.words = false; light(null); wordsBtn.focus({ preventScroll: true }); };
+      const close = make('button', 'cb-do', 'Close'); close.onclick = () => { S.words = false; if (S.lit != null && touched) touched({ thing: null, lines: [] }); light(null); wordsBtn.focus({ preventScroll: true }); };
       drawer.replaceChildren(make('div', 'cb-bar', make('b', '', 'What the page says'), close), ...lineList());
     }
     box.scrollTop = top;
@@ -811,7 +842,7 @@ export function bench(element, view, options) {
       if (extra > 0) card.style.setProperty('--stack', Array.from({ length: extra }, (_, i) => `${(i + 1) * 3}px ${(i + 1) * 3}px 0 -1px var(--card),${(i + 1) * 3}px ${(i + 1) * 3}px 0 0 var(--line)`).join());
       card._group = v.group;
       card.append(make('div', 'cb-from', a, b && make('small', '', b)));
-      if (v.picture) { const img = make('img'); img.src = v.picture; img.alt = ''; img.draggable = false; const box = make('div', 'cb-pic', img); img.onerror = () => box.remove(); card.append(box); }
+      if (v.picture) { const img = make('img'); img.src = v.picture; img.alt = ''; img.draggable = false; const box = make('div', 'cb-pic', img); img.onerror = () => box.remove(); img.onload = () => box.classList.toggle('cb-drawn', isDrawn(v.picture)); pic(v.picture); card.append(box); }
       const lead = sentenceOf(t, v.group);
       card.append(make('div', 'cb-gave', v.text));
       if (lead) card.append(make('div', 'cb-lead', make('small', '', 'The sentence that would lead here:'), lead));
@@ -982,7 +1013,16 @@ export function bench(element, view, options) {
   // ---- hands
   const hand = () => { everTouched = true; if (S.intro) endIntro(); };
   const endIntro = () => { S.intro = null; S.unrest = 0; S.goal = S.rounds.length - 1; if (still.matches) S.pos = S.goal; renderTexts(); renderSpots(); renderCaption(); };
-  root.addEventListener('pointerdown', hand, true); root.addEventListener('wheel', hand, { capture: true, passive: true });
+  // While the show runs, a press holds it as it is, and it ends once the press has reached what lies under it. Whatever is
+  // drawn anew before that would take the thing away from under somebody's finger.
+  const press = () => {
+    if (!S.intro) return hand();
+    everTouched = true; S.intro.held = true;
+    const over = () => { window.removeEventListener('pointerup', over); window.removeEventListener('pointercancel', over); setTimeout(() => { if (S.intro) endIntro(); }, 0); };
+    window.addEventListener('pointerup', over); window.addEventListener('pointercancel', over);
+  };
+  root.addEventListener('click', () => { if (S.intro) endIntro(); }, true);
+  root.addEventListener('pointerdown', press, true); root.addEventListener('wheel', hand, { capture: true, passive: true });
   root.addEventListener('keydown', e => {
     if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) hand();
     if (e.key === 'Escape') {
@@ -1069,7 +1109,7 @@ export function bench(element, view, options) {
     if (!busy && now - last < 30) return;  // a slow sway needs no more than this
     last = now;
     if (!still.matches) S.time += dt;
-    if (S.intro) {
+    if (S.intro && !S.intro.held) {
       S.intro.t += dt;
       const n = S.rounds.length, hold = n > 1 ? 3 : 1.6, each = clamp(9 / n, 0.7, 1.5);
       if (n > 1) {

@@ -8,7 +8,7 @@ Packs: static-page, calm-page, plain-words
 ## Needed before it is published
 
 - **`demo/` isn't here.** It is the app itself, as `canon share` writes it, so both Demo buttons lead nowhere until it is put beside this page. I put no stand-in there, because `canon share` replaces only what it wrote itself.
-- **The slot for the pages is empty**, as the Explorer page asks. Opened like this, the explorer says that the pages are put in when the site is published. I tried it with all 65 pages filled in.
+- **The slot for the pages is empty**, as the Explorer page asks. Opened like this, the explorer says that the pages are put in when the site is published. I tried it with all the pages filled in, 57 the last time.
 - **The three bakery websites are mine, not the original ones.** The pages call them websites that an AI wrote, "used exactly as it came", but didn't include them. I am an AI and wrote them from the bakery's description, but I had read the captions first. So I put the first one in Bergen because the caption says so, not as a free guess, and I corrected small faults afterwards. If the originals exist, put them at the same addresses. Otherwise the wording "each used exactly as it came" and "The AI put it in Bergen" is weaker than it sounds.
 
 ## What I decided
@@ -23,7 +23,7 @@ Packs: static-page, calm-page, plain-words
 - A page belongs to the page whose folder it is in, the nearest one if there are several, and otherwise to the first page that links to it. The pages under another stand in the order in which it names them. Those in its folder that it doesn't name come after them.
 - Pages that nothing links to would be listed under the tree, with the pages in their folders under them. There are none now.
 - The style switch is never narrower than its three names. From 641 to 929 pixels wide, and from 1180 to 1279, "Build it again" and "Start again" are in a row below it. Between 1180 and 1279 the website's panel is 52 pixels lower for that, so everything stays in the first view.
-- A small button beside `canon` copies it, as well as the one for the install command.
+- The button that copies `canon` stands under its paragraph and says what it copies. `canon remove` has none, as the app's page asks.
 
 ## What in the pages is wrong or doesn't fit
 

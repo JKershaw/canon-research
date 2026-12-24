@@ -1,0 +1,29 @@
+{
+  "number": 19,
+  "kind": "check",
+  "part": "work",
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-24T02:29:12.872Z",
+  "ended": "2026-12-24T02:42:17.144Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.392026,
+  "dollars": 5.96,
+  "minutes": 30,
+  "made_from": {
+    "app/work.md": "78d2343728bb41f7080a69f8d87c3e152d074657ef04a5802c992b2f8517052a",
+    "app/work/workers.md": "44c8b0966926e554f80acbb15ad4e85cae0336ae2de6d4343dfe02d2ebac823e",
+    "app/work/round.md": "ee7e70e383c8ec61868223944704a329d68708da0daf701a8f41fbece638c790",
+    "app/work/decide.md": "fc4515b692eabeef10871feee42bf8a930285be744e2842964a9aad36e2cfe57",
+    "app/work/say.md": "d4dd954695ae9adee0f7a20e4bc2018e48d7556cc1a4ca3ddc9c14798cc3d653",
+    "canon.md": "87101a09fa2d69ff92f2054f00419d62dd279481dcd218c2547542624bc20c58",
+    "app/service.md": "044f2bd2285baf46f10759ab540c24067b8e8b684060c2997717a6de4263724e",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "f9f924b5a2a26a1b8970ab3d9bd246f073ff522698d629aaa1975e1e404853a0",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c"
+  }
+}

@@ -114,6 +114,14 @@ function blocksOf(text) {
       if (para && para.kind === 'quote' && !item) { para.src += ' ' + t; continue }
       end(); para = { kind: 'quote', mark: item ? (/\d/.test(item[1]) ? item[1] : '•') : null, src: item ? item[2] : t, row, depth: 1 }; continue
     }
+    // Set in by four spaces more than the words around it, after an empty row, it is code as well.
+    const deep = /^\s*/.exec(raw)[0].replace(/\t/g, '    ').length, words = lists.length ? lists[lists.length - 1] + 2 : 0
+    if (!para && deep >= words + 4) {
+      const code = []; let last = i
+      for (let j = i; j < rows.length && (!rows[j].trim() || /^\s*/.exec(rows[j])[0].replace(/\t/g, '    ').length >= words + 4); j++) if (rows[j].trim()) last = j
+      for (; i <= last; i++) code.push(rows[i].replace(/\t/g, '    ').slice(words + 4))
+      i--; out.push({ kind: 'code', code, row, depth: lists.length }); continue
+    }
     if (para) { para.src += (/ {2}$/.test(rows[i - 1]) ? ' ' : ' ') + line; continue }
     if (!/^\s/.test(raw)) lists = []
     para = { kind: 'para', src: line, row, depth: lists.length }
@@ -397,7 +405,14 @@ function pack(kids, W, H, need, coreNeed, gap) {
     }
     return moved
   }
-  const sizes = (s, w) => never(f.map((v, i) => Math.max(v * s, lift[i] * w)), am)
+  // Whoever has much more to read stays much larger, also where the small ones are made larger for their sentences.
+  const rising = am.map((a, i) => i).sort((x, y) => am[x] - am[y] || x - y)
+  let much = 0
+  const sizes = (s, w) => {
+    const rs = never(f.map((v, i) => Math.max(v * s, lift[i] * w)), am)
+    if (much) rising.forEach((i, q) => { for (const j of rising.slice(0, q)) rs[i] = Math.max(rs[i], rs[j] * Math.pow(f[i] / f[j], much)) })
+    return rs
+  }
   const ordered = (core, ps) => { // clockwise, in the order in which the page names them, and the first one near the top
     let round = 0
     for (let i = 0; i < n && n > 2; i++) {
@@ -482,7 +497,8 @@ function pack(kids, W, H, need, coreNeed, gap) {
   }
   const starts = []
   for (const far of [.9, .75, .6, .45]) for (const turn of [0, -.2, .2, -.4, .4, -.65, .65, .9, 1.1]) starts.push([turn, far, starts.length])
-  for (const w of [1, .93, .86, .78, .69, .6, .5, .3, 0]) {
+  for (const [w, m] of [[1, .6], [1, .5], [1, .4], [1, .3], [1, 0], [.93, 0], [.86, 0], [.78, 0], [.69, 0], [.6, 0], [.5, 0], [.3, 0], [0, 0]]) {
+    much = m
     const good = []
     for (const [turn, far, seed] of starts) {
       let a = 0, b = Math.min(W, H) * .5 / Math.max(...f), got = attempt(0, w, null, turn, far, seed)
@@ -667,8 +683,17 @@ a.cnv-t{cursor:pointer;padding:8px 5px;margin:-8px -5px;border-radius:8px;text-d
 .cnv-side{flex-direction:column;gap:10px;overflow-y:auto;touch-action:pan-y;padding:4px}
 .cnv-side:before,.cnv-side:after{content:"";flex:1 1 0}
 .cnv-rows{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:0;align-items:stretch}
-.cnv-rows.cnv-far{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:max(42%,min(80%,10em));overflow-x:auto;touch-action:pan-x;padding-bottom:4px}
+.cnv-rows.cnv-far{grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cnv-far::-webkit-scrollbar{display:none}
+.cnv-far .cnv-card{scroll-snap-align:start}
+.cnv-more{position:absolute;left:0;right:0;height:0;display:none;pointer-events:none}
+.cnv-far.cnv-on+.cnv-more{display:block}
+.cnv .cnv-more button{pointer-events:auto;position:absolute;top:0;bottom:0;min-height:44px;width:44px;text-align:center;font-size:1.9em;line-height:1;left:2px}
+.cnv .cnv-more button+button{left:auto;right:2px}
+.cnv .cnv-more button:disabled{opacity:0;pointer-events:none}
 .cnv button.cnv-card{display:block;flex:none;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--e);background:var(--c);color:var(--ink);font-size:.9em;line-height:1.32;overflow:hidden;touch-action:inherit}
+.cnv-close{gap:8px 6px}
+.cnv-close .cnv-card{padding:4px 9px!important;font-size:.84em!important;line-height:1.24!important}
 .cnv button.cnv-card:hover{filter:brightness(1.04)}
 .cnv-card b{display:block;font-weight:650;overflow-wrap:break-word}
 .cnv-card span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n,4);overflow:hidden;margin-top:1px}
@@ -705,7 +730,22 @@ export function picture(element, project, options = {}) {
   const spots = el('div', 'cnv-spots'), layer = el('div', 'cnv-layer'), told = el('div', 'cnv-read')
   const cardsA = el('div', 'cnv-cards'), cardsB = el('div', 'cnv-cards')
   box.tabIndex = 0; box.setAttribute('role', 'group'); canvas.setAttribute('aria-hidden', 'true')
-  box.append(style, canvas, told, spots, layer, cardsA, cardsB)
+  // Where not all names have room beside each other, an arrow on each side leads on to the others.
+  const onward = [cardsA, cardsB].map(c => {
+    const both = el('div', 'cnv-more')
+    for (const [way, sign, says] of [[-1, '‹', 'The names before these'], [1, '›', 'More names']]) { const b = el('button', null, sign); b.type = 'button'; b.setAttribute('aria-label', says); b.title = says; b.act = () => c.scrollBy({ left: way * (c.clientWidth + 8), behavior: less.matches ? 'auto' : 'smooth' }); both.append(b) }
+    c.addEventListener('scroll', () => arrows(), { passive: true })
+    return both
+  })
+  function arrows() {
+    [cardsA, cardsB].forEach((c, i) => {
+      if (!c.classList.contains('cnv-far')) return
+      onward[i].style.top = c.offsetTop + 'px'; onward[i].style.height = c.offsetHeight + 'px'
+      const [before, after] = onward[i].children
+      before.disabled = c.scrollLeft < 4; after.disabled = c.scrollLeft > c.scrollWidth - c.clientWidth - 4
+    })
+  }
+  box.append(style, canvas, told, spots, layer, cardsA, onward[0], cardsB, onward[1])
   element.append(box)
   let ctx = canvas.getContext('2d')
   const less = matchMedia('(prefers-reduced-motion: reduce)'), night = matchMedia('(prefers-color-scheme: dark)')
@@ -720,6 +760,7 @@ export function picture(element, project, options = {}) {
   let busy = false, dirty = true, frameId = 0, lastT = 0, resting = true, note = null, seenPlace = null, byKeys = false
   const scrolls = new Map() // how far each sheet has been moved up, for reading; the circles behind it stay where they are
   const views = new Map() // for each page, where its words are at the moment
+  const opens = new Map() // for each circle, how far it has opened, from 0 to 1
 
   const colour = () => {
     const s = getComputedStyle(element).colorScheme || ''
@@ -875,7 +916,7 @@ export function picture(element, project, options = {}) {
       const b = sheetButtons(wordsFor(n.id, l.number), right - x - 22 * M.b)
       if (b.h) { y += 10 * M.b; for (const q of b.list) s.buttons.push({ ...q, x: q.x + x + 12 * M.b, y: q.y + y, line: l.number }); y += b.h }
       y += 10 * M.b
-      s.notes.push({ x, y: y0, w: right - x, h: y - y0, bad }); y += 12 * M.b
+      s.notes.push({ x, y: y0, w: right - x, h: y - y0, bad, line: l.number }); y += 12 * M.b
     }
     const at = (row) => { // a new block begins: does a new line begin with it?
       let l = null
@@ -1070,20 +1111,21 @@ export function picture(element, project, options = {}) {
     seen = []; labels = []
     const ahead = aim && aim.p ? aim.p.node : cur.stage === 'words' || cur.stage === 'free' ? focusAt() : cur.node // only this sheet is laid out in its full length
     const cx = W / 2, cy = H / 2, fit = around(), k = cam.k
-    const visit = (n, shown, closed) => { // `shown`: how far the circle around it has opened
+    const visit = (n, shown, closed, there) => { // `shown`: how far the circle around it has opened, and `there`: whether it is open once everything stands still
       const X = (n.x - cam.x) * k + cx, Y = (n.y - cam.y) * k + cy, isRoot = n === model.root, R = n.r * k
       const hx = isRoot ? n.shape.w / 2 * k : R, hy = isRoot ? n.shape.h / 2 * k : R
       if (X + hx < -30 || X - hx > W + 30 || Y + hy < -30 || Y - hy > H + 30 || (!isRoot && R < .6)) return
-      let open = 0
-      if (n.kids.length) { const l0 = Math.max(fit * .5, n.first * 1.08), hi = Math.min(fit * .97, Math.max(l0 * 1.12, Math.min(l0 * 1.4, fit * .93))), lo = Math.min(l0, hi * .9); open = isRoot ? 1 : smooth(lo, hi, R) }
-      const v = { n, X, Y, R, shown, open, closed }
+      // A neighbourhood is closed, or open with every name in it. It is never at rest half open, wherever somebody stops.
+      let open = 0, opened = false
+      if (n.kids.length) { const l0 = Math.max(fit * .5, n.first * 1.08); opened = isRoot || R >= Math.min(fit * .97, Math.max(l0 * 1.12, Math.min(l0 * 1.4, fit * .93))); open = isRoot || less.matches ? +opened : opens.get(n.id) ?? +opened }
+      const v = { n, X, Y, R, shown, open, opened, closed, there }
       seen.push(v)
       if (n.kids.length) {
         const all = isRoot || n.kids.every(c => c.r * k >= c.need)
-        for (const c of n.kids) visit(c, open, { by: n, all })
+        for (const c of n.kids) visit(c, open, { by: n, all }, there && opened)
       }
-      if (shown < .5) return
-      const own = !n.kids.length || open >= .5, d = own ? discOf(n) : n, dp = d.r * k
+      if (!there && shown < .05) return
+      const own = !n.kids.length || opened, d = own ? discOf(n) : n, dp = d.r * k
       const DX = (d.x - cam.x) * k + cx, DY = (d.y - cam.y) * k + cy
       if (DX + dp < -10 || DX - dp > W + 10 || DY + dp < -10 || DY - dp > H + 10) return
       const l = { v, n, X: DX, Y: DY, R: dp, own, paper: 0 }
@@ -1111,23 +1153,49 @@ export function picture(element, project, options = {}) {
         l.name = at.name; l.says = at.says; l.ns = M.name; l.ss = M.says; l.box = at.box; l.rows = at.rows; l.shownWords = at.says.length
       }
     }
-    visit(model.root, 1, null)
+    visit(model.root, 1, null, true)
     // A name that would be cut off, or would lie under a card, is left out for now.
     const stage = aim && aim.p ? aim.p.stage : cur.stage, at = aim && aim.p ? aim.p.node : cur.node
-    const big = (n) => { const d = discOf(n); return PW * d.r * k / M.w > .8 && Math.abs(cam.x - d.x) < d.r * .6 }
+    const big = (n) => { const d = discOf(n); return PW * d.r * k / M.w > .8 && Math.abs(cam.x - d.x) < d.r * .6 && onSheet(n) }
     const reads0 = stage === 'words' || (stage === 'free' && big(ahead)), at2 = stage === 'free' ? ahead : at
+    const read = reads0 && stage === 'free' && labels.find(l => l.n === at2 && l.sheeted)
+    const lies = (a, b, m = 1) => a[0] < b[2] - m && a[2] > b[0] + m && a[1] < b[3] - m && a[3] > b[1] + m
+    const boxOf = (l, q = l.box) => [l.X + q[0], l.Y + q[1], l.X + q[2], l.Y + q[3]]
+    const aside = []
     for (const l of labels) {
       l.on = 1
+      if (!l.v.there) { l.on = 0; continue }
       // While somebody reads, or looks at one page, the sheets beside it don't push in with half of their words.
-      if (l.n !== at2 && reads0) { l.on = 0; continue }
+      if (l.n !== at2 && reads0 && !(read && l.box && !lies(boxOf(l), boxOf(read, read.whole)))) { l.on = 0; continue }
       const own = stage === 'free' || stage === 'whole' || outer(at, l.n) && stage === 'around' || l.n === at
       if ((stage === 'around' || stage === 'sheet') && !outer(at, l.n) && !(l.n.parent && outer(l.n.parent, at)) && !outer(l.n, at)) { l.on = 0; continue }
       const q = l.box || (own ? null : l.whole)
       if (!q) continue
-      const b = [l.X + q[0], l.Y + q[1], l.X + q[2], l.Y + q[3]]
+      if (l.box && l.X > 0 && l.X < W && l.Y > 0 && l.Y < H && intoView(l)) aside.push(l)
+      const p = l.box || q, b = [l.X + p[0], l.Y + p[1], l.X + p[2], l.Y + p[3]]
       if (b[0] < -3 || b[1] < -3 || b[2] > W + 3 || b[3] > H + 3) l.on = 0
       else if (cardsUp()) for (const c of cardRects) if (b[0] < c.x + c.w + 3 && b[2] > c.x - 3 && b[1] < c.y + c.h + 3 && b[3] > c.y - 3) { l.on = 0; break }
     }
+    // Two names on top of each other are none.
+    for (const l of aside) if (l.on && labels.some(o => o !== l && o.on && o.box && lies(boxOf(l), boxOf(o)))) l.on = 0
+  }
+  // Whether the middle of the view lies on the sheet of this page.
+  function onSheet(n) {
+    const d = discOf(n), a = sheetAt(n, d.r * cam.k), y = (cam.y - d.y) * cam.k
+    return y > a.top - H * .1 && y < a.top + a.h + H * .1
+  }
+  // At the edge of the view, the words of a circle whose middle can still be seen move aside, as far as they stay in it. If the sentence can't, the name goes alone.
+  function intoView(l) {
+    const shift = () => [clamp(0, 2 - l.X - l.box[0], Math.max(2 - l.X - l.box[0], W - 2 - l.X - l.box[2])), clamp(0, 2 - l.Y - l.box[1], Math.max(2 - l.Y - l.box[1], H - 2 - l.Y - l.box[3]))]
+    let [dx, dy] = shift()
+    if (!dx && !dy) return
+    // A name that is wider than its circle still has to touch it.
+    const stays = () => l.within ? (l.rows || [l.box]).every(b => [b[0], b[2]].every(x => [b[1], b[3]].every(y => Math.hypot(x + dx, y + dy) < l.R * .97))) : l.box[0] + dx < l.R && l.box[2] + dx > -l.R && l.box[1] + dy < l.R && l.box[3] + dy > -l.R
+    if (l.says.length && !stays()) { const a = labelIn(l.n, false, l.R); if (!a) return; l.name = a.name; l.says = a.says; l.box = a.box; l.rows = a.rows; l.shownWords = 0; [dx, dy] = shift() }
+    if (!stays()) return
+    const by = (p) => p && [p[0] + dx, p[1] + dy], row = (b) => [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy]
+    l.name = l.name.map(by); l.says = l.says.map(by); l.box = row(l.box); l.rows = l.rows && l.rows.map(row)
+    return true
   }
   const across = (n) => { // a name in the middle of its circle, wider than the circle
     const nh = M.name * 1.2, room = Math.max(90 * M.b, ...n.name.map(w => L.wide(w.t, w.s | 1) * M.name + 1)), lines = L.lines(n.name, M.name, () => room, 1), h = lines.length * nh, name = []
@@ -1167,6 +1235,7 @@ export function picture(element, project, options = {}) {
       go(s, 'paper', l.sheeted ? 1 : 0, slow, .01); l.paper = s.paper; l.s = s
     }
     for (const [n, s] of views) if (!now.has(n)) views.delete(n)
+    for (const v of seen) if (v.n.kids.length && v.n !== model.root) { const o = { open: v.open }; go(o, 'open', +v.opened, slow, .01); opens.set(v.n.id, o.open) }
     const o = { lightA, cardA, dim }
     go(o, 'lightA', lightOn ? 1 : 0, slow, .01); go(o, 'cardA', cardsUp() ? 1 : 0, slow, .01); go(o, 'dim', lit ? 1 : 0, slow, .01)
     lightA = o.lightA; cardA = o.cardA; dim = o.dim
@@ -1220,7 +1289,7 @@ export function picture(element, project, options = {}) {
     // Nothing is drawn across words.
     ctx.save()
     ctx.beginPath(); ctx.rect(-5, -5, W + 10, H + 10)
-    for (const l of labels) if (l.box && l.s.a > .3 && !l.within) ctx.rect(l.X + l.box[0] - 3, l.Y + l.box[1] - 1, l.box[2] - l.box[0] + 6, l.box[3] - l.box[1] + 3)
+    for (const l of labels) if (l.box && l.s.a > .05) for (const b of (l.within && l.rows) || [l.box]) ctx.rect(l.X + b[0] - 3, l.Y + b[1], b[2] - b[0] + 6, b[3] - b[1])
     ctx.clip('evenodd')
     ctx.strokeStyle = fade(C.dark ? '#ffffff' : '#2b2140', C.dark ? .2 : .26); ctx.lineWidth = 1
     for (const [x, y, r, a] of edges) { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke() }
@@ -1393,12 +1462,15 @@ export function picture(element, project, options = {}) {
       list.forEach((m, i) => out.push({ kind: m, to: marks[m], x: x + (i - (list.length - 1) / 2) * w, y, q, n, inner }))
     }
     if (n === model.root) { if (n.kids.length) { const p = n.foot || (n.foot = footOf(n)); add(n.marks, X + p[0] * cam.k, Y + p[1] * cam.k - 12 * M.s, 60) } }
-    else if (v.shown > .5) add(n.marks, X, Y + R, R, false)
-    if (n.kids.length && v.open > .5 || n === model.root) { const c = discOf(n); add(n.ownMarks, (c.x - cam.x) * cam.k + W / 2, (c.y - cam.y) * cam.k + H / 2 + c.r * cam.k, c.r * cam.k, true) }
+    else if (v.there) add(n.marks, X, Y + R, R, false)
+    if (n.kids.length && v.opened && v.there || n === model.root) { const c = discOf(n); add(n.ownMarks, (c.x - cam.x) * cam.k + W / 2, (c.y - cam.y) * cam.k + H / 2 + c.r * cam.k, c.r * cam.k, true) }
     return out
   }
   function signs(v) {
-    const back = lit ? 1 - .6 * dim : 1
+    // While a page is read, the signs of the circles around and behind it would lie on its words. They stand at the top of its sheet.
+    const at = aim && aim.p ? aim.p.node : cur.node, opened = at ? smooth(.8, .98, PW * discOf(at).r * cam.k / M.w) : 0
+    const back = (lit ? 1 - .6 * dim : 1) * (1 - opened)
+    if (opened > .98) return
     ctx.globalAlpha = back
     for (const s of signsAt(v)) if (s.x > -20 && s.x < W + 20 && s.y > -20 && s.y < H + 20) { sign(s.kind, s.x, s.y, s.q); signSpots.push(s) }
     ctx.globalAlpha = 1
@@ -1492,8 +1564,8 @@ export function picture(element, project, options = {}) {
     const s = String(place ?? ''), whole = () => lone() ? { node: model.root, stage: 'words', at: null, whole: true } : { node: model.root, stage: 'whole' }
     if (!s) return whole()
     if (model.nodes.has(s)) { const n = model.nodes.get(s); return { node: n, stage: kids(n) && n !== model.root ? 'around' : 'words', at: null } }
-    let m = /^(.*):(\d+)$/.exec(s)
-    if (m && model.nodes.has(m[1])) { const n = model.nodes.get(m[1]), line = +m[2]; return { node: n, stage: 'words', at: null, line: n.lines.some(l => l.number === line) ? line : null } }
+    let m = /^(.*):(\d+)(?:@(-?\d+(?:\.\d+)?))?$/.exec(s)
+    if (m && model.nodes.has(m[1])) { const n = model.nodes.get(m[1]), line = +m[2]; return { node: n, stage: 'words', at: m[3] || null, line: n.lines.some(l => l.number === line) ? line : null } }
     m = /^([\s\S]*)@([^@]*)$/.exec(s)
     if (m && model.nodes.has(m[1])) {
       const n = model.nodes.get(m[1]), v = m[2]
@@ -1527,7 +1599,10 @@ export function picture(element, project, options = {}) {
   function lineScroll(n, line) {
     const m = marksOf(n), b = m.a.s.beads.find(b => b.line.number === line)
     if (!b) return 0
-    const y0 = b.head ? m.a.head.says0 : m.a.head.h + b.y, y1 = b.head ? m.a.head.h : m.a.head.h + b.end, high = y1 - y0
+    const seen = m.a.s.notes.find(q => q.line === line), end = seen ? seen.y + seen.h : b.end
+    const y0 = b.head ? m.a.head.says0 : m.a.head.h + b.y, y1 = b.head && !seen ? m.a.head.h : m.a.head.h + end, high = y1 - y0
+    // What was seen is in view together with the line. If both are higher than the view, it is the end of the line.
+    if (seen && high > H - 20 * M.b) return clamp(Math.min(y1 + m.top - H + 8 * M.b, m.a.head.h + seen.y + m.top - 2.6 * M.fs * M.lh), 0, m.most)
     return clamp(y0 + m.top - Math.max(24 * M.b, Math.min(H * .24, (H - high) / 2)), 0, m.most)
   }
   function camFor(p) {
@@ -1537,7 +1612,7 @@ export function picture(element, project, options = {}) {
     if (p.stage === 'sheet') { const d = discOf(n); return { x: d.x, y: d.y, k: (n.roads.length ? Math.min(alone(), Math.max(around(), 0)) : alone()) / d.r } }
     if (p.stage === 'free') { const [x, y, z, scroll] = p.free; return { x: n.x + x * n.r, y: n.y + y * n.r, k: z * Math.min(W, H) / n.r, scroll: scroll || 0 } }
     let scroll = 0
-    if (p.line != null) scroll = lineScroll(n, p.line)
+    if (p.line != null && p.at == null) scroll = lineScroll(n, p.line)
     else if (p.ask) { const m = marksOf(n), q = m.a.s.asks.find(a => a.open) || m.a.s.asks[0]; if (q) scroll = clamp(m.a.head.h + q.y + m.top - H * .24, 0, m.most) }
     else if (p.at != null && p.at[0] === '-') scroll = marksOf(n).top * (1 + +p.at) // above its beginning: how much of the room there is in view
     else if (p.at != null) {
@@ -1546,17 +1621,28 @@ export function picture(element, project, options = {}) {
     }
     return camAt(n, scroll)
   }
+  // Whether a line that somebody has pressed is in view: all of it with what was seen, or at least some of it.
+  function lineInView(n, line, all) {
+    const m = marksOf(n), b = m.a.s.beads.find(b => b.line.number === line), seen = m.a.s.notes.find(q => q.line === line)
+    if (!b) return false
+    const up = m.top - scrollOf(n), y0 = up + (b.head ? m.a.head.says0 : m.a.head.h + b.y), y1 = up + (seen ? m.a.head.h + seen.y + seen.h : b.head ? m.a.head.h : m.a.head.h + b.end)
+    return all ? y0 > 0 && y1 < H : y1 > 0 && y0 < H
+  }
   function placeNow() {
     const n = cur.node
     if (cur.stage === 'words') {
       const m = marksOf(n), y = scrollOf(n)
-      if (Math.abs(y) < .6) return placeOf(n, 'words')
+      // A line that was pressed belongs to the place until it is let go, or has been left behind.
+      if (mark && (mark.id !== n.id || !lineInView(n, mark.line))) mark = null
+      const head = mark ? n.id + ':' + mark.line : n.id
+      if (mark && Math.abs(y - lineScroll(n, mark.line)) < .6) return head
+      if (Math.abs(y) < .6 && !mark) return placeOf(n, 'words')
       const at = y - m.top
-      if (at <= 0) return n.id + '@-' + (-at / m.top).toFixed(6)
+      if (at <= 0) return head + '@-' + (-at / m.top).toFixed(6)
       let i = 0
       while (i < m.ys.length - 2 && m.ys[i + 1] <= at) i++
       const f = clamp((at - m.ys[i]) / Math.max(1, m.ys[i + 1] - m.ys[i]), 0, .999999)
-      return n.id + '@' + i + '.' + String(Math.floor(f * 1e6)).padStart(6, '0')
+      return head + '@' + i + '.' + String(Math.floor(f * 1e6)).padStart(6, '0')
     }
     if (cur.stage === 'free') return `${n.id}@${[(cam.x - n.x) / n.r, (cam.y - n.y) / n.r, cam.k * n.r / Math.min(W, H), ...(scrollOf(n) ? [scrollOf(n)] : [])].map(v => +v.toPrecision(7)).join(',')}`
     return placeOf(n, cur.stage)
@@ -1566,7 +1652,7 @@ export function picture(element, project, options = {}) {
   function flyTo(place, o = {}) {
     if (!model || !W) { aim = { place, o }; return }
     const p = split(place)
-    glide = null; wheel.zoom = wheel.scroll = 0; closeNote()
+    glide = null; wheel.zoom = wheel.scroll = 0; closeNote(false, true)
     if (!o.keep) { mark = null }
     if (o.step) { // remember the very place, so that the way back leads there
       const from = cur.place
@@ -1626,7 +1712,7 @@ export function picture(element, project, options = {}) {
     if (focus || (byKeys && box.contains(document.activeElement) === false)) focusHere()
     if (key !== seenPlace) { const first = seenPlace === null; seenPlace = key; if (!first && typeof moved === 'function') moved(at) }
   }
-  const readingFree = () => { const d = discOf(cur.node), sx = PW * d.r * cam.k / M.w; return sx >= OPENS && Math.abs(cam.x - d.x) < d.r * .6 && Math.hypot(cam.x - d.x, cam.y - d.y) < d.r * 6 }
+  const readingFree = () => { const d = discOf(cur.node), sx = PW * d.r * cam.k / M.w; return sx >= OPENS && Math.abs(cam.x - d.x) < d.r * .6 && onSheet(cur.node) }
   // The page that somebody is at, when they have moved the picture by hand.
   function focusAt() {
     let n = model.root
@@ -1743,15 +1829,24 @@ export function picture(element, project, options = {}) {
     } else {
       const reading = stage === 'words', R = stage === 'sheet' ? Math.min(alone(), around()) : around()
       const room = reading ? Math.max(100 * M.b, H * .39) : H / 2 - R - 14
-      const list = n.roads.map(r => make(r)), cols = Math.max(2, Math.floor((W - 8) / (190 * M.b))), half = reading ? list.length : list.length > cols ? Math.ceil(list.length / cols / 2) * cols : list.length
-      ;[[cardsA, list.slice(0, half)], [cardsB, list.slice(half)]].forEach(([c, part], i) => {
-        if (!part.length) return
-        c.classList.add('cnv-rows'); c.append(...part); Object.assign(c.style, { left: '8px', width: W - 16 + 'px' })
-        c.style.gridTemplateColumns = `repeat(${Math.min(cols, part.length)},1fr)`
-        let ok = false
-        for (const lines of [4, 3, 2, 1, 0]) { fewer(c, lines); if (c.scrollHeight <= room) { ok = true; break } }
-        if (!ok) { // too many to stand still: they move sideways, and the last one in view is cut to show that it goes on
-          c.classList.add('cnv-far'); c.style.gridTemplateColumns = ''
+      const list = n.roads.map(r => make(r)), usual = Math.max(2, Math.floor((W - 8) / (190 * M.b))), most = Math.max(usual, Math.floor((W - 8) / (112 * M.b)))
+      const share = (cols) => { const half = reading ? list.length : list.length > cols ? Math.ceil(list.length / cols / 2) * cols : list.length; return [[cardsA, list.slice(0, half)], [cardsB, list.slice(half)]] }
+      const lay = (cols) => share(cols).map(([c, part]) => { c.classList.add('cnv-rows'); c.replaceChildren(...part); Object.assign(c.style, { left: '8px', width: W - 16 + 'px', gridTemplateColumns: `repeat(${Math.max(1, Math.min(cols, part.length))},1fr)` }); return c })
+      // All of them in sight, with as many of the words as there is room for. Where there are many, they stand closer, and the names come before the words.
+      let all = null
+      for (const [cols, lines] of [[usual, 4], [usual, 3], [usual, 2], [most, 3], [usual, 1], [most, 2], [most, 1], [usual, 0], [most, 0]]) {
+        const both = lay(cols)
+        for (const c of both) { c.classList.toggle('cnv-close', lines < 2 || cols > usual); if (c.children.length) fewer(c, lines) }
+        if (both.every(c => !c.children.length || c.scrollHeight <= room)) { all = cols; break }
+      }
+      share(all ?? usual).forEach(([c, part], i) => {
+        if (!part.length) { c.className = 'cnv-cards'; c.replaceChildren(); return }
+        if (all == null) { // too many to stand still: they move sideways, and the last one in view is cut to show that it goes on
+          if (c.children.length !== part.length) lay(usual)
+          c.classList.remove('cnv-close'); c.classList.add('cnv-far'); c.style.gridTemplateColumns = ''; c.scrollLeft = 0
+          // As many as fit, and none of them cut off.
+          const w = W - 96, n = Math.max(1, Math.floor((w + 8) / (118 * M.b + 8)))
+          Object.assign(c.style, { left: '48px', width: w + 'px', gridAutoColumns: `calc((100% - ${(n - 1) * 8}px) / ${n})` })
           for (const [rows, lines] of [[2, 2], [2, 1], [2, 0], [1, 3], [1, 2], [1, 1], [1, 0]]) { c.style.gridTemplateRows = `repeat(${rows},auto)`; fewer(c, lines); if (c.offsetHeight <= room) break }
         }
         const h = c.offsetHeight
@@ -1759,7 +1854,7 @@ export function picture(element, project, options = {}) {
         else c.style.top = (i ? H - Math.min(room, h) - 8 - Math.max(0, (room - h) / 2) : 8 + Math.max(0, (room - h) / 2)) + 'px'
       })
     }
-    placeCards()
+    placeCards(); arrows()
   }
   // As many of the words as there is room for, around the ones that lead there.
   function fewer(c, lines) {
@@ -1778,7 +1873,7 @@ export function picture(element, project, options = {}) {
     const reading = cardsFor.stage === 'words' && !M.wide
     if (reading) {
       const n = cardsFor.n, a = sheetSpan(n), y = a.top - 8 - above - scrollOf(n) + 8
-      cardsA.style.top = y + 'px'
+      cardsA.style.top = y + 'px'; arrows()
     }
     ;[cardsA, cardsB].forEach((c, i) => {
       const x0 = c.offsetLeft, y0 = c.offsetTop, w = c.clientWidth
@@ -1819,6 +1914,7 @@ export function picture(element, project, options = {}) {
     if (!here) {
       for (const l of labels) {
         const n = l.n, whole = !l.own || !kids(n)
+        if (!l.v.there) continue
         if (l.X < 0 || l.Y < 0 || l.X > W || l.Y > H) continue
         const size = Math.max(44, l.R * 2), b = put('cnv-spot', (whole ? '' : 'Read ') + nodeSays(n), l.X, l.Y, size, size, () => whole ? enter(n, { focus: byKeys }) : flyTo(placeOf(n, 'words'), { step: true, focus: byKeys }))
         b.dataset.page = n.id
@@ -1892,7 +1988,7 @@ export function picture(element, project, options = {}) {
         const next = s.beads[i + 1], prev = s.beads[i - 1], yy = (q) => q.head ? a.head.says0 : y0 + q.y
         const up = prev ? Math.min(22, (yy(b) - yy(prev)) / 2) : 22, down = next ? Math.min(22, (yy(next) - yy(b)) / 2) : 22
         e.type = 'button'; e.setAttribute('aria-label', `${b.line.firm ? 'Firm line. ' : ''}${SAYS[b.line.answer || 'none'][0]} What does that mean?`)
-        Object.assign(e.style, { left: (M.pl * .42 - 22) + 'px', top: y - up + 'px', width: '44px', height: Math.max(28, up + down) + 'px' }); e.act = () => pressLine(n, b.line)
+        Object.assign(e.style, { left: (M.pl * .42 - 22) + 'px', top: y - up + 'px', width: '44px', height: Math.max(28, up + down) + 'px' }); e.act = () => pick(n, b.line, true)
         return [b, e]
       })
       if (beads[0] && beads[0][0].head) art.append(beads.shift()[1])
@@ -1921,21 +2017,39 @@ export function picture(element, project, options = {}) {
   }
 
   // ---- what a line means, and what was seen
-  function closeNote(focus) {
+  function closeNote(focus, keep) { // `keep` is for the line, which stays what somebody is at while they read on
     if (!note) return
     const had = note.contains(document.activeElement); note.remove(); note = null
-    if (!(aim && aim.p && aim.p.line != null)) mark = null
+    if (!keep && !(aim && aim.p && aim.p.line != null)) letGo()
     if (had && focus) focusHere()
     wake()
   }
-  function pressLine(n, line, again) {
+  // Nobody is at a line any more.
+  function letGo() {
+    if (!mark) return
+    mark = null; wake()
+    if (cur.stage === 'words' && !aim && /:\d+(@.*)?$/.test(cur.place)) { cur.place = placeNow(); tellPlace() }
+  }
+  const needsAnswer = (line) => line.answer === 'not_true' || line.answer === 'cannot_tell'
+  /** Somebody has pressed a line: from then on they are at it, and whoever uses the picture is told. */
+  function pick(n, line, again) {
+    if (cur.stage !== 'words') return needsAnswer(line) ? flyTo(n.id + ':' + line.number, { step: true }) : pressLine(n, line)
+    if (again && mark && mark.id === n.id && mark.line === line.number) return note ? closeNote() : letGo()
+    if (note) closeNote(false, true)
+    mark = { id: n.id, line: line.number }
+    // What was seen at such a line is written below it already, so there is no note that says it again.
+    if (!needsAnswer(line)) pressLine(n, line)
+    else if (!lineInView(n, line.number, true)) return flyTo(n.id + ':' + line.number)
+    cur.place = placeNow(); tellPlace(); wake()
+  }
+  function pressLine(n, line) {
     const old = note; if (old) { old.remove(); note = null }
     mark = { id: n.id, line: line.number }
     const e = note = el('div', 'cnv-note'); e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'About this line'); e.tabIndex = -1
     const say = SAYS[line.answer || 'none'], top = el('div', 'cnv-top'), sg = el('canvas'), size = 26 * M.b
     sg.width = sg.height = size * dpr; sg.style.cssText = `width:${size}px;height:${size}px;flex:none`
     top.append(sg, el('strong', null, say[0])); const x = el('button', 'cnv-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.act = () => closeNote(true); top.append(x); e.append(top)
-    e.append(el('p', null, say[1]))
+    if (!line.saw || line.answer !== 'true') e.append(el('p', null, say[1])) // what was seen says more
     if (line.saw) { const p = el('p', 'cnv-saw' + (line.answer === 'not_true' ? ' cnv-bad' : ''), String(line.saw)); e.append(p) }
     if (line.firm) e.append(el('p', null, FIRM))
     if (line.new) e.append(el('p', null, 'This line is new to you.'))
@@ -1954,8 +2068,8 @@ export function picture(element, project, options = {}) {
     e.focus({ preventScroll: true }); wake()
   }
   function nextLine(n, line) {
-    if (cur.stage === 'words') { const m = sheetSpan(n), b = m.a.s.beads.find(b => b.line === line), y = (b.head ? m.a.head.says0 : m.a.head.h + b.y) + m.top - scrollOf(n); if (y < 30 || y > H * .5) { scrolls.set(n.id, lineScroll(n, line.number)); cur.place = placeNow(); placeCards(); placeLayer(); tellPlace() } }
-    pressLine(n, line)
+    if (cur.stage === 'words') { const m = sheetSpan(n), b = m.a.s.beads.find(b => b.line === line), y = (b.head ? m.a.head.says0 : m.a.head.h + b.y) + m.top - scrollOf(n); if (y < 30 || y > H * .5) { scrolls.set(n.id, lineScroll(n, line.number)); cur.place = placeNow(); placeCards(); placeLayer() } }
+    pick(n, line)
   }
   function tellPlace() { const at = { place: cur.place, page: cur.node.id, reading: cur.stage === 'words' }, key = JSON.stringify(at); if (key !== seenPlace) { seenPlace = key; if (typeof moved === 'function') moved(at) } }
   function placeNote(n, line) {
@@ -1993,7 +2107,7 @@ export function picture(element, project, options = {}) {
   }
   function scrollBy(d) {
     const n = cur.node, m = sheetSpan(n), y = scrollOf(n), to = clamp(y + d, m.least, m.most)
-    if (note) closeNote()
+    if (note) closeNote(false, true)
     scrolls.set(n.id, to); placeCards(); wake()
     return to !== y
   }
@@ -2095,14 +2209,14 @@ export function picture(element, project, options = {}) {
   function touch(e) {
     const [x, y] = at(e)
     for (const s of signSpots) if (s.q >= 7 && Math.abs(s.x - x) < 22 && Math.abs(s.y - y) < 22) return toMark(s.to)
-    if (cur.stage !== 'words') { const line = nearBead(e); if (line) return pressLine(nearBead.n, line) }
+    if (cur.stage !== 'words') { const line = nearBead(e); if (line) return pick(nearBead.n, line) }
     for (const l of labels) if (l.box && l.s && l.s.a > .5 && l.own === !kids(l.n) && x > l.X + l.box[0] - 6 && x < l.X + l.box[2] + 6 && y > l.Y + l.box[1] - 6 && y < l.Y + l.box[3] + 6) return enter(l.n)
     let best = null
-    for (const v of seen) if (v.shown > .5 && Math.hypot(x - v.X, y - v.Y) < Math.max(v.R, 20)) best = v
+    for (const v of seen) if (v.there && Math.hypot(x - v.X, y - v.Y) < Math.max(v.R, 20)) best = v
     if (!best) return
     const n = best.n, d = discOf(n), inDisc = Math.hypot((d.x - cam.x) * cam.k + W / 2 - x, (d.y - cam.y) * cam.k + H / 2 - y) < d.r * cam.k
     if (cur.stage === 'words' && n === cur.node) return
-    if (kids(n) && best.open > .5) { if (inDisc) return flyTo(placeOf(n, 'words'), { step: true }); if (n !== cur.node && n !== model.root) enter(n); return }
+    if (kids(n) && best.opened) { if (inDisc) return flyTo(placeOf(n, 'words'), { step: true }); if (n !== cur.node && n !== model.root) enter(n); return }
     if (n !== model.root) enter(n); else if (!kids(n)) flyTo(placeOf(n, 'words'), { step: true })
   }
   box.addEventListener('click', (e) => {
@@ -2113,14 +2227,14 @@ export function picture(element, project, options = {}) {
       if (b.dataset.go) { e.preventDefault(); return enter(model.nodes.get(b.dataset.go) || model.root, { focus: !real }) }
       if (b.act) {
         if (note && !note.contains(b) && !b.classList.contains('cnv-bead') && !b.classList.contains('cnv-b') && !layer.contains(b)) { closeNote(); return }
-        if (real && b.classList.contains('cnv-spot')) { const [x, y] = at(e); const s = signSpots.find(s => s.q >= 7 && Math.abs(s.x - x) < 22 && Math.abs(s.y - y) < 22); if (s) return toMark(s.to); const line = nearBead(e); if (line) return pressLine(nearBead.n, line) }
+        if (real && b.classList.contains('cnv-spot')) { const [x, y] = at(e); const s = signSpots.find(s => s.q >= 7 && Math.abs(s.x - x) < 22 && Math.abs(s.y - y) < 22); if (s) return toMark(s.to); const line = nearBead(e); if (line) return pick(nearBead.n, line) }
         return b.act(e)
       }
       return
     }
     if (e.target.closest('.cnv-note') || String(getSelection && getSelection()).length) return
     if (note) return closeNote()
-    if (mark && cur.stage === 'words') { mark = null; wake(); return }
+    if (mark && cur.stage === 'words') { letGo(); return }
     touch(e)
   })
   box.addEventListener('keydown', (e) => {
@@ -2212,7 +2326,7 @@ export function picture(element, project, options = {}) {
     if (cur.stage === 'words' || p.large) { // the block at the upper edge, and how far into it
       const m = marksOf(n), at = p.large ? ((cam.y - d.y) * cam.k - H / 2 - sheetAt(n, d.r * cam.k).top) / sx : scrollOf(n) - m.top
       let i = 0; while (i < m.keys.length - 1 && m.ys[i + 1] <= at) i++
-      p.key = m.keys[i]; p.i = i; p.into = at - m.ys[i]; p.exact = cur.place
+      p.lineSeen = !!mark && lineInView(n, mark.line); p.key = m.keys[i]; p.i = i; p.into = at - m.ys[i]; p.exact = cur.place
       if (p.large) p.view = { x: (cam.x - d.x) * cam.k, y: (cam.y - d.y) * cam.k, r: d.r * cam.k, sx }
     }
     return p
@@ -2252,6 +2366,8 @@ export function picture(element, project, options = {}) {
     }
     if (p.stage === 'around' && !kids(node)) return flyTo(node.id, { now: true })
     flyTo(p.place, { now: true, keep: true, back: true })
+    // The line that somebody is at stays in view when there is less room than before, such as on a phone when its answers appear.
+    if (cur.stage === 'words' && mark && p.key != null && p.lineSeen && !lineInView(cur.node, mark.line, true)) flyTo(cur.node.id + ':' + mark.line, { now: true, keep: true, back: true })
   }
   function resize(force) {
     const w = element.clientWidth ? box.clientWidth : 0, h = box.clientHeight, d = Math.min(3, window.devicePixelRatio || 1)
@@ -2302,8 +2418,10 @@ export function picture(element, project, options = {}) {
     if (W) colour()
     const p = model && W ? remember() : null, was = new Map(), c0 = { ...cam }
     if (model && W) for (const n of model.nodes.values()) was.set(n.id, { n: { x: n.x, y: n.y, r: n.r }, core: n.kids.length && n.core ? { ...n.core } : null })
-    const open = note && mark ? { ...mark } : null, held = trail, marked = mark, old = open && model.nodes.get(open.id).lines.find(l => l.number === open.line)
+    const open = note && mark ? { ...mark } : null, held = trail, marked = mark, old = marked && model.nodes.get(marked.id).lines.find(l => l.number === marked.line)
     model = understand(next)
+    if (mark) { const n = model && model.nodes.get(mark.id), l = n && (n.lines.find(l => l.number === mark.line && (!old || l.text === old.text)) || n.lines.find(l => old && l.text === old.text)); mark = l ? { id: n.id, line: l.number } : null }
+    const now = mark
     if (!model) { model = understand({ name: (next && next.name) || '', first: 'x', pages: [{ id: 'x', title: (next && next.name) || 'Nothing here yet', text: '', lines: [], links: [] }] }); model.none = true }
     if (!W) return
     cardsFor = null; layerFor = null; layer.replaceChildren(); tween = null
@@ -2312,7 +2430,7 @@ export function picture(element, project, options = {}) {
     if (note) { note.remove(); note = null }
     const active = document.activeElement
     restore(p, true)
-    trail = held.map(t => ({ ...t, node: model.nodes.get(t.node.id), place: t.place || (t.stage === 'words' ? placeOf(model.root, 'words') : '') })).filter(t => t.node && !(t.stage === 'free' && p.lone !== lone())); mark = marked && model.nodes.has(marked.id) ? marked : null
+    trail = held.map(t => ({ ...t, node: model.nodes.get(t.node.id), place: t.place || (t.stage === 'words' ? placeOf(model.root, 'words') : '') })).filter(t => t.node && !(t.stage === 'free' && p.lone !== lone())); mark = now
     // The circles go to their new places, seen from where somebody is.
     if (!less.matches && !fly) {
       const list = [], put = (o, a) => {

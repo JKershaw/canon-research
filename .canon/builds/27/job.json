@@ -1,0 +1,54 @@
+{
+  "number": 27,
+  "kind": "build",
+  "part": "website",
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-24T04:27:33.698Z",
+  "ended": "2026-12-24T04:30:38.533Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.704569,
+  "dollars": 4,
+  "minutes": 80,
+  "from": 24,
+  "made_from": {
+    "website.md": "532a6a323ac1304f405c1cfc5aa059586ae795f78210eda5da52efb3eae09edc",
+    "website/example.md": "11d53caca5f4163cf906948fc1c3f3dcb2c624222f0527274ffc67fd7ab59243",
+    "examples/bakery.md": "e1a84dce5ad1827139b4eb68a38064d0f218a56689509f62c905ee195a578d8e",
+    "website/try-it.md": "71050159c8c9ef8e01338e6851f53ce7979d5f76fcc34d31d0485d5de40c233d",
+    "website/app.md": "d31c9fca02825474cc37b92b1996ac6b0ce86ff26386a80d689c66fe2f2c032b",
+    "website/explorer.md": "72f81c03744c4094ceb085aa758ac64ff026fede31f4c2228d7c56131c6ae6a1",
+    "canon.md": "7882306a76fbf73ab76464d4b098f922598d2dc1dfb32549f438ad8d26d52742",
+    "app/service.md": "23bfecc385d7f59b53f7ed787f5d88cc78f9ce756d952f160037cac79d416c2a",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215",
+    "packs/calm-page.md": "cb2f6eed12cd345e72f3c5d500abafd2e548fd97b09c27fac45257551f8c3e59",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/fairground-poster.md": "b83f5d8f375e673dc7245fdd975cbe322b9dc9c0b3e75b69dedf122515ce4dca",
+    "packs/till-receipt.md": "10ede6a1e2cb79f8e101e82c7a51e3efb1c8651e1ca76a2d00e1be0b7abe41ba",
+    "parts/window": "1f626b74f6362dbd5e60c170a4b68311d5bc535114e0f9110fc77ca815760b5d"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "static-page",
+      "chosen": false
+    },
+    {
+      "name": "calm-page",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "fairground-poster",
+      "chosen": false
+    },
+    {
+      "name": "till-receipt",
+      "chosen": false
+    }
+  ]
+}

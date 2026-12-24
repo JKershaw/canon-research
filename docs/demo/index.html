@@ -1,19 +1,22 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tTE4hJEGOPJ5oh9hwQ3TpQjmuGlw/PXF5PZvcADZI+E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Canon</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23b19ddf'/><circle cx='16' cy='17' r='6' fill='%23fffef9'/><circle cx='16' cy='6' r='3.5' fill='%23fffef9'/></svg>">
-<link rel="stylesheet" href="app.css">
-<script type="application/json" id="boot">{"copy":true}</script>
-<main id="stage"><div id="picture"></div></main>
-<section id="editor" hidden></section>
-<section id="bench" aria-label="On the workbench" hidden></section>
-<header id="margin" aria-label="Where you are, and what to do next"></header>
-<div id="shade" hidden></div>
-<section id="find" aria-label="Find" hidden></section>
-<section id="panel" role="dialog" hidden></section>
-<div id="full" hidden></div>
-<noscript>This window needs JavaScript.</noscript>
-<script type="module" src="app.js"></script>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="window.css">
+</head>
+<body>
+<p id="file" hidden>This page has to come from a web server, because a browser doesn’t load all of it from a file: in this folder, type “npx serve”, and open the address that it prints.</p>
+<aside id="margin" aria-label="Where you are, and the next step"></aside>
+<main id="work"><div id="picture"></div><div id="side" hidden></div><div id="start" hidden></div></main>
+<div id="veil" hidden></div>
+<section id="surface" hidden tabindex="-1"></section>
+<div id="notes" role="status" aria-live="polite"></div>
+<script>if(location.protocol==='file:')document.getElementById('file').hidden=false</script>
+<script type="module" src="window.js"></script>
+</body>
 </html>

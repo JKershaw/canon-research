@@ -1,7 +1,11 @@
-*
-!.gitignore
-!answers.json
-!builds/
-!builds/*/
-!builds/*/job.json
-!builds/*/notes.md
+# Written by the Canon app. This much goes into git, and nothing else from here.
+/*
+!/answers.json
+!/decided.json
+!/decide.json
+!/rounds.json
+!/light/
+!/builds/
+/builds/*/*
+!/builds/*/job.json
+!/builds/*/notes.md

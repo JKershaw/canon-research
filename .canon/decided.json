@@ -1,0 +1,24 @@
+{
+  "website": [
+    {
+      "page": "website/explorer.md",
+      "line": "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. Which page belongs to which is as [Pages](../mechanics/pages.md) says: to the one whose folder it is in, or else to the first page that links to it, reading from `canon.md` downwards.",
+      "asked": "In which order do the pages under another page stand, and where does one go that lies in its folder but isn't named on it?",
+      "decided": "In the order in which the page names them. Those in its folder that it doesn't name come after them.",
+      "answer": "Yes, write that down, so that it stays so"
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. Which page belongs to which is as [Pages](../mechanics/pages.md) says: to the one whose folder it is in, or else to the first page that links to it, reading from `canon.md` downwards.",
+      "asked": "What if there is no page for the folder that a page is in, but there is one for a folder further up?",
+      "decided": "It belongs to the nearest page further up. No page is in that position now.",
+      "answer": "Yes, write that down, so that it stays so"
+    },
+    {
+      "page": "website/example.md",
+      "line": "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well.",
+      "asked": "Where do \"Build it again\" and \"Start again\" go when they don't fit beside the three style names?",
+      "decided": "Into a row of their own below the names. This is so from 641 to 929 pixels wide and from 1180 to 1279. Between 1180 and 1279 the website's panel is 52 pixels lower, so that everything stays in the first view."
+    }
+  ]
+}

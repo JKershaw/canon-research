@@ -1,0 +1,135 @@
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Vollkorn; src: url(fonts/vollkorn.woff2) format('woff2'); font-weight: 400 900; font-display: swap }
+:root { color-scheme: light dark; --ink: #211d2b; --soft: #554f60; --paper: #fffdfb; --bg: #f3eee8; --edge: rgba(33,29,43,.22); --red: #b51d17; --good: #17684f; --lit: #ffe27a; --pinkred: #fdeceb; --veil: rgba(33,29,43,.38); --side: max(328px, min(20.5rem, 42vw)); --panel: min(26rem, 42vw); --safe: env(safe-area-inset-bottom, 0px) }
+@media (prefers-color-scheme: dark) { :root { --ink: #f3f0f7; --soft: #beb8c9; --paper: #1d1b22; --bg: #131217; --edge: rgba(255,255,255,.24); --red: #ff8b80; --good: #7fd0b0; --lit: #6b5710; --pinkred: #3a1f20; --veil: rgba(0,0,0,.55) } }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { height: 100%; font-size: 100%; -webkit-text-size-adjust: 100% }
+body { margin: 0; height: 100dvh; height: var(--high, 100dvh); overflow: hidden; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 1rem/1.5 Inter, system-ui, sans-serif; overscroll-behavior: none }
+#file { position: fixed; inset: 0; margin: 0; padding: 40px; background: var(--paper); z-index: 99 }
+h2, h3, .say { font-family: Vollkorn, Georgia, serif; font-weight: 500; line-height: 1.22; margin: 0; overflow-wrap: anywhere }
+h2, .say { font-size: 1.625rem } h3 { font-size: 1.3125rem } h4 { margin: 0; font-size: 1rem }
+.phone h2, .phone .say { font-size: 1.3125rem }
+p { margin: 0; overflow-wrap: anywhere } small, .soft, .paid, .copy { font-size: .875rem; line-height: 1.45 } .soft, .paid, small { color: var(--soft) }
+code, pre { font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere }
+pre { margin: 0; white-space: pre-wrap; background: var(--bg); border-radius: 9px; padding: 8px 16px }
+a { color: inherit } ul { margin: 0; padding-left: 24px } blockquote { margin: 0; padding: 8px 16px; background: var(--bg); border-radius: 9px; overflow-wrap: anywhere } blockquote small { display: block }
+.red { color: var(--red) } mark { background: var(--lit); color: inherit; border-radius: 3px }
+button, input, textarea, select { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:active, .btn:active { transform: scale(.985); opacity: .75 }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px } #surface:focus { outline: none }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 9px; font-weight: 600; font-size: .9375rem; line-height: 1.25; text-decoration: none; overflow-wrap: anywhere }
+.btn:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) } .btn.main { background: var(--ink); color: var(--paper) } .btn.main:hover { opacity: .88 }
+.btn:disabled { opacity: .45; cursor: default } .busy { cursor: progress }
+.btn.lit, .btn.lit:hover { background: var(--lit) }
+.link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-size: .9375rem; overflow-wrap: anywhere }
+.x, .back { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9px; font-size: 1.75rem; line-height: 1 } .back svg { width: 20px } .x:hover, .back:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center }
+
+/* the margin */
+#margin { grid-column: 1; min-height: 0; overflow: hidden auto; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px; transition: background-color .9s; overscroll-behavior: contain; scrollbar-width: thin; --place: var(--bg); background: color-mix(in srgb, var(--place) 62%, var(--paper)) }
+#margin > * { flex: none } #margin > .upper { flex: 1 1 0; min-height: 18rem; overflow: hidden auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 16px; margin: 0 -24px; padding: 4px 24px } .upper > * { flex: none } .phone #margin > .upper { display: contents }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.name { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; font-size: 1rem } .name b { font-weight: 600; overflow-wrap: anywhere } .emblem { width: 32px; flex: none } .chev { width: 14px; flex: none }
+.way { display: flex; align-items: center; gap: 4px; font-size: .875rem; margin-left: -12px } .way b { font-weight: 600 } .crumb { text-decoration: underline; text-underline-offset: 3px; min-height: 44px; min-width: 24px }
+.step, .gone { display: flex; flex-direction: column; gap: 16px } .step > .say { margin-bottom: 0 } .step .btn { width: 100% }
+#margin .shot img { max-height: 60px } .step:has(.rows) { gap: 10px }
+.saw small { white-space: nowrap } .rows { display: flex; flex-direction: column; gap: 6px } .choice { display: flex; flex-direction: column; gap: 2px }
+.quiet { display: flex; flex-direction: column; align-items: flex-start } .quiet .link { min-height: 44px }
+.works { display: flex; flex-wrap: wrap; gap: 0 16px } .quiet + .works { margin-top: -16px }
+.phone .quiet + .works { margin-top: -8px }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); flex: none }
+.foot { display: flex; flex-wrap: wrap; gap: 8px } .foot .btn { flex: 1 0 auto; padding: 8px 10px }
+.work { background: var(--paper); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: .9375rem } .work b { font-weight: 600 } .work .btn { flex: 1 } .work.small { display: block; padding: 8px 16px; border-radius: 9px; font-size: .875rem; min-height: 44px; width: 100% }
+.shot img { display: block; max-width: 100%; max-height: 260px; border-radius: 9px; border: 1px solid var(--edge) }
+
+/* the picture, and the workbench beside it */
+#work { grid-column: 2; min-width: 0; min-height: 0; display: flex; position: relative }
+#picture { flex: 1 1 0; min-width: 0 } .finding #work { padding-left: var(--panel) }
+#side { flex: 0 0 58%; min-width: 0; display: flex; flex-direction: column; background: var(--paper); border-radius: 12px 0 0 12px; overflow: hidden; animation: fromright .33s }
+#side header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 24px } #side h2 { font-size: 1.3125rem }
+.bench { flex: 1 1 0; min-height: 0; overflow: auto } .benchfoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 24px; font-size: .875rem } .benchfoot:empty { display: none }
+.pad { padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 34rem; align-items: flex-start }
+
+/* surfaces */
+#veil { position: fixed; inset: 0 0 0 var(--side); background: var(--veil); z-index: 4 }
+#surface { position: fixed; z-index: 5; top: 0; bottom: 0; left: var(--side); width: min(47.5rem, calc(100vw - var(--side))); background: var(--paper); border-radius: 0 12px 12px 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 40px 40px; scrollbar-width: thin }
+#surface.narrow { width: min(32rem, calc(100vw - var(--side))) } #surface.find { width: var(--panel); padding: 0 24px 24px } #surface.edit { width: auto; right: 0; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; padding: 0 40px 16px }
+#surface.slide { animation: fromleft .33s } #surface.edit.slide { animation: fromright .33s }
+@keyframes fromleft { from { transform: translateX(-100%) } } @keyframes fromright { from { transform: translateX(100%) } } @keyframes frombelow { from { transform: translateY(100%) } }
+#surface header { position: sticky; top: 0; z-index: 2; background: var(--paper); display: flex; align-items: center; gap: 8px; padding: 16px 0 8px; margin-right: -16px } #surface header h2 { flex: 1; min-width: 0 } #surface header .back { margin-left: -12px }
+.body { display: flex; flex-direction: column; gap: 16px } .body > * { flex: none } .body > div:not([class]) { display: flex; flex-direction: column; gap: 16px; align-items: stretch } .body > div:not([class]):empty { display: none } .body > div > .btn { align-self: flex-start } .body section { display: flex; flex-direction: column; gap: 8px; align-items: flex-start } .body section > * { max-width: 100% } .body > section { margin-top: 8px }
+.columns { columns: 2; column-gap: 40px } .columns section { break-inside: avoid; margin-bottom: 40px }
+.items { display: flex; flex-direction: column; gap: 8px; width: 100% } .item { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 4px 0; width: 100%; border-radius: 9px } .item b { font-weight: 600; display: block; overflow-wrap: anywhere } .item small { display: block; overflow-wrap: anywhere } .item > span:last-child { min-width: 0 } button.item:hover b { text-decoration: underline }
+.found h3 { display: flex; gap: 8px; align-items: flex-start }
+.swatch { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--edge); flex: none; margin-top: 2px; display: inline-block; vertical-align: -4px }
+.folder { display: flex; gap: 16px; align-items: center } .folder .btn { flex: none }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .9375rem; width: 100% } label small { font-weight: 400 } label.say { font-size: 1.625rem; font-weight: 500 } .phone label.say { font-size: 1.3125rem }
+input:not([type=radio], [type=checkbox]), textarea, select { width: 100%; min-height: 44px; font-size: 1rem; font-weight: 400; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 9px; background: var(--paper) } textarea { resize: vertical; line-height: 1.5 }
+.pick { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; font-weight: 400; cursor: pointer } .pick input { width: 20px; height: 20px; flex: none; accent-color: var(--ink) }
+fieldset { border: 0; margin: 0; padding: 0 } legend { font-weight: 600; font-size: .9375rem; padding: 0 } .how { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px } .choice { margin-top: 16px; align-items: start } .choice .pick { align-items: flex-start; padding: 8px 0; margin: 0 } .choice small { display: block } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px }
+details { width: 100% } summary { cursor: pointer; min-height: 44px; padding: 10px 0 } .changeset { border-top: 1px solid var(--edge) } .changeset summary b { font-weight: 600 } .changeset summary small { display: block } .changedpage { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px } .worker[open] > *:not(summary) { margin-bottom: 16px }
+table { border-collapse: collapse; width: 100%; font-size: .9375rem } td { padding: 8px 16px 8px 0; border-top: 1px solid var(--edge); vertical-align: top; overflow-wrap: anywhere } td:first-child { font-weight: 600 } td:nth-child(n+3) { white-space: nowrap }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border-radius: 9px; padding: 16px; width: 100%; font-size: .9375rem } .text.large { background: none; padding: 0; font-size: 1.0625rem }
+.bad { color: var(--red) } dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; margin: 0 } dt { color: var(--soft) } dd { margin: 0; overflow-wrap: anywhere }
+.diff { font-size: .9375rem; display: flex; flex-direction: column; gap: 4px; width: 100% } .diff p { display: flex; gap: 8px } .diff p > span { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere } .diff small { flex: none; width: 2.6rem } .diff .was { color: var(--soft) } del { text-decoration-thickness: 1.5px } ins { text-decoration: none; font-weight: 600; box-shadow: inset 0 -2px var(--good) }
+.hit { display: flex; gap: 8px; width: 100%; padding: 8px 0; min-height: 44px; border-top: 1px solid var(--edge); font-size: .9375rem } .hit > span { min-width: 0; overflow-wrap: anywhere } .hit small { display: block } .hit:hover { background: var(--bg) } .found { margin-top: 24px }
+.tree { list-style: none; padding: 0 } .tree li { padding-left: calc(var(--deep) * 16px) } .leaf { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 4px 8px 4px 0; border-radius: 9px; line-height: 1.3 } .leaf small { display: block } .leaf > span:last-child { min-width: 0; overflow-wrap: anywhere } .leaf:hover { background: var(--bg) } .leaf.here { font-weight: 700 } .leaf.here small { font-weight: 400 }
+.sign { width: 18px; height: 18px; flex: none } .sign .o { fill: none; stroke: currentColor; stroke-width: 1.6 } .sign .f { fill: currentColor } .sign .red { color: var(--red) } .sign .good { color: var(--good) } .sign .w { fill: none; stroke: var(--paper); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.thing { display: flex; flex-direction: column; gap: 16px } .answers { display: flex; flex-direction: column; gap: 16px } .answer { display: flex; flex-direction: column; gap: 8px } .answer .btn { align-self: flex-start } .change { padding: 8px 16px; border: 1px solid var(--edge); border-radius: 9px } .own { display: flex; gap: 8px } .own input { flex: 1; min-width: 0 }
+.pic { display: flex; gap: 16px; align-items: center } .pic img { max-width: 160px; max-height: 120px; border-radius: 9px; border: 1px solid var(--edge) }
+
+/* writing */
+.edit .body, .editor { flex: 1 1 0 !important; min-height: 0; display: flex; flex-direction: column; gap: 16px } .editor .words { flex: 1 1 0; min-height: 96px; resize: none; line-height: 1.6; padding: 16px 24px; border: 1px solid var(--edge) }
+.under { flex: 0 1 auto; max-height: 42%; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 3px } .under > * { flex: none } .what { display: flex; flex-direction: column; gap: 16px } .what h3 { font-size: 1.0625rem }
+.clash { border: 1.5px solid var(--ink); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: 50vh; overflow: auto }
+
+/* questions and messages */
+.ask { border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); padding: 24px; width: min(30rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto } .ask::backdrop { background: var(--veil) } .ask[open] { display: flex; flex-direction: column; gap: 16px }
+#notes { position: fixed; z-index: 9; right: 24px; bottom: 24px; width: min(26rem, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px; pointer-events: none } .note { pointer-events: auto; display: flex; gap: 8px; align-items: flex-start; background: var(--paper); border-radius: 12px; padding: 12px 8px 12px 16px; box-shadow: 0 4px 24px rgba(0,0,0,.28); border: 1px solid var(--edge) } .note > div { flex: 1; min-width: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 8px } .note.bad { color: inherit; border: 2px solid var(--red) }
+
+.btn.free { flex-direction: column; gap: 0; line-height: 1.3; padding-top: 6px; padding-bottom: 6px } .btn.free small { display: block; font-weight: 400; font-size: .8125rem; opacity: .85; color: inherit } .new { display: flex; flex-direction: column; gap: 8px; width: 100% } .new[hidden] { display: none } .asks { margin: 0; width: 100% } .step .btn + .asks { margin-top: -8px } .hint { margin: 0 } .thing:focus { outline: none }
+/* starting with nothing */
+.starting { display: block } .starting #margin, .starting #picture, .starting #side { display: none } .starting #work { height: 100%; display: block; overflow: auto } #start { min-height: 100% }
+.empty { min-height: 100dvh; align-content: center; max-width: 1120px; margin: 0 auto; padding: 24px 24px 40px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px 64px } .where { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.wish { background: var(--paper); border-radius: 12px; border: 1px solid var(--edge); padding: 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start } .three { display: flex; flex-direction: column; justify-content: center; gap: 24px } .three p { display: flex; gap: 16px } .three i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: oklch(.845 .08 252) } .three p:nth-child(2) i { background: oklch(.835 .125 74) } .three p:nth-child(3) i { background: oklch(.9 .085 126) }
+.other { display: flex; flex-wrap: wrap; gap: 8px 16px; grid-column: 1 / -1 } .other > div { flex: 1 0 100% } .other .opening { max-width: 40rem; padding-top: 16px } #start .browse, #start .under-list { background: var(--bg) } .lonely { max-width: 34rem; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 16px } .lonely.wide { max-width: 44rem } .lonely > div:not(.row, .other) { display: flex; flex-direction: column; gap: 16px }
+
+
+@media (prefers-color-scheme: dark) { #margin { background: color-mix(in srgb, var(--place) 45%, var(--paper)) } }
+
+/* finding a folder */
+.opening { display: flex; flex-direction: column; gap: 24px; width: 100% } .opening section { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 0 } .opening section > div, .opening label { width: 100% } .place { padding: 8px 16px; border: 1px solid var(--edge) } .place:hover { background: var(--bg) } .folder .place { flex: 1; min-width: 0 }
+.browse { border: 1px solid var(--edge); border-radius: 12px; padding: 8px 16px 0 } .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: .9375rem } .path .crumb { text-decoration: underline; text-underline-offset: 3px; min-height: 44px; min-width: 32px; text-align: center } .path b { min-height: 44px; display: inline-flex; align-items: center }
+.browse .items { gap: 0 } .browse .item { align-items: center } .browse .sign { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--edge) } .browse .sign.has { background: var(--good); border-color: var(--good) } .browse .sign.leads { border-color: var(--good) }
+.under-list { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--edge); margin: 0 -16px; padding: 8px 16px; border-radius: 0 0 12px 12px } .fresh { margin-bottom: 8px; flex-wrap: nowrap } .last { margin-top: 8px }
+
+/* on a phone: a strip at the bottom, one row high while somebody reads */
+.phone { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto }
+.phone #work { grid-column: 1; grid-row: 1 } .phone #margin { grid-column: 1; grid-row: 2; padding: 8px 16px calc(8px + var(--safe)); gap: 8px; max-height: calc(var(--high, 100dvh) * .6) }
+.phone .step { gap: 8px } .phone .way { margin-top: -8px } .phone .foot .btn { flex: 1 1 auto } .less { min-height: 44px; min-width: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; font-size: .9375rem; text-align: right }
+.phone .rows { gap: 8px } .phone .choice { flex-direction: row; align-items: center; justify-content: space-between } .phone .choice > span { flex: 1 1 40% } .phone .choice .btn { flex: 1 1 50%; width: auto }
+.one { display: flex; align-items: center; gap: 4px } .one .back { margin-left: -12px } .short { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 8px; font: 500 1.0625rem/1.2 Vollkorn, Georgia, serif } .short span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden } .one .btn { flex: 0 1 auto; max-width: 46% }
+.phone.onerow { gap: 0 } .phone .copy { font-size: .8125rem }
+.phone.onerow { display: grid }
+.phone #veil { inset: 0 } .phone #surface, .phone #surface.find, .phone #surface.narrow { left: 0; width: 100%; top: 48px; bottom: auto; height: calc(var(--high, 100dvh) - 48px); border-radius: 12px 12px 0 0; padding: 0 16px calc(24px + var(--safe)) } .phone #surface.edit { top: 0; height: var(--high, 100dvh); border-radius: 0; padding: 0 16px calc(8px + var(--safe)) } .phone #surface.slide { animation-name: frombelow } .phone #surface header { padding-top: 8px; margin-right: -8px }
+.phone .columns { columns: 1 } .phone .columns section { margin-bottom: 24px } .phone .editor { gap: 8px } .phone .editor .words { padding: 8px 12px }
+.phone #side { position: absolute; inset: 40px 0 0; border-radius: 12px 12px 0 0; z-index: 3; animation-name: frombelow } .phone #side header { padding: 0 4px 0 16px } .phone .benchfoot { padding: 4px 16px }
+.phone #notes { right: 16px; bottom: calc(88px + var(--safe)) } .phone .folder { flex-wrap: wrap; gap: 0 8px } .phone table, .phone tbody, .phone tr { display: block } .phone tr { border-top: 1px solid var(--edge); padding: 8px 0 } .phone td { display: inline; border: 0; padding: 0 12px 0 0 }
+@media (max-width: 760px), (max-height: 600px) { .lonely { padding: 16px 16px 40px; gap: 8px } .lonely .opening { gap: 8px } .lonely .place { padding: 4px 16px } }
+@media (min-width: 1000px) {
+  .empty.round { display: block; position: relative; width: 930px; max-width: none; padding: 24px 0 40px; align-content: normal } .round .where { position: static }
+  .round .ways, .round .three { position: absolute; left: 0; top: 72px; width: 930px; height: 656px } .round .ways { color: #a9a4a0 }
+  .round .wish { position: relative; margin: 68px 0 84px; width: 520px; height: 520px; border-radius: 50%; padding: 40px 70px; align-items: center; justify-content: center; text-align: center } .round .wish textarea { width: 100%; text-align: left }
+  .round .three { display: block; pointer-events: none } .round .three p { position: absolute; margin: 0; left: 600px; top: 0; width: 200px; height: 200px; border-radius: 50%; padding: 0 22px; align-items: center; justify-content: center; text-align: center; background: oklch(.845 .08 252); color: #211c2b; font-size: .9375rem; line-height: 1.4 } .round .three p:nth-child(2) { left: 730px; top: 228px; background: oklch(.835 .125 74) } .round .three p:nth-child(3) { top: 456px; background: oklch(.9 .085 126); font-size: .875rem } .round .three i { display: none } .round .three b { display: block }
+}
+@media (max-width: 999px) {
+  .empty.round { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; max-width: 34rem } .round .ways { display: none } .round .where, .round .three, .round .other { width: 100% }
+  .round .wish { width: min(100%, 440px); aspect-ratio: 1; border-radius: 50%; padding: 8% 10%; gap: 12px; align-items: center; justify-content: center; text-align: center } .round .wish textarea { width: 100%; text-align: left }
+}
+@media (max-width: 760px) { .empty { align-content: start; grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px } .wish { padding: 24px 16px } }
+@media (max-height: 480px) and (max-width: 960px) { .phone #surface { top: 0 !important; height: var(--high, 100dvh) !important; border-radius: 0 !important } .phone #side { inset: 0; border-radius: 0 } .phone #margin { padding-top: 6px; padding-bottom: calc(6px + var(--safe)) } .under { max-height: 45% } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+
+.phone #margin .shot img { max-height: 56px }

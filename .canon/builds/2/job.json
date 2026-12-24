@@ -11,6 +11,13 @@
   "cost": 2.464821,
   "dollars": 10,
   "minutes": 45,
-  "in_use": true,
-  "page": "8c5a8622d1132719:b8403926a149bac0"
+  "in_use": false,
+  "page": "8c5a8622d1132719:b8403926a149bac0",
+  "also_fits": {
+    "app/service.md": [
+      "dc86174e59ef09574883a3719e37c317fe6198b729a633835bba5234eabcba75",
+      "6b8c8a9c1851be0414cb31eb774a8dfe5a3e68815ce4ff242fd25695fa2aa996"
+    ]
+  },
+  "was_in_use": "2026-12-24T02:59:34.388Z"
 }

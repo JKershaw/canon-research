@@ -1,0 +1,58 @@
+{
+  "number": 10,
+  "kind": "build",
+  "part": "command",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-24T01:43:44.959Z",
+  "ended": "2026-12-24T01:43:44.959Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": true,
+  "opened": "2026-12-24T01:43:44.959Z",
+  "made_from": {
+    "app/command.md": "748d550dcd09b7de9da0e9f1ccd1298619ebb5dcd12214e8a002c5478185daf3",
+    "canon.md": "87101a09fa2d69ff92f2054f00419d62dd279481dcd218c2547542624bc20c58",
+    "app/service.md": "044f2bd2285baf46f10759ab540c24067b8e8b684060c2997717a6de4263724e",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "f9f924b5a2a26a1b8970ab3d9bd246f073ff522698d629aaa1975e1e404853a0",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0"
+  },
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "also_fits": {
+    "app/service.md": [
+      "dc86174e59ef09574883a3719e37c317fe6198b729a633835bba5234eabcba75",
+      "6b8c8a9c1851be0414cb31eb774a8dfe5a3e68815ce4ff242fd25695fa2aa996"
+    ],
+    "app/command.md": [
+      "1da179521a5fd0a1860cd74562362fb82bc909bd71c57410a3daab5ad6d8f443",
+      "fdec18496976681d779a0005331b4e7fbf72a3188b1b9d3b088ecd99a118b1a3"
+    ]
+  }
+}

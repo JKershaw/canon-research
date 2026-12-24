@@ -1,0 +1,63 @@
+{
+  "number": 5,
+  "kind": "build",
+  "part": "picture",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-24T01:43:44.679Z",
+  "ended": "2026-12-24T01:43:44.679Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": true,
+  "opened": "2026-12-24T01:43:44.679Z",
+  "made_from": {
+    "app/picture.md": "345c31b4448f16cd41c948991ceb779e792e7cdfa55b52eb0e20da66d8ea3dbb",
+    "canon.md": "87101a09fa2d69ff92f2054f00419d62dd279481dcd218c2547542624bc20c58",
+    "app/service.md": "044f2bd2285baf46f10759ab540c24067b8e8b684060c2997717a6de4263724e",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "f9f924b5a2a26a1b8970ab3d9bd246f073ff522698d629aaa1975e1e404853a0",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0"
+  },
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "also_fits": {
+    "app/service.md": [
+      "dc86174e59ef09574883a3719e37c317fe6198b729a633835bba5234eabcba75",
+      "6b8c8a9c1851be0414cb31eb774a8dfe5a3e68815ce4ff242fd25695fa2aa996"
+    ],
+    "app/picture.md": [
+      "8fdb6743f98912b97acd9a9426613607a2408010fa57aa0924a4efbe34f3a52c",
+      "b7302e570dff8111d5183b94c34d508ac90b757ad488617290eeb63f83948a57"
+    ]
+  }
+}

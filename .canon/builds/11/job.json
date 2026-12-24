@@ -1,0 +1,18 @@
+{
+  "number": 11,
+  "kind": "check",
+  "part": "*",
+  "worker": "Claude Code",
+  "model": null,
+  "started": "2026-12-24T01:43:46.197Z",
+  "ended": "2026-12-24T01:54:15.009Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.119941,
+  "dollars": 3.31,
+  "minutes": 30,
+  "made_from": {
+    "canon.md": "87101a09fa2d69ff92f2054f00419d62dd279481dcd218c2547542624bc20c58",
+    "app/service.md": "044f2bd2285baf46f10759ab540c24067b8e8b684060c2997717a6de4263724e"
+  }
+}
