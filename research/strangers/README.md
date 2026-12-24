@@ -35,3 +35,9 @@ They got four of five wishes. What they found, nobody with a large screen had se
 - In Canon's app, the project that comes with it had no line that was known to be true or untrue. "That is its whole point."
 
 The last one had been there since the first version, and none of the three before had said it.
+
+**After it was mended,** somebody else got the same software on a phone, with five new wishes, for $1.62 in 5 minutes. They got four of five again. One window at a time held, and so did turning the phone. What they missed was of another kind: a place for a list (both had looked for one first), a game that stops while one is elsewhere, a store that begins with apps and not with an account, and a menu that stays in the same order, because they had pressed where something had been before. The game's page had said all along that it stops when nobody can see it.
+
+Both had asked for a list, so it got a page of its own, 25 lines long, and `canon build` made a small app from it in 17 minutes for $3.61, with one builder. It saves by itself, has boxes to tick, and keeps plain Markdown files. Its builder tried it in the real runtime and wrote down what the pages had left out: nobody puts it in.
+
+One thing they reported wasn't there. The buttons had become smaller after they had opened a program with a page. That was the pretended phone: Chromium stops being one when a page from another site appears inside. So one more thing to ask about every finding is whether the place where it was tried made it.

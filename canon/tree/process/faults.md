@@ -26,6 +26,8 @@ When the pages are right, there are two ways to get software that follows them.
 - **Mended.** Somebody who didn't build it gets the pages, the software and the list of what isn't true, in plain sentences that say what was done and what was seen. They never get the tests, or they mend for the test and not for the page. They find the cause of each, look for other places with the same cause, change that and nothing else, and see that what lies around it still works. The message for it is [here](messages.md#to-somebody-who-mends).
 - **Built again** from nothing, as the first time.
 
+When a finished part takes the place of another one, whatever uses it is tried again, also what was true before. We put a better picture into our own window. It looked right, and nobody noticed until the old tests ran that pressing a line didn't lead to its answer any more.
+
 Mending is for a few lines in software that is good otherwise. Build it again when much of its page has changed, when a line came out wrong again after it was mended, or when the notes say that one of the decisions everything rests on was wrong. Build it again now and then as well, even if nothing is wrong, because that is the only way to see whether the pages still say everything.
 
 Mending has cost a quarter to a third of building again so far, and broke nothing that had worked. Nobody knows yet how often one can mend before building it again would have been better.

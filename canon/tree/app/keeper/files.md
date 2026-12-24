@@ -64,7 +64,7 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
 - A part needs checking when it was built and some line of its pages has no answer that counts.
 - When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.
 
-The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did or nobody can tell, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.
+The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, if a finished part that it uses is another one now than when it was built or last checked, or if nobody can tell, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.
 
 ## In `.canon/`
 

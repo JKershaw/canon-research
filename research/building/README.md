@@ -42,8 +42,10 @@ The team's app was to replace the one in use. 273 of 274 hidden tests were right
 The app in use doesn't have that fault. The team had been given a finished picture, copied by hand, and since then the picture had been made again. So the new version would have brought back the old one. Nobody had written a test for it, because the tests ask what something does, and the line says how it looks.
 
 - Whoever goes down the lines with their eyes finds other things than tests do. It cost $2.06 for the 31 lines.
-- What had gone wrong was a step by hand, between two builds. The app hands over finished parts by itself, and takes the one in use.
+- What had gone wrong was a step by hand, between two builds. The app hands over finished parts by itself, but it had a fault of the same kind: it gave the next builder a part as it was when it was built, and not as it lay there after somebody had mended it. That is mended too.
 - Comparing the new version with the one in use, side by side, would have shown it in a minute. That is on the page about [letting something out](../../canon/tree/process/letting-out.md) now.
+
+**The other way round, an hour later.** The right picture was put in, and somebody fitted the window to it. Side by side, both versions looked the same. But three of the old tests failed now, and they were right: pressing a line that isn't true no longer led to the choice between the words and the software. The new picture kept that press to itself. So a finished part that is replaced makes everything that uses it uncertain, also what had been true. The app's page says now that such a part "perhaps changed".
 
 The same check found that the app sets aside the whole limit for each piece of work, so that $36 weren't enough to check six parts that cost about two dollars each.
 
