@@ -40,7 +40,7 @@ The same app in a terminal. All of this is firm, except for the wording.
 
 - A folder is what the command is run in. `--in FOLDER` names another, or the address of a repository to look at, with `--branch NAME` for another branch than the usual one.
 - Every command does what it does through [Asking and doing](service.md): with the app if it is running for this project, and otherwise by itself, or by starting the app if there is work to be done. A command that waits for work tells what really came of it.
-- If it isn't clear which page is about the whole, `canon` opens the window all the same, where it can be chosen. It and every other command name the pages to choose from, and the others end there. `--first PAGE` chooses one and writes it down.
+- If it isn't clear which page is about the whole, `canon` opens the window all the same, where it can be chosen. It and every other command that needs to know it name the pages to choose from, and the others end there. `stop` and `budget` don't need it, and work all the same. `--first PAGE` chooses one and writes it down.
 - Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`, and for `decide --again`.
   - `--yes` agrees to the cost beforehand, and to nothing else.
   - `--trust` agrees to run a command from this folder, which is the one in `canon.json` or, for `open`, the one that the builder named.

@@ -14,7 +14,7 @@ One amount of money, one press, and it is built, tried and built again until it 
 - A round works with the pages as they were when it began. What has been changed since is the next step afterwards.
 - Before it starts, the app says what it will do, in which order, the most it can cost and the longest it can take.
   - Before it builds, it sets aside enough for checking and sorting it: what that cost last time and a quarter more, or a third of the limit if there was no last time.
-  - What is left is handed out as for any [command](../command.md), so what is shown for the single steps never adds up to more than the whole.
+  - What is left is handed out as for any [command](../command.md), so what is shown for the single steps never adds up to more than the whole. What is shown for a step is its share. It is never nothing for a step that will be done, and it can become more when others use less. Only the amount for the whole is the most that it can cost.
   - A worker can go a little over its limit, so the app allows for that too.
 - When something fails for a reason that passes, such as a lost connection or a used-up limit, it says so, waits and tries again, for six hours in all. That time isn't in the longest it can take. When it doesn't pass, it leaves that part as it was and goes on with the others.
 - It goes on when the window is closed, and when the command that started it has ended, as long as the computer is on. It can be stopped at any time. Then what was in use stays in use, and what is finished is kept, for somebody to put in use.

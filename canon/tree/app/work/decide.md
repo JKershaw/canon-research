@@ -11,6 +11,7 @@ The one list of what waits for the owner. Everything on it can be answered with 
   - two lines that contradict each other, side by side
   - a sentence for something that others understood differently, from the [workbench](../workbench.md)
   - what came of something that somebody [said in their own words](say.md)
+  - a round whose result is worse than what is in use: what is worse, and whether the old one stays or the new one takes its place
 - **What needs no decision isn't on it.** Parts that only have to be built again are one sentence below, with one button for all of them.
 - **After an answer the next one stands in its place**, seen from its beginning. The picture's signs for what is to decide go one by one, and not all with the first answer.
 - An answer goes onto the page, or is remembered. Each has the words that belong to it: whoever chooses "20 seconds are enough" gets that onto the page, and not what another answer would have written.

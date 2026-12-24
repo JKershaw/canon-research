@@ -12,7 +12,7 @@ Whoever wants something has an object with three functions. [Keeper](keeper.md) 
 
 ## Over the network
 
-A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. A picture in an answer is `light/FILE` or `seen/FILE`. The window asks for it under that name, with the word as `?word=`. One that is given to `offer` is a `data:` address, and is kept in `seen/`.
+A project that is open has an address of its own on this computer. `GET /ask/NAME?input=JSON` and `POST /do/NAME`, with the input as JSON, answer with JSON. `POST /ask/NAME` with the input as JSON does the same as the `GET`, for an input that is too long for an address, such as one with a picture. `GET /news` stays open and sends lines that begin with `data: `, each with such a list. All of them need the secret word of [Work](work.md) in the header `X-Canon`. A picture in an answer is `light/FILE` or `seen/FILE`. The window asks for it under that name, with the word as `?word=`. One that is given to `offer` is a `data:` address, and is kept in `seen/`. It arrives as large as somebody gave it, or 1280 wide if it was wider.
 
 ## When it can't be done
 
@@ -40,7 +40,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `rounds` | | As in `rounds.json` |
 | `versions` | `{ page }` | `[{ when, by, text }]`, where `by` is `app`, `git` or `elsewhere` |
 | `changes` | `{ [since], [part] }` | `[{ id, when, what, made, pages: [{ page, lines: [{ was, is }] }] }]`. `id` is `null` for what isn't in git yet, and `made` is true if what was built changed as well |
-| `packs` | `{ [name] }` | `[{ name, title, about, from, used_by, chosen, newer, made_with, text }]`. `chosen` is true if a builder chose it and no page names it. `newer` is true if it has changed where it came from. `made_with` are the packs that it leads to |
+| `packs` | `{ [name] }` | `[{ name, title, about, from, used_by, chosen, newer, made_with, text }]`. `chosen` is true if a builder chose it and no page names it. `newer` is true if it has changed where it came from, and then `different` holds the lines that would change here, as `[{ was, is }]`. `made_with` are the packs that it leads to |
 | `projects` | | `[{ name, place, looking, when, how }]` |
 | `folders` | `{ [at] }` | `{ at, up, folders: [{ name, has }], near: [{ name, at, changed }] }`, for finding a folder. `has` is true if there is a description in it, and `near` holds the projects that the app found by itself |
 | `find` | `{ words }` | `[{ page, line, text }]` |
