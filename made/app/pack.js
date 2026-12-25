@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const VERSION = '1.4.0-c5.5'
+const VERSION = '1.4.0-c5.6'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), BESIDE = path.dirname(HERE)
 /** Each part with a file that it can't be without. */
 const PARTS = { keeper: 'keeper.js', work: 'app.js', window: 'index.html', picture: 'picture.js', workbench: 'bench.js' }

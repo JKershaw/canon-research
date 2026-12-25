@@ -38,7 +38,7 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - `projects` also prints what is nearby and wasn't opened yet.
 - **`canon relay`** is Work's: `canon.js` sees `relay` as the first word, before anything else is read, and hands every word after it with `process.env` to the default export of `../work/relay.js`. Its code is the exit code. No project is opened and no app is started, so it is the same in every folder. `--json`, `--in` and the rest mean what the relay makes of them, not what they mean for other commands. The table has a row for it, so `help`, the guide and a mistake list it; `canon help relay` names `--pending` and `--report` and points to `canon relay --help` for the rest. If `work/relay.js` is missing, it says so, with 1.
 - `stop --all` stops the work, then ends the process named in `running/`. Work makes the new secret word.
-- The package has the version in `pack.js`, now 1.4.0-c5.5. The pages name none.
+- The package has the version in `pack.js`, now 1.4.0-c5.6. The pages name none.
 
 ## Wrong, missing or impossible in the pages
 
@@ -85,3 +85,7 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - `canon link [NUMBER] [--refuse]`: shows the Harbour link of jobs going on, or of one job; `--refuse` calls the service's `refuse`.
 - show.js `harbourText` is used by status, `wait` (follow, endedAs) and link.
 - VERSION 1.4.0-c5.4.
+
+## 1.4.0-c5.6
+
+- VERSION 1.4.0-c5.6 (`pack.js`). Nothing else changed in this part. With the new parts beside it (this part as `app/`), `--version` printed 1.4.0-c5.6 and `help` printed the full command list. Run from `made/` alone, both stop at once: `project.js` imports `../work/work.js`, which lies only beside the package.

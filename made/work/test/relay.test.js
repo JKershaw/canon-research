@@ -337,6 +337,57 @@ test('a job the app decided about before collection gets late.json and nothing i
   assert.match((await run(['--report'])).out, /ask for the work again/)
 })
 
+test('a job the owner stopped is never called lost or collected too late, whatever Harbour\'s finish time is', async () => {
+  // One with outcome.json (state stopped) and one where only stop.requested is there yet; both finished well before the limit.
+  const told = await appJob({ minutes: 60 }), asked = await appJob({ minutes: 60 })
+  await run(['--workspace', ws])
+  const stoppedAt = new Date().toISOString()
+  for (const { dir } of [told, asked]) {
+    await worker(dir, { 'made/x.js': '1' })
+    harbour.finish(json(path.join(dir, 'dispatch.json')).dispatch_id)
+    await fs.writeFile(path.join(dir, 'stop.requested'), JSON.stringify({ at: stoppedAt }) + '\n')
+  }
+  await fs.writeFile(path.join(told.dir, 'outcome.json'), JSON.stringify({ job: told.id, at: new Date().toISOString(), state: 'stopped', stop: 'asked' }))
+  const out = await run([])
+  assert.equal(out.code, 0)
+  assert.doesNotMatch(out.out, /too late|lost|work has to be asked for again/)
+  for (const { dir } of [told, asked]) {
+    assert.deepEqual(await fs.readdir(path.join(dir, 'result')), [])
+    const late = json(path.join(dir, 'late.json'))
+    assert.equal(late.used, false); assert.equal(late.again, false); assert.equal(late.stopped, true); assert.equal(late.stopped_at, stoppedAt)
+    assert.ok(late.worker_finished && Date.parse(late.worker_finished) < Date.parse(late.limit))
+    assert.match(late.why, /stopped/); assert.match(late.why, new RegExp(stoppedAt.replace(/[.]/g, '\\.'))); assert.match(late.why, /Nothing has to be asked for again/)
+    assert.doesNotMatch(late.why, /too late|lost/)
+  }
+  assert.match(out.out, /stopped\. The owner stopped this job/)
+  const report = (await run(['--report'])).out
+  assert.doesNotMatch(report, /too late|lost|ask for the work again/)
+  assert.match(report, /needs you: nothing, it was stopped/)
+  assert.match(report, /late: no, it was stopped: The owner stopped this job at/)
+})
+
+test('a job whose time was up keeps "collected too late" when the worker had finished before the limit', async () => {
+  // The app's own Stop at its limit writes stop.requested too, but only after the limit; outcome.json then says cut_off.
+  const told = await appJob({ minutes: 30, createdAgo: 30 * 60000 - 1500 }), asked = await appJob({ minutes: 30, createdAgo: 30 * 60000 - 1500 })
+  await run(['--workspace', ws])
+  for (const { dir } of [told, asked]) {
+    await worker(dir, { 'made/x.js': '1' })
+    harbour.finish(json(path.join(dir, 'dispatch.json')).dispatch_id)
+  }
+  await new Promise(resolve => setTimeout(resolve, 1600))
+  for (const { dir } of [told, asked]) await fs.writeFile(path.join(dir, 'stop.requested'), JSON.stringify({ at: new Date().toISOString() }) + '\n')
+  await fs.writeFile(path.join(told.dir, 'outcome.json'), JSON.stringify({ job: told.id, at: new Date().toISOString(), state: 'cut_off' }))
+  const out = await run([])
+  assert.equal(out.code, 0)
+  for (const { dir } of [told, asked]) {
+    const late = json(path.join(dir, 'late.json'))
+    assert.equal(late.used, false); assert.equal(late.again, true); assert.equal(late.stopped, undefined)
+    assert.match(late.why, /collected too late/); assert.match(late.why, /asked for again/)
+  }
+  assert.match(out.out, /late\. The worker finished before the app's limit/)
+  assert.match((await run(['--report'])).out, /ask for the work again: it was collected too late/)
+})
+
 test('--pending: what has finished first, then the nearest limit', async () => {
   const far = await appJob({ minutes: 120 }), near = await appJob({ minutes: 10 }), fin = await appJob({ minutes: 500 }), gone = await appJob()
   await run(['--workspace', ws])

@@ -148,6 +148,15 @@ function stateOf(job, o) {
 
 const broughtBack = s => Boolean(s.answer && s.linked && s.answer.dispatch_id === s.linked)
 const over = s => broughtBack(s) || Boolean(s.late) || Boolean(s.outcome) || Boolean(s.stopDone)
+/** Whether the owner stopped the job, by what the app wrote: outcome.json's state once it is there, before that stop.requested,
+ *  which the app also writes when its own limit is up, but then only after that limit. Returns when it was stopped, or null. */
+const stoppedByOwner = s => {
+  if (s.outcome) return s.outcome.state === 'stopped' ? s.stopAsked?.at ?? s.outcome.at ?? 'a time not known' : null
+  if (!s.stopAsked) return null
+  const at = Date.parse(s.stopAsked.at)
+  return Number.isFinite(at) && s.deadline != null && at >= s.deadline ? null : s.stopAsked.at ?? 'a time not known'
+}
+const STOPPED = at => `The owner stopped this job at ${at}, before its result was brought back, so nothing of it was used. Nothing has to be asked for again.`
 
 /** Walks what the worker made, by the places that come back, leaving out what isn't evidence. */
 async function gather(workDir, places, maxBytes, atMost) {
@@ -243,7 +252,8 @@ export default async function relay(argv = [], env = process.env, io = {}) {
       // Trouble kept by an earlier run counts while it is about this link (or about sending, when nothing is linked).
       const trouble = s.trouble && (s.trouble.dispatch_id ?? null) === (s.linked ?? null) ? s.trouble : null
       if (trouble?.missing) needs.push(trouble.missing)
-      if (s.late) needs.push(s.late.again ? 'ask for the work again: it was collected too late' : 'nothing, it was decided before it came back')
+      const stoppedAt = s.late ? stoppedByOwner(s) : null
+      if (s.late) needs.push(stoppedAt ? 'nothing, it was stopped' : s.late.again ? 'ask for the work again: it was collected too late' : 'nothing, it was decided before it came back')
       if (s.outcome && s.outcome.in_use === false && s.kind === 'build') needs.push(`look at why it isn't in use: ${s.outcome.why ?? 'not said'}`)
       if (s.stopAsked && !s.stopDone) needs.push('Stop was asked for and Harbour hasn\'t taken it yet: run the relay again')
       if (!s.linked && !over(s)) needs.push(s.refused.length ? 'run the relay, to send the next attempt' : 'run the relay, to send it')
@@ -254,7 +264,7 @@ export default async function relay(argv = [], env = process.env, io = {}) {
         `  clientId: ${s.clientId}; manifest sha256: ${s.manifestSha}`,
         `  came back: ${s.answer ? `${s.answer.files?.length ?? 0} files` : 'nothing yet'}; left out: ${s.leftOut?.left?.length ?? 0}`,
         `  the app made of it: ${s.outcome ? `${s.outcome.state ?? '?'}${s.outcome.in_use != null ? `, ${s.outcome.in_use ? 'in use' : 'not in use'}` : ''}${s.outcome.why ? ` (${s.outcome.why})` : ''}${s.outcome.tests != null ? `, tests ${JSON.stringify(s.outcome.tests)}` : ''}` : 'not decided yet'}`,
-        `  stop: ${s.stopDone ? `confirmed${s.stopDone.ended ? `, it had ended at ${s.stopDone.finished ?? 'a time not known'}` : ''}` : s.stopAsked ? 'asked for' : 'none'}; failure: ${s.answer?.is_error ? String(s.answer.result ?? 'yes').slice(0, 200) : trouble ? `${trouble.why}${trouble.at ? ` (${trouble.step ?? 'send'}, ${trouble.at})` : ''}` : st?.wrong ?? 'none'}; late: ${s.late ? s.late.why : 'no'}`,
+        `  stop: ${s.stopDone ? `confirmed${s.stopDone.ended ? `, it had ended at ${s.stopDone.finished ?? 'a time not known'}` : ''}` : s.stopAsked ? 'asked for' : 'none'}; failure: ${s.answer?.is_error ? String(s.answer.result ?? 'yes').slice(0, 200) : trouble ? `${trouble.why}${trouble.at ? ` (${trouble.step ?? 'send'}, ${trouble.at})` : ''}` : st?.wrong ?? 'none'}; late: ${s.late ? stoppedAt ? `no, it was stopped: ${STOPPED(stoppedAt)}` : s.late.why : 'no'}`,
         `  estimated cost: ${s.answer?.cost != null ? `$${s.answer.cost}` : s.receipt?.use?.estimateUsd != null ? `$${s.receipt.use.estimateUsd}` : 'not known'}`,
         `  needs you: ${needs.length ? [...new Set(needs)].join('; ') : 'nothing'}`,
       ].join('\n'))
@@ -316,10 +326,11 @@ export default async function relay(argv = [], env = process.env, io = {}) {
     const finished = st?.finished ?? s.doneAt
     const decided = s.outcome?.at ?? s.stopAsked?.at ?? (s.outcome || s.stopAsked ? new Date().toISOString() : null)
     if (s.outcome || s.stopAsked) {
-      const again = Boolean(finished && s.deadline && Date.parse(finished) < s.deadline)
-      const why = again ? 'The worker finished before the app\'s limit, and this was lost because it was collected too late. The work has to be asked for again.' : 'The app had decided about this job before its result was brought back, so nothing of it was used.'
+      const stoppedAt = stoppedByOwner(s)
+      const again = !stoppedAt && Boolean(finished && s.deadline && Date.parse(finished) < s.deadline)
+      const why = stoppedAt ? STOPPED(stoppedAt) : again ? 'The worker finished before the app\'s limit, and this was lost because it was collected too late. The work has to be asked for again.' : 'The app had decided about this job before its result was brought back, so nothing of it was used.'
       await clearTrouble(s, 'bring back')
-      if (await writeOnce(path.join(s.dir, 'late.json'), { job: s.name, dispatch_id: s.linked, clientId: s.clientId, worker_finished: finished ?? null, app_decided: decided, limit: s.deadline ? new Date(s.deadline).toISOString() : null, used: false, again, why })) tell(`${s.name}: late. ${why}`)
+      if (await writeOnce(path.join(s.dir, 'late.json'), { job: s.name, dispatch_id: s.linked, clientId: s.clientId, worker_finished: finished ?? null, app_decided: decided, limit: s.deadline ? new Date(s.deadline).toISOString() : null, used: false, again, ...(stoppedAt ? { stopped: true, stopped_at: stoppedAt } : {}), why })) tell(`${s.name}: ${stoppedAt ? 'stopped' : 'late'}. ${why}`)
       return false
     }
     const places = (o.return ?? (s.kind === 'build' ? PLACES : ['lines.json', 'tries/'])).filter(place => (s.manifest.return?.files ?? PLACES).includes(place))
