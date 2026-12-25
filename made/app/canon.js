@@ -18,10 +18,24 @@ function wrong(error) {
   return unclear ? 2 : 1
 }
 
+/** `canon relay` belongs to Work: everything after the word is its own, it needs no project, and its code is the exit code. */
+async function relay(words) {
+  let run
+  try { run = (await import('../work/relay.js')).default } catch (error) {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND' || !String(error.message).includes('relay.js')) throw error
+    throw Object.assign(new Error('The relay isn\'t there: work/relay.js is missing beside this command.'), { code: 'failed', next: 'Install the app again, or have the part work built.' })
+  }
+  if (typeof run !== 'function') throw Object.assign(new Error('work/relay.js has no relay in it.'), { code: 'failed', next: 'Install the app again, or have the part work built.' })
+  const code = await run(words, process.env)
+  return Number.isInteger(code) ? code : 1
+}
+
 async function main() {
   let typed, project = null
+  const words = process.argv.slice(2)
+  if (words[0] === 'relay') { try { return await relay(words.slice(1)) } catch (error) { return wrong(error) } }
   try {
-    typed = parse(process.argv.slice(2))
+    typed = parse(words)
     const { command, args, options } = typed
     screen.json = Boolean(options.json)
     if (!LONE.includes(command)) project = await new Project({ place: options.in, branch: options.branch, reaches: ['stop', 'wait'].includes(command) }).open()

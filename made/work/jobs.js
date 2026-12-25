@@ -127,7 +127,7 @@ export function engine({ p, keeper, changed, notify }) {
       await keep('job', job.number, { message: [...job.said].join('\n---\n\n') })
     }
     const began = Date.now()
-    const going = kind.start({ folder: at, message, dollars: Math.floor(dollars * 100) / 100 || dollars, minutes: Math.round(minutes * 100) / 100, model: worker.model, effort: worker.effort, command: worker.command, session, readonly, env: { CANON_WORKER: '1' }, linked: handle => linked(job, handle) })
+    const going = kind.start({ folder: at, message, dollars: Math.floor(dollars * 100) / 100 || dollars, minutes: Math.round(minutes * 100) / 100, model: worker.model, effort: worker.effort, command: worker.command, task: job.kind, session, readonly, env: { CANON_WORKER: '1' }, linked: handle => linked(job, handle) })
     job.runs.add(going)
     job.handles.push(going.handle)
     if (going.handle?.kind === 'harbour') { job.harbour = going.handle; job.harbourGoing = going; await keep('job', job.number, { harbour: harbourOf(job) }) }

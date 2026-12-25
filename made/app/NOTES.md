@@ -36,8 +36,9 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - `everywhere.js` holds what is about all projects: `stop --everywhere` and `remove`. `remove` deletes only what it knows to be the app's in the person's folder, and leaves anything else that lies there. Without a terminal, no `.canon/` is deleted.
 - **What is known goes along**: `pack.js` puts it into `canon/.canon/` of the package. `known.js` in Work says which files somebody else may see, and takes the paths out of them. Work that is still going on stays here. `canon.json` goes along without its commands, because the names of the parts are needed to read the rest.
 - `projects` also prints what is nearby and wasn't opened yet.
+- **`canon relay`** is Work's: `canon.js` sees `relay` as the first word, before anything else is read, and hands every word after it with `process.env` to the default export of `../work/relay.js`. Its code is the exit code. No project is opened and no app is started, so it is the same in every folder. `--json`, `--in` and the rest mean what the relay makes of them, not what they mean for other commands. The table has a row for it, so `help`, the guide and a mistake list it; `canon help relay` names `--pending` and `--report` and points to `canon relay --help` for the rest. If `work/relay.js` is missing, it says so, with 1.
 - `stop --all` stops the work, then ends the process named in `running/`. Work makes the new secret word.
-- The package has the version 0.1.0. The pages name none.
+- The package has the version in `pack.js`, now 1.4.0-c5.5. The pages name none.
 
 ## Wrong, missing or impossible in the pages
 
