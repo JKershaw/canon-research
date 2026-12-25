@@ -39,6 +39,7 @@ export const COMMANDS = {
   wait: { usage: 'canon wait [NUMBER]', about: 'Waits for the work that is going on, or for that job, and says how it ended', args: [0, 1], options: { minutes: ['NUMBER', 'no longer than that, and then ends with 3'] } },
   stop: { usage: 'canon stop [NUMBER]', about: 'Stops the work that is going on, or only that job', args: [0, 1], options: { all: 'ends the app for this project as well', everywhere: 'ends it for every project' } },
   link: { usage: 'canon link [NUMBER]', about: 'Which Harbour dispatch each job is linked to, or that job', args: [0, 1], options: { refuse: 'refuses that job\'s link, while nothing that came back has been taken in' } },
+  relay: { usage: 'canon relay', about: 'Your relay to Harbour: one pass over the spool, then it ends. It needs no project', args: [0, Infinity], options: { pending: 'lists what is waiting', report: 'how each job went' }, own: true, more: 'Everything after `relay` is its own, and `canon relay --help` shows all of it. It is the same in every folder.' },
   copy: { usage: 'canon copy [NAME]', about: 'Makes a copy of your own of a project that is only for looking, in a new folder in your home folder', args: [0, 1] },
   remove: { usage: 'canon remove', about: 'Takes the app off this computer. Descriptions and what was built stay', args: [0, 0], options: { yes: 'agrees to deleting what the app has kept for itself, and never to a .canon/' } },
   budget: { usage: 'canon budget [DOLLARS]', about: 'What may still be spent here. What doesn\'t fit any more is refused. `none` ends it', args: [0, 1], options: YES },
@@ -139,7 +140,7 @@ export const commandRows = () => Object.values(COMMANDS).map(one => row(one.usag
 export function helpText(command) {
   const spec = COMMANDS[command]
   const option = ([name, what]) => row(`--${name}${Array.isArray(what) ? ' ' + what[0] : ''}`, Array.isArray(what) ? what[1] : what, 20)
-  if (spec && command !== 'canon') return [spec.usage, `  ${spec.about}.`, ...(spec.more ? [`  ${spec.more}`] : []), '', ...Object.entries(spec.options ?? {}).map(option), ...Object.entries(EVERYWHERE).slice(0, 4).map(option)].join('\n')
+  if (spec && command !== 'canon') return [spec.usage, `  ${spec.about}.`, ...(spec.more ? [`  ${spec.more}`] : []), '', ...Object.entries(spec.options ?? {}).map(option), ...(spec.own ? [] : Object.entries(EVERYWHERE).slice(0, 4).map(option))].join('\n')
   const own = Object.entries(COMMANDS).filter(([, one]) => one.options).map(([name, one]) => {
     const list = Object.entries(one.options).filter(([key]) => !(one.works && key in WORK) && !(!one.works && key in AGREE))
     return list.length ? `  ${name.padEnd(9)} ${list.map(([key, what]) => `--${key}${Array.isArray(what) ? ' ' + what[0] : ''}`).join('  ')}` : null

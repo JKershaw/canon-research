@@ -100,3 +100,28 @@ The pages of the app name Node, Plain words and Claude Code. I chose Background 
 - Sorter: nothing after the tenth thing is dropped; the Keeper keeps the rest in `waits`.
 - Forms come back in `tries/result.json` (then `result.json`, then the answer). `tries/` is made for sort, read, say and explain as well.
 - The builder's own try: try/harbour-test.mjs in the worker folder (not brought back).
+
+## c6 (the owner's relay)
+
+- **`relay.js`** is `canon relay`: `export default async function relay(argv, env)` gives the exit code, and `node relay.js ARGS` runs it. Only Node's own modules; it reaches Harbour through the owner's client (`HARBOUR_LOCAL_SOCKET` or `HARBOUR_LOCAL_BASE`, `/api/proxy/…`, every POST with `X-Harbour-Intent: write`). Nothing in the app imports or starts it.
+- One pass: per job (lock `relay.lock`), first Stop (work/STOP, cancel, `stop.confirmed`) and bringing back (or `late.json`), then sending, nearest limit first. Before a send it writes `clientid.json`, then looks up the receipt; only a 404 sends. Files it writes in a job's folder: `clientid[-rN].json`, `request[-rN].json`, `receipt[-rN].json`, `dispatch.json`, `work[-rN]/`, `left-out.json`, `late.json`, `stop.confirmed`, `relay.trouble.json`, `result/…` with `answer.json` last.
+- **Manifest `kind`**: `jobs.js` passes the job's kind to the worker kind as `task`; `kinds/harbour.js` writes it as `kind`. Other kinds ignore it. The refusal without a spool now names `canon relay`.
+- **Tests**: `node --test test/*.test.js` in this folder, with no settings. 19 pass: 15 for the relay against a pretend Harbour client, 4 for the kind's own checks. `RELAY_TEST_TMP` still chooses the temporary folder.
+- Not tried: a real Harbour client, a cloud workspace, `--wait` over real minutes, `canon relay` through the command part (it has no `relay` command; `parts/command` wasn't changed), and the app sending a Harbour job end to end from the command (a worker's folder refuses any worker but a pretend command). A build with the command part and a pretend command worker ran from beginning to end.
+
+## c6.1 (the job's name at Harbour, and tests on a Mac with a long TMPDIR)
+
+- **`jobName`** (workers.md line 75): the body of `POST dispatch` (and `request[-rN].json`) names the job as `jobName: "Canon ROLE xxxxxxxx"`. Harbour's API has no field `name`, so before this the hosted job had no name. New test: a sent check job and a `--no-send` build both have `jobName` and no `name`. It failed before the change.
+- **The pretend Harbour's socket**: a unix socket path may be at most 103 bytes on a Mac, so the tests used to fail with `listen EINVAL` when TMPDIR was long. Now the socket goes in the temp folder when the path is short enough, else in `/tmp`, else the pretend Harbour listens on 127.0.0.1 and the relay gets `HARBOUR_LOCAL_BASE=http://127.0.0.1:PORT` with no socket. One test always goes over a unix socket in a short folder. With the socket forced off, the other 14 relay tests pass over 127.0.0.1.
+
+## c6.2 (Host for the owner's Harbour client)
+
+- **Host** (workers.md line 72): `client()` in `relay.js` sends `Host` = the host of `HARBOUR_LOCAL_BASE` (with its port, if any) on every call, also over `HARBOUR_LOCAL_SOCKET`. Over a unix socket Node used to send `Host: localhost`, and the owner's real client answered 403 to every call, so nothing could be sent.
+- **The pretend Harbour** answers 403 (`HOST_MISMATCH`) to a Host other than its own base's host. Over a socket the tests' base is `http://harbour-runner.invalid`; over 127.0.0.1 it is `http://127.0.0.1:PORT`. New test: over a socket with base `http://harbour-runner.invalid:8443` a job is sent, finished and brought back with that Host on every call, and Host `localhost` gets 403. It failed before the change. Tests: 20 pass (16 relay, 4 kind).
+- Not tried: the real Harbour client.
+
+## c7 (--report shows what the relay refused)
+
+- **Refusals are kept** (workers.md line 84): whenever a run refuses to bring back, send or cancel — a receipt or dispatch that names another dispatch, a dispatch Harbour doesn't know, a `result/` that isn't empty, a refused grant, a receipt naming no dispatch or a refused one, a client that can't say, a cancel Harbour didn't take — `relay.js` writes `relay.trouble.json` in the job's folder: `{ at, step: 'bring back' | 'send' | 'stop', cause, clientId, dispatch_id, why, missing }`. It is removed when that step later succeeds (brought back or `late.json`, sent or linked by receipt, `stop.confirmed`), and a bring-back trouble from a dispatch that couldn't be checked also when Harbour later answers properly for it.
+- **`--report`** shows that `why` as `failure:` (with step and time) and `missing` under `needs you:`, while the trouble is about the job's current link (or about sending, when nothing is linked). A job whose bring-back was refused no longer says `run the relay, to bring it back`. Repeated needs are shown once. Before, `failure: none` and `needs you: run the relay, to bring it back` stood there for a job the relay refused on every run.
+- **Tests**: 22 pass (18 relay, 4 kind). Two new: the receipt and dispatch case for `--report`, and a refused cancel and a client that can't say. Both failed before the change.

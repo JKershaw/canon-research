@@ -1,10 +1,10 @@
-// Harbour, for now by hand: a relay through a spool folder that the owner has named. Canon never calls Harbour itself.
-// The owner's driver reads each new job folder, dispatches it with Harbour, writes the dispatch's ID back, and returns what came of it.
+// Harbour, through a spool folder that the owner has named. Canon never calls Harbour itself: Harbour's API takes jobs, not folders.
+// The owner's relay (`canon relay`, relay.js) or the owner by hand reads each new job folder, dispatches it with Harbour, writes the dispatch's ID back, and returns what came of it.
 import { randomUUID, createHash } from 'node:crypto'
 import { promises as fs, existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
-export const name = 'Harbour (relayed by hand)'
+export const name = 'Harbour (through the owner\'s relay)'
 /** It is told what it may cost. Whether it keeps to that is up to Harbour and the driver. */
 export const keepsToMoney = false
 
@@ -16,7 +16,7 @@ const sha = data => createHash('sha256').update(data).digest('hex')
 /** The spool the owner has named, outside any project and any worker's folder. */
 export function spool(env = process.env) {
   const at = env.CANON_HARBOUR_SPOOL
-  if (!at || !path.isAbsolute(at)) throw Object.assign(new Error('Harbour is relayed by hand in this version, and the owner hasn\'t named a spool for it.'), { next: 'Set CANON_HARBOUR_SPOOL to an absolute folder outside the project, that only you can read, and have the driver watch it. Or choose a worker on this computer.' })
+  if (!at || !path.isAbsolute(at)) throw Object.assign(new Error('Harbour\'s API takes jobs, not folders, so the app doesn\'t talk to Harbour itself, and the owner hasn\'t named a spool for it.'), { next: 'Set CANON_HARBOUR_SPOOL to an absolute folder outside the project, that only you can read, and run `canon relay` on it (or relay it by hand). Or choose a worker on this computer.' })
   return path.resolve(at)
 }
 
@@ -32,7 +32,10 @@ async function list(root, rel = '') {
 }
 
 /** Copies a job's folder into the spool, and writes a manifest that doesn't change afterwards. Nothing from the environment goes along. */
-async function enqueue({ folder, message, dollars, minutes, model, effort }, { spool: root, job: id }) {
+/** What a job is, for the manifest. */
+export const KINDS = ['build', 'check', 'sort', 'read', 'light', 'say', 'explain']
+
+async function enqueue({ folder, message, dollars, minutes, model, effort, task }, { spool: root, job: id }) {
   if (folder && (root === folder || root.startsWith(folder + path.sep) || folder.startsWith(root + path.sep))) throw new Error('The Harbour spool may not lie in the folder of the work, or around it.')
   await fs.mkdir(root, { recursive: true, mode: 0o700 })
   const dir = path.join(root, id)
@@ -44,10 +47,10 @@ async function enqueue({ folder, message, dollars, minutes, model, effort }, { s
     files.push({ path: rel, bytes: data.length, sha256: sha(data) })
   }
   await fs.writeFile(path.join(dir, 'message.md'), message, { mode: 0o400 })
-  const manifest = { canon_harbour_relay: 1, job: id, created: new Date().toISOString(), message_sha256: sha(message), limits: { dollars, minutes, model: model ?? null, effort: effort ?? null }, return: { answer: 'result/answer.json', files: ['made/', 'lines.json', 'tries/'], at_most: LIMITS }, files }
+  const manifest = { canon_harbour_relay: 1, job: id, created: new Date().toISOString(), message_sha256: sha(message), kind: KINDS.includes(task) ? task : null, limits: { dollars, minutes, model: model ?? null, effort: effort ?? null }, return: { answer: 'result/answer.json', files: ['made/', 'lines.json', 'tries/'], at_most: LIMITS }, files }
   await fs.writeFile(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 1) + '\n', { mode: 0o400 })
   await fs.mkdir(path.join(dir, 'result'), { mode: 0o700 })
-  await fs.writeFile(path.join(dir, 'README.txt'), `A job of the Canon app, for Harbour, relayed by hand.\n1. Dispatch input/ with message.md and the limits in manifest.json.\n2. Write dispatch.json: { "dispatch_id": "…" }. The app links this job to that ID, once.\n3. When it is finished, put what it made into result/ (made/, lines.json, tries/), then result/answer.json last: { "job": "${id}", "dispatch_id": "…", "manifest_sha256": "<sha256 of manifest.json as it lies>", "files": [{ "path": "made/…", "sha256": "…" }, …every file in result/ but answer.json], "result": "…", "cost": null, "is_error": false }.\n   Nothing is used if a file isn't named, a hash differs, the manifest or the dispatch is another, or a line of lines.json differs from input/lines.json.\n4. Read outcome.json when it appears: what came of it, whether it was put in use, and why not. brought.json only says that files were brought back.\nIf stop.requested appears, stop the dispatch and write stop.confirmed: { "dispatch_id": "…" }. A stop.confirmed that comes later counts all the same.\nIf link.refused appears, the owner has refused the dispatch IDs in it for this job: write dispatch.json anew with the right one. A refused ID is never used.\nNo credential belongs in this folder.\n`, { mode: 0o400 })
+  await fs.writeFile(path.join(dir, 'README.txt'), `A job of the Canon app, for Harbour. \`canon relay\` does all of this, or the owner by hand.\n1. Dispatch input/ with message.md and the limits in manifest.json.\n2. Write dispatch.json: { "dispatch_id": "…" }. The app links this job to that ID, once.\n3. When it is finished, put what it made into result/ (made/, lines.json, tries/), then result/answer.json last: { "job": "${id}", "dispatch_id": "…", "manifest_sha256": "<sha256 of manifest.json as it lies>", "files": [{ "path": "made/…", "sha256": "…" }, …every file in result/ but answer.json], "result": "…", "cost": null, "is_error": false }.\n   Nothing is used if a file isn't named, a hash differs, the manifest or the dispatch is another, or a line of lines.json differs from input/lines.json.\n4. Read outcome.json when it appears: what came of it, whether it was put in use, and why not. brought.json only says that files were brought back.\nIf stop.requested appears, stop the dispatch and write stop.confirmed: { "dispatch_id": "…" }. A stop.confirmed that comes later counts all the same.\nIf link.refused appears, the owner has refused the dispatch IDs in it for this job: write dispatch.json anew with the right one. A refused ID is never used.\nNo credential belongs in this folder.\n`, { mode: 0o400 })
   await fs.writeFile(path.join(dir, 'enqueued'), sha(JSON.stringify(manifest)) + '\n', { mode: 0o400 })
 }
 
