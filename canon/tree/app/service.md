@@ -30,9 +30,9 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | Name | Input | Answer |
 | --- | --- | --- |
 | `project` | | What [the picture](picture.md) is given, `{ name, first, pages }`, with these as well: `place`, `looking`, `as_of`, `kind`, and for each page `state`, `part`, and `draft` if there is text that isn't saved. `kind` is `described`, `unclear` if nobody has said which page is the first, and then `choose` lists them, `empty`, `software` if there is some and no description, or `elsewhere` for a folder such as one's home |
-| `status` | `{ [page] }` | With `page`, `next` is about that page and what is in it. `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, cost, built, back }], working: [job], decide, cost, left }`. The states are in [What it knows](keeper/files.md). `lines` is a list of `{ number, page, line, answer, saw, picture, accepted }`, where `answer` is left out if nobody has tried the line. `answer` is `true`, `false` or `null`. Each also has `text`, `firm`, `by`, `when` and `mend`, and `before`, what was known before the last build, if it was something else. The four after it are counts, and an accepted line counts only as accepted. `decide` is how many things wait for the owner, `left` is what may still be spent, if there is a budget, and `stays` is true if the app goes on when the window is closed. `built` is when the part in use was built, and `back` when the one before was, if it is still there |
+| `status` | `{ [page] }` | With `page`, `next` is about that page and what is in it. `{ first, next, parts: [{ name, page, state, why, lines, true, not_true, cannot_tell, accepted, stale, cost, built, back }], working: [job], decide, cost, left }`. The states are in [What it knows](keeper/files.md). `lines` is a list of `{ number, page, line, answer, saw, picture, accepted }`, where `answer` is left out if nobody has tried the line. `answer` is `true`, `false` or `null`. Each also has `text`, `firm`, `by`, `when` and `mend`, and `before`, what was known before the last build, if it was something else. The four after it are counts, and an accepted line counts only as accepted. `stale` counts the lines that were tried with a neighbour that is another one now. A check tries them again, so they are in none of the four, and nothing calls them true until then. `decide` is how many things wait for the owner, `left` is what may still be spent, if there is a budget, and `stays` is true if the app goes on when the window is closed. `built` is when the part in use was built, and `back` when the one before was, if it is still there |
 | `bench` | `{ page }` | What the [workbench](workbench.md) is given |
-| `decide` | `{ [old] }` | `{ happened, list }`: the sentences about what has happened, and the list of [what is the owner's to decide](work/decide.md), as in `decide.json` |
+| `decide` | `{ [old] }` | `{ happened, list, more, waits }`: the sentences about what has happened, the list of [what is the owner's to decide](work/decide.md), as in `decide.json`, `more`, what builders decided for the owner that isn't on the list, also when it didn't fit among the ten, and `waits`, what is open and still has answers to choose but isn't on the list, because it didn't fit. A thing that a sorter or somebody else put to the owner is in `waits` and never in `more`; only what a builder decided by itself and nobody put to the owner is in `more` |
 | `said` | | As in `said.json` |
 | `settings` | | `{ workers, messages, found }`, where `found` is the version of Claude Code on this computer, or `null` |
 | `jobs` | | The last hundred, the newest first, as in `job.json` |
@@ -47,7 +47,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `explained` | | `{ when, text }`, or `null` |
 | `offer` | `{ kind, … }` | What would be done, and the most it could cost. See below |
 
-`next` is the next step, `{ text, button, to }`. `to` is `{ go: PLACE }` for a place in the picture, `{ show: NAME }` for one of the names above, `{ open: PART }`, `{ offer: { … } }`, or `null`.
+`next` is the next step, `{ text, button, to }`. While a part is to be mended, because an answer or the sorter says `mend` and it hasn't been built since, the next step is to build it, even if it was built and nobody has opened it yet: it never says that such a part is built and to open it. `to` is `{ go: PLACE }` for a place in the picture, `{ show: NAME }` for one of the names above, `{ open: PART }`, `{ offer: { … } }`, or `null`.
 
 ## What can be done
 
@@ -76,14 +76,15 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `settings` | `{ workers, messages }` | Which worker this person uses, and whether they want messages from the computer |
 | `visit` | `{ place, [branch] }` | Opens another project, and answers `{ address }` |
 | `start` | `{ offer, agreed }` | Does what was offered. `agreed` is a list with `cost`, `trust` or `replace`, whichever the offer asks for. Answers `{ jobs, round }` with their numbers |
-| `stop` | `{ [number] }` | Stops this job, or all |
+| `refuse` | `{ number }` | Refuses the link of this Harbour job, as [Workers](work/workers.md) says. Answers `{ number, refused }`, or is refused when nothing is linked or something has been taken in |
+| `stop` | `{ [number] }` | Stops this job, or all. Answers `{ stopped, asked }`: `asked` are those of them that go on somewhere else and were only asked to stop, because nobody has confirmed it yet |
 | `open`, `close` | `{ part, [number], [agreed] }` | Starts what was made, or ends it. `open` answers `{ port, address, printed }`. `address` is `null` if it has none |
 | `share` | `{ folder, [agreed] }` | Writes a [copy to show](window/copy.md) |
 
-What is in `offer`, `start`, `stop`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
+What is in `offer`, `start`, `stop`, `refuse`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
 
 ## An offer
 
 Nothing that costs money starts without one. `kind` is `round`, `read`, `build`, `check`, `say`, `light`, `explain` or `sort`, which goes once more through what came of the last check and makes the list to decide, without trying any line again, and with it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `lines`, `again`, `missed`, `everything`, `new` and `change`, which choose for these parts whether they are made anew or changed, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it.
 
-The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes }], dollars, minutes, last, needs, says }`. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.
+The answer is `{ offer, jobs: [{ kind, part, worker, model, dollars, minutes, goes }], dollars, minutes, last, needs, says }`. `goes` is there for a build or a check, and is what goes out to that worker, as the Keeper's `k.goes` gives it. `offer` is its name, for `start`. `dollars` and `minutes` are the most for everything together, and `last` is what the same work took the time before. `needs` is a list of `cost`, `trust` and `replace`, and `says` holds sentences that somebody should have read first. An offer holds for an hour, or until the pages change.

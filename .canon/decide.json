@@ -3747,5 +3747,508 @@
     "state": "settled",
     "answer": "a",
     "job": 48
+  },
+  {
+    "number": 109,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper.md",
+        "line": "`k.goes({ kind, part, from, builds })` says what `k.folder` would put together now for a `build` or `check` of this part, and makes nothing."
+      }
+    ],
+    "text": "The pages don't say it: Which pages are looked at for missing links? The builder chose: For a build or check of a part, the links on that part's own pages; for the whole, on all pages. Only links to .md files count, and a pack counts as there if it is on the shelf or in canon/packs/.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which pages are looked at for missing links?"
+  },
+  {
+    "number": 110,
+    "kind": "packs",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": null
+      }
+    ],
+    "text": "work was made with Background jobs, Storage and Building agent. Keep it like that?",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep it like that",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/work.md",
+            "old": null,
+            "new": "Made with [Background jobs](../packs/background-jobs.md), [Storage](../packs/storage.md) and [Building agent](../packs/building-agent.md)."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "No, the next builder may choose again",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "packs": {
+      "work": [
+        "background-jobs",
+        "storage",
+        "building-agent"
+      ]
+    }
+  },
+  {
+    "number": 111,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Which version number does this candidate carry? The builder chose: 1.4.0-c4.1, a local marker like 1.4.0-c3.1, not a release. The owner decides a real number.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Which version number does this candidate carry?"
+  },
+  {
+    "number": 112,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "`canon build [PART...]`"
+      }
+    ],
+    "text": "The pages don't say it: Does --inputs need --yes? The builder chose: No. It only shows, and starts nothing, so it asks for nothing.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Does --inputs need --yes?"
+  },
+  {
+    "number": 113,
+    "kind": "packs",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": null
+      }
+    ],
+    "text": "command was made with Storage and Background jobs. Keep it like that?",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep it like that",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/command.md",
+            "old": null,
+            "new": "Made with [Storage](../packs/storage.md) and [Background jobs](../packs/background-jobs.md)."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "No, the next builder may choose again",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "packs": {
+      "command": [
+        "storage",
+        "background-jobs"
+      ]
+    }
+  },
+  {
+    "number": 114,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "Before anything is brought back, the app makes sure that it belongs to the revision that was agreed to. `result/answer.json` names the job, the linked dispatch ID, the hash of the manifest, and each file that it returns with its hash. A file in `result/` that it doesn't name, a hash that differs, another manifest, another dispatch, or a line in `lines.json` whose page or words differ from those that went out, and nothing is brought back. The app says why, and what was in use stays."
+      }
+    ],
+    "text": "The pages don't say it: Which hash is 'the hash of the manifest', and what if there is no dispatch.json? The builder chose: manifest_sha256 is the sha256 of manifest.json as it lies in the spool. Without dispatch.json the return is refused, because its dispatch can't be known. An answer in the c4 form (no files list) is refused.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "Which hash is 'the hash of the manifest', and what if there is no dispatch.json?"
+  },
+  {
+    "number": 115,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "When the app has decided what comes of the job, it tells the driver in `outcome.json`: the job, the dispatch ID, Canon's job number, how it ended, whether it was put in use, why not, and whether the project's tests passed. Before that, the app writes back only `brought.json`, when it has brought files back. So the driver knows whether the job really succeeded."
+      }
+    ],
+    "text": "The pages don't say it: What replaces applied.json? The builder chose: applied.json is no longer written. brought.json { at, job, dispatch_id, files, decided: false } marks that files were brought back (and guards bringing them twice); outcome.json { job, dispatch_id, at, canon_job, kind, part, state, in_use, kept, refused, why, tests } is written last.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "What replaces applied.json?"
+  },
+  {
+    "number": 116,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": "`node work/app.js PLACE [BRANCH]` is the app for one project. It finds its Keeper beside it, in `../keeper/`, writes its file in `running/`, and ends by itself as described above. If two are started at once, the second one sees that file and ends. A command, and `visit`, start it in the background, and wait until `find` finds it. If the one that is running is another version, as after an update, it is ended and the new one takes its place. While it has work going on, it stays until that is finished, and whoever asks for something is told so and what to do, and nothing is done halfway between the two."
+      }
+    ],
+    "text": "The pages don't say it: The start line `node app.js PLACE` is a placeholder, and the start check ran it as it stands, so it ended with 1 (no folder PLACE). The builder chose: Start: node app.js .. — the folder around made/ in the start check, a harmless place with no pages, where the app starts and listens.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "The start line `node app.js PLACE` is a placeholder, and the start check ran it as it stands, so it ended with 1 (no folder PLACE)."
+  },
+  {
+    "number": 117,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Which version marker for this package, after work changed for CANON-6/7? The builder chose: 1.4.0-c5.1, a local marker (not a release), as VERSION in pack.js.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Which version marker for this package, after work changed for CANON-6/7?"
+  },
+  {
+    "number": 118,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Does `also` in k.goes name `.canon-worker`, the marker file every worker folder gets? The builder chose: Yes: it is a file the worker gets, so it is named.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Does `also` in k.goes name `.canon-worker`, the marker file every worker folder gets?"
+  },
+  {
+    "number": 119,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Which answer does a sorter's mend go onto, if the line has several? The builder chose: Only the last one for that line, and only if it is a check's answer `false` that isn't the person's own and isn't accepted. Otherwise nothing is marked.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which answer does a sorter's mend go onto, if the line has several?"
+  },
+  {
+    "number": 120,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Which version marker for this package, after keeper, work and command changed for the c5.2 fixes? The builder chose: 1.4.0-c5.2, a local marker (not a release), as VERSION in pack.js.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Which version marker for this package, after keeper, work and command changed for the c5.2 fixes?"
+  },
+  {
+    "number": 121,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/files.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: How the next step words a mend that is due The builder chose: \"N lines in PART aren't true, and the software is to be mended. Build PART again.\", with the button Build PART",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "How the next step words a mend that is due"
+  },
+  {
+    "number": 122,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: How soon a later stop.confirmed is noticed The builder chose: The app looks every 3 seconds while it runs, and at every start, for jobs whose record says Stop was only asked for.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "How soon a later stop.confirmed is noticed"
+  },
+  {
+    "number": 123,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: Where the Not this dispatch button stands The builder chose: Only in the view of the job, beside Stop, and only while the job goes on and is linked.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "Where the Not this dispatch button stands"
+  },
+  {
+    "number": 124,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: The version marker of this build The builder chose: 1.4.0-c5.4",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "The version marker of this build"
   }
 ]

@@ -82,7 +82,7 @@ export function light(t) {
     if (sheets.length < 2) return finish(job, ['failed', `Only ${sheets.length} of the ${others.length} others answered, and it takes two. ${lost[0].why}`])
 
     const asked = things.map((thing, at) => ({ id: thing.id, page: thing.page, question: thing.ask, now: thing.now?.text ?? null, answers: sheets.map(sheet => sheet.answers[at].text) }))
-    await fs.rm(path.join(job.folder, 'result.json'), { force: true })
+    for (const old of ['result.json', 'tries/result.json']) await fs.rm(path.join(job.folder, old), { force: true })
     const message = say.lightLast({ answers: asked, limits: limit.last })
     const last = await send(job, message, limit.last)
     state = stateOf(job, last)

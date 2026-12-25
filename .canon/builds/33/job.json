@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T07:08:31.146Z",
   "made_from": {
     "app/work.md": "c5670537aa956942711f8d9f4f9490ef2a03a9e62597ad4ff57a9a45bfbe007c",
@@ -56,5 +56,6 @@
       "name": "dispatch-api",
       "chosen": false
     }
-  ]
+  ],
+  "was_in_use": "2026-12-24T22:16:47.022Z"
 }

@@ -8,9 +8,9 @@ import { Refusal, endApp, inBrowser, rows, NUMBER } from './project.js'
 import { Unclear, number, day, helpText } from './options.js'
 import { guide, page as canonPage } from './guide.js'
 import { print, attended, yes } from './terminal.js'
-import { begin, follow, agreeing, over } from './working.js'
+import { begin, follow, agreeing, over, endedAs } from './working.js'
 import { open, endAll, remove } from './everywhere.js'
-import { STATES, ENDED, difference, doing, going, indent, list, many, money, paid, plain, quote, stamp, table } from './show.js'
+import { STATES, ENDED, difference, doing, going, harbourText, indent, list, many, money, paid, plain, quote, stamp, table } from './show.js'
 
 const all = {}
 export { all }
@@ -163,8 +163,9 @@ all.status = async (project, { options }) => {
   print(`${what.name}${what.first ? `, ${what.looking ? what.first : path.join(what.place, 'canon', what.first)}` : ''}`, ...(what.looking ? [`Only for looking, from ${what.place}${what.as_of ? `, as of ${stamp(what.as_of, false)}` : ''}.`] : []), '')
   print(`Next: ${status.next?.text ?? 'Nothing is known.'}`, next && `  ${next}`, what.own && EXISTING)
   if (parts.length) print('', table(parts.map(part => {
-    const open = part.lines.length - part.true - part.not_true - part.cannot_tell - part.accepted
-    return [name(part.name), stands(part.state, what) ?? part.state, [`${part.true} of ${part.lines.length} true`, part.accepted && `${part.accepted} accepted`, part.not_true && `${part.not_true} not true`, part.cannot_tell && `${part.cannot_tell} nobody could tell`, open && `${open} not tried`].filter(Boolean).join(', '), part.built ? `built ${stamp(part.built, false)}` : '', part.cost != null ? money(part.cost) : '']
+    // Lines that a check tries again, because a neighbour is another one now, aren't called true. A Keeper before 1.4.0-c5.2 has no `stale`.
+    const stale = part.stale ?? 0, open = part.lines.length - part.true - part.not_true - part.cannot_tell - part.accepted - stale
+    return [name(part.name), stands(part.state, what) ?? part.state, [`${part.true} of ${part.lines.length} true`, part.accepted && `${part.accepted} accepted`, part.not_true && `${part.not_true} not true`, part.cannot_tell && `${part.cannot_tell} nobody could tell`, stale && `${stale} to be tried again`, open && `${open} not tried`].filter(Boolean).join(', '), part.built ? `built ${stamp(part.built, false)}` : '', part.cost != null ? money(part.cost) : '']
   })))
   const several = { parts }
   for (const part of parts) if (part.why && !['done', 'never_built'].includes(part.state)) print(`  ${name(part.name)}: ${plain(part.why)}`)
@@ -173,7 +174,7 @@ all.status = async (project, { options }) => {
     const found = parts.flatMap(part => part.lines.filter(line => line.answer === answer && !line.accepted).flatMap(line => lineRows(line, name(part.name), { ...several, place: what.place })))
     if (found.length) print('', title, indent(found.join('\n')))
   }
-  if (status.working.length) print('', 'Going on now:', status.working.map(job => `  ${job.number}  ${doing(job, name)}, ${going(job)}`), '  `canon wait` waits for it, and `canon stop` stops it.')
+  if (status.working.length) print('', 'Going on now:', status.working.map(job => `  ${job.number}  ${doing(job, name)}, ${going(job)}${job.harbour ? `, ${harbourText(job)}` : ''}`), '  `canon wait` waits for it, and `canon stop` stops it.')
   if (status.decide) print('', `${many(status.decide, 'thing')} ${status.decide === 1 ? 'is' : 'are'} yours to decide: canon decide`)
   if (status.cost != null) print('', `It has cost ${paid(status.cost)}.`)
   if (status.left != null) print(`${status.cost == null ? '\n' : ''}${money(status.left)} may still be spent.`)
@@ -263,6 +264,7 @@ async function works(project, input, options, name) {
     print(error.message, error.next)
     return { jobs: [], round: null, code: 0, nothing: true }
   }
+  if (begun.shown) return { jobs: [], round: null, code: 0, nothing: true, shown: true }
   const number = begun.round != null ? `Round ${begun.round}` : begun.jobs.length === 1 ? `Job ${begun.jobs[0]}` : `Jobs ${list(begun.jobs.map(String))}`
   print('', `${number} ${begun.round == null && begun.jobs.length > 1 ? 'have' : 'has'} begun.`)
   const waits = begun.round != null || begun.jobs.length !== 1 ? 'canon wait' : `canon wait ${begun.jobs[0]}`
@@ -278,9 +280,15 @@ async function works(project, input, options, name) {
   return { jobs, round, code: (round ? round.state !== 'done' : wrong.length > 0) ? 1 : 0, gone }
 }
 const failed = result => { for (const job of result.jobs.filter(one => over(one) && one.state !== 'done')) if (/not logged in|\/login/i.test(job.why ?? '')) { print('', 'Start `claude` once by hand and sign in. Then type the same again.'); return } if (result.jobs.some(one => over(one) && one.state !== 'done')) print('', 'Type the same again to try it once more. `canon status` says how everything stands.') }
+/** The sentence below the list about what builders decided for the owner and isn't on it. */
+const moreDecided = n => (n ? `${n === 1 ? 'One more thing was' : `${n} more things were`} decided for you. \`canon decide --all\` shows ${n === 1 ? 'it' : 'them'}.` : null)
+/** What still has answers to choose and didn't fit on the list. It is never called decided for the owner. A Keeper before 1.4.0-c5.3 has no `waits`. */
+const moreWaiting = n => (n ? `${n === 1 ? 'One more thing waits' : `${n} more wait`} for you. \`canon decide --all\` shows ${n === 1 ? 'it' : 'them'}.` : null)
+const below = decide => [decide.waits?.length && moreWaiting(decide.waits.length), decide.more?.length && moreDecided(decide.more.length)].filter(Boolean)
 const decided = async (project, result) => {
   const decide = await project.ask('decide')
-  if (!result.left && decide.list.length) print('', `${many(decide.list.length, 'thing')} ${decide.list.length === 1 ? 'is' : 'are'} yours to decide:`, decide.list.flatMap(one => thingRows(one, {}, true)), '', '`canon decide` shows what was seen, and `canon decide NUMBER LETTER` answers.')
+  if (!result.left && decide.list.length) print('', `${many(decide.list.length, 'thing')} ${decide.list.length === 1 ? 'is' : 'are'} yours to decide:`, decide.list.flatMap(one => thingRows(one, {}, true)), ...(below(decide).length ? ['', ...below(decide)] : []), '', '`canon decide` shows what was seen, and `canon decide NUMBER LETTER` answers.')
+  else if (!result.left && below(decide).length) print('', ...below(decide))
   return decide
 }
 
@@ -316,6 +324,8 @@ all.check = async (project, { args, options }) => {
   if (options.lines) lines = options.lines.split(',').map(one => one.trim()).filter(Boolean).map(one => number(one, '--lines', 'check', { whole: true }))
   const input = ordered('check', options, { ...(parts.length ? { parts } : {}), ...(options.again ? { again: true } : {}), ...(options.missed ? { missed: true } : {}), ...(lines ? { lines } : {}) })
   const result = await works(project, input, options, name)
+  // Only shown: nothing was tried, so there is nothing to say about it.
+  if (result.shown) return { answer: { jobs: [] }, code: 0 }
   if (result.left) return { answer: { jobs: result.jobs, decide: await decided(project, result) }, code: result.code, stays: result.stays }
   const { parts: now } = await partsOf(project, what)
   // What was tried just now, or, if there was nothing left to try, what is known.
@@ -475,9 +485,21 @@ all.wait = async (project, { args, options }) => {
 
 all.remove = (_, { options }) => remove(options)
 
-all.stop = async (project, { options }) => {
-  const answer = project.app ? await project.do('stop') : { stopped: [] }
-  print(answer.stopped.length ? `Stopped: ${answer.stopped.length === 1 ? 'job' : 'jobs'} ${list(answer.stopped.map(String))}. What was in use stays in use.` : 'Nothing was going on.')
+all.stop = async (project, { args, options }) => {
+  // With a number only that job is stopped, in the same way as Stop in the window, also for Harbour.
+  const one = args?.[0] != null ? number(args[0], 'The number of a job', 'stop', { whole: true }) : null
+  const answer = project.app ? await project.do('stop', one != null ? { number: one } : {}) : { stopped: [] }
+  if (one != null && !answer.stopped.includes(one)) {
+    const job = await project.ask('job', { number: one }).then(found => found?.job, () => null)
+    if (!job) throw new Refusal('not_found', `There is no job ${one}.`, 'Look at the numbers with `canon status`.')
+    print(`Job ${one} isn't going on, so nothing was stopped: ${endedAs(job, name => name).replace(/^\d+\s+/, '')}`)
+    return { ...answer, code: 0 }
+  }
+  // Work somewhere else that hasn't confirmed it was only asked, and is never called stopped.
+  const asked = answer.asked ?? [], done = answer.stopped.filter(one => !asked.includes(one)), jobs = some => `${some.length === 1 ? 'job' : 'jobs'} ${list(some.map(String))}`
+  if (done.length) print(`Stopped: ${jobs(done)}. What was in use stays in use.`)
+  if (asked.length) print(`Stop was asked for: ${jobs(asked)}. ${asked.length === 1 ? 'It goes' : 'They go'} on somewhere else, and nobody has confirmed yet that ${asked.length === 1 ? 'it has' : 'they have'} stopped. Whatever comes back is not used, and what was in use stays in use.`)
+  if (!answer.stopped.length && one == null) print('Nothing was going on.')
   if (options.all || options.everywhere) {
     if (project.app) { const { app } = project; await endApp(app); await project.alone(); print('The app for this project has ended. `canon` starts it again, with a new address.') }
     else print('The app wasn\'t running for this project.')
@@ -490,6 +512,26 @@ all.stop = async (project, { options }) => {
   const others = options.all ? open() : []
   if (others.length) print(`It still runs for ${list(others.map(one => `${one.name} (${one.place})`))}. \`canon stop --everywhere\` ends it for all.`)
   return options.all ? { ...answer, running: others.map(({ name, place }) => ({ name, place })) } : answer
+}
+
+/** Which Harbour dispatch each job is linked to, or one job's. `--refuse` refuses a wrong link while nothing that came back has been taken in. */
+all.link = async (project, { args, options }) => {
+  await ready(project, options)
+  const one = args?.[0] != null ? number(args[0], 'The number of a job', 'link', { whole: true }) : null
+  if (options.refuse) {
+    if (one == null) throw new Refusal('bad_input', 'It isn\'t said whose link to refuse.', 'Give the number of the job: canon link NUMBER --refuse')
+    if (!project.app) throw new Refusal('bad_input', `Job ${one} isn't going on, so its link can't be refused.`, 'Look at it with `canon wait ' + one + '`.')
+    const answer = await project.do('refuse', { number: one })
+    print(`The link of job ${one} to Harbour dispatch ${answer.refused} was refused. Nothing that names it is used, and the job waits until the driver names the right dispatch in dispatch.json.`)
+    return answer
+  }
+  const jobs = one != null ? [await project.ask('job', { number: one }).then(found => found?.job, () => null)].filter(Boolean) : ((await project.ask('status'))?.working ?? [])
+  if (one != null && !jobs.length) throw new Refusal('not_found', `There is no job ${one}.`, 'Look at the numbers with `canon status`.')
+  const harbour = jobs.filter(job => job.harbour)
+  if (!harbour.length) print(one != null ? `Job ${one} isn't a Harbour job, so it has no link.` : 'No Harbour job is going on.')
+  for (const job of harbour) print(`${job.number}  ${doing(job)}, ${ENDED[job.state] ?? job.state}: ${harbourText(job)}`)
+  if (harbour.some(job => !over(job) && job.harbour.dispatch_id)) print('', '`canon link NUMBER --refuse` refuses a wrong link, while nothing that came back has been taken in.')
+  return { jobs: harbour.map(job => ({ number: job.number, ...job.harbour })) }
 }
 
 // ---- What was made
@@ -611,8 +653,10 @@ all.decide = async (project, { args, options, terminal }) => {
     if (answer.happened.length) print('What has happened:', answer.happened.map(one => `  ${plain(one)}`))
     const more = answer.more ?? [], n = more.length
     print(answer.list.flatMap(one => thingRows(one, what)))
+    const waits = answer.waits ?? []
+    if (options.all && waits.length) print('', 'Also yours to decide:', waits.flatMap(one => thingRows(one, what)))
     if (options.all && n) print('', 'Decided for you:', more.flatMap(one => thingRows(one, what)))
-    else if (n) print('', `${n === 1 ? 'One more thing was' : `${n} more things were`} decided for you. \`canon decide --all\` shows ${n === 1 ? 'it' : 'them'}.`)
+    if (!options.all && below(answer).length) print('', ...below(answer))
     if (!answer.list.length) print(answer.happened.length ? '' : null, 'Nothing is waiting for you.')
     else print('', 'Answer with `canon decide NUMBER LETTER`, `later`, `drop`, or words of your own in quotes.')
     const again = parts.filter(part => part.again || (part.state === 'never_built' && !what.own)).filter(part => part.name !== '*' && !status.working.some(job => job.kind === 'build' && job.part === part.name))
@@ -622,7 +666,8 @@ all.decide = async (project, { args, options, terminal }) => {
     return answer
   }
   if (args.length < 2) throw new Unclear('An answer is missing: a letter, later, drop, or words of your own.', 'decide')
-  const one = (await project.ask('decide', { old: true })).list.find(one => one.number === number(args[0], 'The number of a thing to decide', 'decide', { whole: true }))
+  const all = await project.ask('decide', { old: true })
+  const one = [...all.list, ...(all.waits ?? []), ...(all.more ?? [])].find(one => one.number === number(args[0], 'The number of a thing to decide', 'decide', { whole: true }))
   const chosen = one?.answers?.find(answer => answer.letter.toLowerCase() === args[1].trim().toLowerCase())
   const changes = chosen?.changes ?? []
   if (one && !['settled', 'dropped'].includes(one.state) && changes.length) print(changes.flatMap(change => [change.page, indent(difference(change))]), '')

@@ -41,7 +41,7 @@ export function engine({ p, keeper, changed, notify }) {
   let writing = Promise.resolve()
   function record() {
     writing = writing.then(async () => {
-      const jobs = [...active.values()].filter(job => !job.over).map(job => ({ number: job.number, kind: job.kind, part: job.part, folder: job.folder, lines: job.lines, worker: { kind: job.worker.kind, name: job.worker.name, model: job.worker.model }, handles: job.handles, dollars: job.dollars, minutes: job.minutes, foreign: job.foreign, round: job.round ?? null }))
+      const jobs = [...active.values()].filter(job => !job.over).map(job => ({ number: job.number, kind: job.kind, part: job.part, folder: job.folder, lines: job.lines, list: job.list, worker: { kind: job.worker.kind, name: job.worker.name, model: job.worker.model }, handles: job.handles, dollars: job.dollars, minutes: job.minutes, foreign: job.foreign, round: job.round ?? null }))
       const rounds = [...works.values()].filter(work => work.round && !work.over).map(work => work.round.round)
       if (!jobs.length && (ending || !works.size)) await fs.rm(records, { force: true })
       else await writeWhole(records, JSON.stringify({ place: p.place, pid: process.pid, stamp: await stampOf(process.pid), jobs, rounds }), 0o600)
@@ -80,7 +80,7 @@ export function engine({ p, keeper, changed, notify }) {
   /** The folder that the worker gets, somewhere else on the computer. */
   async function folder(job, builds = []) {
     job.folder = await keep('folder', job.number, { builds })
-    for (const sub of ['canon', ...(job.kind === 'build' ? ['made'] : job.kind === 'check' || job.kind === 'light' ? ['tries'] : [])]) await fs.mkdir(path.join(job.folder, sub), { recursive: true })
+    for (const sub of ['canon', ...(job.kind === 'build' ? ['made'] : ['check', 'light', 'sort', 'read', 'say', 'explain'].includes(job.kind) ? ['tries'] : [])]) await fs.mkdir(path.join(job.folder, sub), { recursive: true })
     if (!existsSync(path.join(job.folder, '.canon-worker'))) await fs.writeFile(path.join(job.folder, '.canon-worker'), 'This folder belongs to an AI that is at work. From here, Canon starts no other.\n')
     if (job.kind === 'build') await ownLines(job)
     if (job.kind === 'check' || job.kind === 'light') await withoutNotes(job)
@@ -127,9 +127,10 @@ export function engine({ p, keeper, changed, notify }) {
       await keep('job', job.number, { message: [...job.said].join('\n---\n\n') })
     }
     const began = Date.now()
-    const going = kind.start({ folder: at, message, dollars: Math.floor(dollars * 100) / 100 || dollars, minutes: Math.round(minutes * 100) / 100, model: worker.model, effort: worker.effort, command: worker.command, session, readonly, env: { CANON_WORKER: '1' } })
+    const going = kind.start({ folder: at, message, dollars: Math.floor(dollars * 100) / 100 || dollars, minutes: Math.round(minutes * 100) / 100, model: worker.model, effort: worker.effort, command: worker.command, session, readonly, env: { CANON_WORKER: '1' }, linked: handle => linked(job, handle) })
     job.runs.add(going)
     job.handles.push(going.handle)
+    if (going.handle?.kind === 'harbour') { job.harbour = going.handle; job.harbourGoing = going; await keep('job', job.number, { harbour: harbourOf(job) }) }
     await record()
     changed('status', 'jobs', 'job')
     if (job.stopped) going.stop()
@@ -139,11 +140,75 @@ export function engine({ p, keeper, changed, notify }) {
     }, 2000)
     let result
     try { result = await going.finished; if (job.left) await new Promise(() => {}) } finally { clearInterval(watching); job.runs.delete(going); job.handles = job.handles.filter(one => one !== going.handle) }
+    if (result.refused) job.refused = true
     if (job.stopped && result.how !== 'ended') result.how = 'stopped'
+    // Work somewhere else may only have been asked to stop. What its kind says about that is kept, and not covered over.
+    if (result.how === 'stopped' && result.why) { job.stopWhy = result.why; if (result.asked) job.asked = true }
     if (!silent) job.used += (Date.now() - began) / 60000
     if (result.cost == null) job.unknown = true
     else job.cost += result.cost
     return { ...result, session: going.session }
+  }
+
+  /** What the job's record says about Harbour: the link, the IDs that the owner refused, and whether Stop was only asked for or confirmed. */
+  const harbourOf = (job, more = {}) => ({ job: job.harbour.job, dispatch_id: job.harbour.dispatch_id ?? null, spool: job.harbour.spool ?? null, refused: job.harbour.refused ?? [], stop: job.stopped ? (job.asked ? 'asked' : 'confirmed') : null, ...more })
+
+  /** The one link between a Canon job and its Harbour dispatch, written into the job's record when the driver names it. */
+  async function linked(job, handle) {
+    job.harbour ??= handle
+    await keep('job', job.number, { harbour: harbourOf(job) }).catch(error => console.error(error))
+    await record().catch(() => {})
+    changed('status', 'jobs', 'job')
+  }
+
+  /** The owner refuses a wrong link of a Harbour job, before anything that came back was taken in. Another ID than the link is refused as before. */
+  async function refuseLink(number) {
+    const job = active.get(Number(number))
+    if (!job) {
+      const known = (await p.jobs()).find(one => one.number === Number(number))
+      if (!known) throw new Refusal('not_found', `There is no job ${number}.`, 'Look at the numbers with `canon status`.')
+      throw new Refusal('bad_input', `Job ${number} isn't going on any more, so its link can't be refused.`, known.harbour ? 'What came of it is in `canon wait ' + number + '`.' : 'It isn\'t a Harbour job.')
+    }
+    if (!job.harbour) throw new Refusal('bad_input', `Job ${number} isn't a Harbour job, so it has no link.`, 'Look at it with `canon wait ' + number + '`.')
+    const kind = await kindOf('harbour')
+    const said = await kind.refuse(job.harbour)
+    if (!said.refused) throw new Refusal(said.late ? 'too_late' : 'bad_input', said.why, said.late ? `Stop it with \`canon stop ${number}\`.` : 'Wait until it is linked: `canon link ' + number + '`.')
+    await keep('job', job.number, { harbour: harbourOf(job) })
+    await record().catch(() => {})
+    changed('status', 'jobs', 'job')
+    return { number: job.number, refused: said.refused }
+  }
+
+  /** A stop.confirmed that comes later counts all the same: the record, the status and outcome.json say so from then on. */
+  let confirming = null
+  async function lateConfirmed() {
+    if (!p.here) return
+    const kind = await kindOf('harbour').catch(() => null)
+    if (!kind?.confirmed) return
+    let root = null
+    try { root = kind.spool() } catch {}
+    for (const one of await p.jobs().catch(() => [])) {
+      if (one.harbour?.stop !== 'asked' || !one.harbour.job) continue
+      const going = active.get(one.number)
+      const at = kind.confirmed(one.harbour, root)
+      if (!at) continue
+      const why = `Harbour has confirmed that it stopped, at ${at}, after the app had said that Stop was only asked for. Whatever came back from it is not used, and what was in use stays.`
+      if (going) { going.asked = false; going.stopWhy = why }
+      if (going && !going.over) continue
+      await keep('job', one.number, { why, harbour: { ...one.harbour, stop: 'confirmed', confirmed: at } })
+      await kind.retell?.(one.harbour, root, { stop: 'confirmed', confirmed: at, why })
+      changed('status', 'jobs', 'job')
+    }
+  }
+  const sweep = setInterval(() => { confirming ??= lateConfirmed().catch(error => console.error(error)).finally(() => { confirming = null }) }, Math.max(Number(process.env.CANON_HARBOUR_POLL_MS) || 0, 3000))
+  sweep.unref?.()
+
+  /** Tells work somewhere else what came of it, once everything has been decided. */
+  async function tellDriver(job) {
+    if (!job.harbour) return
+    const kind = await kindOf('harbour').catch(() => null)
+    const tests = job.tests ? { passed: job.tests.passed, not_ok: job.tests.not_ok.length } : null
+    await kind?.tell?.(job.harbour, { canon_job: job.number, kind: job.kind, part: job.part ?? null, state: job.state ?? null, stop: harbourOf(job).stop, refused_dispatches: job.harbour.refused ?? [], in_use: job.kind === 'build' ? Boolean(job.inUse) : null, kept: job.kind === 'build' ? Boolean(job.kept_build) : null, refused: Boolean(job.refused), why: job.why ?? null, tests }).catch(error => console.error(error))
   }
 
   /** What a worker has written so far. */
@@ -155,7 +220,7 @@ export function engine({ p, keeper, changed, notify }) {
     return all.filter(Boolean)
   }
 
-  const stateOf = (job, result) => result.how === 'stopped' ? ['stopped', job.ended ? 'The app was ended.' : 'Somebody stopped it.']
+  const stateOf = (job, result) => result.how === 'stopped' ? ['stopped', job.ended ? 'The app was ended.' : job.stopWhy ?? 'Somebody stopped it.']
     : result.how === 'time' ? ['cut_off', `The ${span(job.minutes)} for it were up.`]
       : result.failed ? ['failed', result.why] : ['done', null]
 
@@ -163,7 +228,7 @@ export function engine({ p, keeper, changed, notify }) {
   async function finish(job, [state, why], more = {}) {
     if (job.over) return job
     if (state === 'stopped' && job.cutOff) [state, why] = ['cut_off', 'The app was ended while this was going on.']
-    await keep('job', job.number, { state, why: why ?? null, started: job.started ?? null, ended: now(), cost: job.unknown ? null : Math.round(job.cost * 1e6) / 1e6, ...(job.answer != null ? { answer: job.answer } : {}), ...more })
+    await keep('job', job.number, { state, why: why ?? null, started: job.started ?? null, ended: now(), cost: job.unknown ? null : Math.round(job.cost * 1e6) / 1e6, ...(job.answer != null ? { answer: job.answer } : {}), ...(job.harbour ? { harbour: harbourOf(job) } : {}), ...more })
     Object.assign(job, { over: true, state, why })
     const spent = job.started ? spentOf(job) : 0
     job.work.spent += spent
@@ -183,7 +248,7 @@ export function engine({ p, keeper, changed, notify }) {
     try { await f() } catch (error) {
       if (!job.over) await finish(job, ['failed', `Something went wrong in the app: ${error.message}`]).catch(one => console.error(one))
       if (!(error instanceof Refusal)) console.error(error)
-    } finally { free(); job.settle(job); await clear(job) }
+    } finally { free(); await tellDriver(job); job.settle(job); await clear(job) }
     return job
   }
 
@@ -217,11 +282,18 @@ export function engine({ p, keeper, changed, notify }) {
   function halt(job) {
     job.stopped = true
     const ends = [...job.runs].map(run => run.stop())
+    // The answer from Harbour can have come already while what came back is started or tried. Its driver hears of the stop all the same.
+    if (job.harbour && !job.over && !job.stopWhy && !job.runs.has(job.harbourGoing)) ends.push(kindOf('harbour').then(kind => kind.request?.(job.harbour)).then(said => {
+      if (!said || job.stopWhy) return
+      job.stopWhy = said.asked ? 'Stop was asked for after Harbour\'s answer had come, while it was started or tried. Harbour hasn\'t confirmed it yet. It isn\'t put in use, and what was in use stays.' : 'Harbour has confirmed that it stopped. It isn\'t put in use, and what was in use stays.'
+      if (said.asked) job.asked = true
+    }).catch(error => console.error(error)))
     for (const free of queue.splice(0)) free()
     return Promise.all(ends)
   }
 
   async function stop(number) {
+    await recovering?.catch(() => {})
     let jobs
     if (number != null) {
       const job = active.get(Number(number))
@@ -232,22 +304,23 @@ export function engine({ p, keeper, changed, notify }) {
       }
       jobs = job.work.round ? [job.work] : [job]
     } else jobs = [...works.values()]
-    const stopped = []
+    const stopped = [], halted = []
     await Promise.all(jobs.map(async one => {
       if (one.jobs) {
         one.stopped = true
         one.wake?.()
         const its = one.jobs.filter(job => !job.over)
-        stopped.push(...its.map(job => job.number))
+        stopped.push(...its.map(job => job.number)); halted.push(...its)
         await Promise.all([...its, ...(one.extra ? [one.extra] : [])].map(halt))
         await one.done
       } else {
-        stopped.push(one.number)
+        stopped.push(one.number); halted.push(one)
         await halt(one)
         await one.done
       }
     }))
-    return { stopped }
+    // Those that go on somewhere else and haven't confirmed it were only asked.
+    return { stopped, asked: halted.filter(job => job.asked).map(job => job.number) }
   }
 
   /** Whether a worker goes on somewhere else without the app, so that the next start can fetch what it made. */
@@ -256,6 +329,7 @@ export function engine({ p, keeper, changed, notify }) {
   /** Stops everything on this computer, because the app ends. What was going on was cut off, except for what goes on somewhere else. */
   async function end() {
     ending = true
+    clearInterval(sweep)
     for (const job of active.values()) if (job.state === 'running' && await goesOn(job.worker.kind, job.handles[0], job)) job.left = true
     for (const job of active.values()) if (!job.left) job.cutOff = true
     const left = [...works.values()].filter(work => work.jobs.some(job => job.left))
@@ -268,8 +342,10 @@ export function engine({ p, keeper, changed, notify }) {
     await record()
   }
 
-  /** After the computer went off: ends what is left here, and says that it was cut off. */
-  async function recover() {
+  /** After the computer went off: ends what is left here, and says that it was cut off. Stop waits for it. */
+  let recovering = null
+  const recover = () => (recovering = recoverNow())
+  async function recoverNow() {
     const left = await readJson(records).catch(() => null)
     if (left && left.pid !== process.pid && await alive(left.pid, left.stamp)) return
     if (left?.pid === process.pid) return
@@ -304,25 +380,37 @@ export function engine({ p, keeper, changed, notify }) {
   function rejoin(kind, one, written, cfg) {
     const work = { id: nextWork++, plan: { cfg, project: {} }, jobs: [], spent: 0, stopped: false, dollars: one.dollars }
     const job = { ...one, kept: p.buildFolder(one.number), work, cost: 0, unknown: false, used: 0, handles: one.handles, runs: new Set(), said: new Set(), started: written.started, state: 'running' }
+    // The same link as before the app was ended: what the job's record says goes before what was written down in a hurry.
+    const handle = one.handles[0]
+    if (handle?.kind === 'harbour') { if (written.harbour?.dispatch_id && !handle.dispatch_id) handle.dispatch_id = written.harbour.dispatch_id; handle.refused = [...new Set([...(handle.refused ?? []), ...(written.harbour?.refused ?? [])])]; job.harbour = handle }
     job.done = new Promise(done => { job.settle = done })
     works.set(work.id, work)
     active.set(job.number, job)
     work.jobs.push(job)
     work.done = guarded(job, async () => {
-      const going = kind.rejoin(one.handles[0])
+      const going = kind.rejoin(handle, { linked: one => linked(job, one) })
       job.runs.add(going)
+      job.harbourGoing = going
       const result = await going.finished
       job.runs.delete(going)
+      if (result.refused) job.refused = true
+      // As in send: what the kind says about a stop is kept, so that a stop that was only asked for isn't called stopped after a restart.
+      if (job.stopped && result.how !== 'ended') result.how = 'stopped'
+      if (result.how === 'stopped' && result.why) { job.stopWhy = result.why; if (result.asked) job.asked = true }
       job.answer = result.answer
       if (result.cost == null) job.unknown = true; else job.cost = result.cost
       let state = stateOf(job, result)
       if (job.kind === 'check') return finish(job, await t.tried(job, state))
       if (job.kind === 'read') { if (state[0] === 'done') await t.wasRead(job, state); return finish(job, state) }
-      if (await t.hasMade(job)) await keep('keep', job.number, job.folder)
-      else if (state[0] === 'done') state = ['failed', 'It left nothing in the folder for what it makes.']
       // Of a round, only all of it together takes its place, so this is kept and offered.
-      if (job.round != null) return finish(job, state)
-      await t.finishBuild(job, state)
+      if (job.round != null) {
+        if (await t.hasMade(job)) await keep('keep', job.number, job.folder)
+        else if (state[0] === 'done') state = ['failed', 'It left nothing in the folder for what it makes.']
+        return finish(job, state)
+      }
+      // The same checks as when the app was open the whole time, so that what doesn't start isn't put in use.
+      if (!job.list) job.list = ((await readJson(path.join(job.folder, 'lines.json')).catch(() => null)) ?? []).map(({ number, page, line }) => ({ number, page, line }))
+      await t.finishBuild(job, await t.fetched(job, state))
     }).then(() => { work.over = true; works.delete(work.id) })
   }
 
@@ -341,7 +429,7 @@ export function engine({ p, keeper, changed, notify }) {
   for (const part of [building, checking, sorting, reading, light]) Object.assign(t, part(t))
 
   return {
-    start, stop, end, recover, files, reserved,
+    start, stop, end, recover, files, reserved, refuse: refuseLink, lateConfirmed,
     job: number => active.get(number),
     running: () => [...active.values()],
     busy: () => works.size > 0,

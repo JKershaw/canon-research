@@ -1,7 +1,7 @@
 // Whatever has an AI do work: what it will do and cost, who agrees to that, and waiting for what comes of it.
 import { Refusal, inBrowser } from './project.js'
 import { print, live, attended, yes, question } from './terminal.js'
-import { money, paid, many, list, minutes, since, doing, going, ENDED, plain } from './show.js'
+import { money, paid, many, list, minutes, since, doing, going, ENDED, plain, harbourText } from './show.js'
 
 const sleep = ms => new Promise(done => setTimeout(done, ms))
 const FLAGS = { cost: 'yes', trust: 'trust', replace: 'replace' }
@@ -52,6 +52,29 @@ const otherWays = (jobs, name) => [...new Map(jobs.filter(job => job.other).map(
   return `  \`${changing ? '--change' : '--new'}\` ${changing ? `has ${name(part)} changed` : `makes ${name(part)} anew`} instead, for at most ${money(other.dollars)}. ${cost}`
 })
 
+const WHO = { build: 'builder', check: 'checker' }
+const fromWords = folder => folder.from === null ? 'empty' : folder.from === 'here' ? 'as it lies in the project' : `build ${folder.from}`
+const naming = (paths, most = 3) => paths.length > most ? `${list(paths.slice(0, most))} and ${paths.length - most} more` : list(paths)
+/** What goes out to one worker, in a few rows, or file by file. */
+export function goesRows(job, name, { files = false } = {}) {
+  const g = job.goes
+  if (!g) return []
+  const rows = [`What goes out to the ${WHO[job.kind]} of ${name(job.part)}:`]
+  rows.push(`  canon/: ${many(g.pages.length, 'page')}${job.kind === 'build' ? `, shelf/: ${many(g.packs.length, 'pack')}${g.packs.length ? ` (${naming(g.packs, 6)})` : ''}, lines.json: ${many(g.lines, 'line')}` : `, tries/: empty. The part has ${many(g.lines, 'line')}`}`)
+  for (const folder of g.folders) {
+    const kept = [folder.notes.length && `with notes or decisions: ${naming(folder.notes)}`, folder.tests.length && `with ${many(folder.tests.length, 'test')}: ${naming(folder.tests)}`].filter(Boolean)
+    rows.push(`  ${folder.at}: ${fromWords(folder)}${folder.from === null && !folder.files.length ? '' : ', ' + many(folder.files.length, 'file')}${kept.length ? ', ' + kept.join(', ') : ''}${folder.left.length ? `. Left out: ${naming(folder.left)}` : ''}`)
+    if (files) rows.push(...folder.files.map(one => `    ${folder.at}${one}`), ...folder.left.map(one => `    left out: ${folder.at}${one}`))
+  }
+  // Everything else that the worker finds in its folder: canon.json, what comes with the pages and the packs, lines.json and shelf/packs.md.
+  const also = g.also ?? []
+  if (files) rows.push(...g.pages.map(one => `    canon/${one}`), ...g.packs.map(one => `    shelf/${one}.md`), ...also.map(one => `    ${one}`))
+  else if (also.length) rows.push(`  Also: ${naming(also, 4)}`)
+  const missing = g.missing.map(one => one.part ? `${name(one.part)} isn't built, so it doesn't go along` : `${one.page} leads to ${one.to}, which isn't there`)
+  if (missing.length) rows.push(`  Missing: ${missing.join('. ')}.`)
+  return rows
+}
+
 /** Says what would be done, has somebody agree, and starts it: { jobs, round, sorts }. */
 export async function begin(project, input, options, name) {
   await project.start()
@@ -62,6 +85,11 @@ export async function begin(project, input, options, name) {
   for (const job of offer.jobs) { const row = rowOf(job, name); rows.set(row, (rows.get(row) ?? 0) + 1) }
   print([...rows].map(([row, times]) => times > 1 ? `${row}, ${times} times` : row))
   print(otherWays(offer.jobs, name))
+  // A check in several goes sends the same to each of them, and that is said once.
+  const blocks = new Map()
+  for (const job of offer.jobs) if (job.goes) { const rows = goesRows(job, name, { files: !!options.inputs }), key = rows.join('\n'); blocks.set(key, [rows, (blocks.get(key)?.[1] ?? 0) + 1]) }
+  for (const [rows, times] of blocks.values()) print('', times > 1 ? [rows[0].replace(/:$/, `, the same for each of its ${times} goes:`), ...rows.slice(1)] : rows)
+  if (options.inputs) { print('', 'Nothing was started.'); return { jobs: [], shown: true } }
   print('', `At most ${money(offer.dollars)} and ${minutes(offer.minutes)} for all of it.${offer.last ? ` Last time: ${paid(offer.last.dollars)}, ${minutes(offer.last.minutes)}.` : ' This wasn\'t done here before.'}`)
   if (!offer.needs.includes('cost')) print(input.round != null ? 'It goes on with what is left of its money, which was agreed to.' : 'It fits into the budget, so nobody has to agree again.')
   else print('It is what the worker reports. With a subscription, such as Claude Pro, you don\'t pay it on top: it counts towards that and isn\'t charged.')
@@ -96,7 +124,7 @@ async function jobsOf(project, numbers, round) {
   return Promise.all(numbers.map(async number => all.find(job => job.number === number) ?? (await project.ask('job', { number })).job))
 }
 
-export const endedAs = (job, name) => `${job.number}  ${doing(job, name)}: ${ENDED[job.state] ?? job.state}${job.started && job.ended ? ` after ${since(job.started, job.ended)}` : ''}, ${paid(job.cost)}${job.why ? `. ${plain(job.why)}` : ''}`
+export const endedAs = (job, name) => `${job.number}  ${doing(job, name)}: ${ENDED[job.state] ?? job.state}${job.started && job.ended ? ` after ${since(job.started, job.ended)}` : ''}, ${paid(job.cost)}${job.why ? `. ${plain(job.why)}` : ''}${job.harbour ? `${job.why ? '' : '.'} ${harbourText(job).replace(/^./, c => c.toUpperCase())}.` : ''}`
 
 /**
  * Waits for work and says how it goes. `until` is a time at which it stops waiting.
@@ -139,11 +167,12 @@ export async function follow(project, { jobs: numbers, round = null, sorts = fal
         return { jobs, round: rounds, how: 'over', gone: true }
       }
       for (const job of jobs) {
-        const now = job.state + (job.state === 'waiting' ? job.why ?? '' : '')
+        // For Harbour, the link is said as soon as it is there, and again when it changes.
+        const now = job.state + (job.state === 'waiting' ? job.why ?? '' : '') + harbourText(job)
         if (told.get(job.number) === now) continue
         told.set(job.number, now)
         if (over(job)) print(endedAs(job, name))
-        else if (job.state === 'running') print(`${job.number}  ${doing(job, name)}: begun`)
+        else if (job.state === 'running') print(`${job.number}  ${doing(job, name)}: begun${job.harbour ? `, ${harbourText(job)}` : ''}`)
         else if (job.why) print(`${job.number}  ${doing(job, name)}: ${plain(job.why)}`)
       }
       if (how) return { jobs, round: rounds, how }

@@ -23,6 +23,18 @@ export function building(t) {
     const place = await fs.mkdtemp(path.join(tmpdir(), 'canon-start-'))
     try {
       await fs.cp(made, path.join(place, 'made'), { recursive: true, verbatimSymlinks: true })
+      // The finished neighbours that went to the builder lie beside it, each where its folder lies from this part's.
+      const cfg = job.work?.plan?.cfg, parts = path.join(job.folder, 'parts')
+      if (cfg?.parts && job.part && await fs.stat(parts).catch(() => null)) {
+        const own = p.folderOf(cfg, job.part)
+        for (const name of await fs.readdir(parts)) {
+          if (!cfg.parts.some(one => one.name === name)) continue
+          const dest = path.resolve(place, 'made', path.relative(own, p.folderOf(cfg, name)))
+          // Only beside it, never into what was made, and never outside the new folder.
+          if (dest === place || !inside(place, dest) || inside(path.join(place, 'made'), dest)) continue
+          await fs.cp(path.join(parts, name), dest, { recursive: true, verbatimSymlinks: true })
+        }
+      }
       const data = path.join(place, 'data')
       await fs.mkdir(data)
       const port = await freePort()
@@ -57,6 +69,7 @@ export function building(t) {
     if (state[0] === 'done' && !await hasMade(job)) state = ['failed', `It left nothing in the folder for what it makes.${result.answer ? ` It said: ${result.answer.slice(0, 400)}` : ''}`]
     for (let again = 0; state[0] === 'done'; again++) {
       const open = await openLines(job), happened = await starts(job)
+      job.unaccounted = open.length
       if (job.stopped) { state = stateOf(job, { how: 'stopped' }); break }
       job.asleep = !!happened
       if (!open.length && !happened) { remark = null; break }
@@ -71,8 +84,36 @@ export function building(t) {
       job.answer = [job.answer, more.answer].filter(Boolean).join('\n\n---\n\n')
       result = { ...more, session: more.session ?? result.session }
     }
-    if (await hasMade(job)) { await keep('keep', job.number, job.folder); job.kept_build = true }
+    // What came back and couldn't be shown to belong to this job isn't kept: the folder holds only what went out.
+    if (!job.refused && await hasMade(job)) { await keep('keep', job.number, job.folder); job.kept_build = true }
     if (state[0] === 'done' && job.work.plan.cfg.tests) job.tests = await tests(job, [job.number])
+    // Stopped while it was started or tried: it isn't put in use, and the tests count as not run.
+    if (job.stopped && state[0] === 'done') { state = stateOf(job, { how: 'stopped' }); job.tests = null }
+    return [state[0], state[1] ?? remark]
+  }
+
+  /**
+   * A build that went on somewhere else while the app was closed, and was fetched at the next start.
+   * It gets the same checks as one that was watched all the time, but it isn't sent back, because that would cost more than was agreed to.
+   */
+  async function fetched(job, state) {
+    let remark = null
+    if (state[0] === 'done' && !await hasMade(job)) state = ['failed', 'It left nothing in the folder for what it makes.']
+    if (state[0] === 'done') {
+      const open = await openLines(job), happened = await starts(job)
+      job.unaccounted = open.length
+      if (job.stopped) state = stateOf(job, { how: 'stopped' })
+      else {
+        job.asleep = !!happened
+        const wrong = [open.length && `${many(open.length, 'line')} had nothing seen and no reason beside ${open.length === 1 ? 'it' : 'them'}`, happened && `when it was started: ${happened.split('\n')[0]}`].filter(Boolean).join('; ')
+        if (wrong) remark = `The AI said that it was finished, but ${wrong}`.replace(/([^.])$/, '$1.') + ' It was fetched after the app was started again, and not sent back.'
+      }
+    }
+    // What came back and couldn't be shown to belong to this job isn't kept: the folder holds only what went out.
+    if (!job.refused && await hasMade(job)) { await keep('keep', job.number, job.folder); job.kept_build = true }
+    if (state[0] === 'done' && job.work.plan.cfg.tests) job.tests = await tests(job, [job.number])
+    // Stopped while it was started or tried: it isn't put in use, and the tests count as not run.
+    if (job.stopped && state[0] === 'done') { state = stateOf(job, { how: 'stopped' }); job.tests = null }
     return [state[0], state[1] ?? remark]
   }
 
@@ -88,6 +129,8 @@ export function building(t) {
     job.runs.delete(going)
     await fs.rm(data, { recursive: true, force: true })
     if (!inside(p.place, made)) await fs.rm(made, { recursive: true, force: true })
+    // Tests that a stop ended weren't run, and didn't end with anything.
+    if (job.stopped || how === 'stopped') return null
     const not_ok = out.split('\n').filter(line => line.startsWith('not ok'))
     const passed = how === 'ended' && code === 0 && !not_ok.length
     if (!passed && !not_ok.length) not_ok.push(how === 'time' ? 'not ok: the time for the tests was up' : `not ok: the tests ended with ${code}${err.trim() ? `: ${err.trim().split('\n').at(-1).slice(0, 300)}` : ''}`)
@@ -112,7 +155,9 @@ export function building(t) {
     const { cfg, project } = plan
     const page = cfg.parts?.find(one => one.name === part)?.page ?? project.first
     const others = cfg.parts?.map(one => one.name).filter(one => one !== part)
-    return limits => say.build({ thing: cfg.parts ? `the part ${part} of ${project.name}` : project.name, first: project.first, page, meet: cfg.meet, parts: others?.length ? others : null, finished: true, limits })
+    // Only those that this same work builds are made at the same time. The others are there already, or come later.
+    const alongside = (plan.kind === 'round' ? plan.parts ?? [] : (plan.pieces ?? []).filter(piece => piece.kind === 'build').map(piece => piece.part)).filter(one => one !== part)
+    return limits => say.build({ thing: cfg.parts ? `the part ${part} of ${project.name}` : project.name, first: project.first, page, meet: cfg.meet, parts: others?.length ? others : null, alongside, finished: true, limits })
   }
 
   /** What somebody who changes a build is told: the old words and the new ones, or what was done and seen. Never what the project's own tests say. */
@@ -158,7 +203,12 @@ export function building(t) {
       await finish(job, state, job.tests ? { tests: job.tests } : {})
       if (state[0] !== 'done') return
       // What doesn't start isn't put in use. What was there before stays, and this one is offered.
-      const kept = job.asleep ? `It is kept, but not in use, because it doesn't start. \`canon use ${job.part} ${job.number}\` puts it in use all the same.` : await use([job])
+      // What doesn't start, or has a line with nothing beside it, isn't put in use, also when it was fetched after a start.
+      const all = ` \`canon use ${job.part} ${job.number}\` puts it in use all the same.`
+      const kept = job.asleep ? `It is kept, but not in use, because it doesn't start.${all}`
+        : job.unaccounted ? `It is kept, but not in use, because ${many(job.unaccounted, 'line')} ${job.unaccounted === 1 ? 'has' : 'have'} nothing beside ${job.unaccounted === 1 ? 'it' : 'them'}.${all}`
+          : await use([job])
+      job.inUse = !kept
       if (kept) { job.why = [state[1], kept].filter(Boolean).join(' '); await keep('job', job.number, { why: job.why }) }
     } finally { if (settling.delete(job.number)) changed('status', 'jobs', 'job') }
   }
@@ -169,5 +219,5 @@ export function building(t) {
     return !way.includes(part) && needs.some(need => need === other || waitsFor(cfg, need, other, [...way, part]))
   }
 
-  return { make, tests, use, messageFor, builds, finishBuild, waitsFor, hasMade }
+  return { make, fetched, tests, use, messageFor, builds, finishBuild, waitsFor, hasMade }
 }

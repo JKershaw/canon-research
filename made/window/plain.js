@@ -3,7 +3,7 @@ import { S, can, first, pageOf, titleOf, partOf, partName, inPart, lineOf, wants
 import { ask, act, picture } from './api.js'
 import { h, add, plain, upper, many, count, dollars, day, on, sha, safe } from './help.js'
 import { blocksOf, resolve } from './markdown.js'
-import { views, howPart, saysOf, changeName, tellAnswer } from './views.js'
+import { views, howPart, saysOf, changeName, tellAnswer, harbourLine } from './views.js'
 import { openEdit, draftOf, keep, drop, editView } from './edit.js'
 
 const $ = id => document.getElementById(id)
@@ -218,7 +218,7 @@ function overview() {
   return [h('div.head', h('h1.vh', { tabindex: '-1' }, 'Overview'), copyLine(), h('p.say', s.text), s.below, main_(s.main), s.main?.costs && h('p.soft.asks', asksFirst(s.main.costs)),
     rows.length ? h('ul.plist', rows.map(t => row(plain(t.text), titleOf(list(t.about)[0]?.page ?? first()), () => decideAt(t), null, 'decide ' + t.number)), todo.length > 3 ? row(`${upper(count(todo.length - 3))} more`, null, () => show('decide')) : null) : null, quiet_(s.quiet)),
   h('div.body',
-    jobs.map(j => h('div.going', h('div', h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j)), h('p.soft', j.state === 'waiting' ? 'It begins when there is room for it.' : [h('span', { 'data-since': j.started || '' }), ' so far. '], j.cost != null && `${dollars(j.cost)} until now. `, S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close this window meanwhile.')),
+    jobs.map(j => h('div.going', h('div', h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j)), h('p.soft', j.state === 'waiting' ? 'It begins when there is room for it.' : [h('span', { 'data-since': j.started || '' }), ' so far. '], j.cost != null && `${dollars(j.cost)} until now. `, j.harbour && `${harbourLine(j)}. `, S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close this window meanwhile.')),
       h('div.row', h('button.btn', { 'data-key': 'look ' + j.number, press: () => show('job', j.number) }, 'Look'), can() && h('button.btn', { 'data-key': 'stop ' + j.number, press: press(() => act('stop', { number: j.number })) }, 'Stop')))),
     parts.length ? [h('h2', 'Parts'), all.all ? h('p.soft', howMany(all)) : null,
       h('ul.plist.parts', parts.map(p => { const c = numbers().all.get(p.page), how = howPart(p), s = p.not_true ? 'not' : p.state === 'changed' || p.state === 'perhaps_changed' ? 'changed' : p.cannot_tell ? 'cant' : p.state === 'done' ? 'true' : null; return h('li', to(p.page, { cls: '.prow', key: 'part ' + p.name }, h('span.m', h('b', partName(p.name)), h('span.soft', h('span' + (p.not_true ? '.red' : ''), how.join('. ')), p.built && h('span.when', `built ${on(p.built)}`))), s ? [sign(s), hidden(SAYS[s])] : null)) }))] : null,

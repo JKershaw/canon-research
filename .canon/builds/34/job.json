@@ -11,7 +11,7 @@
   "cost": null,
   "dollars": null,
   "minutes": null,
-  "in_use": true,
+  "in_use": false,
   "opened": "2026-12-24T07:08:31.183Z",
   "made_from": {
     "app/window.md": "fcaa4b2322fcc26b866072e19483df503b169654d63998139794a869081e2c89",
@@ -49,5 +49,6 @@
       "name": "claude-code",
       "chosen": false
     }
-  ]
+  ],
+  "was_in_use": "2026-12-25T01:59:39.338Z"
 }

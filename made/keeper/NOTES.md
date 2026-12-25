@@ -85,3 +85,16 @@ It is a module for the part Work, not a program of its own. The pages name Node,
 - A pack from another repository is looked at for something newer at most once an hour, when somebody asks for the packs.
 - A password in an address is used while the project is open and never kept. The next time git has to be signed in.
 - Parts whose folders lie inside each other are refused.
+- `k.goes({ kind, part, from, builds })` says what `k.folder` would put together for a build or a check, by the same helpers, and makes nothing. It was compared with real folders in a made-up project. A change build (`from`) was not tried in that comparison.
+
+## 1.4.0-c5.2 (change build, by hand through the relay)
+
+- `k.sorted({ mend })`: lines that the sorter says only the software is wrong about get `mend: true, sorted: N` on the check's answer that counts. A person's own answer, an accepted one, or one that isn't `false` is left alone. So a mend line no longer "waits" behind a builder's choice about the same line, and `since` and `status.again` see it.
+- `status`: `stale` lines (tried with a neighbour that is another one now) are in none of `true`, `not_true`, `cannot_tell`, `accepted`, and have their own count `stale`.
+- `decide`: `more` also holds the builders' choices that were among the first three but didn't fit among the ten.
+- `goes`: `also` names every other file of the folder: `.canon-worker`, `canon/canon.json`, the non-page files among the pages, and for a build `lines.json`, `shelf/packs.md` and the files of each pack.
+- (build 64) `stale` counts only lines that have an answer or were accepted. A line that nobody has tried stays "not tried", also when a neighbour is another one now.
+
+## c5.3 (job 65)
+- **Next step and mends** (`next.js`): while a part has a line that isn't true with `mend` beside it, the next step is to build it again, before "PART is built. Open it." That is the same rule as `again` in `status`, here only for mends.
+- **`decide`** (`keeper.js`): `more` holds only what a builder decided by itself and nobody put to the owner (`kind: decided` without `job`). What is open, has answers to choose and didn't fit on the list (a sorter's choice beyond the three, or anything beyond the ten) is in `waits`. Whoever shows the list says these apart from `more`.

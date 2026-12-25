@@ -72,9 +72,10 @@ The whole has lines too, those of the first page and of `meet`, and is checked l
   - A person can always choose the other way, and sees what each may cost.
   - What was changed becomes a build of its own like any other, and can be put back.
 - When a line was only changed to say what the software does already, it needs checking and not building. The app asks which of the two it is, if somebody changes a line that isn't true. If it is this, the page as it is then goes into `also_fits` of the build. That is so only if nothing else on the page has changed since it was built. Otherwise the part still needs building, whichever was answered last. A page has changed since if its hash is neither there nor in `made_from`.
-- An answer that says `mend` makes its part need building, until the next build.
+- An answer that says `mend` makes its part need building, until the next build. So does a line that a check found not true when the sorter says that its page is clear and only the software is wrong: the app writes `mend` beside that answer of the check, with the number of the sort, so that nobody has to type an answer of their own. Nothing is built until the owner agrees to the build, and an answer of their own to the line still counts instead. While such a mend is due, the next step is to build that part, and not that it is built and to open it.
 - When the first page or `meet` has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them.
 - A part needs checking when it was built and some line of its pages has no answer that counts.
+- A line whose answer was found with a neighbour that is another one now is `stale`: it is tried again, and is counted only as that. A line that nobody has tried is not tried, and not `stale`.
 - When a part has been built again, the app suggests checking the parts beside it, because something in them may have stopped working.
 
 The state of a part is the first of these that fits: `never_built`, `changed`, `perhaps_changed` if only the first page or `meet` did, if a finished part that it uses is another one now than when it was built or last checked, or if nobody can tell, `not_true`, `not_checked`, `to_look_at` if somebody couldn't tell, and `done`. If nobody knows what was built, as in a project of somebody else's without `.canon/`, it is `unknown`. A line that was accepted counts as true for this.
@@ -97,12 +98,12 @@ The state of a part is the first of these that fits: `never_built`, `changed`, `
   - In a job without it, from an earlier version of the app, `pages/` is compared instead. If that is missing too, the part is `perhaps_changed`.
   - `packs` is a list of `{ name, chosen }`, where `chosen` is true if no page named it. `tests` is `{ passed, not_ok: [text] }`, if the project has any.
   - For `light`, `part` is `null`, `pages` is the list of pages, and `cost` is that of everybody together.
-- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, picture, by, build, check, accepted, mend }`.
+- `answers.json`: an object with a list for every part, `{ page, line, answer, saw, picture, by, build, check, accepted, mend, sorted }`.
   - `line` is the text of the line, `answer` is `true`, `false`, or `null` for "can't tell". A line that nobody has tried isn't in the list.
   - `build` and `check` are the numbers of the build that was tried and of the check.
   - For the whole, `build` is `null`, because it has no build of its own, and its answers count until their line changes.
   - `accepted` is the reason, if the owner gave one. `picture` is the name of a file in `seen/`, if whoever tried it took one.
-  - `by` is `person` if somebody has answered it themselves, and `mend` is true if they have said that the software is wrong and not the words.
+  - `by` is `person` if somebody has answered it themselves, and `mend` is true if they have said that the software is wrong and not the words. `mend` is true as well, and `sorted` is the number of the sort, when a sorter said so of what a check found.
   - Of two answers to one line, the last one counts, and both are kept.
 - `decided.json`: what builders had to decide, an object with a list for every part, `{ page, line, asked, decided, answer }`. `line` is the text of the line that it is about, or `null`. `answer` is `keep`, or what the owner wants instead. It is left out while nobody has said.
 - `said.json`: what somebody [said in their own words](../work/say.md), a list of `{ when, text, picture, state, about }`. `state` is `waiting`, `to_decide`, `to_build` or `settled`, and `about` holds the page and the text of the line that came of it.

@@ -59,3 +59,28 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - If the app was killed by force and the computer never clears away dead processes, as in this container, Work takes the dead app for a living one, and `wait` waits on. Where they are cleared away, it was seen to say "cut off".
 - I didn't wait to see an app end by itself after ten idle minutes. That is Work's.
 - Nobody but me has used it, and no AI that has never heard of Canon has tried the guide.
+- Before it asks, build and check print what goes out to each worker, from the offer's `goes`. `--inputs` prints it file by file and starts nothing. With a Work that gives no `goes`, nothing more is printed.
+- `canon stop` says "Stop was asked for" for work somewhere else that hasn't confirmed it, from `asked` in the answer of `stop`.
+- A check in several goes says once what goes out to them, and `check --inputs` ends after it.
+
+## c5
+
+- VERSION 1.4.0-c5.1 (local marker) after work build 58 (Harbour return path). Nothing else changed in this part; tried --version, help and pack.js with the new work beside it.
+
+## 1.4.0-c5.2 (change build, by hand through the relay)
+
+- `moreDecided(n)` is the one sentence about builders' choices that aren't on the list, below `canon decide` and below the list that check, read and say print.
+- `canon status` counts the Keeper's `stale` lines as "to be tried again", and not as true or not tried. A Keeper without `stale` counts 0.
+- `goesRows` names `goes.also` file by file, and in one "Also:" row otherwise.
+- VERSION is 1.4.0-c5.2.
+
+## c5.3 (job 67)
+- **What waits and what was decided** (`commands.js`): `moreWaiting` says how many things that still have answers to choose didn't fit (the keeper's `waits`); `moreDecided` only counts `more`. `below()` puts both under every list to decide. `--all` shows "Also yours to decide:" before "Decided for you:". An answer by number finds those too. A keeper before c5.3 has no `waits`, and then it is as before.
+- VERSION is 1.4.0-c5.3 (`pack.js`).
+
+## 1.4.0-c5.4 (change build)
+
+- `canon stop [NUMBER]`: only that job, through the service's `stop`; a job that isn't going on is named with how it ended.
+- `canon link [NUMBER] [--refuse]`: shows the Harbour link of jobs going on, or of one job; `--refuse` calls the service's `refuse`.
+- show.js `harbourText` is used by status, `wait` (follow, endedAs) and link.
+- VERSION 1.4.0-c5.4.

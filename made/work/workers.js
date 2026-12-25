@@ -52,6 +52,7 @@ export async function team(p, cfg, input = {}) {
     const kind = one.kind || (one.command ? 'command' : 'claude')
     const module = await kindOf(kind)
     if (kind === 'command' && !(typeof one.command === 'string' && one.command.trim())) throw new Refusal('bad_input', 'A worker of the kind `command` was chosen, and no command.', 'Name the command as well, or choose Claude Code.')
+    if (kind === 'harbour') { try { module.spool() } catch (error) { throw new Refusal('not_found', error.message, error.next) } }
     if (kind === 'claude' && !await claude.found()) throw new Refusal('not_found', claude.missing.message, claude.missing.next)
     return {
       kind, name: one.name || module.name,

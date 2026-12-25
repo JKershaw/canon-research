@@ -6621,7 +6621,6 @@
       "line": "`MADE` names a folder with everything that was built, the new part in its place, and `DATA_DIR` an empty one. It ends with 0 if all is well, and every line it prints that begins with `not ok` is shown beside the answers.",
       "answer": false,
       "saw": "A `not ok` line isn't always shown beside the answers. With a tests command that prints 'ok 1' and 'not ok 2 zero exit' and ends with 0, `canon build` printed the line once, but `canon status`, its --json and the window (after a check, too) show nothing of it; job.json has passed: true and the line in not_ok. Same in three projects. Ended with 1 or 3 it is shown, also when nothing was printed. MADE held everything with the new part in place, and DATA_DIR was empty.",
-      "picture": "40-4eac1091-window-not-ok.jpg",
       "by": "Claude Code",
       "build": 32,
       "check": 40,
@@ -6862,7 +6861,6 @@
       "line": "When a line was only changed to say what the software does already, it needs checking and not building. The app asks which of the two it is, if somebody changes a line that isn't true. If it is this, the page as it is then goes into `also_fits` of the build. That is so only if nothing else on the page has changed since it was built. Otherwise the part still needs building, whichever was answered last. A page has changed since if its hash is neither there nor in `made_from`.",
       "answer": true,
       "saw": "In the window I changed a line that was not true: Save waited until I chose what the new words say, done already or to be built. Saved as fitting, the page SHA-256 went into also_fits and it was not_checked. With another line changed too, in either order, it stayed changed.",
-      "picture": "41-efc4ce68-edit.jpg",
       "by": "Claude Code",
       "build": 32,
       "check": 41,
@@ -7703,11 +7701,21 @@
       "line": "When the original of a copied pack has changed, or Canon's own has with a new version of the app, the app says so and shows what is different. Taking it over is one press. It never does that by itself, and it doesn't touch what somebody has changed here.",
       "answer": false,
       "saw": "A copied pack whose original had changed, in the window: the list says 'There is a newer one', but the pack's page only has the button Take over what has changed and the old words. Pressing it asks 'Take over the newer one?' and still doesn't show what is different. It also takes a second press, Take it over. Seen in two runs. In the terminal, canon pack tea does show the lines that differ, --update takes them over in one go, and lines changed here stayed.",
-      "picture": "42-8e2f7a9f-newer2.jpg",
       "by": "Claude Code",
       "build": 32,
       "check": 42,
       "when": "2026-12-24T07:51:21.829Z"
+    },
+    {
+      "page": "app/keeper.md",
+      "line": "`k.goes({ kind, part, from, builds })` says what `k.folder` would put together now for a `build` or `check` of this part, and makes nothing. `from` is the build that is changed, if one is. It answers `{ pages, packs, folders, lines, missing }`. `pages` and `packs` are names. `folders` are `{ at, from, files, left, notes, tests }`: `made/` and each copy in `parts/NAME/` for a build, and `made/NAME/` for each part in a check. `from` is `null` for an empty one, the number of a build, or `\"here\"` for what lies in the project. `files` are the paths that go along, `left` those that are left out, and `notes` and `tests` those of `files` that are a builder's notes or decisions, or tests. `lines` is how many lines go along. `missing` is `{ page, to }` for a link to a page or pack that isn't there, and `{ part }` for a neighbour that isn't built.",
+      "answer": false,
+      "by": "person",
+      "build": 49,
+      "check": null,
+      "when": "2026-12-24T22:26:16.169Z",
+      "mend": true,
+      "saw": "Packaged 1.4.0-c4.1, synthetic tea project (test/journeys.sh J5): for a check, the folder made/ of the whole lists every file of the parts as left out (clock/NOTES.md, clock/index.html, timer/index.html ...), although they go along under made/clock/ and made/timer/. Those files belong to the part rows, and are not left out. With no file of its own, the whole's made/ row should not be there."
     }
   ],
   "work": [
@@ -9470,6 +9478,17 @@
       "build": 33,
       "check": 44,
       "when": "2026-12-24T08:07:18.703Z"
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Stop writes `stop.requested`. The app says that Stop is confirmed only when the driver has written `stop.confirmed`. A result that comes for a job that was stopped, or that names another job, is never used.",
+      "answer": false,
+      "by": "person",
+      "build": 50,
+      "check": null,
+      "when": "2026-12-24T22:29:25.965Z",
+      "mend": true,
+      "saw": "Packaged 1.4.0-c4.1, synthetic hello project with kind harbour and a fixture driver that never answers and never confirms (test/journeys.sh J9): canon stop printed 'Stopped: job 2. What was in use stays in use.' while the spool had stop.requested and no stop.confirmed. The job's why became 'Somebody stopped it.', although the kind had said that Stop was only asked for. So the app says that it stopped before Harbour confirmed it."
     }
   ],
   "window": [
@@ -11627,6 +11646,17 @@
       "build": 35,
       "check": 47,
       "when": "2026-12-24T08:29:24.457Z"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon check [PART...]`: Has the lines of these parts tried that have no answer yet. `--again` tries all of them, and `--lines 12,15` only these, by somebody new. `--missed` has somebody [look for what the last one missed](work/workers.md). Without a name, those that need it. `--inputs` prints what goes out to each checker, file by file, and starts nothing",
+      "answer": false,
+      "by": "person",
+      "build": 54,
+      "check": null,
+      "when": "2026-12-24T22:40:36.020Z",
+      "mend": true,
+      "saw": "Packaged 1.4.0-c4.2 on Canon's own copy (canon-next/self): `canon check keeper work command --inputs` printed 'Nothing was started.' and then went on with '0 of 0 lines are true.' and the whole list to decide, which isn't about anything that was done. A check that is split into several goes (keeper 3 times, work 2 times) printed the same block of what goes out once for each go, 3104 rows in all, so the different ones are hard to find."
     }
   ]
 }

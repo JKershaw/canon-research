@@ -1,6 +1,6 @@
 # Working on Canon now
 
-For whoever makes the next change. It was true on 24 December 2026, with Canon app 1.4.0. If something here is wrong, mend it in the same commit as your change.
+For whoever makes the next change. It was true on 25 December 2026, with Canon app 1.4.0-c5.4. If something here is wrong, mend it in the same commit as your change.
 
 ## What is current, and what is history
 
@@ -19,7 +19,7 @@ How to say things to a builder or a checker is on [What to say](canon/tree/proce
 You need Node 22 or later. This writes only to a new folder:
 
 ```bash
-T=$(mktemp -d) && node made/app/pack.js $T/pkg && (cd $T/pkg && npm pack --silent --pack-destination ..) && npm install --prefix $T/inst $T/canon-app-1.4.0.tgz && export PATH=$T/inst/node_modules/.bin:$PATH CANON_HOME=$T/home && canon --version && cmp $T/canon-app-1.4.0.tgz docs/canon-app.tgz && echo "the same as the public one"
+T=$(mktemp -d) && node made/app/pack.js $T/pkg && (cd $T/pkg && npm pack --silent --pack-destination ..) && npm install --prefix $T/inst $T/canon-app-*.tgz && export PATH=$T/inst/node_modules/.bin:$PATH CANON_HOME=$T/home && canon --version && cmp $T/canon-app-*.tgz docs/canon-app.tgz && echo "the same as the public one"
 ```
 
 `CANON_HOME` keeps it apart from a Canon that you use yourself. In the same terminal, `canon` opens the window for the folder that you are in. `CANON_NO_BROWSER=1` only prints the address. `canon stop --all` ends it.
@@ -50,7 +50,8 @@ There are three kinds of checks, and none stands for another:
 
 As it stands:
 
-- **1.4.0 is committed and in use.** `docs/canon-app.tgz` can be made again from this commit, the same to the byte, and the public address gives that file.
+- **1.4.0-c5.4 is committed and published** (25 December 2026). It is 1.4.0 with the Harbour way of working (`kind: "harbour"`, [Workers](canon/tree/app/work/workers.md)): a job is linked to one Harbour dispatch, which can be refused; what comes back for another dispatch isn't used; `canon stop JOB` stops one job; a late `stop.confirmed` counts; a sort keeps everything past ten. Canon built it on a copy of itself, builds 49 to 70, with stand-in workers. An independent check ran 23 cases with no change from the version before, and four of its five promises held. Not yet so: a `stop.confirmed` that names another dispatch is taken as confirmed, a late one written while the app was closed isn't seen after it opens again, and an answer that comes together with its `dispatch.json` is taken in before there is a chance to refuse the link. 1.4.0 is `aa3725a`, and `git show aa3725a:docs/canon-app.tgz` is its package.
+- `docs/canon-app.tgz` can be made again from this commit, the same to the byte, and the public address gives that file.
 - **Canon's record is older than the app.** 1.4.0 was built outside Canon and put in place by hand. The record ends with 1.3. Of the 636 lines that belong to a part or to the whole it says that 545 are true, one was accepted, 28 aren't true, 12 nobody could tell and 50 weren't tried. (The window counts all 1,052 lines on all pages.) It also says that four parts have changed since they were built, and three perhaps. 1.4.0's builder says that 26 of the 28 are mended. Canon hasn't had that looked at, so nobody should call them true. `canon adopt` would only make the message go away.
 - **Two decisions are open,** 43 and 46 in `canon decide`.
 - **The site has the words of 1.3** on three pages: `app/service.md`, `app/window.md` and `app/window/plain.md`. `node canon/site.mjs made/website/index.html docs/index.html` would bring them up to date.

@@ -28,7 +28,7 @@ export async function keeper({ place = process.cwd(), branch, home = process.env
   const k = new Keeper(path.resolve(home), shelf && path.resolve(shelf))
   await k.open(place, branch)
   const out = { ask: (n, i) => k.ask(n, i), do: (n, i) => k.do(n, i), news: f => k.news(f), end: () => k.end() }
-  for (const n of ['begin', 'job', 'folder', 'whole', 'keep', 'use', 'tried', 'lit', 'sorted', 'said', 'round', 'places', 'agreed', 'agree', 'data', 'file', 'since']) out[n] = (...a) => k.guard(async () => (n === 'since' ? since(k, await k.model(), ...a) : work[n](k, ...a)))
+  for (const n of ['begin', 'job', 'folder', 'goes', 'whole', 'keep', 'use', 'tried', 'lit', 'sorted', 'said', 'round', 'places', 'agreed', 'agree', 'data', 'file', 'since']) out[n] = (...a) => k.guard(async () => (n === 'since' ? since(k, await k.model(), ...a) : work[n](k, ...a)))
   return out
 }
 
@@ -246,11 +246,14 @@ class Keeper {
     const there = await this.pictures(m, o.list.flatMap(s => s.lines).map(l => l.picture))
     const parts = o.list.map(s => {
       const n = f => s.lines.filter(f).length
+      const old = l => !!l.stale && (l.answer !== undefined || !!l.accepted)
       const back = s.part.whole ? null : this.previous(m, s.part.name)
       const files = s.part.whole || m.looking || s.state === 'unknown' ? [] : work.foreign(this, m, s.part).map(f => s.part.at + '/' + f)
       return {
         name: s.part.name, page: s.part.page, state: s.state, why: s.why + (files.length ? ` Something was saved or changed in ${s.part.at}/, and the next build won't have it: ${files.slice(0, 3).join(', ')}${files.length > 3 ? ' and more' : ''}. The pack Storage says how to keep such things outside.` : ''), lines: s.lines.map(({ row, check, ...l }) => (changes(s.part.name, l) ? { ...l, changed: true } : l)).map(l => (l.picture ? { ...l, picture: there.has(l.picture) ? 'seen/' + l.picture : undefined } : l)),
-        true: n(l => l.answer === true && !l.accepted), not_true: n(l => l.answer === false && !l.accepted), cannot_tell: n(l => l.answer === null && !l.accepted), accepted: n(l => l.accepted),
+        // A line that a check tries again, because a neighbour is another one now, counts only as that, and nothing calls it true until then.
+        // A line that nobody has tried is not tried, and not stale, whatever lies beside it.
+        true: n(l => !old(l) && l.answer === true && !l.accepted), not_true: n(l => !old(l) && l.answer === false && !l.accepted), cannot_tell: n(l => !old(l) && l.answer === null && !l.accepted), accepted: n(l => !old(l) && l.accepted), stale: n(old),
         cost: cost(m.jobs.filter(j => j.part === s.part.name)), built: s.use ? s.use.ended ?? s.use.started ?? null : null, back: back ? back.ended ?? back.started ?? null : null,
         uses: s.part.whole ? [] : neighbours(m, s.part), ...(needsBuild(s) ? { again: true } : {}), ...(files.length ? { files } : {}), ...(s.tests ? { tests: s.tests } : {}), ...(s.replaced.length ? { replaced: s.replaced } : {}),
       }
@@ -274,11 +277,15 @@ class Keeper {
 
   async ask_decide({ old } = {}) {
     const m = await this.model()
-    if (m.kind !== 'described') return { happened: [], list: [], more: [] }
+    if (m.kind !== 'described') return { happened: [], list: [], more: [], waits: [] }
     const o = overview(m), open = deeds.openThings(m, o), now = new Set(open.slice(0, 10))
     const list = [...[...now, ...m.decide.filter(i => i.state === 'later' && deeds.stands(m, o, i))].slice(0, 10), ...(old ? m.decide.filter(i => ['settled', 'dropped'].includes(i.state)) : [])]
     const there = await this.pictures(m, list.map(i => i.picture)), shown = i => (i.picture ? { ...i, picture: there.has(path.basename(i.picture)) ? path.basename(i.picture) : null } : i)
-    return { happened: happened(m, o, this.entry()?.looked), list: list.map(shown), more: deeds.decidedForThem(m, o) }
+    // What builders decided and didn't fit among the ten is below the list as well, and not lost.
+    // Only what a builder decided by itself, and nobody put to the owner, was decided for them. What still has answers to choose waits.
+    const on = new Set(list), left = [...open.filter(i => !on.has(i)), ...deeds.decidedForThem(m, o)], own = i => i.kind === 'decided' && !i.job
+    const more = left.filter(own), waits = left.filter(i => !own(i))
+    return { happened: happened(m, o, this.entry()?.looked), list: list.map(shown), more: more.map(shown), waits: waits.map(shown) }
   }
   /** Which of these pictures are here. They stay on the computer on which they were taken, so in a clone, or in somebody else's project, most are missing and aren't named. */
   async pictures(m, names) {

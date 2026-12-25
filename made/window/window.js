@@ -2,7 +2,7 @@
 import { picture as draw } from './picture/picture.js'
 import { link, watch, takeWord, findCopy, ask, act, listen, picture, Refused } from './api.js'
 import { h, add, plain, rich, cut, upper, many, count, dollars, day, on, span, sha, reach } from './help.js'
-import { views } from './views.js'
+import { views, harbourLine } from './views.js'
 import { visit, ownCopy, CANON } from './open.js'
 import { openEdit, drafts, fitting } from './edit.js'
 import { openBench, closeBench, showOnBench, renewBench } from './light.js'
@@ -368,7 +368,7 @@ function work(small) { // what is going on, in a white box that can be seen from
   const title = h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j))
   if (small) return h('button.work.small', { press: () => show('job', j.number), 'data-key': 'work' }, title, ' ', since)
   setTimeout(clockwork)
-  return h('div.work', h('div', title, ' ', since), last ? h('p.soft', `${count(f.length) === String(f.length) ? f.length : upper(count(f.length))} ${f.length === 1 ? 'file' : 'files'}, ${last.name.split('/').pop()} `, when) : h('p.soft', 'No files yet'), j.cost != null && [h('p.soft', `${dollars(j.cost)} so far`), PAID()], list.length > 1 && h('p.soft', `and ${count(list.length - 1)} more`),
+  return h('div.work', h('div', title, ' ', since), last ? h('p.soft', `${count(f.length) === String(f.length) ? f.length : upper(count(f.length))} ${f.length === 1 ? 'file' : 'files'}, ${last.name.split('/').pop()} `, when) : h('p.soft', 'No files yet'), j.cost != null && [h('p.soft', `${dollars(j.cost)} so far`), PAID()], j.harbour && h('p.soft', harbourLine(j)), list.length > 1 && h('p.soft', `and ${count(list.length - 1)} more`),
     h('p.soft', S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close the window meanwhile.'),
     h('div.row', h('button.btn', { press: () => show('job', j.number), 'data-key': 'work' }, 'Look'), can() && h('button.btn', { 'data-key': 'stop', press: press(() => act('stop', list.length > 1 ? {} : { number: j.number })) }, list.length > 1 ? 'Stop all' : 'Stop')))
 }

@@ -43,7 +43,7 @@ All of this is firm.
 - One app at a time does the work for a folder. A second window or command joins the first one, so nothing is built or paid for twice.
 - A worker can't start workers by accident. In a worker's folder, and for any other folder from there, the app refuses whatever would start one, as [Workers](app/work/workers.md) says.
 
-It is made for Linux and Mac, and for a browser with WebContainers. Until now it has been tried on Linux and in WebContainers, and nobody has tried it on a Mac or on Windows. In a browser its window is part of another page, so it sends neither `Cross-Origin-Resource-Policy: same-origin` nor `X-Frame-Options` nor `frame-ancestors` there, which would leave it blank. A port of what was built is reached there at the window's own address with the other number between its two dashes. It needs Node 22 or later.
+The same project opens, builds, checks and saves its work on Windows, macOS, Linux and in a browser with WebContainers. Where they differ, such as how programs are ended or how paths are written, the app says so and doesn't pretend. Until now it has been tried on Linux and in WebContainers, and a candidate on a Mac without an AI. Nobody has tried it on Windows. In a browser its window is part of another page, so it sends neither `Cross-Origin-Resource-Policy: same-origin` nor `X-Frame-Options` nor `frame-ancestors` there, which would leave it blank. A port of what was built is reached there at the window's own address with the other number between its two dashes. It needs Node 22 or later.
 
 On a phone one sees a [copy to show](app/window/copy.md), or the app inside a browser there. The one on a computer can't be reached from a phone, and that is meant so.
 

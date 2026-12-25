@@ -1,0 +1,76 @@
+{
+  "number": 66,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-25T00:03:29.446Z",
+  "ended": "2026-12-25T00:05:36.401Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 16,
+  "minutes": 80,
+  "from": 62,
+  "made_from": {
+    "app/work.md": "c9151a292e9e5a351c6b1990a682689370d6f2eb5068aa528744889ec949af09",
+    "app/work/workers.md": "47cbd388c827054535873dd99bd41b005380cb9d3a5edb9a388bec3bd910f2cb",
+    "app/work/round.md": "906f44c7a032bd29d8c071b8cf0f7b63c0eeac62a3f5ab9a93917c17c35a8bce",
+    "app/work/decide.md": "039ce6aa7964a284f85e9f0e061640721c7123399e546ed8223359b6e3171f6d",
+    "app/work/say.md": "8360694cd103cbb49f50d33d6866780816c530a0bc85767a8bbc293473da05e0",
+    "canon.md": "7882306a76fbf73ab76464d4b098f922598d2dc1dfb32549f438ad8d26d52742",
+    "app/service.md": "c009b6abd6e4e17ea9989a333923cf958f7b775653a88fc01b1fbe939b5fc3fb",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "b178b1aad7977517a5b0f5b6930c2a994e828d5d44e8f065e40971277c888080",
+    "parts/command": "b8c2f5ccbce05d2dca4b04457df037f74c214ca85e304c6b26d69843a69455fc",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "was_in_use": "2026-12-25T01:58:45.969Z"
+}

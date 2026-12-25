@@ -75,3 +75,8 @@ Quiet tool is named by my page. Phone, Plain words and Node are named by the pag
 - WebContainers were only pretended, by a status that says so.
 - Only Chromium, with a pretended phone. No real phone and keyboard, no Safari or Firefox, no screen reader, and not in WebContainers.
 - Whether somebody who has never heard of Canon finds their way.
+
+## 1.4.0-c5.4 (change build)
+
+- Harbour jobs show their link and how Stop stands (views.js `harbourLine`, used by the job view, the list of work, plain.js and window.js). "Not this dispatch" (job view, while it goes on and is linked) asks, then `act('refuse', { number })`; Work refuses it once something was taken in, and the window shows that message.
+- The old not-true findings in the message were left as they were (out of scope of this change).

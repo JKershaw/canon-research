@@ -23,5 +23,7 @@ export const STATES = { never_built: 'never built', changed: 'changed since it w
 /** How long a piece of work has been going on, or that it hasn't begun. */
 export const going = job => job.state === 'waiting' || !job.started ? 'waiting' : since(job.started)
 const KINDS = { build: 'building', check: 'trying', read: 'reading the pages', sort: 'going through what came of it', say: 'reading what was said', light: 'asking others', explain: 'explaining' }
+/** Which Harbour dispatch a job is linked to, the IDs that were refused, and how its Stop stands. Empty for any other job. */
+export const harbourText = job => !job?.harbour ? '' : [job.harbour.dispatch_id ? `linked to Harbour dispatch ${job.harbour.dispatch_id}` : 'Harbour, not linked to a dispatch yet', job.harbour.refused?.length ? `refused: ${job.harbour.refused.join(', ')}` : '', job.harbour.stop === 'asked' ? 'Stop was asked for, and Harbour hasn\'t confirmed it yet' : job.harbour.stop === 'confirmed' ? `Harbour has confirmed Stop${job.harbour.confirmed ? ` (${job.harbour.confirmed})` : ''}` : ''].filter(Boolean).join('; ')
 export const doing = (job, name = one => one) => `${job.kind === 'build' && job.from != null ? 'changing' : KINDS[job.kind] ?? job.kind}${job.part ? ' ' + name(job.part) : ''}`
 export const ENDED = { waiting: 'waiting', running: 'going on', done: 'done', failed: 'failed', stopped: 'stopped', cut_off: 'cut off', asking: 'waiting for you' }

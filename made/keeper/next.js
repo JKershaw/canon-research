@@ -72,7 +72,13 @@ export function nextStep(m, o, { page, fresh, open, problem, others } = {}) {
     // A round that waited goes on before anything else, once everything that it asked has been answered.
     const asking = !page && m.rounds.at(-1)?.state === 'asking' ? m.rounds.at(-1) : null
     if (asking && !m.decide.some(i => ['open', 'later'].includes(i.state) && i.must !== false && i.job && m.job(i.job)?.round === asking.round)) return step('Everything that the round waited for is answered.', 'Go on with it', { offer: { kind: 'round', round: asking.round } })
-    const unseen = parts.find(s => s.use && !s.use.opened && s.use.worker)
+    // A part that is to be mended is built first. Nothing says that it is built and to open it while that is due.
+    const mending = parts.filter(s => s.use && !s.part.whole && !busy.has(s.part.name) && s.lines.some(l => l.mend && lineState(l) === 'not_true'))
+    if (mending.length) {
+      const n = mending.reduce((a, s) => a + s.lines.filter(l => l.mend && lineState(l) === 'not_true').length, 0)
+      return step(`${Up(count(n))} ${n === 1 ? 'line' : 'lines'} in ${some(mending.map(name))} ${n === 1 ? 'isn\'t' : 'aren\'t'} true, and the software is to be mended. Build ${mending.length === 1 ? name(mending[0]) : 'them'} again.`, `Build ${mending.length === 1 ? name(mending[0]) : 'them'}`, { offer: { kind: 'build', parts: mending.map(has) } })
+    }
+    const unseen = parts.find(s => s.use && !s.use.opened && s.use.worker && !mending.includes(s))
     if (unseen) return step(`${Up(name(unseen))} is built. Open it.`, 'Open', { open: has(unseen) })
     const waits = parts.map(s => m.jobs.findLast(j => j.kind === 'build' && j.part === s.part.name && j.state === 'done')).find(j => j && !j.in_use && !j.was_in_use && !(j.round && m.jobs.some(k => k.round === j.round && k.part === j.part && k.in_use)) && !busy.has(j.part) && !m.rounds.some(r => r.round === j.round && ['running', 'waiting'].includes(r.state)) && !(j.round && m.decide.some(i => i.kind === 'round' && i.round === j.round)))
     if (waits) return step(`A new build of ${call(waits.part)} is finished and isn't in use yet. What is in use stays until you decide.`, 'Look at it', { show: 'jobs' })

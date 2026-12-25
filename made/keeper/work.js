@@ -7,7 +7,7 @@ import { load, isThere, partNamed, inUse, namedPacks, above, shared, changedFrom
 import { neighbours, madeWith, hashAt, hashOf, isLitter, KEY } from './parts.js'
 import { ownWords, withWords } from './decide.js'
 import { refuse, exists, readText, readJson, toJson, walk, copyTree } from './store.js'
-import { sha, parse, alike, packName, relative } from './pages.js'
+import { sha, parse, alike, packName, relative, target, isPack } from './pages.js'
 import { Mapped } from './sources.js'
 import { onLine } from './packs.js'
 import { message } from './messages.js'
@@ -154,7 +154,79 @@ function seenBefore(k, build, lines, about = []) {
   for (const l of lines) { const was = then.get(l.page + '\n' + l.line); if (was && !about.includes(l.number)) Object.assign(l, { seen: was.seen ?? null, open: was.open ?? null }) }
 }
 
+/** What a neighbour's copy leaves out: what its builder wrote about it, and its tests. */
+export const held = rel => /(^|\/)(NOTES\.md|decided\.jsonl)$/i.test(rel) || /(^|\/)(tests?|__tests__|spec)$/i.test(rel) || /\.(test|spec)\.[cm]?[jt]sx?$/i.test(rel)
+
 const bare = config => { const { tests, workers, pages, ...rest } = config; return rest }
+
+/** The packs on the shelf that a builder of this part gets. */
+function shelfFor(k, then, part) {
+  const shelf = k.shelf.all(then), first = namedPacks(then, [then.first], shelf)
+  if (first.only) { const allowed = namedPacks(then, above(then, part), shelf).named; for (const n of [...shelf.keys()]) if (!allowed.has(n)) shelf.delete(n) }
+  for (const n of first.not) shelf.delete(n)
+  return shelf
+}
+
+const TEST = rel => /(^|\/)(tests?|__tests__|spec)\//i.test(rel) || /\.(test|spec)\.[cm]?[jt]sx?$/i.test(rel)
+const NOTE = rel => /(^|\/)(NOTES\.md|decided\.jsonl)$/i.test(rel)
+/** One folder as it would go along: what is in it, what is left out, and which of it are notes or tests. */
+function goesFrom(at, dir, from, skip) {
+  const files = [], left = []
+  // As in `walk`, a folder that is skipped takes everything in it along.
+  const skipped = rel => rel.split('/').some((_, at, all) => skip(all.slice(0, at + 1).join('/')))
+  if (dir) for (const [rel, f] of walk(dir)) if (!f.folder) (skipped(rel) ? left : files).push(rel)
+  files.sort(); left.sort()
+  return { at, from, files, left, notes: files.filter(NOTE), tests: files.filter(TEST) }
+}
+/** Where `sourceOf` takes a part from: the number of a build, or "here" for the project. */
+const fromOf = (k, dir) => { const n = dir && path.relative(own(k, 'builds'), dir).split(path.sep); return !dir ? null : n.length === 2 && /^\d+$/.test(n[0]) && n[1] === 'made' ? Number(n[0]) : 'here' }
+
+/** What `folder` would put together now for a build or a check of this part, without making anything. */
+export function goes(k, { kind, part: name, from = null, builds = [] } = {}) {
+  if (!['build', 'check'].includes(kind)) refuse('bad_input', `What goes out can be said for a build or a check, not for "${kind}".`, 'Ask for build or check.')
+  return k.locked(async () => {
+    const m = await k.model()
+    if (m.kind !== 'described') refuse('not_found', 'There is no description here yet, or it isn\'t clear which page is the first.', 'Write a page, or choose the first one.')
+    const part = partNamed(m, name), shelf = k.shelf.all(m), folders = [], missing = []
+    const pages = [...m.pages.keys()].sort()
+    // What the part's pages lead to and isn't there.
+    for (const id of part.whole ? m.order ?? pages : part.pages) for (const l of m.pages.get(id)?.links ?? []) {
+      const to = target(id, l.to)
+      if (!to || l.image || !/\.md$/.test(to)) continue
+      if (isPack(to) ? !shelf.has(packName(to)) && !m.pages.has(to) : !m.pages.has(to)) if (!missing.some(x => x.page === id && x.to === to)) missing.push({ page: id, to })
+    }
+    let packs = [], lines = (m.lines.get(part.name) ?? []).length
+    // Every other file that the worker finds, as `folder` and `snapshot` put it there: what lies among the pages, canon.json, and for a build lines.json and the shelf.
+    const among = [...m.index.keys()].filter(p => p.startsWith(m.base + '/')).map(p => p.slice(m.base.length + 1)), named = new Set(pages)
+    const { pages: _, ...config } = m.config ?? {}
+    const also = new Set(['.canon-worker', ...among.filter(id => !named.has(id)).map(id => 'canon/' + id), ...(Object.keys(config).length || among.includes('canon.json') ? ['canon/canon.json'] : [])])
+    if (kind === 'build') {
+      if (part.whole) refuse('bad_input', 'The whole has no build of its own.', 'Name one of the parts.')
+      const shelf = shelfFor(k, m, part)
+      packs = [...shelf.keys()].sort()
+      also.add('lines.json'); also.add('shelf/packs.md')
+      for (const p of shelf.values()) for (const rel of p.files()) also.add(`shelf/${p.name}/${rel}`)
+      if (from != null) { const dir = madeBy(k, m, from); folders.push(goesFrom('made/', dir, dir ? fromOf(k, dir) : Number(from), () => false)) }
+      else folders.push(goesFrom('made/', null, null, () => false))
+      for (const n of neighbours(m, part)) {
+        const dir = partOf(m, n) && sourceOf(k, m, n, builds)
+        if (dir) folders.push(goesFrom(`parts/${n}/`, dir, fromOf(k, dir), held)); else missing.push({ part: n })
+      }
+    } else {
+      // What lies in made/ beside the parts goes along as well. The parts' own files are in their rows, and aren't left out.
+      if (m.whole && exists(path.join(k.root, m.made))) {
+        const files = [...walk(path.join(k.root, m.made), { skip: rel => m.parts.some(x => x.folder === rel) })].filter(([, f]) => !f.folder).map(([rel]) => rel).sort()
+        if (files.length) folders.push({ at: 'made/', from: 'here', files, left: [], notes: files.filter(NOTE), tests: files.filter(TEST) })
+      }
+      for (const p of m.parts) {
+        const dir = sourceOf(k, m, p.name, builds)
+        if (dir) folders.push(goesFrom(`made/${p.folder ? p.folder + '/' : ''}`, dir, fromOf(k, dir), rel => ['NOTES.md', 'decided.jsonl', 'lines.json'].includes(rel)))
+        else missing.push({ part: p.name })
+      }
+    }
+    return { pages, packs, folders, lines, missing, also: [...also].sort() }
+  })
+}
 
 export function folder(k, number, { builds = [] } = {}) {
   return k.locked(async () => {
@@ -170,14 +242,12 @@ export function folder(k, number, { builds = [] } = {}) {
     const finished = names => new Map(names.map(n => [n, partOf(m, n) && sourceOf(k, m, n, builds)]).filter(([, from]) => from))
     let along = []
     if (job.kind === 'build') {
-      const shelf = k.shelf.all(then), part = partNamed(then, job.part)
-      const first = namedPacks(then, [then.first], shelf)
-      if (first.only) { const allowed = namedPacks(then, above(then, part), shelf).named; for (const n of [...shelf.keys()]) if (!allowed.has(n)) shelf.delete(n) }
-      for (const n of first.not) shelf.delete(n)
+      const part = partNamed(then, job.part), shelf = shelfFor(k, then, part)
       for (const p of shelf.values()) { put(`shelf/${p.name}.md`, p.text); for (const rel of p.files()) put(`shelf/${p.name}/${rel}`, await p.read(rel)) }
       put('shelf/packs.md', k.shelf.page(shelf))
       if (job.from == null) fs.mkdirSync(path.join(dir, 'made')); else await copyTree(madeBy(k, m, job.from), path.join(dir, 'made'))
-      for (const [n, from] of finished(neighbours(then, part))) await copyTree(from, path.join(dir, 'parts', n))
+      // Neighbours come as finished parts, without their builders' notes and without tests, also when building from the pages alone.
+      for (const [n, from] of finished(neighbours(then, part))) await copyTree(from, path.join(dir, 'parts', n), { skip: held })
       along = neighbours(then, part)
       const lines = readJson(at(k, job.number, 'lines.json'), [])
       if (job.from != null) seenBefore(k, job.from, lines, aboutOf(k, job.number).lines)
@@ -588,7 +658,7 @@ export const lit = (k, round) => act(k, async m => {
   return { number }
 })
 
-export const sorted = (k, { decide: found = [], other = [], job, again, beside } = {}) => act(k, async m => {
+export const sorted = (k, { decide: found = [], other = [], mend = [], job, again, beside } = {}) => act(k, async m => {
   const by = m.job(job) ?? m.jobs.findLast(j => ['sort', 'say'].includes(j.kind)), from = by?.number ?? job ?? 0
   let list = [...m.decide], next = Math.max(0, ...list.map(i => i.number)) + 1
   const key = i => JSON.stringify([i.kind, (i.about ?? []).map(a => [a.page, a.line ?? null])]), numbers = []
@@ -628,11 +698,28 @@ export const sorted = (k, { decide: found = [], other = [], job, again, beside }
         list.push({ number: next, kind: rest.answer === null ? 'cannot_tell' : 'not_true', about: [{ page: rest.page, line: rest.line }], text: `Something else was seen here than when you accepted it: "${rest.line}" Your reason was: ${accepted}`, seen: rest.saw ?? null, picture: rest.picture ?? null, answers: [{ letter: 'a', text: 'The words are right, so build it again', does: 'build' }, { letter: 'b', text: 'It is all right as it is', does: 'accept' }], state: 'open', answer: null, job: from || null }), numbers.push(next++)
     }
   }
+  // What the sorter says only the software is wrong about is a mend, written beside the check's answer, so that nobody has to type it. Building it is agreed to as any build.
+  const mended = []
+  for (const o of [mend].flat()) {
+    if (!o || typeof o !== 'object') continue
+    let name
+    try { name = o.part != null ? partNamed(m, o.part).name : null } catch { continue }
+    for (const [part, l] of Object.entries(answers)) {
+      if (name && part !== name) continue
+      const number = typeof o.number === 'number' ? o.number : typeof o.line === 'number' ? o.line : null
+      const text = typeof o.line === 'string' ? o.line : o.text ?? m.lines.get(part)?.find(x => x.number === number)?.text
+      if (!text) continue
+      const at = l.findLastIndex(e => e.line === text && (!o.page || e.page === o.page))
+      // Only a check's answer that the line isn't true, and that still counts. What somebody answered themselves goes before it.
+      if (at < 0 || l[at].check == null || l[at].by === 'person' || l[at].answer !== false || l[at].accepted) continue
+      if (!l[at].mend) { l[at] = { ...l[at], mend: true, sorted: from }; mended.push({ part, page: l[at].page, line: text }) }
+    }
+  }
   const files = [{ at: own(k, 'decide.json'), data: toJson(list) }]
   if (JSON.stringify(answers) !== JSON.stringify(m.answers)) files.push({ at: own(k, 'answers.json'), data: toJson(answers) })
   k.commit(files)
   sweep(k, await k.model())
-  return { numbers }
+  return { numbers, mended }
 })
 
 export const said = (k, list) => act(k, async m => {

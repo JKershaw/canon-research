@@ -1,0 +1,100 @@
+Start: node -e "import('./keeper.js').then(async m => { const k = await m.keeper({ place: '..' }); console.log(await k.ask('status')); await k.end() })"
+Packs: node, storage, plain-words, reading-from-github
+
+It is a module for the part Work, not a program of its own. The pages name Node, Storage, Plain words and Reading from GitHub. I chose none myself.
+
+## What everything rests on
+
+- The files are the truth. Every question looks at them again and keeps only what hasn't changed, so other programs may change them at any time.
+- Several changes that belong together are written down as a plan in `.canon/tmp/` first, and then carried out. A start after a crash finishes the plan. One lock for each project keeps several programs apart.
+- `made/` is a copy of `builds/N/made`. When a build is replaced, a folder in which something was saved goes back into its own build.
+- Repositories are bare copies, read through `git cat-file`. A folder's own git settings can't start anything.
+
+## Left open, and what I decided
+
+- Without `parts`, the one part is called after the file of the first page (`shop`), because its title can change. The title and `*` are understood too.
+- Packs in `canon/packs/` belong to no part, so their lines aren't among those of a part.
+- A page named directly by `move ... to` an existing page goes into that page's folder. What lies in its own folder goes along. A rename counts as `fits`.
+- `also_fits` is `{ page: [hash, ...] }`. `null` in it means that the page being gone fits.
+- `before` is the earlier answer: `true`, `false` or `null`.
+- Files that lay in `made/` when `k.begin` was called count as agreed to, because an agreement comes before the start. Later ones make `k.use` refuse with `replace`.
+- What was in `made/` before the app was becomes a build too, so it can be had back.
+- When nobody has sorted yet, each line that isn't true, or that nobody could tell, is a thing to decide with plain answers.
+- Own words as an answer, without a change to a page, go to `said.json` as `waiting`.
+- A new job begins as `running`. Say `k.job(n, { state: 'waiting' })` if it waits.
+- A quote or code is in the text of its line just as it stands, with its signs. After a table it belongs to the paragraph before that, if there is one under the same heading. Such words can't be changed as a whole from the list to decide, because the table lies between. Answers to such lines from before this count no more, because their text is another one.
+- A folder with loose pages and no software has the kind `empty`, and `project` lists them in `loose`. The pictures that they show are copied too. Loose pages are looked for five folders deep.
+- `own` in `project` says that somebody's own software lies in the folder and the app has built nothing yet. The state is still `never_built`, but nobody is told so.
+- For the whole, `before` is the last answer from before the newest build in use.
+- What is known about the pages that came with the app lies in `.canon/` among them. In a copy of one's own of that, no build is in use, because what was built doesn't come with the app.
+- A picture in `status` is `seen/FILE`, as Asking and doing says. In `decide` it is only the name, as in `decide.json`.
+- `copy` puts the folder together beside its place and renames it. It is called like the repository, with a number if that is taken. With git it is a clone of what was fetched, with `origin` set to the address. Without git every file is fetched from GitHub, also those that the app never looks at, so it needs the internet, unless it is the project that came with the app. That one has no history, also where git is there. If the first page wouldn't be clear in the copy, it is written into its `canon.json`.
+- Files in `made/` are watched as well, without `node_modules`. Where that takes long, all of them are looked at less often than every two seconds.
+- What a builder or a checker gets of a finished part is what lies in `made/` today, also if somebody has put something newer there by hand. Only a build that a round names comes from its own folder.
+- `near` is found again after ten seconds, and stops after 4000 folders. `folders` also has `leads`, and `projects` has `open`.
+- Private files beside those of the page: `builds/N/about.json`, `made.json`, `decided.jsonl`, and `uses.json`, `packs.json`, `history/index.json`, `lock`, `tmp/`. Git gets none of them. `answers.json` also has `when`, and `said.json` has `settled`.
+- Canon's own packs are noted in `canon.json` with Canon's address. They are compared with the shelf and not fetched.
+
+- **Changed or made anew** is decided in `since.js`. Lines that are gone count too, and lines that aren't true and don't wait for the owner. If only the first page, `meet` or a used part is another one, the part is changed. If nothing is different, it is made anew. The old words come from `builds/N/pages/`, the versions, or git.
+- **Used parts** are in `parts.js`: one hash for each. Lines count with what they were tried with. Those that were tried with another one are `stale` in the status, and `check` tries them again. The whole doesn't become "perhaps changed", because its answers count until their line changes. A build of an earlier version doesn't say what it used, and nothing is claimed about it.
+- **`decide.js`** reads `changes` beside the answers as the words of the first that changes the page. Only `keep` says that the software does it already. `decide` answers with `needs`: `check`, `build` or `null`.
+- **`canon.json`** is only changed through `json.js`, which leaves everything else in it as it stands.
+- **`adopt`** keeps the answers of the last build that was tried and had the same files. In a clone, where no build is kept, the hash of the part in the check's `made_from` tells it.
+- `since` also says what is different about the packs, with old and new words if they are still kept.
+- **Pictures** in `seen/`: of several answers to one line about one build, the last one keeps its picture, as long as that build is kept, so that one that is put back has its own. All other answers lose the name of theirs, and the file goes. A picture that somebody has added to their own words always stays. Nobody hears of a picture that isn't here, as in a clone.
+- **`.gitignore`** is only written over if it is word for word what an earlier version wrote.
+- **`pages/` of a job** share their files on the disk with the job before, if they are the same. Only `canon.json` is always written anew.
+- **An answer whose words are there already** (`saysAlready`) is taken and gives `already: true`. If the old words are others now, it is refused once as `changed`, and the thing to decide is written anew for the row that is most like them (`broughtUp`), or as a new line. So the same answer works the next time, in the window and in the terminal.
+- **`also_fits`** only gets the page as it is if it fitted before the answer. Otherwise the answer is `needs: build` with `besides: true`, because something else on the page has changed.
+- **`changed`** at a line in `status`: it is another one than when its part was built. It comes from `since`, only for parts that have changed.
+- **`round`** on the list to decide: a round whose result is worse. Its answer `use` puts the builds of that round in use. It goes from the list if somebody does that in another way.
+- **`with`** in `about.json` of a check: the builds that were in use when it began. Its answers belong to those, whatever comes into use meanwhile.
+- **`must: false`** at something that a reader found: the round doesn't wait for it.
+- **`reason`** at something to decide: what the owner had accepted a line for. A sorter doesn't take such a thing off the list.
+- **`made`, `data` and the folders of parts** are looked at with their links followed (`inside`).
+- **`said.json`**: `about` holds every line that was added or changed, `since` when it was decided. `saidFile` settles it in the one place where answers are written, once each of them was tried after `since`, with what is in use, and is true.
+- **What builders decided**: three are on the list (`openThings`), the others are `more` in `ask('decide')`. What a sorter left out of its list gets `aside` and stands there too.
+- **`missed`** at a check: only `answer: false` becomes a new answer. A line that held gets `twice: true` at the answer that it has.
+- **Question marks** in the picture are the open things to decide, each on the first page that it is about. Lines that aren't true have their own sign.
+- A sorter puts what a builder asked in other words. If several of them fit one page, only the one that is most alike counts as answered.
+- `started` is `null` while a job waits.
+- **The project's own tests**: what the last run found stays until a later run went well. After a check it is about the whole, or about the only part. `status` has all of it in `tests` of that part.
+- **After fetching has failed**, the app fetches again by itself after an hour, and otherwise only when somebody presses.
+- **Without git**, `changes` has the last ten, and with `since` all from then on. What GitHub doesn't answer any more is named, with `later`, which says when it goes on.
+- When nobody went through what was found, the next step is `sort`, until there was another check.
+- **What the owner has said** about a line holds on after a new build, with `carried: "untried"`, and the next check tries the line all the same. After that it is `"unsorted"` until a sorter has compared what was seen then and now.
+- **What people have said**: each thing has the number of what is to be decided in `thing`, so that two remarks about one line don't get mixed up. `status` has `again: true` for a part that only has to be built.
+- A program that has ended and that nobody has cleared away doesn't count as running (`lives`).
+- Whoever changes a build adds to what its builder decided.
+
+## Missing or unclear in the pages
+
+- Nobody is said to write `answer.md`. `k.job(number, { answer })` does, and `message` and `notes` work the same way.
+- `message.md` is the Keeper's, but the form in which sorters and readers of the light answer is left to the app. So Work has to add it, and can give its own text as `k.begin({ message })`. `text` holds what somebody said.
+- `use` has no field for agreeing to `replace`. It takes `agreed: ['replace']`, like the others. If the window or the command doesn't send that, a build that was held back can't be put in use from there.
+- Work can't learn from the page which files are in the way before a build. `status` therefore names them in `files` of a part.
+- Nothing says how Work gets a picture of a repository whose files aren't on the disk, or who makes `data/`. `k.file('seen/x.png')` and `k.data(part)` do. Work's maker can't know of them.
+- `lines` in `status` is said to hold both `number` and `line`. Both are the number, and `text` is the text.
+- `next.to` can't say "fetch", so that step is a sentence without a button.
+- "Nothing else" in `.canon/` goes into git, so its `.gitignore` doesn't either. The app writes it again.
+- `picture.json` still counts some "Made with" lines, and leaves quotes and code out of the lines. I follow the page.
+
+## Not true, or not tried
+
+- Not tried in WebContainers, on a Mac, or with the real api.github.com, which is closed here. The way without git was tried with a pretend GitHub. It gives only the newest version of a page, not older ones.
+- A pack from another repository is looked at for something newer at most once an hour, when somebody asks for the packs.
+- A password in an address is used while the project is open and never kept. The next time git has to be signed in.
+- Parts whose folders lie inside each other are refused.
+- `k.goes({ kind, part, from, builds })` says what `k.folder` would put together for a build or a check, by the same helpers, and makes nothing. It was compared with real folders in a made-up project. A change build (`from`) was not tried in that comparison.
+
+## 1.4.0-c5.2 (change build, by hand through the relay)
+
+- `k.sorted({ mend })`: lines that the sorter says only the software is wrong about get `mend: true, sorted: N` on the check's answer that counts. A person's own answer, an accepted one, or one that isn't `false` is left alone. So a mend line no longer "waits" behind a builder's choice about the same line, and `since` and `status.again` see it.
+- `status`: `stale` lines (tried with a neighbour that is another one now) are in none of `true`, `not_true`, `cannot_tell`, `accepted`, and have their own count `stale`.
+- `decide`: `more` also holds the builders' choices that were among the first three but didn't fit among the ten.
+- `goes`: `also` names every other file of the folder: `.canon-worker`, `canon/canon.json`, the non-page files among the pages, and for a build `lines.json`, `shelf/packs.md` and the files of each pack.
+- (build 64) `stale` counts only lines that have an answer or were accepted. A line that nobody has tried stays "not tried", also when a neighbour is another one now.
+
+## c5.3 (job 65)
+- **Next step and mends** (`next.js`): while a part has a line that isn't true with `mend` beside it, the next step is to build it again, before "PART is built. Open it." That is the same rule as `again` in `status`, here only for mends.
+- **`decide`** (`keeper.js`): `more` holds only what a builder decided by itself and nobody put to the owner (`kind: decided` without `job`). What is open, has answers to choose and didn't fit on the list (a sorter's choice beyond the three, or anything beyond the ten) is in `waits`. Whoever shows the list says these apart from `more`.

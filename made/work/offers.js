@@ -329,9 +329,11 @@ export function offers({ p, keeper, engine }) {
     Object.assign(plan, { id: random(9), made: Date.now(), print: await p.print(), unknown, needs, says, minutes })
     for (const [id, one] of kept) if (Date.now() - one.made > 3600000) kept.delete(id)
     kept.set(plan.id, plan)
+    // What goes out to each builder and checker, worked out by the Keeper by the same rules as the folder.
+    const goes = await Promise.all(pieces.map(piece => ['build', 'check'].includes(piece.kind) && piece.part != null && keeper.goes ? keeper.goes({ kind: piece.kind, part: piece.part, ...(piece.from != null ? { from: piece.from } : {}) }).catch(() => null) : null))
     return {
       offer: plan.id,
-      jobs: pieces.map(piece => ({ kind: piece.kind, part: piece.part ?? null, ...(piece.pages ? { pages: piece.pages } : {}), worker: piece.worker.name, model: piece.worker.model, dollars: piece.dollars, minutes: Math.round(piece.minutes * 10) / 10, ...(piece.kind === 'build' ? { ...(piece.from != null ? { from: piece.from } : {}), why: piece.why, last: piece.last && { dollars: piece.last.dollars }, other: piece.other && { ...piece.other, dollars: Math.min(piece.other.dollars, most), last: piece.other.last && { dollars: piece.other.last.dollars } } } : {}) })),
+      jobs: pieces.map((piece, at) => ({ kind: piece.kind, part: piece.part ?? null, ...(piece.pages ? { pages: piece.pages } : {}), worker: piece.worker.name, model: piece.worker.model, dollars: piece.dollars, minutes: Math.round(piece.minutes * 10) / 10, ...(goes[at] ? { goes: goes[at] } : {}), ...(piece.kind === 'build' ? { ...(piece.from != null ? { from: piece.from } : {}), why: piece.why, last: piece.last && { dollars: piece.last.dollars }, other: piece.other && { ...piece.other, dollars: Math.min(piece.other.dollars, most), last: piece.other.last && { dollars: piece.other.last.dollars } } } : {}) })),
       dollars, minutes: Math.ceil(minutes), last, needs, says,
     }
   }

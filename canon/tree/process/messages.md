@@ -10,7 +10,7 @@ Messages for the AIs that do the work. Copy them, and put your own words in plac
 >
 > PACKS is a shelf of packs, with a list. A pack holds what is true for many projects. Those that the pages name count like the pages. Where the pages name none, take from the list what fits the thing you are making, with the packs that those lead to, and leave the rest alone. Where a pack and a page disagree, the page wins.
 >
-> Other parts are being made at the same time, by others who read the same pages and can't talk to you. HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.
+> Other parts are being made at the same time, by others who read the same pages and can't talk to you: THOSE BUILT ALONGSIDE. (If there are none: Nobody else is making a part at the same time as you. If some parts aren't among them: The parts beside yours are ALL THE OTHER PARTS.) HOW THE PARTS MEET is firm: when yours is put beside theirs, it has to fit without anybody touching it. Don't make their parts. If you need one to try yours, make a simple stand-in that does exactly what the pages say. Parts that are finished already, and that the pages of yours lead to, are in FINISHED PARTS. Use those as they are.
 >
 > LINES is a list of every line of your pages that can be tried, each with nothing in `seen`. If there is none, make it first. Never change a line in it, or leave one out.
 >

@@ -78,3 +78,5 @@ All of this is firm.
 - A message never lies over a button or over the sentence that tells the next step, on a phone either. The same message isn't shown twice, but once, for as long as it holds.
 - Beside `project.json` it is [a copy to show](window/copy.md).
 - A page, a note or an answer is shown as text. Nothing in it can run.
+
+Before a build is agreed to, the window shows what goes out: the pages, the packs and the neighbours, the message and the limits, which other parts are built in the same round, and whether the worker is on this computer or Harbour. When Stop has been asked of Harbour, it says "asked" until Harbour has confirmed it, also when that comes later. A Harbour job shows which dispatch it is linked to, or that it isn't yet, and while nothing that came back has been taken in, "Not this dispatch" refuses that link.

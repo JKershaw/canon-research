@@ -3,8 +3,8 @@ import { readText, jsonIn, fs, path, existsSync, inside } from './util.js'
 
 const flat = text => String(text).replace(/\s+/g, ' ').trim()
 
-/** The object that a worker left in result.json, or else in its answer. */
-export const result = async (folder, answer) => jsonIn(await readText(path.join(folder, 'result.json'))) ?? jsonIn(answer)
+/** The object that a worker left in tries/result.json, the one route that comes back from every kind, or else in result.json, or else in its answer, fenced or not. */
+export const result = async (folder, answer) => jsonIn(await readText(path.join(folder, 'tries', 'result.json'))) ?? jsonIn(await readText(path.join(folder, 'result.json'))) ?? jsonIn(answer)
 
 /** The full path of a picture that a worker made, if there is one inside its folder. */
 export async function pictureIn(folder, name) {

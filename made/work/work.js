@@ -19,7 +19,7 @@ import { alive } from './processes.js'
 import * as claude from './kinds/claude.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-const MINE = new Set(['start', 'stop', 'open', 'close', 'share', 'visit', 'choose'])
+const MINE = new Set(['start', 'stop', 'refuse', 'open', 'close', 'share', 'visit', 'choose'])
 const runningFile = (home, place, branch) => path.join(home, 'running', `${idOf(place, branch)}.json`)
 /** Which version had the word before, so that a window of an older one is known. */
 const versionFile = (home, place, branch) => path.join(home, 'work', `${idOf(place, branch)}.version`)
@@ -100,6 +100,7 @@ export async function service({ keeper, place: given, home: homeGiven, shelf, wi
       if (input.number == null) result.stoppedAll = Date.now()
       return work.stop(input.number)
     },
+    refuse: input => work.refuse(input.number),
     open: input => opening.open(input),
     close: input => opening.close(input),
     share: input => share({ p, picture: keeper.file, service: result, window: windows, input }),

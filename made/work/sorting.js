@@ -90,7 +90,8 @@ export function sorting(t) {
             for (const one of value.things) {
               const kind = ['not_true', 'cannot_tell', 'decided', 'contradiction'].includes(one?.kind) ? one.kind : 'not_true'
               const item = await found.thing(one, { pages, lines, kind, job: job.number })
-              if (!item || list.things.length === 10) continue
+              // Nothing that the sorter names is dropped. What doesn't fit among the ten waits below the list, and is counted there.
+              if (!item) continue
               const seen = item.about.map(about => answers.find(answer => answer.page === about.page && answer.text === about.line)).filter(Boolean)
               item.seen ??= seen.map(answer => answer.saw).filter(Boolean).join('\n') || null
               item.picture = seen.find(answer => answer.picture)?.picture ?? null
@@ -102,7 +103,9 @@ export function sorting(t) {
             }).filter(Boolean)
             list.again = named(value.again)
             list.other = named(value.other).map(one => ({ part: one.part, page: one.page, line: one.text, text: one.text, number: one.number }))
-            if (!hold) await keep('sorted', { decide: list.things, other: list.other, job: job.number, again })
+            // What the page says clearly and only the software gets wrong is a mend, which the Keeper writes beside the check's answer. Building it is agreed to as any build.
+            const mend = list.again.map(one => ({ part: one.part, page: one.page, line: one.text, number: one.number }))
+            if (!hold) await keep('sorted', { decide: list.things, other: list.other, mend, job: job.number, again })
           }
         }
         await finish(job, state)

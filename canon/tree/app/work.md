@@ -36,3 +36,5 @@ All of this is firm.
 
 - `const s = await service({ keeper, place, home, shelf, window, port })` gives `s.ask`, `s.do` and `s.news` for everything in [Asking and doing](service.md). `keeper` is the Keeper's object for this project. With `window`, a list of folders, it also listens, and serves their files to a browser, the first one at `/` and each of the others at `/NAME/`. Then `s.address` is its address with the word. `s.end()` ends it.
 - `await find({ place, home })` gives the same three functions for a service that is running already, over the network, with `address`, or `null` if there is none.
+
+Work can be done by a worker on this computer or, relayed by hand, by Harbour, as [Workers](work/workers.md) says. Either way the round, the checks, the line accounting and the conditions for putting a build in use are the same, also for a build that is fetched after the app was started again.

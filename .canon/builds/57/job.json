@@ -1,0 +1,64 @@
+{
+  "number": 57,
+  "kind": "build",
+  "part": "command",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-24T22:48:30.953Z",
+  "ended": "2026-12-24T22:49:16.857Z",
+  "state": "done",
+  "why": "The AI said that it was finished, but when it was started: `node canon.js help` ended with 1. It printed:. It is kept, but not in use, because it doesn't start. `canon use command 57` puts it in use all the same.",
+  "cost": null,
+  "dollars": 16,
+  "minutes": 30,
+  "from": 55,
+  "made_from": {
+    "app/command.md": "361934e239ac9894034b4fa3b3695981743c702c8882b4c37cae7276a1c2031b",
+    "canon.md": "7882306a76fbf73ab76464d4b098f922598d2dc1dfb32549f438ad8d26d52742",
+    "app/service.md": "c1721b141baba118aba37d2ee527cbe5ad19d2e950ee7c27cd422af0179d6f16",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/keeper": "7ec279eec3fd623cebf9f178cdfcc49298078d88d36119f9dedcf7f36eaef030",
+    "parts/work": "42800f33f5db17be7df86e2518a18090801daddf95ff5e1c893017c8e7313806",
+    "parts/window": "241ef10d97e9c486733d1c949814c718fc9da8e9e256dd71d75f94d4811ea810",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "was_in_use": "2026-12-24T23:13:19.170Z"
+}

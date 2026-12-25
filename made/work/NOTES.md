@@ -1,4 +1,4 @@
-Start: node app.js PLACE
+Start: node app.js ..
 Packs: node, claude-code, plain-words, background-jobs, storage, building-agent
 
 # Notes on Work
@@ -73,3 +73,30 @@ The pages of the app name Node, Plain words and Claude Code. I chose Background 
 - WebContainers (line 65) and Mac were not tried. The first was only pretended.
 - No real Claude Code and no other real AI was used, only pretend ones. Its options are those of the pack.
 - The real Keeper, window and command are beside it now, and were tried together, with a pretend worker and a pretend `zenity`. `osascript`, `kdialog` and PowerShell were not tried.
+- Each build and check in an offer has `goes`, from the Keeper's `k.goes`. If the Keeper can't say it, the offer goes on without it.
+- Stopping work somewhere else keeps what its kind says: the job's why, and `asked` in the answer of `stop` until that has been confirmed.
+- What was built is started with the neighbours that went to its builder beside it, so a part that is made with others (such as this one with ../keeper/) passes the start check.
+
+## c5 (CANON-6/7, Harbour return path)
+
+- `kinds/harbour.js`: one link to the dispatch (`dispatch.json`, read at each poll, fixed once, kept in `handle.dispatch_id` and in the job record as `harbour`). `verify()` runs before anything is brought back: job, dispatch, manifest hash, every file named with its hash, nothing extra, lines.json equal to what went out. A refused return has `refused: true`, is not kept, and what was in use stays. `tell()` writes `outcome.json` when the app has decided; `brought.json` replaces `applied.json`.
+- `jobs.js`: records the link, tells the driver from `guarded()` after the job is decided, and `stop()` waits for `recover()` so that a Stop right after a start reaches a fetched Harbour job.
+- `building.js`: a build with a line that still has nothing is kept, not in use (live and fetched alike). Failing project tests are reported, and still don't block use: no page says that they should.
+- Tried only at module level inside the worker folder (8 cases). The full restart path was not run here.
+
+## 1.4.0-c5.2 (change build, by hand through the relay)
+
+- After a check, the sorter's `again` lines go to the Keeper as `mend` in `sorted`, so they need building without anybody's own answer. A round holds its sort (`hold`) and builds them itself, as before.
+
+## c5.3 (job 66)
+- **Stop after Harbour's answer** (`jobs.js` halt, `kinds/harbour.js` request): once the answer is in, the watch is no longer a run of the job, so Stop goes to the spool directly: `stop.requested`, and "asked" until `stop.confirmed`. `job.harbourGoing` tells whether the watch still runs; then the watch's own stop does it.
+- **Stopped while started or tried** (`building.js`): `make` and `fetched` end as `stopped` when a stop came during the start check or the tests, and `job.tests` is `null`; `tests()` gives `null` for tests that a stop ended. So nothing stopped is put in use, and no test "ended with null".
+- **Rejoin** (`jobs.js`): keeps `why` and `asked` of a stopped result, as `send` does, so a stop after a restart isn't "Somebody stopped it" while Harbour hasn't confirmed.
+
+## 1.4.0-c5.4 (change build)
+
+- Harbour link: the job record's `harbour` is `{ job, dispatch_id, spool, refused, stop }` (jobs.js `harbourOf`). `refuse` (service, Work's) unlinks a wrong first link while nothing has been taken in (no brought.json), writes `link.refused` into the spool, and the refused ID is never linked again (kinds/harbour.js `refuse`, `link`). Another ID after the link is refused as before.
+- Late `stop.confirmed`: jobs.js `lateConfirmed()` looks every 3 s while the app runs; it updates the record (`why`, `harbour.stop: confirmed`, `confirmed`) and writes outcome.json again (`retell`).
+- Sorter: nothing after the tenth thing is dropped; the Keeper keeps the rest in `waits`.
+- Forms come back in `tries/result.json` (then `result.json`, then the answer). `tries/` is made for sort, read, say and explain as well.
+- The builder's own try: try/harbour-test.mjs in the worker folder (not brought back).
