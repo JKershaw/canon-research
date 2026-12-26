@@ -1,0 +1,13 @@
+{
+  "node": "v22.16.0",
+  "graphs": 512,
+  "byKind": {
+    "valid": 5,
+    "cycle": 251,
+    "unreachable": 20,
+    "both": 236
+  },
+  "passed": 512,
+  "failed": 0,
+  "failures": []
+}

@@ -1,0 +1,1574 @@
+{
+  "node": "v22.16.0",
+  "graphs": 512,
+  "byKind": {
+    "valid": 5,
+    "cycle": 251,
+    "unreachable": 20,
+    "both": 236
+  },
+  "passed": 200,
+  "failed": 312,
+  "failures": [
+    {
+      "mask": 10,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 11,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 14,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 15,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 26,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 27,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 30,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 31,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 42,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 43,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 46,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 47,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 58,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 59,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 62,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 63,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 68,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 69,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 70,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 71,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 74,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 75,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 76,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 77,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 78,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 79,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 84,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 85,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 86,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 87,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 90,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 91,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 92,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 93,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 94,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 95,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 98,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 99,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 100,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 101,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 102,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 103,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 106,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 107,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 108,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 109,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 110,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 111,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 114,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 115,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 116,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 117,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 118,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 119,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 122,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 123,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 124,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 125,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 126,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 127,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 138,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 139,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 140,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 141,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 142,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 143,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 154,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 155,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 156,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 157,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 158,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 159,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 160,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 161,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 162,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 163,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 164,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 165,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 166,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 167,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 168,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 169,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 170,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 171,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 172,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 173,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 174,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 175,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 176,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 177,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 178,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 179,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 180,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 181,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 182,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 183,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 184,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 185,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 186,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 187,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 188,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 189,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 190,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 191,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 196,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 197,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 198,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 199,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 202,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 203,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 204,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 205,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 206,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 207,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 212,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 213,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 214,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 215,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 218,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 219,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 220,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 221,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 222,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 223,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 224,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 225,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 226,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 227,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 228,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 229,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 230,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 231,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 232,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 233,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 234,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 235,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 236,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 237,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 238,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 239,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 240,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 241,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 242,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 243,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 244,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 245,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 246,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 247,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 248,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 249,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 250,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 251,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 252,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 253,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 254,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 255,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 266,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 267,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 270,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 271,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 282,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 283,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 286,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 287,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 298,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 299,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 302,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 303,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 314,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 315,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 318,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 319,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 324,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 325,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 326,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 327,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 330,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 331,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 332,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 333,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 334,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 335,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 340,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 341,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 342,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 343,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 346,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 347,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 348,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 349,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 350,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 351,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 354,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 355,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 356,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 357,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 358,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 359,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 362,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 363,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 364,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 365,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 366,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 367,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 370,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 371,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 372,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 373,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 374,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 375,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 378,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 379,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 380,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 381,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 382,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 383,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 394,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 395,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 396,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 397,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 398,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 399,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 410,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 411,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 412,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 413,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 414,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 415,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 416,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 417,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 418,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 419,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 420,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 421,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 422,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 423,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 424,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 425,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 426,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 427,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 428,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 429,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 430,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 431,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 432,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 433,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 434,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 435,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 436,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 437,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 438,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 439,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 440,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 441,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 442,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 443,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 444,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 445,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 446,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 447,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 452,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 453,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 454,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 455,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 458,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 459,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 460,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 461,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 462,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 463,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 468,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 469,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 470,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 471,
+      "kind": "cycle",
+      "message": "closure c\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 474,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 475,
+      "kind": "both",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b'\n  ]\n"
+    },
+    {
+      "mask": 476,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 477,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 478,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 479,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 480,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 481,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 482,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 483,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 484,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 485,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 486,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 487,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 488,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 489,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 490,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 491,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 492,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 493,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 494,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 495,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 496,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 497,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 498,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 499,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 500,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 501,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 502,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 503,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 504,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 505,
+      "kind": "both",
+      "message": "closure c\n+ actual - expected\n\n  [\n    'a',\n-   'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 506,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 507,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 508,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 509,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n-   'c'\n  ]\n"
+    },
+    {
+      "mask": 510,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    },
+    {
+      "mask": 511,
+      "kind": "cycle",
+      "message": "closure b\n+ actual - expected\n\n  [\n-   'a',\n    'b',\n    'c'\n  ]\n"
+    }
+  ]
+}

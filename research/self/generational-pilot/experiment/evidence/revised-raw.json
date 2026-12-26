@@ -1,0 +1,811 @@
+{
+  "node": "v22.16.0",
+  "compared": 46,
+  "matched": 43,
+  "outcomes": [
+    {
+      "name": "historical 01-clamp",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 01-clamp",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 02-basket",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 02-basket",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 03-ms",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 03-ms",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 04-braces",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 04-braces",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 05-css",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 05-css",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 06-semver",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 06-semver",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "historical 07-css-recreated",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "where root 07-css-recreated",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "duplicate ID",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "empty rule",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "duplicate normalized rule",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "duplicate scope",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unknown root",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unknown dependency",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "repeated unknown dependency",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unreachable definition",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "self cycle",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "mutual cycle",
+      "match": false,
+      "differences": [
+        "nodes"
+      ],
+      "a": {
+        "nodes": [
+          {
+            "id": "clamp",
+            "rule": "Return the input constrained to an inclusive finite interval.",
+            "requires": [
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ],
+            "anchors": [],
+            "closure": [
+              "clamp",
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ]
+          },
+          {
+            "id": "interface",
+            "rule": "Expose a callable accepting the value, lower bound and upper bound.",
+            "requires": [
+              "valid"
+            ],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  1,
+                  1
+                ],
+                "sha256": "cbfd7e07609c21869c8bfbdeda56f8d277c1b1545cb13d58b4f2a3d6f7c1e224"
+              },
+              {
+                "file": "index.cjs",
+                "lines": [
+                  6,
+                  6
+                ],
+                "sha256": "df3982fd610173599241fca93c7c866683f58f541eced1c2098102145477164c"
+              }
+            ],
+            "closure": [
+              "interface",
+              "valid"
+            ]
+          },
+          {
+            "id": "valid",
+            "rule": "Reject nonfinite inputs or reversed bounds with RangeError.",
+            "requires": [
+              "interface"
+            ],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  2,
+                  2
+                ],
+                "sha256": "8c993c8273e64b72d102f161c4a8a57667ead9451f5abce17bf13aa60f14986c"
+              }
+            ],
+            "closure": [
+              "valid"
+            ]
+          },
+          {
+            "id": "lower",
+            "rule": "Return the lower bound when the value is below it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  3,
+                  3
+                ],
+                "sha256": "977cf0b31890102ffe5bd271906ffb1c1b319082031d79941a0da832d465908c"
+              }
+            ],
+            "closure": [
+              "lower"
+            ]
+          },
+          {
+            "id": "upper",
+            "rule": "Return the upper bound when the value is above it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  4,
+                  4
+                ],
+                "sha256": "b4b108069dae2f9acb0507977bd36ab851f9788557bd904b98ad994ff062205d"
+              }
+            ],
+            "closure": [
+              "upper"
+            ]
+          },
+          {
+            "id": "inside",
+            "rule": "Return the original value when within the interval, including endpoints.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  5,
+                  5
+                ],
+                "sha256": "a24b1c440377a7f5e34f39c42c2f7d2199c8ea97d2e4286527c8f029793e3413"
+              }
+            ],
+            "closure": [
+              "inside"
+            ]
+          }
+        ]
+      },
+      "b": {
+        "nodes": [
+          {
+            "id": "clamp",
+            "rule": "Return the input constrained to an inclusive finite interval.",
+            "requires": [
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ],
+            "anchors": [],
+            "closure": [
+              "clamp",
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ]
+          },
+          {
+            "id": "interface",
+            "rule": "Expose a callable accepting the value, lower bound and upper bound.",
+            "requires": [
+              "valid"
+            ],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  1,
+                  1
+                ],
+                "sha256": "cbfd7e07609c21869c8bfbdeda56f8d277c1b1545cb13d58b4f2a3d6f7c1e224"
+              },
+              {
+                "file": "index.cjs",
+                "lines": [
+                  6,
+                  6
+                ],
+                "sha256": "df3982fd610173599241fca93c7c866683f58f541eced1c2098102145477164c"
+              }
+            ],
+            "closure": [
+              "interface",
+              "valid"
+            ]
+          },
+          {
+            "id": "valid",
+            "rule": "Reject nonfinite inputs or reversed bounds with RangeError.",
+            "requires": [
+              "interface"
+            ],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  2,
+                  2
+                ],
+                "sha256": "8c993c8273e64b72d102f161c4a8a57667ead9451f5abce17bf13aa60f14986c"
+              }
+            ],
+            "closure": [
+              "valid",
+              "interface"
+            ]
+          },
+          {
+            "id": "lower",
+            "rule": "Return the lower bound when the value is below it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  3,
+                  3
+                ],
+                "sha256": "977cf0b31890102ffe5bd271906ffb1c1b319082031d79941a0da832d465908c"
+              }
+            ],
+            "closure": [
+              "lower"
+            ]
+          },
+          {
+            "id": "upper",
+            "rule": "Return the upper bound when the value is above it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  4,
+                  4
+                ],
+                "sha256": "b4b108069dae2f9acb0507977bd36ab851f9788557bd904b98ad994ff062205d"
+              }
+            ],
+            "closure": [
+              "upper"
+            ]
+          },
+          {
+            "id": "inside",
+            "rule": "Return the original value when within the interval, including endpoints.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  5,
+                  5
+                ],
+                "sha256": "a24b1c440377a7f5e34f39c42c2f7d2199c8ea97d2e4286527c8f029793e3413"
+              }
+            ],
+            "closure": [
+              "inside"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "unreachable cycle",
+      "match": false,
+      "differences": [
+        "nodes",
+        "errors"
+      ],
+      "a": {
+        "nodes": [
+          {
+            "id": "clamp",
+            "rule": "Return the input constrained to an inclusive finite interval.",
+            "requires": [
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ],
+            "anchors": [],
+            "closure": [
+              "clamp",
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ]
+          },
+          {
+            "id": "interface",
+            "rule": "Expose a callable accepting the value, lower bound and upper bound.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  1,
+                  1
+                ],
+                "sha256": "cbfd7e07609c21869c8bfbdeda56f8d277c1b1545cb13d58b4f2a3d6f7c1e224"
+              },
+              {
+                "file": "index.cjs",
+                "lines": [
+                  6,
+                  6
+                ],
+                "sha256": "df3982fd610173599241fca93c7c866683f58f541eced1c2098102145477164c"
+              }
+            ],
+            "closure": [
+              "interface"
+            ]
+          },
+          {
+            "id": "valid",
+            "rule": "Reject nonfinite inputs or reversed bounds with RangeError.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  2,
+                  2
+                ],
+                "sha256": "8c993c8273e64b72d102f161c4a8a57667ead9451f5abce17bf13aa60f14986c"
+              }
+            ],
+            "closure": [
+              "valid"
+            ]
+          },
+          {
+            "id": "lower",
+            "rule": "Return the lower bound when the value is below it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  3,
+                  3
+                ],
+                "sha256": "977cf0b31890102ffe5bd271906ffb1c1b319082031d79941a0da832d465908c"
+              }
+            ],
+            "closure": [
+              "lower"
+            ]
+          },
+          {
+            "id": "upper",
+            "rule": "Return the upper bound when the value is above it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  4,
+                  4
+                ],
+                "sha256": "b4b108069dae2f9acb0507977bd36ab851f9788557bd904b98ad994ff062205d"
+              }
+            ],
+            "closure": [
+              "upper"
+            ]
+          },
+          {
+            "id": "inside",
+            "rule": "Return the original value when within the interval, including endpoints.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  5,
+                  5
+                ],
+                "sha256": "a24b1c440377a7f5e34f39c42c2f7d2199c8ea97d2e4286527c8f029793e3413"
+              }
+            ],
+            "closure": [
+              "inside"
+            ]
+          },
+          {
+            "id": "a",
+            "rule": "Orphan A",
+            "requires": [
+              "b"
+            ],
+            "anchors": [],
+            "closure": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "rule": "Orphan B",
+            "requires": [
+              "a"
+            ],
+            "anchors": [],
+            "closure": [
+              "b"
+            ]
+          }
+        ],
+        "errors": [
+          "Cycle at a",
+          "Unreachable spec: a",
+          "Unreachable spec: b",
+          "No implementation: a",
+          "No implementation: b"
+        ]
+      },
+      "b": {
+        "nodes": [
+          {
+            "id": "clamp",
+            "rule": "Return the input constrained to an inclusive finite interval.",
+            "requires": [
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ],
+            "anchors": [],
+            "closure": [
+              "clamp",
+              "interface",
+              "valid",
+              "lower",
+              "upper",
+              "inside"
+            ]
+          },
+          {
+            "id": "interface",
+            "rule": "Expose a callable accepting the value, lower bound and upper bound.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  1,
+                  1
+                ],
+                "sha256": "cbfd7e07609c21869c8bfbdeda56f8d277c1b1545cb13d58b4f2a3d6f7c1e224"
+              },
+              {
+                "file": "index.cjs",
+                "lines": [
+                  6,
+                  6
+                ],
+                "sha256": "df3982fd610173599241fca93c7c866683f58f541eced1c2098102145477164c"
+              }
+            ],
+            "closure": [
+              "interface"
+            ]
+          },
+          {
+            "id": "valid",
+            "rule": "Reject nonfinite inputs or reversed bounds with RangeError.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  2,
+                  2
+                ],
+                "sha256": "8c993c8273e64b72d102f161c4a8a57667ead9451f5abce17bf13aa60f14986c"
+              }
+            ],
+            "closure": [
+              "valid"
+            ]
+          },
+          {
+            "id": "lower",
+            "rule": "Return the lower bound when the value is below it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  3,
+                  3
+                ],
+                "sha256": "977cf0b31890102ffe5bd271906ffb1c1b319082031d79941a0da832d465908c"
+              }
+            ],
+            "closure": [
+              "lower"
+            ]
+          },
+          {
+            "id": "upper",
+            "rule": "Return the upper bound when the value is above it.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  4,
+                  4
+                ],
+                "sha256": "b4b108069dae2f9acb0507977bd36ab851f9788557bd904b98ad994ff062205d"
+              }
+            ],
+            "closure": [
+              "upper"
+            ]
+          },
+          {
+            "id": "inside",
+            "rule": "Return the original value when within the interval, including endpoints.",
+            "requires": [],
+            "anchors": [
+              {
+                "file": "index.cjs",
+                "lines": [
+                  5,
+                  5
+                ],
+                "sha256": "a24b1c440377a7f5e34f39c42c2f7d2199c8ea97d2e4286527c8f029793e3413"
+              }
+            ],
+            "closure": [
+              "inside"
+            ]
+          },
+          {
+            "id": "a",
+            "rule": "Orphan A",
+            "requires": [
+              "b"
+            ],
+            "anchors": [],
+            "closure": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "rule": "Orphan B",
+            "requires": [
+              "a"
+            ],
+            "anchors": [],
+            "closure": [
+              "b",
+              "a"
+            ]
+          }
+        ],
+        "errors": [
+          "Unreachable spec: a",
+          "Cycle at a",
+          "Unreachable spec: b",
+          "Cycle at b",
+          "No implementation: a",
+          "No implementation: b"
+        ]
+      }
+    },
+    {
+      "name": "stale anchor",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "repeated anchor",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "overlapping anchor",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unknown mapping",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "outside scope",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "bad line range",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "missing anchor",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unlisted nested file",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unmapped appended code",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "comment only anchor",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "evidence fails",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unknown test ID",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "empty evidence",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "missing evidence",
+      "match": false,
+      "differences": [
+        "message"
+      ],
+      "a": {
+        "message": "Cannot find module '/tmp/canon-compare-KfBNyQ/missing evidence/cases.cjs'\nRequire stack:\n- /mnt/data/canon-generations/experiment/implementations/generation-001.cjs\n- /mnt/data/canon-generations/experiment/compare.cjs"
+      },
+      "b": {
+        "message": "Cannot find module '/tmp/canon-compare-KfBNyQ/missing evidence/cases.cjs'\nRequire stack:\n- /mnt/data/canon-generations/experiment/implementations/generation-002/lab.cjs\n- /mnt/data/canon-generations/experiment/compare.cjs"
+      }
+    },
+    {
+      "name": "invalid JS",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "missing source",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "multiline token",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "pin identical bytes",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "why lower",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "CLI audit",
+      "match": true,
+      "differences": []
+    },
+    {
+      "name": "unknown CLI",
+      "match": true,
+      "differences": []
+    }
+  ]
+}
