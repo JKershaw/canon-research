@@ -126,3 +126,10 @@ The page about the app names Node, Plain words and Claude Code, and also Quiet t
 - **Not tried**: a real browser (360 pixels, `#fails`, the script), a stale line and work going on in a snapshot (they need a worker), and an address of a repository, which the Keeper fetches over the network.
 - No test files were found in made/ or parts/ to run.
 
+
+## Mend of review.md line 72 (the number of lines whose evidence has no revision)
+
+- **Cause**: under "Not known" the page printed each row of the Keeper's `unknown` as plain text, so "N lines have evidence whose revision wasn't recorded." was the only number on the page without a link, and the page had no list of those lines.
+- **Change** (only `page()` and `lineHtml()` in `review.js`): that row's "N lines" / "One line" is a link to `#unrecorded`, a `<details id="unrecorded">` after "The lines behind the numbers" that holds the lines with an observation whose `revision` is null, counted as the Keeper counts them, each shown as in the other lists (state as a word, observations, "not recorded"). Its lines get ids `unrecorded-line-…`, so no id is there twice. It is outside `#lines`, so "N lines in all" doesn't show those lines twice. Without such lines the row isn't there and the list says "None.". The text of `canon review`, the JSON and the compare page are unchanged.
+- **The same cause elsewhere**: the compare page's "Not known" also says "N lines have evidence without a revision" without a link. Its line (80) asks only for every count of changes to link, so it was left.
+- **Tried**: a project with two answers before `git init` and one after, and one with all answers in git, `review --page` and `--json`; the embedded JSON equals `--json`; headless Chrome at 1280 and 390 wide: the link opens the list and puts `#unrecorded` in the address, opening it again after closing it works, opening the page with `#unrecorded` opens it, nothing scrolls sideways, and without such lines there is no link and the list says "None.". The project's files were the same after review and compare.

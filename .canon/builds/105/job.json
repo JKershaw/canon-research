@@ -7,7 +7,7 @@
   "started": "2026-12-26T00:49:15.513Z",
   "ended": "2026-12-26T00:49:43.829Z",
   "state": "stopped",
-  "why": "Stop was asked for. Harbour hasn't confirmed it yet, and whatever comes back from this job is not used.",
+  "why": "Harbour has confirmed that it stopped, at 2026-12-26T00:49:47.117Z, after the app had said that Stop was only asked for. Whatever came back from it is not used, and what was in use stays.",
   "cost": null,
   "dollars": 2,
   "minutes": 10,
@@ -16,6 +16,7 @@
     "dispatch_id": null,
     "spool": null,
     "refused": [],
-    "stop": "asked"
+    "stop": "confirmed",
+    "confirmed": "2026-12-26T00:49:47.117Z"
   }
 }

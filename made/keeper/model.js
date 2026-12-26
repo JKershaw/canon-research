@@ -209,6 +209,19 @@ export function changedSince(m, part, build) {
   return out
 }
 
+/** Which of the answers to one line (without those a sorter dropped) counts for what is in use: { now, kept }.
+ *  `kept` is the owner's yes or acceptance that holds on although it isn't about the build in use. `review` uses it too. */
+export function counted(list, { whole = false, use = null, firm = false } = {}) {
+  // The whole has no build of its own, so what was seen there counts until its line changes.
+  const counts = a => whole || (a.build ?? null) === (use?.number ?? null)
+  let now = list.findLast(counts), kept = false
+  if (!now && !firm) {      // what the owner has said stays, until a new answer says something else
+    const own = list.findLast(a => a.by === 'person')
+    if (own && (own.accepted || own.answer === true)) { now = own; kept = true }
+  }
+  return { now, kept }
+}
+
 /** Every answer to the lines of a part, and which of them counts now. */
 export function answered(m, part) {
   const use = part.whole ? null : inUse(m, part.name)
@@ -216,16 +229,11 @@ export function answered(m, part) {
   const all = (m.answers[part.name] ?? []).filter(a => a.dropped == null)
   const byLine = new Map()
   for (const a of all) { const k = a.page + '\n' + a.line; if (!byLine.has(k)) byLine.set(k, []); byLine.get(k).push(a) }
-  // The whole has no build of its own, so what was seen there counts until its line changes.
   const counts = a => part.whole || (a.build ?? null) === (use?.number ?? null)
   const built = part.whole ? m.jobs.reduce((last, j) => (j.kind === 'build' && j.in_use && (j.ended ?? '') > last ? j.ended : last), '') : null
   return m.lines.get(part.name).map(l => {
     const list = byLine.get(l.page + '\n' + l.text) ?? []
-    let now = list.findLast(counts), kept = false
-    if (!now && !l.firm) {      // what the owner has said stays, until a new answer says something else
-      const own = list.findLast(a => a.by === 'person')
-      if (own && (own.accepted || own.answer === true)) { now = own; kept = true }
-    }
+    const { now, kept } = counted(list, { whole: part.whole, use, firm: l.firm })
     const out = { number: l.number, page: l.page, line: l.number, text: l.text, firm: l.firm, row: l.row }
     if (now) {
       if (!(kept && now.accepted)) out.answer = now.answer ?? null

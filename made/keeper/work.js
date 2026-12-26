@@ -663,7 +663,7 @@ export const lit = (k, round) => act(k, async m => {
 function sorterSays(f) {
   const text = v => (typeof v === 'string' && v.trim() ? v.trim() : null)
   const letter = text(f.recommended ?? f.recommend)
-  return { recommended: letter && (f.answers ?? []).some((a, i) => (a.letter ?? String.fromCharCode(97 + i)).toLowerCase() === letter.toLowerCase()) ? letter.toLowerCase() : null, because: text(f.because ?? f.why ?? (letter ? f.reason : null)), continues: text(f.continues) }
+  return { recommended: letter && (f.answers ?? []).some((a, i) => (a.letter ?? String.fromCharCode(97 + i)).toLowerCase() === letter.toLowerCase()) ? letter.toLowerCase() : null, because: text(f.because ?? f.why ?? f.reason), continues: text(f.continues) }
 }
 
 export const sorted = (k, { decide: found = [], other = [], mend = [], job, again, beside } = {}) => act(k, async m => {

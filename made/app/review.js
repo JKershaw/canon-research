@@ -22,6 +22,10 @@ const short = id => (id ? String(id).slice(0, 12) : null)
 const revisionText = s => s.revision ? `${short(s.revision)}${s.dirty ? ', with not committed changes' : ''}` : 'not in git'
 const spendText = review => [`The workers reported ${money(review.spend?.reported ?? 0)}.`, review.spend?.limit === 'none' || review.spend?.left == null ? 'There is no budget.' : `${money(review.spend.left)} may still be spent, as \`canon budget\` says.`, 'Neither is an amount charged to anyone.']
 const total = (t, list) => t?.[list] ?? 0
+/** The lines with an observation whose revision is null, as the Keeper counts them for what isn't known, each with its list. */
+const unrecordedOf = review => LISTS.flatMap(list => (review[list] ?? []).filter(line => (line.observations ?? []).some(o => o.revision === null)).map(line => ({ line, list })))
+/** The Keeper's sentence about them: its number becomes the link to their list. */
+const UNRECORDED = /^(One line|\d+ lines)( (?:has|have) evidence whose revision wasn't recorded\.)$/
 
 /** What `canon review` prints: the top of the page, as text. */
 export function text(review) {
@@ -127,17 +131,18 @@ function observation(o) {
     + `<dt>Revision</dt><dd>${o.revision ? `${esc(short(o.revision))}${o.dirty ? ', with not committed changes' : ''}` : or(null)}</dd>`
     + `<dt>When</dt><dd>${o.when ? esc(stamp(o.when)) : or(null)}</dd><dt>Why it counts</dt><dd>${or(o.basis)}</dd><dt>What was seen</dt><dd>${o.saw ? esc(plain(o.saw)) : or(null)}</dd></dl></li>`
 }
-function lineHtml(line, list) {
+// `at` is the line's own place; a line that is shown in a second list gets one of its own there, so that no id is there twice.
+function lineHtml(line, list, at = anchor(line.ref)) {
   const obs = line.observations ?? []
-  return `<li id="${anchor(line.ref)}" class="line ${list}"><p class="head"><a href="#${anchor(line.ref)}"><code>${esc(line.ref)}</code></a> <span class="state">${esc(WORDS[list])}</span>${line.firm ? ' <span class="firm">firm</span>' : ''}</p>`
-    + `<p>${esc(plain(line.text))}</p><p class="page">${esc(line.page)}, line <a href="#${anchor(line.ref)}">${line.number}</a></p>`
+  return `<li id="${at}" class="line ${list}"><p class="head"><a href="#${at}"><code>${esc(line.ref)}</code></a> <span class="state">${esc(WORDS[list])}</span>${line.firm ? ' <span class="firm">firm</span>' : ''}</p>`
+    + `<p>${esc(plain(line.text))}</p><p class="page">${esc(line.page)}, line <a href="#${at}">${line.number}</a></p>`
     + (obs.length ? `${line.why ? `<p class="who">${esc(plain(line.why))}</p>` : ''}<ul class="obs">${obs.map(observation).join('')}</ul>` : `<p class="who">${esc(NO_EVIDENCE)}</p>`)
     + '</li>'
 }
 
 /** The snapshot as one HTML file that needs nothing else. */
 export function page(review) {
-  const s = review.snapshot ?? {}, t = review.totals ?? {}
+  const s = review.snapshot ?? {}, t = review.totals ?? {}, unrecorded = unrecordedOf(review)
   const link = ref => `<a href="#${anchor(ref)}">${esc(ref)}</a>`
   const count = list => `<li><a href="#${list}"><span class="n">${total(t, list)}</span> ${COUNTED[list]}</a></li>`
   const gaps = (review.gaps ?? []).map(ref => { const line = lineOf(review, ref); return `<li>${link(ref)}: ${line ? `${esc(WORDS[line.list])}${line.firm ? ', firm' : ''}. ${esc(plain(line.text))}` : 'not in the lists'}</li>` })
@@ -162,11 +167,12 @@ ${review.working?.length ? `<ul>${review.working.map(job => `<li>${job.number}: 
 <h2>Spent</h2>
 <p>${spendText(review).map(esc).join(' ')}</p>
 <h2>Not known</h2>
-<ul>${(review.unknown ?? []).map(row => `<li>${esc(plain(row))}</li>`).join('')}</ul>
+<ul>${(review.unknown ?? []).map(row => { const said = plain(row), m = said.match(UNRECORDED); return `<li>${m ? `<a href="#unrecorded">${esc(m[1])}</a>${esc(m[2])}` : esc(said)}</li>` }).join('')}</ul>
 <section id="lines" data-all>
 <h2>The lines behind the numbers</h2>
 ${LISTS.map(list => `<details id="${list}"><summary>${esc(TITLES[list])}: <a href="#${list}">${total(t, list)}</a></summary>${review[list]?.length ? `<ul class="lines">${review[list].map(line => lineHtml(line, list)).join('')}</ul>` : '<p>None.</p>'}</details>`).join('\n')}
-</section>`
+</section>
+<details id="unrecorded"><summary>Evidence whose revision wasn't recorded: <a href="#unrecorded">${unrecorded.length}</a></summary>${unrecorded.length ? `<ul class="lines">${unrecorded.map(({ line, list }) => lineHtml(line, list, 'unrecorded-' + anchor(line.ref))).join('')}</ul>` : '<p>None.</p>'}</details>`
   return html(`Review of ${esc(review.project?.name ?? 'a project')}`, body, embedded('canon-review', review))
 }
 
