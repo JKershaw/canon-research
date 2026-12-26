@@ -1,7 +1,7 @@
 // Everything that opens as a surface over the picture.
 import { stillHere, S, P, can, pageOf, titleOf, partOf, partName, inPart, lineOf, below, show, close, back, goTo, load, say, wrong, press, agree, agreeing, withPaid, PAID, openPart, putBack, swatch, news, placeOf, doing, VERB, margin, svg, renew, follow } from './window.js'
 import { ask, act, picture, Refused } from './api.js'
-import { h, add, plain, rich, cut, upper, many, count, dollars, minutes, day, on, clock, span, difference, changed } from './help.js'
+import { h, add, plain, rich, cut, upper, many, count, tally, dollars, minutes, day, on, clock, span, difference, changed } from './help.js'
 import { drafts, openEdit, editView, moveView, removeView } from './edit.js'
 import { openBench } from './light.js'
 import { start, projects, visit, ownCopy } from './open.js'
@@ -28,7 +28,7 @@ export const howPart = p => {
   const n = lines(p), t = (p.true || 0) + (p.accepted || 0)
   if (p.state === 'never_built') return [S.project.own ? 'Your own stays as it is, and there is no second one yet' : 'Never built']
   if (p.state === 'unknown') return [can() ? 'It was there already, and nobody has tried it yet' : 'It isn’t known what was built and what is true']
-  const said = [p.not_true ? `${p.not_true} of ${n} ${n === 1 ? 'line' : 'lines'} ${p.not_true === 1 ? 'isn’t' : 'aren’t'} true` : p.cannot_tell ? `Nobody could tell about ${many(p.cannot_tell, 'line')}` : n && t === n ? (p.accepted ? `${p.true} of ${n} lines are true, and ${p.accepted === 1 ? 'one was' : count(p.accepted) + ' were'} accepted` : n === 1 ? 'Its line is true' : `All ${n} lines are true`) : t ? `${t} of ${n} lines are true, the others weren’t tried` : 'Built, and nobody has tried it yet']
+  const said = [p.not_true || p.cannot_tell ? (n === 1 ? (p.not_true ? 'Its line isn’t true' : 'Nobody could tell about its line') : tally({ all: n, good: t, not: p.not_true, cant: p.cannot_tell })) : n && t === n ? (p.accepted ? `${p.true} of ${n} lines are true, and ${p.accepted === 1 ? 'one was' : count(p.accepted) + ' were'} accepted` : n === 1 ? 'Its line is true' : `All ${n} lines are true`) : t ? `${t} of ${n} lines are true, the others weren’t tried` : 'Built, and nobody has tried it yet']
   if (p.state === 'changed') said.push('Changed since it was built'); if (p.state === 'perhaps_changed') said.push(list(p.replaced).length ? `${upper(someParts(p.replaced))}, which it uses, ${p.replaced.length === 1 ? 'is another one' : 'are others'} now` : 'The page about the whole has changed since')
   return said
 }

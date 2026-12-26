@@ -1,7 +1,7 @@
 // The plain view: the project as lists and text. It uses what the window has already, and is drawn from what the window knows.
 import { S, can, first, pageOf, titleOf, partOf, partName, inPart, lineOf, wants, chain, colourOf, goTo, show, close, back, follow, load, say, press, plainView, stillHere, setView, stay, step, lineStep, workButtons, asksFirst, goneBox, copyLine, nameButton, emblem, doing, clockwork, PAID, wrong, missing, pressed, margin } from './window.js'
 import { ask, act, picture } from './api.js'
-import { h, add, plain, upper, many, count, dollars, day, on, sha, safe } from './help.js'
+import { h, add, plain, upper, many, count, tally, dollars, day, on, sha, safe } from './help.js'
 import { blocksOf, resolve } from './markdown.js'
 import { views, howPart, saysOf, changeName, tellAnswer, harbourLine } from './views.js'
 import { openEdit, draftOf, keep, drop, editView } from './edit.js'
@@ -210,14 +210,14 @@ const said = j => {
 function howMany({ all, not, cant, true: good }) {
   if (!not && !cant && !good) return all === 1 ? '1 line, and nobody has tried it yet.' : `${all} lines, and nobody has tried one yet.`
   if (all === 1) return not ? 'The one line isn’t true.' : cant ? 'Nobody could tell whether the one line is true.' : 'The one line is true.'
-  return not ? `${not} of all ${all} lines ${not === 1 ? 'isn’t' : 'aren’t'} true.` : good ? `${good} of all ${all} lines are true.` : `Nobody could tell about ${cant} of all ${all} lines.`
+  return (not || cant ? tally({ all, good, not, cant }, 'all ') : `${good} of all ${all} lines are true`) + '.'
 }
 function overview() {
   const s = step(), todo = list(past?.decide), all = numbers().all.get(first()) || {}, jobs = list(S.status?.working), parts = list(S.status?.parts).filter(p => p.name !== '*' || S.status.parts.length === 1)
   const events = [...list(past?.jobs).filter(j => !['waiting', 'running'].includes(j.state)).map(j => ({ when: j.ended || j.started, text: said(j), cost: j.cost, act: () => show('job', j.number) })), ...list(past?.changes).map(c => ({ when: c.when, text: changeName(c), act: () => show('changes', c.id) }))].filter(e => e.when).sort((a, b) => a.when < b.when ? 1 : -1).slice(0, 5)
   // They stand below the next step only if that is to decide something. Otherwise the way to them is further down.
   const next = S.status?.next?.to?.show === 'decide', rows = next ? todo.slice(0, 3) : []
-  return [h('div.head', h('h1.vh', { tabindex: '-1' }, 'Overview'), copyLine(), h('p.say', s.text), s.below, main_(s.main), s.main?.costs && h('p.soft.asks', asksFirst(s.main.costs)),
+  return [h('div.head', h('h1', { tabindex: '-1' }, S.project.name, hidden(', overview')), copyLine(), h('p.say', s.text), s.below, main_(s.main), s.main?.costs && h('p.soft.asks', asksFirst(s.main.costs)),
     rows.length ? h('ul.plist', rows.map(t => row(plain(t.text), titleOf(list(t.about)[0]?.page ?? first()), () => decideAt(t), null, 'decide ' + t.number)), todo.length > 3 ? row(`${upper(count(todo.length - 3))} more`, null, () => show('decide')) : null) : null, quiet_(s.quiet)),
   h('div.body',
     jobs.map(j => h('div.going', h('div', h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j)), h('p.soft', j.state === 'waiting' ? 'It begins when there is room for it.' : [h('span', { 'data-since': j.started || '' }), ' so far. '], j.cost != null && `${dollars(j.cost)} until now. `, j.harbour && `${harbourLine(j)}. `, S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close this window meanwhile.')),

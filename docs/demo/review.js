@@ -120,8 +120,9 @@ function decision(x, byRef) {
   const go = () => { show('decide'); views.decide.at = x.number }
   return h('li.rvl.dec', h('p.rvw', h('b', plain(x.question))),
     h('ul.opts', list(x.options).map(o => h('li', h('b', o.letter + '. '), plain(o.text), o.letter === x.recommended ? h('span.tag.works', 'recommended') : null))),
-    h('p', x.recommended ? [h('b', 'Recommended: '), x.recommended, x.reason ? [', because ', plain(x.reason)] : ' (no reason was given).'] : 'Nothing is recommended.'),
-    h('p', x.continues ? [h('b', 'Without an answer, this can go on: '), plain(x.continues)] : 'It isn’t said what can go on without an answer.'),
+    h('p', x.recommended ? [h('b', 'Recommended: '), x.recommended, x.reason ? [', because ', plain(x.reason)] : ' (no reason was given).'] : x.reason ? ['Nothing is recommended. ', h('b', 'The sorter’s reason: '), plain(x.reason)] : 'Nothing is recommended.'),
+    // A reason means the sorter looked at it, so a missing `continues` then says that nothing can go on.
+    h('p', x.continues ? [h('b', 'Without an answer, this can go on: '), plain(x.continues)] : x.reason ? 'Nothing can go on without an answer.' : 'It isn’t said what can go on without an answer.'),
     about.length ? h('p.soft', 'About: ', about.map((l, i) => [i ? ', ' : '', l.text ? `${l.ref} “${plain(l.text).slice(0, 80)}”` : l.ref])) : h('p.soft', 'It isn’t known which lines it is about.'),
     h('button.btn.thin', { 'data-key': 'decide ' + x.number, press: go }, S.copy ? 'Look at it in Yours to decide' : 'Answer it in Yours to decide'))
 }

@@ -25,6 +25,8 @@ const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight
 export const count = n => NUM[n] || String(n)
 export const upper = s => { s = String(s ?? ''); return s.charAt(0).toUpperCase() + s.slice(1) }
 export const many = (n, one, more = one + 's') => `${count(n)} ${n === 1 ? one : more}`
+/** How many of some lines are true, and then in words how many aren't and about how many nobody could tell: "1 of 4 lines are true, 3 aren't". */
+export const tally = ({ all, good, not = 0, cant = 0 }, of = '') => [`${good} of ${of}${all} lines are true`, not && `${not} ${not === 1 ? 'isn’t' : 'aren’t'}`, cant && `nobody could tell about ${cant}`].filter(Boolean).join(', ')
 export const dollars = n => n == null ? 'not known' : '$' + (n >= 100 || Number.isInteger(n) ? Math.round(n) : Number(n).toFixed(2))
 export const minutes = n => n == null ? 'not known' : n < 1 ? 'less than a minute' : n < 91 ? `${Math.round(n)} ${Math.round(n) === 1 ? 'minute' : 'minutes'}` : `${+(n / 60).toFixed(1)} hours`
 

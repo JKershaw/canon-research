@@ -43,6 +43,14 @@ const row = (p, soft) => h('button.item.place', { press: press(() => visit(p.at 
 const found = p => row(p, [short(p.at), p.changed && `. Changed ${day(p.changed)}`])
 const known = p => row(p, [short(p.place), `. ${p.how}`, p.when && `. Changed ${day(p.when)}`, p.looking && '. Only for looking', p.open && '. Open now'])
 
+/** Puts "See how Canon stood on itself" right after the row of Canon itself, if one of `places` is it. Says how many are then in sight, or null if it isn't there. */
+function besideCanon(rows, places, most) {
+  const i = places.indexOf(CANON)
+  if (i < 0) return null
+  rows.splice(i + 1, 0, exampleButton())
+  return i < most ? most + 1 : most
+}
+
 /** The first few, and a button for the others. */
 function few(all, most) {
   const box = h('div.items', all.slice(0, most))
@@ -86,9 +94,10 @@ export async function opening({ before, most = 3, noExample } = {}) {
   const fresh = h('div.new', { hidden: true }, h('label', { for: 'fresh' }, 'What is it called?'), h('div.own', name, make), h('small', 'A folder with this name is made in ', h('code', home || 'your own folder'), '. That costs nothing.'))
   const q = h('input', { id: 'place', placeholder: '/home/me/project, or NAME/PROJECT', autocapitalize: 'none', autocomplete: 'off', spellcheck: 'false', inputmode: 'url' }), go = h('button.btn', { press: press(() => q.value.trim() ? visit(q.value.trim()) : q.focus()) }, 'Open it')
   q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go.click() } }
+  const rows = [...near.map(found), ...known_.map(known)], inList = !before && !noExample && besideCanon(rows, [...near.map(n => n.at), ...known_.map(p => p.place)], most)
   return h('div.opening',
-    before ? [near.length ? h('section', h('h3', 'Nearby'), few(near.map(found), most)) : null, before] : [...near.map(found), ...known_.map(known)].length ? h('section', few([...near.map(found), ...known_.map(known)], most)) : null,
-    noExample ? null : h('div.items', exampleButton()),
+    before ? [near.length ? h('section', h('h3', 'Nearby'), few(near.map(found), most)) : null, before] : rows.length ? h('section', few(rows, inList || most)) : null,
+    noExample || inList ? null : h('div.items', exampleButton()),
     h('section', h('div.row', h('button.btn', { 'aria-expanded': 'false', press: b => { fresh.hidden = !fresh.hidden; b.setAttribute?.('aria-expanded', String(!fresh.hidden)); if (!fresh.hidden) name.focus() } }, 'Start something new'), h('button.btn', { press: choose }, 'Choose a folder…')), fresh, waits, folderBox),
     h('section', h('label', { for: 'place' }, 'Or type it: a folder on this computer, or the address of a project'), h('div.own', q, go), h('small', 'What is opened by its address is only for looking.')))
 }
@@ -99,7 +108,8 @@ export const projects = {
     const all = list(await ask('projects')), mine = p => p.place === S.project.place
     const off = p => press(async () => { if (await agree({ title: `Take ${p.name} off the list?`, says: ['Nothing is deleted. It comes back when somebody opens it again.'], yes: 'Take it off' })) { await act('forget', { place: p.place }); renew(true) } })
     const line = p => h('div.folder', mine(p) ? h('button.item.place', { press: close }, h('span', h('b', p.name), h('small', short(p.place), `. ${p.how}`, '. You are looking at it now'))) : known(p), h('button.btn', { 'aria-label': `Take ${p.name} off the list`, press: off(p) }, 'Take off'))
-    return opening({ before: all.length ? h('section', h('h3', 'Opened before'), few([...all].sort((a, b) => !!b.open - !!a.open || ((a.when ?? '') < (b.when ?? '') ? 1 : -1)).map(line), 8)) : h('p', 'Nothing was opened before.') })
+    const sorted = [...all].sort((a, b) => !!b.open - !!a.open || ((a.when ?? '') < (b.when ?? '') ? 1 : -1)), lines = sorted.map(line), inList = besideCanon(lines, sorted.map(p => p.place), 8)
+    return opening({ noExample: !!inList, before: all.length ? h('section', h('h3', 'Opened before'), few(lines, inList || 8)) : h('p', 'Nothing was opened before.') })
   },
 }
 
