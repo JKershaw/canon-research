@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { find, current, service } from '../work/work.js'
 export { NUMBER } from '../work/util.js'
 import { keeper } from '../keeper/keeper.js'
+import { readOnly } from './readonly.js'
 
 /** Whether a program is still running. */
 export function isRunning(pid) {
@@ -43,14 +44,22 @@ export function placeOf(given) {
 
 export class Project {
   /** `reaches` is true for what may still be asked of an app from before an update: to wait for its work, and to end it. */
-  constructor({ place, branch, reaches }) { this.reaches = reaches; this.place = placeOf(place); this.branch = branch; this.local = path.isAbsolute(this.place) }
+  constructor({ place, branch, reaches, still }) { this.reaches = reaches; this.still = still; this.place = placeOf(place); this.branch = branch; this.local = path.isAbsolute(this.place) }
 
   async open() {
     let took = false
+    // What only looks changes nothing, also the first time a project is opened: no history, no list of projects.
+    // Without a home of the app yet, its Keeper has an empty one of its own for as long as this runs.
+    if (this.still) {
+      if (!fs.existsSync(home)) this.own = fs.mkdtempSync(path.join(os.tmpdir(), 'canon-look-'))
+      readOnly(...(this.own ? [this.own] : []))
+    }
     const at = { place: this.place, branch: this.branch, home }
-    this.app = this.reaches ? await find(at) : await current({ ...at, ended: () => { took = true } })
+    // What only looks, such as `canon review`, uses a running app as it is, and starts and ends none.
+    this.app = this.reaches || this.still ? await find(at) : await current({ ...at, ended: () => { took = true } })
     // What is only for looking is fetched each time that it is opened. If that can't be done, the status says so.
     if (this.app && !this.local) await this.app.do('fetch').catch(() => {})
+    if (!this.app && this.still) return this.alone()
     if (!this.app) {
       await this.alone()
       // If work is written down as going on and there is no app, that ended in the middle. Its start clears up.
@@ -62,7 +71,15 @@ export class Project {
   }
   /** Whether the app is there, perhaps another one than before. */
   async again() { const app = await find({ place: this.place, branch: this.branch, home }); if (app) this.app = app; return app }
-  async alone() { this.app = null; this.keeper = await keeper({ place: this.place, branch: this.branch, home, shelf }); return this }
+  async alone() {
+    this.app = null
+    try { this.keeper = await keeper({ place: this.place, branch: this.branch, home: this.own ?? home, shelf }) } catch (e) {
+      // The Keeper clears up what was left in the middle before it reads anything, and only looking can't.
+      if (e.code === 'EROFS' && this.still) throw new Refusal('failed', 'Something was left here by work that ended in the middle, and only looking doesn\'t clear it up.', `Open the project once, for example with \`canon status --in ${this.place}\`, and then review it again.`)
+      throw e
+    }
+    return this
+  }
   ask(name, input = {}) { return (this.app ?? this.keeper).ask(name, input) }
   do(name, input = {}) { return (this.app ?? this.keeper).do(name, input) }
 
@@ -125,7 +142,7 @@ export class Project {
     } finally { await one?.end(); fs.rmSync(temp, { recursive: true, force: true }) }
   }
 
-  async end() { await this.keeper?.end() }
+  async end() { try { await this.keeper?.end() } finally { if (this.own) fs.rmSync(this.own, { recursive: true, force: true }) } }
 }
 
 /** The rows of a page that are different, so that somebody sees the old words beside the new ones. */

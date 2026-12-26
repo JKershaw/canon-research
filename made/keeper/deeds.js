@@ -12,6 +12,7 @@ import { address } from './git.js'
 import { CANON, fromFolder, choose, placeOfPack, onLine, onDisk, ofProject } from './packs.js'
 import { edit } from './json.js'
 import * as work from './work.js'
+import { stamped } from './review.js'
 
 const file = (k, m, id) => path.join(k.root, m.base, id)
 const own = (k, ...p) => path.join(k.canon, ...p)
@@ -390,7 +391,7 @@ all.answer = async (k, { part: name, line, text, accept, mend, is, saw }, m) => 
   const more = accept !== undefined ? { accepted: String(accept).trim() } : mend ? { answer: false, mend: true } : { answer: is }
   if (accept !== undefined && (typeof accept !== 'string' || !accept.trim())) refuse('bad_input', 'A line is accepted with a reason.', 'Say why it is all right as it is.')
   if (is !== undefined && typeof is !== 'boolean') refuse('bad_input', 'An answer is true or false.', 'Give one of the two.')
-  const entry = answerEntry(m, part, l, more)
+  const entry = { ...answerEntry(m, part, l, more), ...(await stamped(k)) }
   if (saw) entry.saw = String(saw)
   const answers = { ...m.answers, [part.name]: [...(m.answers[part.name] ?? []), entry] }
   const decide = m.decide.map(i => (['open', 'later'].includes(i.state) && ['not_true', 'cannot_tell'].includes(i.kind) && i.about.length === 1 && about(i, l) ? { ...i, state: 'settled', answer: accept !== undefined ? 'accept' : mend ? 'build' : String(is) } : i))
@@ -498,8 +499,8 @@ all.decide = async (k, { number, answer, changes, fits, agreed }, m) => {
   const lines = (item.about ?? []).flatMap(a => { for (const [name, l] of m.lines) { const hit = l.find(l => l.page === a.page && l.text === a.line); if (hit && (name === '*' || m.parts.some(p => p.name === name))) return [{ part: partNamed(m, name), l: hit }] } return [] })
   if (does === 'use' && item.kind === 'round') { const r = await all.use(k, { round: item.round, agreed }, m); m = await k.model(); save(now); work.sweep(k, await k.model()); return { ...item, ...now, needs: null, used: r } }
   let same = false
-  const files = [], answers = structuredClone(m.answers)
-  const say = more => { for (const { part, l } of lines) (answers[part.name] ??= []).push(answerEntry(m, part, l, more)) }
+  const files = [], answers = structuredClone(m.answers), rev = await stamped(k)
+  const say = more => { for (const { part, l } of lines) (answers[part.name] ??= []).push({ ...answerEntry(m, part, l, more), ...rev }) }
   if (does === 'right') say({ answer: true })
   if (does === 'accept') say({ accepted: chosen.text })
   if (does === 'build') say({ answer: false, mend: true })

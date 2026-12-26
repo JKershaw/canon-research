@@ -52,7 +52,10 @@ function inputOf(text) {
   return value
 }
 
-export function server({ service, word, window, picture, olderWindows }) {
+/** What a copy to show at /example/ may reach: only its own files, so that it can neither ask nor do anything, also with a word that lies in the same browser. */
+const exampleGuards = host => { const at = `${inWebContainer() ? 'https' : 'http'}://${host}/example/`; return { 'Content-Security-Policy': `default-src 'none'; script-src ${at} 'unsafe-inline'; style-src ${at} 'unsafe-inline'; img-src ${at} data: blob:; font-src ${at}; connect-src ${at}; manifest-src ${at}; base-uri 'none'; form-action 'none'` } }
+
+export function server({ service, word, window, picture, olderWindows, example }) {
   const listeners = new Set()
   let lastSeen = Date.now()
   const right = given => { const [is, was] = [Buffer.from(String(given ?? '')), Buffer.from(word())]; return is.length === was.length && timingSafeEqual(is, was) }
@@ -67,6 +70,11 @@ export function server({ service, word, window, picture, olderWindows }) {
     const url = new URL(request.url, 'http://localhost')
     const way = decodeURIComponent(url.pathname)
     const [, kind, name] = /^\/(ask|do|news|light|seen)(?:\/(.*))?$/.exec(way) ?? []
+    // The copy to show that came with the package needs no word: it holds only what is public.
+    if (example && (way === '/example' || way.startsWith('/example/'))) {
+      if (way === '/example') return void response.writeHead(302, { Location: '/example/' }).end()
+      return serveFile(request, response, await fs.realpath(example), way.slice('/example'.length), { ...guards, ...exampleGuards(String(request.headers.host).toLowerCase()) })
+    }
     if (!kind) {
       const root = roots.find(one => one.name && (way === `/${one.name}` || way.startsWith(`/${one.name}/`)))
       if (root && way === `/${root.name}`) return void response.writeHead(302, { Location: `/${root.name}/` }).end()

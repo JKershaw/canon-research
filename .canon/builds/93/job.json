@@ -1,0 +1,22 @@
+{
+  "number": 93,
+  "kind": "sort",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-25T23:42:40.408Z",
+  "ended": "2026-12-25T23:43:06.458Z",
+  "state": "stopped",
+  "why": "Harbour has confirmed that it stopped, at 2026-12-25T23:43:07.043Z, after the app had said that Stop was only asked for. Whatever came back from it is not used, and what was in use stays.",
+  "cost": null,
+  "dollars": 2,
+  "minutes": 10,
+  "harbour": {
+    "job": null,
+    "dispatch_id": null,
+    "spool": null,
+    "refused": [],
+    "stop": "confirmed",
+    "confirmed": "2026-12-25T23:43:07.043Z"
+  }
+}

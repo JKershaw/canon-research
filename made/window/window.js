@@ -541,7 +541,7 @@ export function setView(to) {
   if (to === S.view || !S.project || S.starting) return
   if (S.tour) endTour()
   const benched = S.show === 'bench', lit = S.light && atPage() && !S.show, at = to === 'plain' ? (isHome() ? '' : S.line != null ? S.at : S.page) : S.at
-  if (benched || ['pages', 'find', 'say'].includes(S.show) || (S.show === 'edit' && to === 'picture')) { S.show = null; S.arg = null; S.depth = 0 }
+  if (benched || ['pages', 'review', 'find', 'say'].includes(S.show) || (S.show === 'edit' && to === 'picture')) { S.show = null; S.arg = null; S.depth = 0 }
   if (S.lit) { S.lit = null; P?.show() }
   formAt(null); keepPlace(); S.view = to; S.at = at; S.light = to === 'picture' && benched
   if (to === 'plain' && lit) { S.show = 'bench'; S.arg = { page: S.page }; S.depth = 1; S.from = at }
@@ -587,9 +587,11 @@ function described() {
   if (!begun) {
     begun = true
     const st = history.state, at = st?.at ?? new URLSearchParams(location.search).get('at') ?? ''
-    S.at = at; read(at); S.light = !!st?.light; S.show = views[st?.show] ? st.show : null; S.arg = S.show ? st.arg ?? null : null; S.depth = S.show ? st.depth || 0 : 0; S.from = st?.from; S.n = st?.n || 0
+    S.at = at; read(at); S.light = !!st?.light; S.show = views[st?.show] || ['pages', 'review'].includes(st?.show) ? st.show : null; S.arg = S.show ? st.arg ?? null : null; S.depth = S.show ? st.depth || 0 : 0; S.from = st?.from; S.n = st?.n || 0
     let kept = null; try { kept = localStorage.getItem(VIEW()) } catch {}
-    S.view = st?.view || kept || S.project.view || (S.copy ? 'picture' : 'plain'); if (plainView()) S.light = false
+    S.view = st?.view || kept || S.project.view || 'plain'; if (plainView()) S.light = false
+    // Every project that has a description opens on Review in the plain view, a copy as well, whichever view was used last.
+    if (!st && !at) { S.view = 'plain'; S.show = 'review'; S.arg = null; S.depth = 0; S.from = ''; S.light = false }
     layout(); viewed(); putPlace(st?.y ?? null)
     if (S.light) glow()
     if (at && !plainView()) { expect = at; P.go(at) }

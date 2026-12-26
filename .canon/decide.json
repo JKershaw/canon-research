@@ -4155,11 +4155,12 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": null,
     "part": "keeper",
-    "asked": "How the next step words a mend that is due"
+    "asked": "How the next step words a mend that is due",
+    "aside": true
   },
   {
     "number": 122,
@@ -4185,11 +4186,12 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": null,
     "part": "work",
-    "asked": "How soon a later stop.confirmed is noticed"
+    "asked": "How soon a later stop.confirmed is noticed",
+    "aside": true
   },
   {
     "number": 123,
@@ -4215,11 +4217,12 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": null,
     "part": "window",
-    "asked": "Where the Not this dispatch button stands"
+    "asked": "Where the Not this dispatch button stands",
+    "aside": true
   },
   {
     "number": 124,
@@ -4245,10 +4248,2320 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": null,
     "part": "command",
     "asked": "The version marker of this build"
+  },
+  {
+    "number": 125,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "**What a driver must return.** `result/answer.json`, written last, is `{ job, dispatch_id, manifest_sha256, files, result, cost, is_error }`: `job` is the folder's name, `dispatch_id` the one in `dispatch.json`, `manifest_sha256` the SHA-256 of `manifest.json` as it lies in the spool, byte for byte, and `files` a list of `{ path, sha256 }` with every file that the driver put into `result/` but `answer.json`, each under `made/`, `lines.json` or `tries/`. `cost` is a number or `null`. A driver of an earlier version that leaves out `manifest_sha256` or `files` is refused, and the app says which is missing. The app doesn't loosen this for old drivers."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"**What a driver must return.** `result/answer.json`, written last, is `{ job, dispatch_id, manifest_sha256, files, result, cost, is_error }`: `job` is the folder's name, `dispatch_id` the one in `dispatch.json`, `manifest_sha256` the SHA-256 of `manifest.json` as it lies in the spool, byte for byte, and `files` a list of `{ path, sha256 }` with every file that the driver put into `result/` but `answer.json`, each under `made/`, `lines.json` or `tries/`. `cost` is a number or `null`. A driver of an earlier version that leaves out `manifest_sha256` or `files` is refused, and the app says which is missing. The app doesn't loosen this for old drivers.\"",
+    "seen": "Relay side is as the line says: after a pretend dispatch finished, result/answer.json was written last (mtime after lines.json and tries/*) as {job:'job-aaaa1111', dispatch_id:'d1-d8b511' (= dispatch.json), manifest_sha256 = `shasum -a 256 manifest.json` byte for byte (613e09…), files:[lines.json, tries/answers.jsonl, tries/ok4mb.bin] each with the right sha256, all under lines.json/tries/, answer.json not listed, cost:0.42 (number), is_error:false}; left out node_modules/, tmp/ and a 6 MB file into left-out.json. Can't tell the rest: that the app refuses an earlier driver's answer lacking manifest_sha256 or files and names which is missing. The app won't make or take in a Harbour job inside this checker folder: `canon build --yes --no-wait` with workers build/check kind harbour prints 'This is the folder of an AI that is at work already, and no other is started from here. To try something here, name a pretend one with `--worker FILE`' and --worker makes it a command worker, not harbour. So there is no app-side job to hand an old-style answer to.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 126,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "Stop writes `stop.requested`, also when the answer has come already or the app was started again since, so that it reaches the driver. That is so as well while the app starts what came back or runs the project's tests with it: then it isn't put in use, whatever the tests say, what was in use stays, and the tests count as not run, and not as ended with something. The app says that Stop is confirmed only when the driver has written `stop.confirmed`, also after it was started again, and until then it says that Stop was asked for and not that somebody stopped it. A `stop.confirmed` that comes later counts all the same: also after the app has stopped waiting for it, after the job has ended, or after the app was started again. From then on the job's record, `canon wait`, the status, the window and `outcome.json` say that Harbour has confirmed it, and when. A result that comes for a job that was stopped, or that names another job, is never used."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"Stop writes `stop.requested`, also when the answer has come already or the app was started again since, so that it reaches the driver. That is so as well while the app starts what came back or runs the project's tests with it: then it isn't put in use, whatever the tests say, what was in use stays, and the tests count as not run, and not as ended with something. The app says that Stop is confirmed only when the driver has written `stop.confirmed`, also after it was started again, and until then it says that Stop was asked for and not that somebody stopped it. A `stop.confirmed` that comes later counts all the same: also after the app has stopped waiting for it, after the job has ended, or after the app was started again. From then on the job's record, `canon wait`, the status, the window and `outcome.json` say that Harbour has confirmed it, and when. A result that comes for a job that was stopped, or that names another job, is never used.\"",
+    "seen": "Relay side seen: stop.requested on a running (taken) dispatch -> work/STOP written, one POST dispatch {abort:true, abortTo:'dX-lost'} with X-Harbour-Intent: write, then stop.confirmed {dispatch_id, cancelled:true, at}; two relays at once -> the second said 'another relay is at this job just now' and only one cancel went out; Stop on an ended dispatch -> nothing cancelled, stop.confirmed {ended:true, status:'done', finished}. What stopped me from the rest: everything else in the line is the app's own side (writing stop.requested after the answer came or after a restart, during starting/tests, saying 'asked' vs 'confirmed', a later stop.confirmed, the job record, `canon wait`, status, window, outcome.json). The app starts no Harbour job from inside this folder ('This is the folder of an AI that is at work already, and no other is started from here.', because of .canon-worker) and --worker only allows a command worker, so no app-made Harbour job exists here to Stop or to watch.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 127,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "**A result is never used that is stale or for something else.** A dispatch, a receipt or an answer that names another dispatch or another job brings nothing back, and the relay says so. If the app has decided about the job already, because its time was up or it was stopped, before the result was brought back, the relay doesn't bring it back, and writes `late.json`: when the worker finished, when the app decided, and that nothing of it was used. If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit."
+      }
+    ],
+    "text": "This line isn't true: \"**A result is never used that is stale or for something else.** A dispatch, a receipt or an answer that names another dispatch or another job brings nothing back, and the relay says so. If the app has decided about the job already, because its time was up or it was stopped, before the result was brought back, the relay doesn't bring it back, and writes `late.json`: when the worker finished, when the app decided, and that nothing of it was used. If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit.\"",
+    "seen": "Pretend Harbour (node http on 127.0.0.1) + spool jobs in the app's own format, relay run with HOME/CANON_HOME/CANON_HARBOUR_SPOOL in tries/tmp. Most of it holds: a dispatch whose GET names another clientId (job-bbbb2222) -> 'The dispatch d4-… belongs to canon-checker-job-zzzz9999, not to this job. Nothing was brought back.', exit 1; a receipt naming another dispatch (job-cccc3333) -> 'Harbour's receipt … names the dispatch d1-…, and this job is linked to d5-…. Nothing was brought back.'; a result/answer.json naming another job -> nothing put in, 'look at it by hand'; outcome.json 'timed out' with the worker finished 10 min ago, before the limit (job-eeee5555) -> late.json {worker_finished, app_decided, limit, used:false, again:true, 'lost because it was collected too late… asked for again'}; worker finished after the limit (job-gggg7777) -> late.json with again:false and only 'nothing of it was used'; manifest and limit unchanged. But for a stopped job the relay says the work was lost because it was collected too late even when it wasn't: (1) job-ffff6666, stop.requested at 19:52:01, worker finished 19:53:01 (after the Stop): late.json says 'The worker finished before the app's limit, and this was lost because it was collected too late. The work has to be asked for again.' (2) job-iiii9999, still running (taken, no DONE.json), stop.requested 19:53:27, relay cancelled it -> late.json worker_finished 19:53:28.063 (the cancel time, after app_decided 19:53:27), again:true and the same 'collected too late' text, and `canon relay --report` says 'needs you: ask for the work again: it was collected too late'. A worker that was cancelled or finished after the Stop was not 'collected too late'. Seen twice, on two jobs.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 128,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "Each line there is `{ ref, part, number, page, text, firm, answer, by, when, saw }`. `ref` is `PART:NUMBER`, as `canon answer` takes it. A line that nobody tried has `answer`, `by`, `when` and `saw` as `null`, and `why` says that there is no evidence yet."
+      }
+    ],
+    "text": "The pages don't say it: How is `answer` written, since untried lines have it as null? The builder chose: As a word: \"yes\", \"no\", \"unclear\" or \"accepted\"; null only when nobody tried it.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "How is `answer` written, since untried lines have it as null?",
+    "aside": true
+  },
+  {
+    "number": 129,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "Each line there is `{ ref, part, number, page, text, firm, answer, by, when, saw }`. `ref` is `PART:NUMBER`, as `canon answer` takes it. A line that nobody tried has `answer`, `by`, `when` and `saw` as `null`, and `why` says that there is no evidence yet."
+      }
+    ],
+    "text": "The pages don't say it: What is the PART of a line about the whole? The builder chose: The project's name, as `canon answer` takes it (for example `Canon:3`).",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What is the PART of a line about the whole?",
+    "aside": true
+  },
+  {
+    "number": 130,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`snapshot` is `{ id, taken, revision, dirty, app }`. `revision` is the full git commit of the project folder, or `null` if it isn't in git. `dirty` is true if there are changes that aren't committed, and `null` without git. `app` is the version of Canon that took it, as `canon --version` prints it. `taken` is the time. `id` is the SHA-256 of everything else in the object, written as JSON with `id` left out, so that two copies of the same snapshot have the same `id`."
+      }
+    ],
+    "text": "The pages don't say it: What does the id hash? The builder chose: The whole review object as JSON.stringify gives it, with snapshot.id left out.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What does the id hash?",
+    "aside": true
+  },
+  {
+    "number": 131,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`spend` is `{ reported, left, limit }`. `reported` is what the workers said it cost, in dollars, `left` what may still be spent according to `canon budget`, and `limit` is `\"none\"` if no budget is set. Neither is an amount charged to anyone, and the screen says so."
+      }
+    ],
+    "text": "The pages don't say it: What is `limit` when a budget is set? The service doesn't give the amount that was set. The builder chose: \"budget\", and `left` is what is left of it; \"none\" without one. `reported` is 0 when nothing was reported.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What is `limit` when a budget is set? The service doesn't give the amount that was set.",
+    "aside": true
+  },
+  {
+    "number": 132,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`gaps` are the most consequential differences, at most five, as `ref`s into the lists above: firm lines that aren't true first, then other lines that aren't true, then those that nobody could tell, then stale firm lines, in the order of the parts in `canon.json`."
+      }
+    ],
+    "text": "The pages don't say it: Where does the whole come in the order of parts? The builder chose: First, as `canon status` lists it, then the parts in canon.json order.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Where does the whole come in the order of parts?",
+    "aside": true
+  },
+  {
+    "number": 133,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: What if a running app is there, or none? The builder chose: A running app is asked as it is; otherwise a Keeper alone. Review never starts or ends the app.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What if a running app is there, or none?",
+    "aside": true
+  },
+  {
+    "number": 134,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "**A result is never used that is stale or for something else.** A dispatch, a receipt or an answer that names another dispatch or another job brings nothing back, and the relay says so. If the app has decided about the job already, because its time was up or it was stopped, before the result was brought back, the relay doesn't bring it back, and writes `late.json`: when the worker finished, when the app decided, and that nothing of it was used. If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit."
+      }
+    ],
+    "text": "When a job is stopped, the relay's late note says the work was 'lost because it was collected too late' and must be asked for again, and the report puts it under 'needs you'. That is wrong: it was stopped, nobody was too late. For a worker the relay cancelled itself, the cancel time is even written as the time the worker 'finished'. The page only describes the time-up case and doesn't say what a Stop gets, so the page needs a line for it (the checker is right).",
+    "seen": "Pretend Harbour (node http on 127.0.0.1) + spool jobs in the app's own format, relay run with HOME/CANON_HOME/CANON_HARBOUR_SPOOL in tries/tmp. Most of it holds: a dispatch whose GET names another clientId (job-bbbb2222) -> 'The dispatch d4-… belongs to canon-checker-job-zzzz9999, not to this job. Nothing was brought back.', exit 1; a receipt naming another dispatch (job-cccc3333) -> 'Harbour's receipt … names the dispatch d1-…, and this job is linked to d5-…. Nothing was brought back.'; a result/answer.json naming another job -> nothing put in, 'look at it by hand'; outcome.json 'timed out' with the worker finished 10 min ago, before the limit (job-eeee5555) -> late.json {worker_finished, app_decided, limit, used:false, again:true, 'lost because it was collected too late… asked for again'}; worker finished after the limit (job-gggg7777) -> late.json with again:false and only 'nothing of it was used'; manifest and limit unchanged. But for a stopped job the relay says the work was lost because it was collected too late even when it wasn't: (1) job-ffff6666, stop.requested at 19:52:01, worker finished 19:53:01 (after the Stop): late.json says 'The worker finished before the app's limit, and this was lost because it was collected too late. The work has to be asked for again.' (2) job-iiii9999, still running (taken, no DONE.json), stop.requested 19:53:27, relay cancelled it -> late.json worker_finished 19:53:28.063 (the cancel time, after app_decided 19:53:27), again:true and the same 'collected too late' text, and `canon relay --report` says 'needs you: ask for the work again: it was collected too late'. A worker that was cancelled or finished after the Stop was not 'collected too late'. Seen twice, on two jobs.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "A stopped job's late note says only that it was stopped, and when; never 'collected too late' and never 'ask again'. A cancelled worker gets no 'finished' time.",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/workers.md",
+            "old": " If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit.",
+            "new": "\n- If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit.\n- If the job was stopped, `late.json` says that it was stopped and when, and never that it was collected too late or that the work has to be asked for again. `canon relay --report` shows such a job as stopped, not as something that needs the owner.\n- `late.json` names as the time the worker finished only a time when the worker itself ended. A worker that the relay cancelled has no such time, and `late.json` says that it was cancelled, and when."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Same, but if the worker had already finished before the Stop, the note says its work was there and unused and offers to ask for it again.",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/workers.md",
+            "old": " If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit.",
+            "new": "\n- If the worker finished before the app's limit, it says that this was lost because it was collected too late, and that the work has to be asked for again. It never moves a limit.\n- If the job was stopped, `late.json` says that it was stopped and when. If the worker had finished before the Stop, it says as well that its work was there and was not used, and offers to ask for it again; otherwise it says nothing about asking again."
+          }
+        ]
+      },
+      {
+        "letter": "c",
+        "text": "Leave it as it is: a stopped job is reported like a late one.",
+        "does": "accept"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": 73
+  },
+  {
+    "number": 135,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/work/workers.md",
+        "line": "**What a driver must return.** `result/answer.json`, written last, is `{ job, dispatch_id, manifest_sha256, files, result, cost, is_error }`: `job` is the folder's name, `dispatch_id` the one in `dispatch.json`, `manifest_sha256` the SHA-256 of `manifest.json` as it lies in the spool, byte for byte, and `files` a list of `{ path, sha256 }` with every file that the driver put into `result/` but `answer.json`, each under `made/`, `lines.json` or `tries/`. `cost` is a number or `null`. A driver of an earlier version that leaves out `manifest_sha256` or `files` is refused, and the app says which is missing. The app doesn't loosen this for old drivers."
+      },
+      {
+        "page": "app/work/workers.md",
+        "line": "Stop writes `stop.requested`, also when the answer has come already or the app was started again since, so that it reaches the driver. That is so as well while the app starts what came back or runs the project's tests with it: then it isn't put in use, whatever the tests say, what was in use stays, and the tests count as not run, and not as ended with something. The app says that Stop is confirmed only when the driver has written `stop.confirmed`, also after it was started again, and until then it says that Stop was asked for and not that somebody stopped it. A `stop.confirmed` that comes later counts all the same: also after the app has stopped waiting for it, after the job has ended, or after the app was started again. From then on the job's record, `canon wait`, the status, the window and `outcome.json` say that Harbour has confirmed it, and when. A result that comes for a job that was stopped, or that names another job, is never used."
+      },
+      {
+        "page": "app/work/workers.md",
+        "line": "In every worker's folder lies a file `.canon-worker`, and the environment has `CANON_WORKER=1`. With either of them, the app starts no worker. The only exception is a command given with `--worker` that is a file in that same folder, so that whoever builds or tries this app can use a pretend one."
+      }
+    ],
+    "text": "Nobody could test the app's own side of Harbour jobs (refusing an old-style answer, what Stop shows before and after Harbour confirms it, outcome.json), because a checker's folder may only use a pretend plain command worker, not a pretend Harbour job. The relay's side was tried and holds. Both 'nobody could tell' lines have this one cause.",
+    "seen": "Relay side is as the line says: after a pretend dispatch finished, result/answer.json was written last (mtime after lines.json and tries/*) as {job:'job-aaaa1111', dispatch_id:'d1-d8b511' (= dispatch.json), manifest_sha256 = `shasum -a 256 manifest.json` byte for byte (613e09…), files:[lines.json, tries/answers.jsonl, tries/ok4mb.bin] each with the right sha256, all under lines.json/tries/, answer.json not listed, cost:0.42 (number), is_error:false}; left out node_modules/, tmp/ and a 6 MB file into left-out.json. Can't tell the rest: that the app refuses an earlier driver's answer lacking manifest_sha256 or files and names which is missing. The app won't make or take in a Harbour job inside this checker folder: `canon build --yes --no-wait` with workers build/check kind harbour prints 'This is the folder of an AI that is at work already, and no other is started from here. To try something here, name a pretend one with `--worker FILE`' and --worker makes it a command worker, not harbour. So there is no app-side job to hand an old-style answer to.\nRelay side seen: stop.requested on a running (taken) dispatch -> work/STOP written, one POST dispatch {abort:true, abortTo:'dX-lost'} with X-Harbour-Intent: write, then stop.confirmed {dispatch_id, cancelled:true, at}; two relays at once -> the second said 'another relay is at this job just now' and only one cancel went out; Stop on an ended dispatch -> nothing cancelled, stop.confirmed {ended:true, status:'done', finished}. What stopped me from the rest: everything else in the line is the app's own side (writing stop.requested after the answer came or after a restart, during starting/tests, saying 'asked' vs 'confirmed', a later stop.confirmed, the job record, `canon wait`, status, window, outcome.json). The app starts no Harbour job from inside this folder ('This is the folder of an AI that is at work already, and no other is started from here.', because of .canon-worker) and --worker only allows a command worker, so no app-made Harbour job exists here to Stop or to watch.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Let a checker make a pretend Harbour job inside its own folder, with a pretend relay, never a real Harbour, so these lines can be tried.",
+        "does": "change",
+        "changes": [
+          {
+            "page": "app/work/workers.md",
+            "old": " The only exception is a command given with `--worker` that is a file in that same folder, so that whoever builds or tries this app can use a pretend one.",
+            "new": "\nThe only exception is a command given with `--worker` that is a file in that same folder, so that whoever builds or tries this app can use a pretend one.\n- `--worker FILE --kind harbour` makes a Harbour job in a spool inside that folder, with that file as a pretend relay, so that the app's side of Harbour (refusing an old answer, Stop, `stop.confirmed`, `outcome.json`) can be tried there too. It never reaches a real Harbour from such a folder."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "Keep the rule; these lines are only tried by the owner on their own computer with the real relay.",
+        "does": "accept"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": 73
+  },
+  {
+    "number": 136,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`versions` is `{ working, proposed }`. `working` is the revision of the last commit. `proposed` lists the pages that have changed since that commit, as `[{ page }]`, which is empty when there are none."
+      }
+    ],
+    "text": "This line isn't true: \"`versions` is `{ working, proposed }`. `working` is the revision of the last commit. `proposed` lists the pages that have changed since that commit, as `[{ page }]`, which is empty when there are none.\"",
+    "seen": "working = HEAD and proposed listed modified pages ([{page:'sign.md'},{page:'timer.md'}]), a new untracked page ([{page:'extra.md'}]) and a renamed one, and was [] right after a commit. But after deleting a committed page (`rm canon/sign.md`, git status ' D canon/sign.md', tried twice, also with `git rm`), proposed stayed [] although dirty was true: a page that changed (was removed) since the commit is not listed.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 137,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "Every number on the page is a link to the list of the lines behind it, and every gap to its line. Each line shows its words, its state as a word, who tried it, when, and what was seen, or that it wasn't tried and there is no evidence."
+      }
+    ],
+    "text": "This line isn't true: \"Every number on the page is a link to the list of the lines behind it, and every gap to its line. Each line shows its words, its state as a word, who tried it, when, and what was seen, or that it wasn't tried and there is no evidence.\"",
+    "seen": "The five counts (e.g. '2 fail') are links to #works/#fails/... and opened that list in Chrome; each gap links to #line-REF and that line; every line shows its words, state word, 'Tried by person, 2026-12-25 19:58:29. Seen: says DONE' or 'Nobody has tried it yet, so there is no evidence.' But the page also prints '11 lines in all.' (and '13 lines in all.' in another project) as plain text, not a link to any list of lines, so not every number is a link. (The counts in the list headings like 'Fail: 2' are not links either, though they are the lists themselves.)",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 138,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "Every number on the page is a link to the list of the lines behind it, and every gap to its line. Each line shows its words, its state as a word, who tried it, when, and what was seen, or that it wasn't tried and there is no evidence."
+      }
+    ],
+    "text": "The pages don't say it: Which numbers have lines behind them, and where does the total lead? The builder chose: The total links to #lines, all five lists together, which opens them all; each count, also in the list headings, links to its list; a line's ref and number link to that line. The revision, times, the version and money stay text: no lines are behind them.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Which numbers have lines behind them, and where does the total lead?"
+  },
+  {
+    "number": 139,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`canon review` changes nothing in the project and starts no work. It needs no running app and no network."
+      }
+    ],
+    "text": "The pages don't say it: The Keeper writes history and the list of projects whenever a project is opened. How can review open one without that? The builder chose: While review runs, its process can't write to the disk at all, except the --page file; the Keeper goes on as on a read-only disk. So a first review also doesn't put the project on the list of projects, and a project with something left in .canon/tmp by work that ended in the middle is refused, with `canon status` named to clear it up first.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "The Keeper writes history and the list of projects whenever a project is opened. How can review open one without that?"
+  },
+  {
+    "number": 140,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`versions` is `{ working, proposed }`. `working` is the revision of the last commit. `proposed` lists the pages that have changed since that commit, as `[{ page }]`, which is empty when there are none."
+      }
+    ],
+    "text": "The pages don't say it: Is a removed or renamed page one that has changed? The builder chose: Yes: a removed page is listed by the name it had, and a renamed one under both names.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Is a removed or renamed page one that has changed?"
+  },
+  {
+    "number": 141,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: Where `by` of what superseded it goes, since `by` is already who answered The builder chose: `superseded` is false or `{ by: SOURCE }`, such as `{ by: \"check 5\" }`",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Where `by` of what superseded it goes, since `by` is already who answered"
+  },
+  {
+    "number": 142,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "Two observations that aren't superseded and that disagree, one that it works and one that it doesn't or that nobody could tell, make the line `conflicting`, whichever of them came last. Being newer doesn't make an answer win. An acceptance is a decision and not an observation that disagrees. (U2)"
+      }
+    ],
+    "text": "The pages don't say it: Which observations count for conflicting, and whether a stale line can be conflicting The builder chose: Only those about the build in use (for the whole, all that aren't superseded). A stale line stays stale, as in status.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which observations count for conflicting, and whether a stale line can be conflicting"
+  },
+  {
+    "number": 143,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "The sorter is asked for these three with each thing it puts to the owner, as [What to say](../../process/messages.md) says, and `decide.json` keeps them beside the thing. A thing that has none, also one from before, still shows its question and answers. (S3)"
+      }
+    ],
+    "text": "The pages don't say it: What the fields are called in decide.json, where `reason` already means the owner's reason for accepting The builder chose: `recommended`, `because` and `continues`. A recommended letter that isn't one of the answers is kept as null",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What the fields are called in decide.json, where `reason` already means the owner's reason for accepting"
+  },
+  {
+    "number": 144,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`gaps` are the most consequential differences, at most five, as `ref`s: firm lines that aren't true first, then other lines that aren't true, then conflicting lines, then those that nobody could tell, then stale firm lines that were last seen failing, then other stale firm lines, each in the order of the parts in `canon.json`. (S1, U4)"
+      }
+    ],
+    "text": "The pages don't say it: Where the whole goes among the parts The builder chose: First, before the parts, as in status",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Where the whole goes among the parts"
+  },
+  {
+    "number": 145,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, label }`. `snapshot` is the `id` of the snapshot that belongs to that side, or `null`. `built` is false for a description that nothing has been built from yet, and its `label` then says so: \"Proposed, not built yet, so nothing can be known about how it behaves.\" (S2, D2)"
+      }
+    ],
+    "text": "The pages don't say it: When a side counts as built The builder chose: When no part is never built or changed since its build. A saved snapshot counts as built if any line in it was tried",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "When a side counts as built"
+  },
+  {
+    "number": 146,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`compare` is asked with `{ from, to }`, and changes nothing. Each side is `agreed`, the pages as they are in the last commit, `proposed`, the pages as they are in the folder now, a git revision of the project, or a snapshot that `review` gave, as an object. Without them `from` is `agreed` and `to` is `proposed`. (S2, D2)"
+      }
+    ],
+    "text": "The pages don't say it: What `agreed` is in a project without git The builder chose: An empty side whose label says there is no agreed version. A revision is refused as not_found",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What `agreed` is in a project without git"
+  },
+  {
+    "number": 147,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "Every answer that was ever given to a line with these words is kept, the old ones too, and a new answer never replaces an old one in the record. (U2, U3)"
+      }
+    ],
+    "text": "The pages don't say it: What happens to the owner's carried answer that a sorter says no longer holds, which used to be deleted The builder chose: It stays in answers.json with `dropped: SORT NUMBER`, counts no more, and shows as superseded by that sort",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What happens to the owner's carried answer that a sorter says no longer holds, which used to be deleted"
+  },
+  {
+    "number": 148,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "It is what the window opens with. [The picture](../picture.md) shows the same project from above, for looking around and for seeing where something is missing. One switch at the top, **Plain** and **Picture**, stands in the same place in both. It keeps the place: whoever reads a page and switches is at that page in the picture, and the other way round. The app remembers for each project which of them was used last, and still opens every project that has a description on Review. (S1) A [copy to show](copy.md) opens with Review in the plain view as well, and the picture is one press away."
+      }
+    ],
+    "text": "The pages don't say it: What does \"opens\" mean when somebody reloads, goes back, or follows an address with a place in it? The builder chose: Only a fresh load without a place (?at=) and without a history entry opens on Review in the plain view. A reload, Back, or an address to a page keeps that place and view.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "What does \"opens\" mean when somebody reloads, goes back, or follows an address with a place in it?"
+  },
+  {
+    "number": 149,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "The total or list that somebody opened stays open when they look elsewhere and come back, and after the window was closed and opened again. (O5)"
+      }
+    ],
+    "text": "The pages don't say it: Where is it kept, and for whom? The builder chose: In this browser's localStorage, for each project (or each copy's address), together with the comparison that was chosen.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "Where is it kept, and for whom?"
+  },
+  {
+    "number": 150,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "Then **Compare**, which puts two versions side by side: the agreed description, the proposed one, an earlier revision from [what has changed](../keeper/projects.md#what-has-changed), or, in a copy, the side that it was made with. It shows what each side is, its revision and snapshot, how many lines were added, removed, edited and are unchanged, the lines themselves with their old and new words, what behaves or is known differently, the disagreements and what is unknown. A side that isn't built says that it is a proposal without a build. Neither side is replaced. (S2, D2, E2)"
+      }
+    ],
+    "text": "The pages don't say it: Is it compared at once, and are unchanged lines listed? The builder chose: It starts as agreed to proposed and asks only when Compare is pressed (and again on opening, if it was open). Unchanged lines are counted, not listed.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "Is it compared at once, and are unchanged lines listed?"
+  },
+  {
+    "number": 151,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "When the app came with an example, which is a [copy to show](window/copy.md) of Canon on itself at `/example/`, this start, the empty folder and the list of projects beside \"Canon itself\" have **See how Canon stood on itself**, with the day and revision of that example. It opens the example, which is for looking only, needs no network and starts nothing. (S1, O5, O1)"
+      }
+    ],
+    "text": "The pages don't say it: How does the window know there is an example, and where does it open? The builder chose: It is there when /example/project.json can be fetched from the same address. It opens /example/ in the same tab, and shows the copy's day and the first 12 characters of its snapshot's revision.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "How does the window know there is an example, and where does it open?"
+  },
+  {
+    "number": 152,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "Nothing in a copy can start, stop or refuse work, or change anything: no **Build**, **Check**, **Stop**, **Edit** or answer to a decision is shown, and the work that was going on when it was made isn't shown as going on. (O1)"
+      }
+    ],
+    "text": "The pages don't say it: Is the work that was going on shown at all? The builder chose: Not as going on anywhere. Review says only how many jobs were going on when the copy was made, and that nothing goes on in a copy.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "Is the work that was going on shown at all?"
+  },
+  {
+    "number": 153,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "Nothing in a copy can start, stop or refuse work, or change anything: no **Build**, **Check**, **Stop**, **Edit** or answer to a decision is shown, and the work that was going on when it was made isn't shown as going on. (O1)"
+      }
+    ],
+    "text": "The pages don't say it: How does a copy not show the work that was going on? The builder chose: `status.working` and `review.working` are empty, and jobs that were still waiting or running are left out of `jobs` and `job` altogether, instead of being given a state they never had.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "How does a copy not show the work that was going on?"
+  },
+  {
+    "number": 154,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: The copy's `review` differs from the live one (no work going on, no paths). Which `id` does it carry? The builder chose: The id is made again from what the copy holds, the Keeper's way (SHA-256 of the JSON without `id` and `taken`), so the same id still means the same content. With no work going on and no paths in it, it equals the live id.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "The copy's `review` differs from the live one (no work going on, no paths). Which `id` does it carry?"
+  },
+  {
+    "number": 155,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "It leaves out the workers' commands, the messages to them, the paths on this computer, who made a change, and for a Harbour job its job, dispatch and spool, so that a copy names no dispatch. That a job was done by Harbour stays. (O1, O3) Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them."
+      }
+    ],
+    "text": "The pages don't say it: What stays of a Harbour job, and what about its IDs in other texts? The builder chose: The job keeps `worker` and `harbour: { stop }`; its job ID, dispatch ID, refused dispatches and spool are taken out, and wherever they stand in another text (a why, an answer, what has happened) they are written as `…`. The window then calls it 'Harbour, not linked to a dispatch yet', which is the window's wording.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "What stays of a Harbour job, and what about its IDs in other texts?"
+  },
+  {
+    "number": 156,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/service.md",
+        "line": "`share`: `{ folder, [agreed], [compare] }`: Writes a [copy to show](window/copy.md). `compare` is the side that the copy's comparison starts from, as in `compare`, and is `agreed` without it"
+      }
+    ],
+    "text": "The pages don't say it: What if `compare` names a side that doesn't exist? The builder chose: `share` is refused with the Keeper's refusal (such as `not_found` 'There is no revision nope here.') and writes nothing.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "What if `compare` names a side that doesn't exist?"
+  },
+  {
+    "number": 157,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": "`node work/app.js` serves the folders `window/`, `picture/` and `workbench/` that lie beside it, and `example/` at `/example/` if the package has one. That folder is a [copy to show](window/copy.md) and holds only what is public, so it needs no secret word, and nothing there can ask or do anything. (S1, O1)"
+      }
+    ],
+    "text": "The pages don't say it: How is it made sure that nothing at /example/ can ask or do anything, when it has the app's own address? The builder chose: Everything under /example/ is sent with a Content-Security-Policy that lets it load and connect only to /example/ on that address, so its pages can't reach /ask, /do or /news, also with a word that lies in the same browser. `example/` counts only if it has an index.html, and it never goes into a copy that `share` writes.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "How is it made sure that nothing at /example/ can ask or do anything, when it has the app's own address?"
+  },
+  {
+    "number": 158,
+    "kind": "packs",
+    "about": [
+      {
+        "page": "app/work.md",
+        "line": null
+      }
+    ],
+    "text": "work was made with Background jobs, Storage and Building agent. Keep it like that?",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep it like that",
+        "does": "keep",
+        "changes": [
+          {
+            "page": "app/work.md",
+            "old": null,
+            "new": "Made with [Background jobs](../packs/background-jobs.md), [Storage](../packs/storage.md) and [Building agent](../packs/building-agent.md)."
+          }
+        ]
+      },
+      {
+        "letter": "b",
+        "text": "No, the next builder may choose again",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "packs": {
+      "work": [
+        "background-jobs",
+        "storage",
+        "building-agent"
+      ]
+    }
+  },
+  {
+    "number": 159,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`canon compare [FROM] [TO]` prints the answer of `compare` for these two sides: `agreed`, `proposed`, a git revision, or a FILE that `canon review --json` wrote. Without them it compares `agreed` with `proposed`. (S2, D2)"
+      }
+    ],
+    "text": "The pages don't say it: How is a FILE told apart from a git revision, and what file is taken? The builder chose: A name that is a file is read as that file, otherwise it is a revision. The file may be what `canon review --json` wrote, or a page of `canon review --page`, whose embedded snapshot is used. Anything else is refused with 1.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "How is a FILE told apart from a git revision, and what file is taken?"
+  },
+  {
+    "number": 160,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "It prints first what each side is, with its revision and its snapshot, and says of a side that isn't built that it is a proposal without a build. Then how many lines were added, removed, edited and are unchanged, the lines whose behaviour or evidence is different, the disagreements, and what is unknown. (S2, E2)"
+      }
+    ],
+    "text": "The pages don't say it: Does the terminal list every line that changed? The builder chose: After the counts it names the first 12 lines that were added, removed or edited, and says how many more there are; `--page FILE` has all of them.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "Does the terminal list every line that changed?"
+  },
+  {
+    "number": 161,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "`canon share FOLDER`: Writes a [copy to show](window/copy.md). `--compare FROM` chooses what its comparison starts from, such as the revision of the release before"
+      }
+    ],
+    "text": "The pages don't say it: What may FROM be for share? The builder chose: The same as for `canon compare`: agreed, proposed, a git revision, or a FILE that `canon review --json` wrote.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What may FROM be for share?"
+  },
+  {
+    "number": 162,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command.md",
+        "line": "`node pack.js FOLDER EXAMPLE` also puts the [copy to show](window/copy.md) in the folder `EXAMPLE` into the package as `example/`, unchanged. Canon's own package is made with `docs/demo`, Canon on itself, so that whoever installs it can look at a dated example that needs no network. Without `EXAMPLE` there is no `example/`, and nothing else changes. (S1, O5)"
+      }
+    ],
+    "text": "The pages don't say it: What if EXAMPLE isn't a copy to show? The builder chose: pack.js stops with 1 and makes no package if EXAMPLE isn't a folder with project.json and index.html, as `canon share` writes them. Everything in it, also .canon-copy.json, is copied byte for byte.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What if EXAMPLE isn't a copy to show?"
+  },
+  {
+    "number": 163,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`canon review` without `--json` or `--page` prints the same as the top of the page, as text, with the `ref` of each gap, and ends with 0. (S1)"
+      }
+    ],
+    "text": "The pages don't say it: How is the state of a conflicting line counted in the text? The builder chose: The counts read 'N work, N fail, N conflict, N nobody could tell, N not tried, N stale', in the order of the page; a decision also shows its reason, what can go on and the refs it is about.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "How is the state of a conflicting line counted in the text?"
+  },
+  {
+    "number": 164,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper.md",
+        "line": "[Review](keeper/review.md) is how a project stands, as one snapshot for everybody, with why each answer counts, and how two versions of it compare."
+      }
+    ],
+    "text": "This line isn't true: \"[Review](keeper/review.md) is how a project stands, as one snapshot for everybody, with why each answer counts, and how two versions of it compare.\"",
+    "seen": "Review through the keeper and the window is one snapshot with a reason per answer (observations with basis) and a working compare of two versions. But it isn't one snapshot for everybody: the command (`canon review`, `--json`, `--page`) gives a different object (no `conflicting`, other counts and gaps, an id that changes on every run with nothing changed), see 157, 159, 161.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "true",
+    "job": null
+  },
+  {
+    "number": 165,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "How a project stands, as one snapshot that the window, the command, a page on its own and any AI get alike, so that they can be compared number for number, and how two versions of a project compare. All of this is firm, except for the wording. A reference in brackets, such as (S1), names the requirement of the proposal of 25 December 2026 that a line serves."
+      }
+    ],
+    "text": "This line isn't true: \"How a project stands, as one snapshot that the window, the command, a page on its own and any AI get alike, so that they can be compared number for number, and how two versions of a project compare. All of this is firm, except for the wording. A reference in brackets, such as (S1), names the requirement of the proposal of 25 December 2026 that a line serves.\"",
+    "seen": "The keeper (ask('review')), the running Work server (/ask/review) and the window all showed the same snapshot (id 87b70f1e…, 0 work / 3 fail / 2 conflicting / 8 untried). But at the same moment `canon review --json` and `canon review --page` gave another snapshot: no conflicting list, totals 2 works / 4 fails instead of 0 works / 4 fails / 2 conflicting (p1 earlier), 4 gaps instead of 5, and a different id on every run. So the command's numbers can't be matched one for one with the window's or an AI's through the keeper. Compare itself worked (see 183–191).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "true",
+    "job": null
+  },
+  {
+    "number": 166,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "It answers one object: `{ snapshot, project, versions, totals, works, fails, unclear, untried, stale, conflicting, gaps, decisions, working, spend, unknown }`. (S1, S4)"
+      }
+    ],
+    "text": "This line isn't true: \"It answers one object: `{ snapshot, project, versions, totals, works, fails, unclear, untried, stale, conflicting, gaps, decisions, working, spend, unknown }`. (S1, S4)\"",
+    "seen": "keeper.ask('review') answers all 15 keys including `conflicting`. But `canon review --json` (made/app, run in tries/tmp/p1 and p2, repeated) answers only 14: snapshot, project, versions, totals, works, fails, unclear, untried, stale, gaps, decisions, working, spend, unknown — there is no `conflicting` key, and totals has no `conflicting` either.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "true",
+    "job": null
+  },
+  {
+    "number": 167,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`id` is the SHA-256 of the object written as JSON with `snapshot.id` and `snapshot.taken` left out. So the same state of a project has the same `id` whenever and wherever it is taken, and two answers with the same `id` say the same. (S4)"
+      }
+    ],
+    "text": "This line isn't true: \"`id` is the SHA-256 of the object written as JSON with `snapshot.id` and `snapshot.taken` left out. So the same state of a project has the same `id` whenever and wherever it is taken, and two answers with the same `id` say the same. (S4)\"",
+    "seen": "Keeper: id = SHA-256 of JSON.stringify(object without snapshot.id/taken), checked by hand, and stable across two keeper sessions (5ad65e89…). Command: `canon review --json` on the same unchanged project p2 gave a different id on each run (886497…, 997cda…, e9ed0e8a…, bc0df1cc…, 296ee2e1…), none of which is the SHA-256 of its own printed object without id/taken, and none equal to the keeper's id for the same state. So the same state does not have the same id whenever it is taken.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "true",
+    "job": null
+  },
+  {
+    "number": 168,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "Each line is `{ ref, part, number, page, text, firm, answer, by, when, saw, revision, observations }`. `ref` is `PART:NUMBER`, as `canon answer` takes it, with the project's name for the whole. `answer`, `by`, `when`, `saw` and `revision` are those of the last observation. A line in `untried` has them as `null`, because nothing counts for what is in use. Its `observations` still hold any earlier ones, each superseded, and `why` says either that nobody has ever tried it and there is no evidence, or that only an earlier build was tried and when. A stale line's `why` says what changed. (U2, U3)"
+      }
+    ],
+    "text": "This line isn't true: \"Each line is `{ ref, part, number, page, text, firm, answer, by, when, saw, revision, observations }`. `ref` is `PART:NUMBER`, as `canon answer` takes it, with the project's name for the whole. `answer`, `by`, `when`, `saw` and `revision` are those of the last observation. A line in `untried` has them as `null`, because nothing counts for what is in use. Its `observations` still hold any earlier ones, each superseded, and `why` says either that nobody has ever tried it and there is no evidence, or that only an earlier build was tried and when. A stale line's `why` says what changed. (U2, U3)\"",
+    "seen": "tries/tmp/p1 (git): tool checked twice (yes, then mixed) and answered/accepted by the owner, then rebuilt with `canon build tool --new` (pretend worker). keeper review then put all four tool lines in `untried`, but each still had answer/by/when/revision filled from the old observations (e.g. tool:1 answer 'no', by 'a command of your own', revision 7cf36d3…) instead of null; the old observations were all `superseded: false`; and `why` said 'Nobody has tried it yet, so there is no evidence.' although an earlier build had been tried. Also `canon review --json` gives untried lines without `revision` and `observations` keys at all. ref/part/number/page/text/firm themselves were right (ref 'tool:2', whole as 'Whole:1').",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 169,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "This line isn't true: \"An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)\"",
+    "seen": "p1: after rebuilding tool (`canon build tool --new`), keeper review showed the four lines in untried with every old observation `superseded: false`. Only once a check on the new build was written were older ones marked `superseded: {by: 'check 6'}`. Even then the owner's 'yes' to tool:2 written before any build (build null) stayed `superseded: false` next to check 6 on the newer build. Within one build it was right: answers on the same build stayed unsuperseded.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 170,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "Two observations that aren't superseded and that disagree, one that it works and one that it doesn't or that nobody could tell, make the line `conflicting`, whichever of them came last. Being newer doesn't make an answer win. An acceptance is a decision and not an observation that disagrees. (U2)"
+      }
+    ],
+    "text": "This line isn't true: \"Two observations that aren't superseded and that disagree, one that it works and one that it doesn't or that nobody could tell, make the line `conflicting`, whichever of them came last. Being newer doesn't make an answer win. An acceptance is a decision and not an observation that disagrees. (U2)\"",
+    "seen": "Right in one case: on one build, check 2 said yes and check 3 said no for tool:1 → `conflicting` with last 'fails', and the owner's 'no' after two yes's made tool:4 conflicting. Wrong in another: after the rebuild and a can't-tell check 6, tool:2 had two observations not superseded (owner 'yes' with superseded:false, check 6 'unclear') and they disagree, yet the line was put in `unclear`, not `conflicting`.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 171,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`recommended` is the letter of the answer that the sorter recommends, `reason` its reason in its own words, and `continues` what can go on without an answer. Each is `null` when there is none. Nothing is made up for them. (S3, U4)"
+      }
+    ],
+    "text": "This line isn't true: \"`recommended` is the letter of the answer that the sorter recommends, `reason` its reason in its own words, and `continues` what can go on without an answer. Each is `null` when there is none. Nothing is made up for them. (S3, U4)\"",
+    "seen": "Same pretend sort: `canon review --json` decisions gave recommended \"b\", reason \"A bell that never stops annoys neighbours.\", continues \"The timer can be checked meanwhile.\" for one thing (correct), and recommended null, continues null for the other (correct), but reason null although the sorter gave \"Both are reasonable.\" as its reason for recommending none. Nothing was made up for things without a sorter (all three null), which is true.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 172,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "The sorter is asked for these three with each thing it puts to the owner, as [What to say](../../process/messages.md) says, and `decide.json` keeps them beside the thing. A thing that has none, also one from before, still shows its question and answers. (S3)"
+      }
+    ],
+    "text": "This line isn't true: \"The sorter is asked for these three with each thing it puts to the owner, as [What to say](../../process/messages.md) says, and `decide.json` keeps them beside the thing. A thing that has none, also one from before, still shows its question and answers. (S3)\"",
+    "seen": "Pretend sorter (`canon decide --again --worker ./worker.mjs --trust`) wrote tries/result.json with two things: one recommended \"b\" with reason and continues, one with recommended null, reason \"Both are reasonable.\", continues null (the sort message itself asks for a reason also when none is recommended). decide.json kept recommended/because/continues for the first, but for the second wrote \"because\": null, so the sorter's reason was lost. Ran the sort twice (things 3/4 and 5/6), same both times. Things 1 and 2 from before the sorter have no such fields and `canon decide` still showed their question and answers, which part is true.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 173,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: What is `by` for an observation that is superseded only because a newer build came into use, with no observation on it yet? The builder chose: `by` is the first later observation on a later build (such as `check 6`) if there is one, and otherwise the build in use (such as `build 7`).",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What is `by` for an observation that is superseded only because a newer build came into use, with no observation on it yet?"
+  },
+  {
+    "number": 174,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: Which builds supersede an observation? The builder chose: The build in use: an observation about a build with a lower number, or one with no build (an owner's answer from before any build), is superseded. An observation about a newer build that isn't in use (after an older one was put back) is not superseded and doesn't count for the build in use.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which builds supersede an observation?"
+  },
+  {
+    "number": 175,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "Each line is `{ ref, part, number, page, text, firm, answer, by, when, saw, revision, observations }`. `ref` is `PART:NUMBER`, as `canon answer` takes it, with the project's name for the whole. `answer`, `by`, `when`, `saw` and `revision` are those of the last observation. A line in `untried` has them as `null`, because nothing counts for what is in use. Its `observations` still hold any earlier ones, each superseded, and `why` says either that nobody has ever tried it and there is no evidence, or that only an earlier build was tried and when. A stale line's `why` says what changed. (U2, U3)"
+      }
+    ],
+    "text": "The pages don't say it: What does an untried line's `why` say when its only evidence is the owner's answer from before anything was built, and which time is 'when'? The builder chose: 'It was only answered before it was built, last on WHEN, and build N is in use now, so nothing counts for it yet.' Otherwise 'Only an earlier build was tried (build B), last on WHEN, …'. WHEN is the `when` of the last observation, or 'at a time that wasn't recorded'.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What does an untried line's `why` say when its only evidence is the owner's answer from before anything was built, and which time is 'when'?"
+  },
+  {
+    "number": 176,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: A line that isn't firm keeps the owner's yes after a new build, as `canon status` does (`carried: untried`), although that yes is now superseded. Which list is it in? The builder chose: In `works`, as in `canon status`, so that the counts agree. The owner's yes is shown superseded by the build in use, and the line's answer is that yes.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "A line that isn't firm keeps the owner's yes after a new build, as `canon status` does (`carried: untried`), although that yes is now superseded. Which list is it in?"
+  },
+  {
+    "number": 177,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/work/decide.md",
+        "line": "For each thing it puts to the owner, the sorter also names the answer it recommends, why in a sentence, and what can go on without an answer, or says that it recommends none. The app keeps them beside the thing in `decide.json` as `recommended`, `reason` and `continues`, and never makes them up. (S3, U4)"
+      }
+    ],
+    "text": "The pages don't say it: What if the answer the sorter recommends is one the app leaves out, because its words cannot be put on the page? The builder chose: Then nothing is recommended for that thing; the reason and what can go on are still kept. No other answer is recommended in its place.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "work",
+    "asked": "What if the answer the sorter recommends is one the app leaves out, because its words cannot be put on the page?"
+  },
+  {
+    "number": 178,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "Pressing a total opens its lines right below it, and pressing it again closes them. Each line has its words, its page, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that nobody has tried it and that there is no evidence. (S1, U2)"
+      }
+    ],
+    "text": "This line isn't true: \"Pressing a total opens its lines right below it, and pressing it again closes them. Each line has its words, its page, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that nobody has tried it and that there is no evidence. (S1, U2)\"",
+    "seen": "Opening/closing totals works (one press opens the lines right below, second press closes; two quick presses leave it closed, three open), and observations show answer, Who, Where from, Revision, When, Why it counts, What was seen, 'not recorded' for a missing revision (non-git) and 'superseded' where a newer answer exists on a newer build (p1:2). But after a new build, a line whose only answers were on the earlier build (p1:3 'When the time is up, it rings…', checker yes + owner no on build of 0c851f4cc206) is listed under '7 weren't tried' with the text 'Nobody has tried it yet, so there is no evidence.' and then shows both old observations as 'Works' and 'Fails' WITHOUT 'superseded'. So it claims there is no evidence while listing evidence, and doesn't mark what no longer counts as superseded (nor says that only an earlier build was tried, and when). Steps: build, check, `canon answer p1 3 mend …`, commit, build again, open '7 weren't tried'. `canon review --json` has superseded:false for those, so the window shows what the snapshot says. Also every untried line shows 'Nobody has tried it yet, so there is no evidence.' twice.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "false",
+    "job": null
+  },
+  {
+    "number": 179,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "Then **Compare**, which puts two versions side by side: the agreed description, the proposed one, an earlier revision from [what has changed](../keeper/projects.md#what-has-changed), or, in a copy, the side that it was made with. It shows what each side is, its revision and snapshot, how many lines were added, removed, edited and are unchanged, the lines themselves with their old and new words, what behaves or is known differently, the disagreements and what is unknown. A side that isn't built says that it is a proposal without a build. Neither side is replaced. (S2, D2, E2)"
+      }
+    ],
+    "text": "This line isn't true: \"Then **Compare**, which puts two versions side by side: the agreed description, the proposed one, an earlier revision from [what has changed](../keeper/projects.md#what-has-changed), or, in a copy, the side that it was made with. It shows what each side is, its revision and snapshot, how many lines were added, removed, edited and are unchanged, the lines themselves with their old and new words, what behaves or is known differently, the disagreements and what is unknown. A side that isn't built says that it is a proposal without a build. Neither side is replaced. (S2, D2, E2)\"",
+    "seen": "Correction after more trying (supersedes my earlier true for 79). After commit 5665d6d1117c and a build of exactly those pages, Compare 'agreed' -> 'proposed' (pages identical, only .canon/ uncommitted) says of the agreed side 'Built: No' and 'Proposed, not built yet, so nothing can be known about how it behaves.' — the agreed side is labelled a proposal and unbuilt although the build in use was made from it — while the proposed side is 'Built: Yes'. With 0 added/removed/edited lines it still lists 'What behaves differently' (p1:2 conflicts vs works, p1:4 fails vs not tried…) using answers from the earlier build. Same in the copy's Compare and in `canon compare agreed proposed`. Earlier, agreed 77b61aa1ef44 vs proposed with real page edits was shown correctly (counts, Was/Is words, sides).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 180,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, label }`. `snapshot` is the `id` of the snapshot that belongs to that side, or `null`. `built` is true when a build that that side's `.canon/` records was made from that side's pages as they are there, which for `agreed` and a revision is the commit's `.canon/`, for `proposed` the folder's, and for a snapshot what it says. Otherwise it is false, and its `label` says: \"Proposed, not built yet, so nothing can be known about how it behaves.\" A side is called proposed only when it is `proposed` or isn't built. (S2, D2)"
+      }
+    ],
+    "text": "The pages don't say it: Which recorded builds count, and with several parts must each be built? The builder chose: A build of the part that is or was in use, or that finished, counts when its made_from matches the side's pages; every part needs one. A build without made_from counts only where its pages/ are there, so never in a commit.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which recorded builds count, and with several parts must each be built?"
+  },
+  {
+    "number": 181,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, label }`. `snapshot` is the `id` of the snapshot that belongs to that side, or `null`. `built` is true when a build that that side's `.canon/` records was made from that side's pages as they are there, which for `agreed` and a revision is the commit's `.canon/`, for `proposed` the folder's, and for a snapshot what it says. Otherwise it is false, and its `label` says: \"Proposed, not built yet, so nothing can be known about how it behaves.\" A side is called proposed only when it is `proposed` or isn't built. (S2, D2)"
+      }
+    ],
+    "text": "The pages don't say it: What does a snapshot say about being built, and what label has an agreed side that doesn't exist? The builder chose: A snapshot is built if any of its lines was tried, as before. Without git or a commit the agreed side keeps its own label saying there is no agreed version, rather than calling it proposed.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What does a snapshot say about being built, and what label has an agreed side that doesn't exist?"
+  },
+  {
+    "number": 182,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`canon review` says, on one screen, what works today, what was asked for, where the two differ and what is waiting for the owner. An AI gets the very same thing as JSON, and anybody a page of it that needs nothing else. All three are the `review` of [Asking and doing](../service.md), the snapshot that [Review](../keeper/review.md) describes, so that they can be compared number for number. `canon compare` puts two versions side by side in the same way. All of this is firm, except for the wording. A reference in brackets, such as (S1), names the requirement of the proposal of 25 December 2026 that a line serves."
+      }
+    ],
+    "text": "This line isn't true: \"`canon review` says, on one screen, what works today, what was asked for, where the two differ and what is waiting for the owner. An AI gets the very same thing as JSON, and anybody a page of it that needs nothing else. All three are the `review` of [Asking and doing](../service.md), the snapshot that [Review](../keeper/review.md) describes, so that they can be compared number for number. `canon compare` puts two versions side by side in the same way. All of this is firm, except for the wording. A reference in brackets, such as (S1), names the requirement of the proposal of 25 December 2026 that a line serves.\"",
+    "seen": "Mostly so: text, JSON and page show the same snapshot.id and numbers, and compare works the same way. But in one case the snapshot is not what Review describes and says a line 'works today' with nothing counting for the build in use: in a fresh git project, `canon answer timer 1 yes` before any build, then build 1, a check (yes on 2 and 3), then `canon build timer --new` and `canon use timer 3`. Review puts timer:1 in works ('It was tried, and it is so.', answer yes) although its only observation is shown 'superseded by build 3', while timer:2 and 3 in the same situation are untried ('Only an earlier build was tried…'). Reproduced in two projects. (canon status counts it as true too.)",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": "build",
+    "job": null
+  },
+  {
+    "number": 183,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "It prints first what each side is, with its revision and its snapshot, and says of a side that isn't built that it is a proposal without a build. Then how many lines were added, removed, edited and are unchanged, the lines whose behaviour or evidence is different, the disagreements, and what is unknown. (S2, E2)"
+      }
+    ],
+    "text": "This line isn't true: \"It prints first what each side is, with its revision and its snapshot, and says of a side that isn't built that it is a proposal without a build. Then how many lines were added, removed, edited and are unchanged, the lines whose behaviour or evidence is different, the disagreements, and what is unknown. (S2, E2)\"",
+    "seen": "Order and contents are right (From/To with kind, revision, snapshot; then 'Lines: 2 added, 0 removed, 2 edited, 5 unchanged' with each change; 'Behaves differently'; 'Known differently'; 'Disagreements'; 'Not known'), and an edited-but-unbuilt proposed side is labelled 'Proposed, not built yet, so nothing can be known about how it behaves.' But a side that was never built is not always called that: in a fresh git project where nothing was ever built (p0, one commit of pages only), `canon compare` labels the agreed side just 'Agreed: the pages as they are in the last commit' with JSON from.built = true, while calling the identical proposed side 'not built yet'. Same with `canon compare d66bc14 agreed` in another project, where d66bc14 is a commit holding only canon/ pages (no .canon/, no build): from.built is true and its label is only 'The revision d66bc14, d66bc140c88a.' Tried twice in two projects.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "settled",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 184,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, parts, label }`."
+      }
+    ],
+    "text": "The pages don't say it: In what form does `parts` list each part, and what does the label of a partly built side say? The builder chose: `parts` is [{ part, built }] with built true or false. A partly built side's label is its own label followed by \"Partly built: A was built from these pages, as far as its record shows, and B was not, so how it behaves can't be known from it.\"",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "In what form does `parts` list each part, and what does the label of a partly built side say?"
+  },
+  {
+    "number": 185,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, parts, label }`."
+      }
+    ],
+    "text": "The pages don't say it: What does a snapshot say about which of its parts were built from its pages? The builder chose: A part of a snapshot counts as built from its pages when one of its lines is in works, fails, unclear or conflicting; all untried or stale means not built. The whole isn't a part.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What does a snapshot say about which of its parts were built from its pages?"
+  },
+  {
+    "number": 186,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, parts, label }`."
+      }
+    ],
+    "text": "The pages don't say it: What do a side that doesn't exist (no git, or nothing committed) and a side with no parts say? The builder chose: They keep their own label saying there is no agreed version, with built false and parts []. A side with no parts at all is not built.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "dropped",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What do a side that doesn't exist (no git, or nothing committed) and a side with no parts say?"
+  },
+  {
+    "number": 187,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "Pressing a total opens its lines right below it, and pressing it again closes them. Each line has its words, its page, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that nobody has tried it and that there is no evidence. (S1, U2)"
+      }
+    ],
+    "text": "The pages don't say it: A line without observations whose `why` from the Keeper already says that nobody tried it: say it again? The builder chose: No. The `why` is shown once; the window's own sentence \"Nobody has tried it yet, so there is no evidence.\" stands only when there are no observations and the `why` doesn't already say so. A superseded observation says \"superseded by\" what superseded it, when the Keeper names it.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "A line without observations whose `why` from the Keeper already says that nobody tried it: say it again?"
+  },
+  {
+    "number": 188,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": null
+      }
+    ],
+    "text": "The pages don't say it: How Compare shows a side that is built \"partly\", and its `parts`. The builder chose: Built says \"Yes, every part\", \"Partly: only some parts\" or \"No\". The Keeper's label stands below it in bold for a side that isn't fully built, plain for one that is. Under it each part says \"built from these pages\" or \"not built from these pages\".",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "How Compare shows a side that is built \"partly\", and its `parts`."
+  },
+  {
+    "number": 189,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "It leaves out the workers' commands, the messages to them, the paths on this computer, who made a change, and for a Harbour job its job, dispatch and spool, so that a copy names no dispatch. That a job was done by Harbour stays. (O1, O3) Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them."
+      }
+    ],
+    "text": "The pages don't say it: What a Harbour job says in a copy, where Work keeps only `harbour.stop`. The builder chose: \"done by Harbour\", with how Stop stood if it was asked or confirmed, instead of \"not linked to a dispatch yet\".",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "window",
+    "asked": "What a Harbour job says in a copy, where Work keeps only `harbour.stop`."
+  },
+  {
+    "number": 190,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. An answer that names no build, like the owner's before anything was built, isn't superseded by a new build alone, only by a later observation on a later build; until then it counts for the build in use, as `canon status` counts it, and it is never shown as superseded while it counts. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: Which build is 'later' for an answer that names no build, and what if it is superseded and later counts again? The builder chose: Any build counts as later than none. Such an answer is superseded by the first later observation on any build, but only while canon status doesn't count it. When status carries the owner's yes onto a new build again, it is shown unsuperseded again.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Which build is 'later' for an answer that names no build, and what if it is superseded and later counts again?"
+  },
+  {
+    "number": 191,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision. It stays in the list, marked so, with `by` what superseded it. An answer that names no build, like the owner's before anything was built, isn't superseded by a new build alone, only by a later observation on a later build; until then it counts for the build in use, as `canon status` counts it, and it is never shown as superseded while it counts. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)"
+      }
+    ],
+    "text": "The pages don't say it: Is a build-less answer that canon status doesn't count (such as an owner's no, or one on a firm line) superseded by the build in use? The builder chose: No. Only a later observation on a build supersedes it, so it stays unsuperseded but doesn't count, and the line can be untried beside it. An owner's answer that names an older build stays superseded as before, even where status carries it.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "Is a build-less answer that canon status doesn't count (such as an owner's no, or one on a firm line) superseded by the build in use?"
+  },
+  {
+    "number": 192,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`unknown` lists, in plain words, what the snapshot can't know: always the Harbour or subscription allowance that is left, for each part whose workers didn't tell their cost that part, and how many lines have evidence whose revision wasn't recorded. (B5, U2)"
+      }
+    ],
+    "text": "This line isn't true: \"`unknown` lists, in plain words, what the snapshot can't know: always the Harbour or subscription allowance that is left, for each part whose workers didn't tell their cost that part, and how many lines have evidence whose revision wasn't recorded. (B5, U2)\"",
+    "seen": "unknown always had the Harbour/subscription allowance sentence and the count of lines with unrecorded revision (\"7 lines ...\" without git, \"2 lines ...\" after old-format records). It named timer and bell, whose checkers didn't report a cost. But the whole's checker (job 3, part *, cost null) also didn't report its cost, and unknown didn't name the whole (Tea); `canon status` also showed no cost for Tea. Seen in the same no-git project twice.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 193,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "For `agreed` and a revision, the states and observations of a side are those in `.canon/` of that commit, and for `proposed` those in the folder now. A side that is a snapshot brings its own. (S2, E2)"
+      }
+    ],
+    "text": "This line isn't true: \"For `agreed` and a revision, the states and observations of a side are those in `.canon/` of that commit, and for `proposed` those in the folder now. A side that is a snapshot brings its own. (S2, E2)\"",
+    "seen": "Project p2 (bell needs timer; timer rebuilt after bell was checked; owner answered bell 1 yes after a check said unclear), everything committed, folder clean. `canon review --json` at that commit: bell:1 and bell:2 stale (\"tried with timer as it was then\"), id 5d16af0dbcdc. `canon compare` (agreed→proposed) and `canon compare <that revision> saved-review.json`: the agreed/revision side, read from the same commit's .canon/, put bell:1 in conflicting and bell:2 in works, and got another snapshot id (a843fdb6f223). So the agreed side's states are not those that .canon/ of the commit gives. Seen twice with different side arguments. In another project (p1, no needs) agreed and review did agree (same id bd4f435fc105).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 194,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, parts, label }`. `snapshot` is the `id` of the snapshot that belongs to that side, or `null`. `built` is `true` when, for every part, a build that that side's `.canon/` records was made from that side's pages as they are there, `\"partly\"` when that is so for some parts, and `false` when for none. That `.canon/` is the commit's for `agreed` and a revision, the folder's for `proposed`, and for a snapshot what it says. `parts` lists each part with whether it was built from them. The `label` says it in words: for `proposed` that isn't built, \"Proposed, not built yet, so nothing can be known about how it behaves.\"; for any other side that isn't built, \"Not built from these pages, as far as its record shows, so how it behaves can't be known from it.\"; and when it is partly built, which parts were built from these pages, as far as its record shows. (S2, D2)"
+      }
+    ],
+    "text": "This line isn't true: \"`from` and `to` each say what they are: `{ kind, revision, dirty, snapshot, built, parts, label }`. `snapshot` is the `id` of the snapshot that belongs to that side, or `null`. `built` is `true` when, for every part, a build that that side's `.canon/` records was made from that side's pages as they are there, `\"partly\"` when that is so for some parts, and `false` when for none. That `.canon/` is the commit's for `agreed` and a revision, the folder's for `proposed`, and for a snapshot what it says. `parts` lists each part with whether it was built from them. The `label` says it in words: for `proposed` that isn't built, \"Proposed, not built yet, so nothing can be known about how it behaves.\"; for any other side that isn't built, \"Not built from these pages, as far as its record shows, so how it behaves can't be known from it.\"; and when it is partly built, which parts were built from these pages, as far as its record shows. (S2, D2)\"",
+    "seen": "from/to carry kind, revision, dirty, snapshot, built, parts, label, and the proposed-not-built label is word for word right. But for the saved snapshot of p2 at a clean commit (timer.md had changed since timer's build, `canon status`: \"timer changed since it was built\"), compare said of the snapshot side \"timer was built from these pages, as far as its record shows, and bell was not\", while the agreed side of the very same commit said \"bell was built from these pages ... and timer was not\". The snapshot side's built/parts are wrong (they look inferred from line states, not from builds).",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 195,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/window.md",
+        "line": "When the app came with an example, which is a [copy to show](window/copy.md) of Canon on itself at `/example/`, this start, the empty folder and the list of projects beside \"Canon itself\" have **See how Canon stood on itself**, with the day and revision of that example. It opens the example, which is for looking only, needs no network and starts nothing. (S1, O5, O1)"
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"When the app came with an example, which is a [copy to show](window/copy.md) of Canon on itself at `/example/`, this start, the empty folder and the list of projects beside \"Canon itself\" have **See how Canon stood on itself**, with the day and revision of that example. It opens the example, which is for looking only, needs no network and starts nothing. (S1, O5, O1)\"",
+    "seen": "The made app has no /example/ copy of Canon on itself (no example folder in made/), so neither the empty-folder start nor the project list could show 'See how Canon stood on itself'. There was nothing to try.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 196,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/window/plain.md",
+        "line": "**Overview**, one press from Review. From the top: the project's name, one sentence about how it stands and the button for the [next step](../window.md); if that is something [to decide](../work/decide.md), the first three stand right below as rows that can be pressed, and how many more there are; then what is going on right now, with **Stop**; the parts, one row for each, with its sign, how many of its lines are true and when it was built; and the last five things that happened, with their day and what they cost. What is empty isn't there. As long as nobody has tried anything, it says how many lines there are, such as \"928 lines, and nobody has tried one yet\", because \"0 of 928 are true\" sounds as if they were wrong."
+      }
+    ],
+    "text": "This line isn't true: \"**Overview**, one press from Review. From the top: the project's name, one sentence about how it stands and the button for the [next step](../window.md); if that is something [to decide](../work/decide.md), the first three stand right below as rows that can be pressed, and how many more there are; then what is going on right now, with **Stop**; the parts, one row for each, with its sign, how many of its lines are true and when it was built; and the last five things that happened, with their day and what they cost. What is empty isn't there. As long as nobody has tried anything, it says how many lines there are, such as \"928 lines, and nobody has tried one yet\", because \"0 of 928 are true\" sounds as if they were wrong.\"",
+    "seen": "Overview is one press from Review and has the sentence + next-step button, parts with sign and build day, last five happenings with day and cost, nothing empty shown, and for an untried project '4 lines, and nobody has tried one yet.' But the part rows don't say how many of their lines are true: they say '3 of 4 lines aren't true' / '2 of 3 lines aren't true' (and a summary '5 of all 10 lines aren't true'). Also the Overview content does not begin with the project's name: it begins with the sentence ('Shop isn't built yet.'); the name is only in the side column/top bar. I could not get a 'to decide' next step (the next step stayed 'Try again' for failed sorting), so the 'first three rows' part is untested.",
+    "picture": "101-977c1571-overview-p2.jpg",
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 197,
+    "kind": "cannot_tell",
+    "about": [
+      {
+        "page": "app/window/copy.md",
+        "line": "It holds the window with everything that belongs to it, the pictures in `light/`, those in `seen/` that belong to a line that isn't true, or that nobody could tell, or to something that is still to decide, and `project.json`. That is `{ day, ask }`, where `ask` holds the answers of [Asking and doing](../service.md) under their names, `review` and `compare` among them. `compare` starts from the side that `share` was given, and ends at the project as it is."
+      }
+    ],
+    "text": "Nobody could tell whether this is so: \"It holds the window with everything that belongs to it, the pictures in `light/`, those in `seen/` that belong to a line that isn't true, or that nobody could tell, or to something that is still to decide, and `project.json`. That is `{ day, ask }`, where `ask` holds the answers of [Asking and doing](../service.md) under their names, `review` and `compare` among them. `compare` starts from the side that `share` was given, and ends at the project as it is.\"",
+    "seen": "The copy folder holds the window files (index.html, window.js, plain.js, review.js, fonts, picture/, workbench/) and project.json = { day: '2026-12-26', ask: { project, status, decide, said, rounds, explained, changes, packs, jobs, review, compare, bench, versions, job } }. compare goes from 'agreed' (the default side for share) to 'proposed' (the project as it is). I made no answers with pictures, so I could not see whether light/ and seen/ get exactly the right pictures.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "It is so, I have looked",
+        "does": "right"
+      },
+      {
+        "letter": "b",
+        "text": "It isn't so, build it again",
+        "does": "build"
+      },
+      {
+        "letter": "c",
+        "text": "It is all right as it is",
+        "does": "accept"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
   }
 ]

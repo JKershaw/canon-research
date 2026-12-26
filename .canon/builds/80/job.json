@@ -1,0 +1,65 @@
+{
+  "number": 80,
+  "kind": "build",
+  "part": "keeper",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-25T22:45:44.046Z",
+  "ended": "2026-12-25T22:45:44.046Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-25T22:45:44.046Z",
+  "made_from": {
+    "app/keeper.md": "ee37bb94b02b43d60f8d94fb63f32b1acf607918d4d26079e09b19a5a5a1723c",
+    "app/keeper/files.md": "1a9aa78073908b05da145dbe20d0def01adbd4f9e0a903dc94e24b4d01b7a412",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "cfd6c4efb4ec08589b59134d75d7e4ba6b385db295b609bacacde7cc1b58932b",
+    "canon.md": "7882306a76fbf73ab76464d4b098f922598d2dc1dfb32549f438ad8d26d52742",
+    "app/service.md": "f6f143a88c0075d1bd80b0a0bc73e1f3bd09cc468d04382c784a3da0afc201c7",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "parts/work": "999ccada40e960f02213b96db3e505a6868bdf920352bd230d29e81bc41377f3",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd"
+  },
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-25T22:55:39.536Z"
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Makes the package that people install: `node pack.js FOLDER` puts it together from the parts that
-// lie beside this one. It lies in the package as it lies here, so nothing has to find its way anew.
+// lie beside this one. `node pack.js FOLDER EXAMPLE` also puts the copy to show in EXAMPLE into it as `example/`. It lies in the package as it lies here, so nothing has to find its way anew.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const VERSION = '1.4.0-c5.6'
+const VERSION = '1.4.0-c5.7'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), BESIDE = path.dirname(HERE)
 /** Each part with a file that it can't be without. */
 const PARTS = { keeper: 'keeper.js', work: 'app.js', window: 'index.html', picture: 'picture.js', workbench: 'bench.js' }
@@ -35,8 +35,14 @@ SOFTWARE.
 
 const stop = (message, code = 1) => { console.error(message); process.exit(code) }
 const given = process.argv.slice(2)
-if (given.length !== 1 || given[0].startsWith('-')) stop('Name the folder for the package: node pack.js FOLDER', 2)
+if (given.length < 1 || given.length > 2 || given.some(one => one.startsWith('-'))) stop('Name the folder for the package, and perhaps a copy to show that goes along: node pack.js FOLDER [EXAMPLE]', 2)
 const goal = path.resolve(given[0])
+/** A copy to show, as `canon share` writes it. It goes into the package unchanged. */
+const example = given[1] === undefined ? null : path.resolve(given[1])
+if (example) {
+  if (!fs.statSync(example, { throwIfNoEntry: false })?.isDirectory()) stop(`There is no folder ${example} with a copy to show. \`canon share FOLDER\` writes one.`)
+  if (!fs.existsSync(path.join(example, 'project.json')) || !fs.existsSync(path.join(example, 'index.html'))) stop(`${example} isn't a copy to show: it has no project.json and index.html. \`canon share FOLDER\` writes one.`)
+}
 
 /** Canon's own pages: beside the parts, or in the project that the parts belong to. */
 function pages() {
@@ -55,7 +61,7 @@ if (missing.length) stop(`The package wasn't made, because this is missing besid
 
 const inside = (folder, file) => { const way = path.relative(folder, file); return way === '' || !(way.startsWith('..') || path.isAbsolute(way)) }
 const from = { ...Object.fromEntries(Object.keys(PARTS).map(name => [name, path.join(BESIDE, name)])), app: HERE, canon }
-for (const folder of Object.values(from)) if (inside(folder, goal) || inside(goal, folder)) stop(`The package can't lie in ${goal}, because ${folder} is what it is made from. Name another folder.`)
+for (const folder of [...Object.values(from), ...(example ? [example] : [])]) if (inside(folder, goal) || inside(goal, folder)) stop(`The package can't lie in ${goal}, because ${folder} is what it is made from. Name another folder.`)
 const old = fs.existsSync(goal) && (!fs.statSync(goal).isDirectory() || fs.readdirSync(goal).length > 0)
 if (old) {
   let name = null
@@ -95,6 +101,8 @@ try {
   fs.chmodSync(fresh, 0o755)
   for (const [name, folder] of Object.entries(from)) fs.cpSync(folder, path.join(fresh, name), { recursive: true, preserveTimestamps: true, filter: at => at !== path.join(canon, '.canon') })
   await takeAlong(path.join(fresh, 'canon'))
+  // A dated example that needs no network, exactly as it was written.
+  if (example) fs.cpSync(example, path.join(fresh, 'example'), { recursive: true, preserveTimestamps: true, verbatimSymlinks: true })
   fs.writeFileSync(path.join(fresh, 'package.json'), JSON.stringify({
     name: 'canon-app', version: VERSION, description: 'Make software by describing it in plain English and having an AI write the code.',
     homepage: 'https://www.jkershaw.com/canon-research/', repository: { type: 'git', url: 'git+https://github.com/JKershaw/canon-research.git' },
@@ -109,4 +117,4 @@ try {
   fs.renameSync(fresh, goal)
   fs.rmSync(aside, { recursive: true, force: true })
 } catch (error) { fs.rmSync(fresh, { recursive: true, force: true }); stop(`The package couldn't be made: ${error.message}`) }
-console.log(`The package is in ${goal}. \`npm install -g ${goal}\` installs it, and \`npm pack\` in there makes one file of it.`)
+console.log(`The package is in ${goal}.${example ? ` The copy to show from ${example} is in it as example/.` : ''} \`npm install -g ${goal}\` installs it, and \`npm pack\` in there makes one file of it.`)

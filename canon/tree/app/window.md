@@ -2,7 +2,7 @@
 
 Where somebody reads a description, changes it, and sees how far it is true.
 
-- It has two views of the same project: the **[plain view](window/plain.md)**, with lists and text, which it opens with, and **[the picture](picture.md)**. One switch goes from one to the other and stays at the same place.
+- It has two views of the same project: the **[plain view](window/plain.md)**, with lists and text, which it opens with, on [Review](window/plain.md#review), and **[the picture](picture.md)**. One switch goes from one to the other and stays at the same place.
 - In the picture view, the picture fills the window, and the words of a page are read in it, on their sheet. It is a part of its own, and the window uses it as it is.
 - **Beside the picture** stand where somebody is, one sentence about how that stands, and one button for the next step. They are about what is in view, and don't repeat what the picture says. On a phone they are a strip at the bottom, which shrinks to one row while somebody reads.
 - **The next step** is what somebody who was away needs first: work that failed, then what has been built and not opened yet, then what is [theirs to decide](work/decide.md), then what others have changed, then what to build or check, then what is loose in the light.
@@ -52,6 +52,8 @@ In an empty folder there is one question, "What would you like to make?", with r
 Under it, for somebody who has never heard of Canon, it says in three short lines what happens here: you write down what you want, an AI builds it, and every line then shows whether it is true. If something isn't as you like it, you change the words and not the code. Canon's own description, which came with the app, can be opened as an example, and the button says that this is what it opens.
 
 Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and two ways: **Start something new**, which asks for a name and makes the folder, and **Choose a folder…**. Canon's own project, which comes with the app, is called "Canon itself" there, so that nobody takes it for one of theirs. In a window of 640 by 480 the first three of them and both ways are in view without scrolling.
+
+When the app came with an example, which is a [copy to show](window/copy.md) of Canon on itself at `/example/`, this start, the empty folder and the list of projects beside "Canon itself" have **See how Canon stood on itself**, with the day and revision of that example. It opens the example, which is for looking only, needs no network and starts nothing. (S1, O5, O1)
 
 In a folder that has pages lying loose and not in `canon/`, which is any Markdown file but a readme or a licence, it says which it found: "There are pages here: Bakery and Opening hours. Are they your description?" **Use them** copies them into `canon/`, with their folders, and leaves the old ones where they are. Then it says once that from now on the pages in `canon/` are the ones that count. It never says that there is no description when somebody has written one.
 

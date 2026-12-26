@@ -28,6 +28,12 @@ function unnamed(value, files) {
   else if (value && typeof value === 'object') for (const [key, one] of Object.entries(value)) { if (key === 'picture' && typeof one === 'string') { const name = one.includes('/') ? one : `seen/${one}`; if (name.startsWith('seen/') && !files.has(name)) value[key] = null } else unnamed(one, files) }
 }
 
+/** The snapshot's id as the Keeper makes it: the SHA-256 of the object as JSON, without its own id and the time it was taken. */
+function withId(body) {
+  const { id, taken, ...rest } = body.snapshot
+  return { ...body, snapshot: { ...body.snapshot, id: hash(JSON.stringify({ ...body, snapshot: rest })) } }
+}
+
 export async function share({ p, picture, service, window, input = {} }) {
   if (typeof input.folder !== 'string' || !input.folder.trim()) throw new Refusal('bad_input', 'It wasn\'t said where the copy goes.', 'Name a folder.')
   const said = input.folder.trim().replace(/^~(?=\/|$)/, os.homedir())
@@ -50,7 +56,17 @@ export async function share({ p, picture, service, window, input = {} }) {
   for (const name of ['decide', 'said', 'rounds', 'explained']) ask[name] = await get(name)
   ask.changes = (await get('changes') ?? []).map(({ id, when, what, made, pages }) => ({ id, when, what: typeof what === 'string' ? what.split('\n')[0] : what, made, pages }))
   ask.packs = (await get('packs') ?? []).map(({ from, ...pack }) => ({ ...pack, from: typeof from === 'string' && !/^https:\/\//.test(from) ? null : from }))
-  ask.jobs = await get('jobs')
+  // A copy shows no work as going on, and names no Harbour job, dispatch or spool. That a job was done by Harbour stays.
+  const jobs = await get('jobs') ?? []
+  const hide = new Set(jobs.flatMap(job => job?.harbour ? [job.harbour.job, job.harbour.dispatch_id, job.harbour.spool, ...(Array.isArray(job.harbour.refused) ? job.harbour.refused : [])] : []).filter(one => typeof one === 'string' && one.length > 3))
+  const over = job => job && !['running', 'waiting'].includes(job.state)
+  const unlinked = job => job?.harbour ? { ...job, harbour: { stop: job.harbour.stop ?? null } } : job
+  ask.jobs = jobs.filter(over).map(unlinked)
+  // How it stood when the copy was made, without the work going on, and so with an id of its own.
+  const review = await get('review')
+  ask.review = review?.snapshot ? { ...review, working: [] } : review
+  // The comparison starts from the side that `share` was given, `agreed` without it, and ends at the project as it is.
+  ask.compare = await get('compare', { from: input.compare ?? 'agreed', to: 'proposed' })
   ask.bench = {}
   ask.versions = {}
   for (const page of project.pages ?? []) {
@@ -60,10 +76,10 @@ export async function share({ p, picture, service, window, input = {} }) {
   ask.job = {}
   for (const { number } of ask.jobs) {
     const one = await get('job', { number }).catch(() => null)
-    if (one) ask.job[number] = { ...one, message: '', files: one.files ?? [] }
+    if (one) ask.job[number] = { ...one, job: unlinked(one.job), message: '', files: one.files ?? [] }
   }
   // The words of the pages stay as they are. Everything else, also what was seen at a line, loses the paths on this computer.
-  const deep = await cleaner({ place: p.here ? p.place : null, home: p.home, keep: new Set((project.pages ?? []).flatMap(page => page.lines.map(line => line.text))) })
+  const deep = await cleaner({ place: p.here ? p.place : null, home: p.home, keep: new Set((project.pages ?? []).flatMap(page => page.lines.map(line => line.text))), hide: [...hide] })
   const words = { pages: ask.project.pages, versions: ask.versions, changes: ask.changes }
   const whole = { ...deep({ ...ask, project: null, versions: null, changes: null }), project: { ...ask.project, pages: ask.project.pages.map(page => ({ ...deep(page), text: page.text })) }, versions: words.versions, changes: words.changes }
 
@@ -76,6 +92,8 @@ export async function share({ p, picture, service, window, input = {} }) {
     const data = p.here ? await fs.readFile(p.at('.canon', name)).catch(() => null) : await picture(name)
     if (data) files.set(name, /\.svg$/i.test(name) ? deep(data.toString('utf8')) : data)
   }
+  // The id is made again from what the copy holds, after the paths and the work going on were taken out.
+  if (whole.review?.snapshot) whole.review = withId(whole.review)
   // Nothing names a picture that isn't there.
   unnamed(whole, files)
   files.set('project.json', JSON.stringify({ day: now().slice(0, 10), ask: whole }))

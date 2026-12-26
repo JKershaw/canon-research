@@ -16,11 +16,12 @@ import * as deeds from './deeds.js'
 import * as work from './work.js'
 import { since } from './since.js'
 import { neighbours } from './parts.js'
+import { review, compare } from './review.js'
 
 const IGNORE = '# Written by the Canon app. This much goes into git, and nothing else from here.\n/*\n!/answers.json\n!/decided.json\n!/decide.json\n!/rounds.json\n!/light/\n!/builds/\n/builds/*/*\n!/builds/*/job.json\n!/builds/*/notes.md\n'
 /** What earlier versions of the app wrote there. One that somebody has changed is theirs, and stays. */
 const EARLIER = [IGNORE.replace('!/light/\n', '!/light/\n!/seen/\n')]
-const NAMES = ['project', 'status', 'bench', 'decide', 'said', 'settings', 'jobs', 'job', 'rounds', 'versions', 'changes', 'packs', 'projects', 'folders', 'find', 'explained']
+const NAMES = ['project', 'status', 'bench', 'decide', 'said', 'settings', 'jobs', 'job', 'rounds', 'versions', 'changes', 'packs', 'projects', 'folders', 'find', 'explained', 'review', 'compare']
 const WORKS = ['offer', 'start', 'stop', 'open', 'close', 'share', 'visit', 'choose']
 const hash = t => sha(t).slice(0, 10)
 
@@ -430,6 +431,10 @@ class Keeper {
     return { at: here, up: path.dirname(here) === here ? null : path.dirname(here), has: holds(here), folders, near: await this.near() }
   }
 
+  /** One snapshot of how the project stands, and two versions side by side, as Review says. Neither writes anything. */
+  async ask_review() { return review(this) }
+  async ask_compare({ from, to } = {}) { return compare(this, { from, to }) }
+
   async ask_find({ words } = {}) {
     const want = (Array.isArray(words) ? words : String(words ?? '').split(/\s+/)).map(w => String(w).toLowerCase()).filter(Boolean)
     if (!want.length) return []
@@ -534,11 +539,11 @@ class Keeper {
         const now = await this.signature(), was = this.state ?? {}, names = new Set()
         this.state = now
         const say = {
-          canon: ['project', 'status', 'bench', 'decide', 'find', 'versions', 'changes', 'packs', 'projects'], drafts: ['project'],
-          made: ['changes', 'project', 'status', 'projects'],
-          jobs: ['project', 'status', 'jobs', 'job', 'decide', 'packs', 'changes', 'explained', 'projects'], git: ['changes', 'versions', 'project', 'status'],
-          'answers.json': ['project', 'status', 'decide', 'projects'], 'decided.json': ['project', 'decide'], 'decide.json': ['decide', 'status', 'project'], 'said.json': ['said', 'decide'], 'rounds.json': ['rounds', 'status'],
-          'light.json': ['project', 'status', 'bench'], 'packs.json': ['packs'], 'uses.json': [], running: ['projects'], 'projects.json': ['projects', 'project', 'status', 'decide'], 'settings.json': ['settings'], 'places.json': ['status'], packs: ['packs'],
+          canon: ['project', 'status', 'bench', 'decide', 'find', 'versions', 'changes', 'packs', 'projects', 'review', 'compare'], drafts: ['project'],
+          made: ['changes', 'project', 'status', 'projects', 'review', 'compare'],
+          jobs: ['project', 'status', 'jobs', 'job', 'decide', 'packs', 'changes', 'explained', 'projects', 'review', 'compare'], git: ['changes', 'versions', 'project', 'status', 'review', 'compare'],
+          'answers.json': ['project', 'status', 'decide', 'projects', 'review', 'compare'], 'decided.json': ['project', 'decide', 'review', 'compare'], 'decide.json': ['decide', 'status', 'project', 'review', 'compare'], 'said.json': ['said', 'decide'], 'rounds.json': ['rounds', 'status'],
+          'light.json': ['project', 'status', 'bench'], 'packs.json': ['packs'], 'uses.json': [], running: ['projects'], 'projects.json': ['projects', 'project', 'status', 'decide'], 'settings.json': ['settings'], 'places.json': ['status', 'review'], packs: ['packs'],
         }
         for (const key of new Set([...Object.keys(now), ...Object.keys(was)])) if (now[key] !== was[key]) for (const n of say[key] ?? []) names.add(n)
         if (names.size) this.tell(names)

@@ -80,3 +80,39 @@ Quiet tool is named by my page. Phone, Plain words and Node are named by the pag
 
 - Harbour jobs show their link and how Stop stands (views.js `harbourLine`, used by the job view, the list of work, plain.js and window.js). "Not this dispatch" (job view, while it goes on and is linked) asks, then `act('refuse', { number })`; Work refuses it once something was taken in, and the window shows that message.
 - The old not-true findings in the message were left as they were (out of scope of this change).
+
+## Review (round of 25 December 2026, S1–S4, O1, O5, U1–U4, B5, D2, E2)
+
+`review.js` is the fourth place of the plain view. It is `S.show === 'review'`, drawn into `#plain` like Pages, so Back, the history and `?at=` work as before, and Overview stays `?at=` empty with nothing shown.
+
+- **Where it opens.** A first load without a place in the address (`?at=`) and without a history entry opens every described project, and a copy, on Review in the plain view, whatever was used last. A reload or Back keeps where somebody was, also the picture. The view that was used last is still remembered (`do looks`, the browser), it only no longer decides where a fresh window begins.
+- **What it reads.** `ask('review')` once, and again when `news` names `project`, `status`, `decide`, `job` or `changes` (through `stale()`), only while Review is shown. In a copy it reads `ask.review` and `ask.compare` out of `project.json` (`api.js`). Nothing in it acts.
+- **Totals** are buttons with `aria-expanded`; each opens its lines right below it. Which are open, and the chosen comparison, are kept in `localStorage` under `canon-review PLACE`, so they stay after the window was closed and opened again (O5).
+- **Open the line** finds the line on its page by its words, and by its number if the words aren't found, and goes there with `goTo`, where Edit, the answer, Build and Check are as before.
+- **A decision** opens `Yours to decide` at its number. In a copy the button says "Look at it", because there is no answer there.
+- **Compare** offers agreed, proposed and the revisions that `changes` gives with an `id`. It asks only when somebody presses Compare, and again on opening if a comparison was open before. In a copy there is no choice: it shows the one comparison of `project.json`.
+- **In a copy** `status.working` is emptied (`api.js`), so nothing is shown as going on anywhere in the window; Review says how many jobs were going on when it was made. A line on a page that isn't true or that nobody could tell says when it was seen and on which revision, from the snapshot, or that this wasn't recorded (`seenWhen`).
+- **The example** (window.md, S1): `exampleButton()` in `open.js` looks for `/example/project.json` on the same address. If it is there, the empty folder, the start in an unrelated folder and the list of projects have **See how Canon stood on itself**, with the day of the copy and the revision of its snapshot. It opens `/example/` in the same tab.
+
+### What this round could not do in the window alone
+
+- Keeper (`parts/keeper`) doesn't know `review` or `compare` yet: it refuses them with "Nobody knows what "review" is". The window then says that on Review, with the app's own next step, and a button to the overview. Everything else works as before.
+- Work's `share` (`parts/work/share.js`) doesn't put `review` and `compare` into `project.json` yet, and the app doesn't serve `/example/`. So Review in a copy and the example button were only tried with a `project.json` to which I added a snapshot and a comparison shaped as `keeper/review.md` says.
+
+### Tried (Chrome headless, driven over DevTools from `../tries/drive.mjs`; HOME, CANON_HOME and CANON_HARBOUR_SPOOL in `../tries`, HARBOUR_LOCAL_* removed)
+
+- Live app (`parts/work/app.js` on a git copy of `canon/`): opens on Review (`history.state.show === 'review'`), Review shows the Keeper's refusal; the places read Review, Overview, Say it; Overview and back; switched to the picture, then a new load opened Review in the plain view again.
+- Copy made with `do share`, plus the fixture: opens on Review with "This is how the project stood when the copy was made: …, revision 3f9a1c2b7d4e, snapshot ab12cd34ef56"; the totals in words; Fails and Not tried open with every observation, "not recorded" and "superseded"; untried lines say there is no evidence; Open the line went to `?at=canon.md:2`; no Build, Check, Stop or Edit anywhere; the two totals were still open after going to a page and back, and after a new load; Compare showed both sides, "Proposed, not built yet …", the counts, Was/Is, behaviour, evidence, disagreements and unknowns; the example button read "See how Canon stood on itself / As it was today, revision 3f9a1c2b7d4e …".
+- At 390 × 844 as a phone: one column, `scrollWidth` 390 of 390, no element beyond the right edge with a list open; places Review, Overview, Pages.
+
+### Not tried
+
+- Review with a real snapshot from the app, and decisions answered from there (nothing gives them yet). Safari, Firefox, a real phone and a screen reader.
+
+## Review mended (26 December 2026, line 75 of plain.md, Compare, line 107 of copy.md)
+
+- **Line 75.** The Keeper's `why` of an untried line already says that nobody tried it, and `line()` in `review.js` added its own sentence too, so every untried line said it twice. Now the `why` stands once, and the window's sentence only where there are no observations and the `why` doesn't say it. A superseded observation reads "superseded by build 5" when the Keeper gives `superseded: { by }` (before, the `by` of that object was dropped).
+- **Compare.** `built` can be `true`, `"partly"` or `false`. `"partly"` is truthy, so it was shown as "Yes". Now Built says "Yes, every part", "Partly: only some parts" or "No", the Keeper's `label` is always shown, and `parts` is listed with "built from these pages" or not.
+- **Same cause elsewhere (line 107).** In a copy Work keeps only `harbour.stop` of a Harbour job, and `harbourLine` in `views.js` then said "Harbour, not linked to a dispatch yet", which is false there. In a copy it now says "done by Harbour". Leaving out job, dispatch and spool is Work's (`share.js`).
+- **Tried**: headless Chrome over its debugging port, both as a copy (a `project.json` made from the Keeper of `parts/` with added superseded observations, a partly built side and a Harbour job, served by a small static server) and behind `node app.js` of `parts/work` with `parts/keeper` on a copy of `canon/`, with HOME, CANON_HOME and CANON_HARBOUR_SPOOL in `tries/tmp/` and without the HARBOUR_LOCAL variables. Review, a total opened and closed, Compare, Open the line, and Back all worked. Every program was ended by the PID it was started with.
+- **Not tried**: the Keeper of `parts/` doesn't give `"partly"` or `parts` yet, so those were only tried with a made-up answer. No other browser, phone or screen reader. There are no tests in `made/` or `parts/` to run.

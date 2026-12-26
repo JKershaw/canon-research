@@ -25,8 +25,8 @@ export async function known(place) {
   return names.filter(name => !not.has('.canon/' + name))
 }
 
-/** Takes the paths on this computer out of a text, or out of all texts in a value. Whatever `keep` holds, such as a line of a page, stays word for word. */
-export function cleaner({ place, home, keep = new Set() }) {
+/** Takes the paths on this computer out of a text, or out of all texts in a value. Whatever `keep` holds, such as a line of a page, stays word for word, and whatever `hide` holds, such as the ID of a Harbour dispatch, is taken out as well. */
+export function cleaner({ place, home, keep = new Set(), hide = [] }) {
   const plain = one => one.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), real = one => fs.realpath(one).catch(() => one)
   return (async () => {
     const each = async list => [...new Set((await Promise.all(list.filter(Boolean).map(async one => [one, await real(one)]))).flat())].filter(one => one.length > 1).sort((a, b) => b.length - a.length)
@@ -39,6 +39,7 @@ export function cleaner({ place, home, keep = new Set() }) {
     rules.sort((a, b) => b[0].source.length - a[0].source.length)
     // How somebody starts their workers is their own business, also where it stands in a fault.
     const words = [], from = async file => { try { return Object.values(JSON.parse(await fs.readFile(file, 'utf8')).workers ?? {}).map(one => one?.command).filter(one => typeof one === 'string' && one.trim()) } catch { return [] } }
+    words.push(...hide)
     for (const command of [...(place ? await from(path.join(place, 'canon', 'canon.json')) : []), ...await from(path.join(homeOf(home), 'settings.json'))]) {
       const program = command.trim().split(/\s+/)[0]
       words.push(command.trim(), ...(/[\\/]/.test(program) ? [place && path.resolve(place, program), program, path.basename(program)] : []))

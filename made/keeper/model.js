@@ -212,7 +212,8 @@ export function changedSince(m, part, build) {
 /** Every answer to the lines of a part, and which of them counts now. */
 export function answered(m, part) {
   const use = part.whole ? null : inUse(m, part.name)
-  const all = m.answers[part.name] ?? []
+  // What a sorter dropped stays in the record, and no longer counts.
+  const all = (m.answers[part.name] ?? []).filter(a => a.dropped == null)
   const byLine = new Map()
   for (const a of all) { const k = a.page + '\n' + a.line; if (!byLine.has(k)) byLine.set(k, []); byLine.get(k).push(a) }
   // The whole has no build of its own, so what was seen there counts until its line changes.

@@ -5,6 +5,7 @@ The part of the app that looks after the files. It knows what lies in a project,
 - [What it knows](keeper/files.md) says what lies where, and in what form.
 - [Projects](keeper/projects.md) are one's own folders, and any others to look at.
 - [Packs](keeper/packs.md) are found, copied and kept up to date.
+- [Review](keeper/review.md) is how a project stands, as one snapshot for everybody, with why each answer counts, and how two versions of it compare.
 - Only the Keeper writes into `.canon/`, into the pages, and into the folder for what was built.
 - Whatever it writes appears complete or not at all, also when the computer goes off in the middle.
 - It notices when somebody changes a file with another program, and says so to whoever listens.

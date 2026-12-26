@@ -1,0 +1,104 @@
+Start: node canon.js help
+Packs: node, plain-words, claude-code, storage, background-jobs
+
+For example `node canon.js status --in FOLDER`. `node pack.js FOLDER` makes the package that people install.
+
+## Packs
+
+The page about the app names Node, Plain words and Claude Code, and also Quiet tool and Phone, which are about screens and say nothing about this part. I chose Storage (the package replaces an earlier one only when it is whole) and Background jobs (work goes on without the command) myself.
+
+## The decisions that the rest stands on
+
+- **One table** in `options.js` holds every command with its options. The reading of what was typed, the help and the guide all come from it.
+- **Only the firm ways in** are used: `find`, `service`, `node work/app.js`, `keeper`, and what Asking and doing lists. Without the app a command asks the Keeper itself. It starts the app for `canon`, for work, for `open`, and when work stands as going on although no app is there.
+- **The package lies as the parts lie here**, with this part in `app/`. So `../keeper/` and the others are found in both.
+- **Somebody is there** when input and output are both a terminal and there is no `--json`. Only then is anything asked.
+
+## Left open by the pages, and decided
+
+- `canon --json` starts the app too, opens no browser, and prints `status`, which doesn't hold the address.
+- If the first page isn't clear, `canon` opens the window anyway, where it can be chosen, and names the pages. Every other command that needs the project stops there.
+- For "everything the window can do" I added what the table doesn't have: `use --day DAY`, a build's number after `open PART` and `close PART`, and `budget none`. Renaming and throwing away pages has no command, because pages are changed with an editor.
+- **Changing a page**: `back`, `pack --keep`, `--without`, `--update` and `use --pages` show the old and the new words first, and in a terminal they ask. Without one, having typed it counts. For all but `back`, the new words come from trying it on a copy.
+- `README.md` lies here and goes to the top of the package. Its number is `VERSION` in `pack.js`.
+- `decide --all` also shows what else was decided for the owner. The pages want a line with how to see them, and don't name the option.
+- `decide` shows its changes beside each answer and doesn't ask again. What has happened counts as read only when it was shown in a terminal, not when an AI asked for it.
+- `round` without anything goes on with one that waited for answers. If that would now be another worker than the one it began with, it says so and doesn't start, although the page says "without agreeing again".
+- Without a part, `notes` shows the part that was built last and names the others.
+- When there is nothing to do, that isn't a mistake: 0, and `{ "jobs": [] }`. `check` gives 1 then if something known isn't true.
+- Leaving work with Ctrl+C gives 1. `wait` for a check gives 0 when the check was finished, whatever it found.
+- `settings` knows `build`, `check`, `others`, `messages`, and `build.model`, `build.effort`, `build.name` and the same for `check`. `none` takes one away.
+- `build` and `round` take `--new`, and also `--change` for the other way round, because a person can always choose the other one.
+- After an update, every command but `wait` and `stop` ends the app from before and starts the new one, and is refused while work goes on. `decide --again` takes the options for work.
+- **Answers**: in a terminal, whatever was typed before a question is taken away. Without one nobody is asked, and a `y` through a pipe agrees to nothing.
+- The number of the version stands in `pack.js`, and `--version` reads it from the package or from there.
+- `find`, `changes`, `projects`, `back` and `pack` give a list with `--json`, because that is the answer in Asking and doing. `help` and `guide` give `{ text }`.
+- `everywhere.js` holds what is about all projects: `stop --everywhere` and `remove`. `remove` deletes only what it knows to be the app's in the person's folder, and leaves anything else that lies there. Without a terminal, no `.canon/` is deleted.
+- **What is known goes along**: `pack.js` puts it into `canon/.canon/` of the package. `known.js` in Work says which files somebody else may see, and takes the paths out of them. Work that is still going on stays here. `canon.json` goes along without its commands, because the names of the parts are needed to read the rest.
+- `projects` also prints what is nearby and wasn't opened yet.
+- **`canon relay`** is Work's: `canon.js` sees `relay` as the first word, before anything else is read, and hands every word after it with `process.env` to the default export of `../work/relay.js`. Its code is the exit code. No project is opened and no app is started, so it is the same in every folder. `--json`, `--in` and the rest mean what the relay makes of them, not what they mean for other commands. The table has a row for it, so `help`, the guide and a mistake list it; `canon help relay` names `--pending` and `--report` and points to `canon relay --help` for the rest. If `work/relay.js` is missing, it says so, with 1.
+- `stop --all` stops the work, then ends the process named in `running/`. Work makes the new secret word.
+- The package has the version in `pack.js`, now 1.4.0-c5.5. The pages name none.
+
+## Wrong, missing or impossible in the pages
+
+- **"If one is open already, that one is shown"**: a program can't bring a tab forward that is open already. The same address is opened again, and it belongs to the same app.
+- **The secret word stands in the address that is opened**, so other people on the same computer can see it in the list of processes for a moment. A file that leads there would avoid it, but the page says that the address is what is opened.
+- An offer doesn't say which command or which files need an agreement. Only the refusal of `start` does, so the command asks for that first.
+- "Nothing needs building" and the like come as `bad_input`, as real mistakes do. I recognise them by their first words. If Work says them differently, they become mistakes with 1.
+- After a check, nothing says that sorting follows as a job of its own. The command waits for it for about three seconds.
+- With WebContainers `--no-wait` can't end, because the app would end with it. It prints the number and stays.
+- `*` for the whole is replaced by a shell. The project's name does the same and is what is shown.
+
+## Not true, or not tried
+
+- A tab that is open already isn't brought forward (line 35).
+- With WebContainers `canon` hands the address to `xdg-open`, also without a terminal, but not with `--json`.
+- WebContainers was only pretended, by setting `process.versions.webcontainer`. Mac and Windows weren't tried.
+- No real repository could be fetched, because the internet is closed here. Canon's own address was tried and showed the pages that came with the app. `--branch` was only seen to be refused.
+- Work was done by a pretend worker, and by a pretend `claude`. **By mistake one test started the real Claude Code for 41 seconds**, limited to $7.35, before it was stopped. What it cost isn't known.
+- If the app was killed by force and the computer never clears away dead processes, as in this container, Work takes the dead app for a living one, and `wait` waits on. Where they are cleared away, it was seen to say "cut off".
+- I didn't wait to see an app end by itself after ten idle minutes. That is Work's.
+- Nobody but me has used it, and no AI that has never heard of Canon has tried the guide.
+- Before it asks, build and check print what goes out to each worker, from the offer's `goes`. `--inputs` prints it file by file and starts nothing. With a Work that gives no `goes`, nothing more is printed.
+- `canon stop` says "Stop was asked for" for work somewhere else that hasn't confirmed it, from `asked` in the answer of `stop`.
+- A check in several goes says once what goes out to them, and `check --inputs` ends after it.
+
+## c5
+
+- VERSION 1.4.0-c5.1 (local marker) after work build 58 (Harbour return path). Nothing else changed in this part; tried --version, help and pack.js with the new work beside it.
+
+## 1.4.0-c5.2 (change build, by hand through the relay)
+
+- `moreDecided(n)` is the one sentence about builders' choices that aren't on the list, below `canon decide` and below the list that check, read and say print.
+- `canon status` counts the Keeper's `stale` lines as "to be tried again", and not as true or not tried. A Keeper without `stale` counts 0.
+- `goesRows` names `goes.also` file by file, and in one "Also:" row otherwise.
+- VERSION is 1.4.0-c5.2.
+
+## c5.3 (job 67)
+- **What waits and what was decided** (`commands.js`): `moreWaiting` says how many things that still have answers to choose didn't fit (the keeper's `waits`); `moreDecided` only counts `more`. `below()` puts both under every list to decide. `--all` shows "Also yours to decide:" before "Decided for you:". An answer by number finds those too. A keeper before c5.3 has no `waits`, and then it is as before.
+- VERSION is 1.4.0-c5.3 (`pack.js`).
+
+## 1.4.0-c5.4 (change build)
+
+- `canon stop [NUMBER]`: only that job, through the service's `stop`; a job that isn't going on is named with how it ended.
+- `canon link [NUMBER] [--refuse]`: shows the Harbour link of jobs going on, or of one job; `--refuse` calls the service's `refuse`.
+- show.js `harbourText` is used by status, `wait` (follow, endedAs) and link.
+- VERSION 1.4.0-c5.4.
+
+## 1.4.0-c5.6 (canon review, and the new work part)
+
+- **`canon review`** is in `review.js`: `snapshot()` makes the one object from `status`, `decide` and `jobs` through Asking and doing, and `text()` and `page()` only show it. `--json` prints it, `--page FILE` writes one HTML file with the object in `<script type="application/json" id="canon-review">`, and both together do both from the same snapshot.
+- It starts no app and ends none: `Project` takes `still`, which uses a running app as it is and otherwise only a Keeper of its own. Git is only asked (`rev-parse`, `status --porcelain` with `GIT_OPTIONAL_LOCKS=0`). The only file it touches is the app's own `projects.json` in its home, which the Keeper writes whenever a project is opened; nothing in the project changes.
+- The lists follow the rule `canon status` counts by, and were compared part by part with `status --json` at the same moment. `id` is SHA-256 of `JSON.stringify` of the whole object with `snapshot.id` left out.
+- `canon relay` was already there (c5.5) and works with the new Work: `--pending` and `--report` with an empty spool of my own.
+- Tried: answers, an acceptance, a budget, a changed page, no git, a missing folder for `--page`, a mistyped command, the package from `pack.js` with the new parts. Not tried: a check or build by a worker (so no stale line, no decision and no job going on in a snapshot), a running app, and the page in a real browser at 360 pixels and with `#fails` (there is no browser here; it is written so, with wrapping, no fixed widths and `<details>` opened from the address).
+- VERSION 1.4.0-c5.6.
+
+## Mend of review.md lines 68, 80 and 86
+
+- **Line 68**: `proposed` came only from the pages that are there now, so a removed page was never in it. `snapshot()` now reads git's deleted rows and the old path of a rename too (`-z` puts it in the next field). A removed page is listed by the name it had; a renamed one under both names. Only `.md` files below `canon/` count.
+- **Line 80**: the total ("N lines in all") links to `#lines`, a section around the five lists, and that address opens them all. The counts in the list headings link to their lists, and a line's ref and its number link to the line. A click on a link to what the address names already opens it again. Revision, times, the version and money stay text: no lines are behind them.
+- **Line 86**: the Keeper writes `.canon/history`, `.canon/tmp` and `projects.json` whenever it opens a project (`keeper.js` `open()`: `notice()` and `list()`), and has no way to open without that. `readonly.js` makes the disk read-only for the review's process: every write through `fs` is refused with `EROFS` except the `--page` file, and git gets `GIT_OPTIONAL_LOCKS=0`. The Keeper catches those refusals and goes on. Without a home of the app yet, its Keeper gets an empty one in the temporary folder, which is taken away at the end. If `.canon/tmp` holds what work left in the middle, the Keeper must clear it first, so review refuses and names `canon status`.
+- Tried with a HOME and CANON_HOME of my own: a fresh clone that was never opened, with and without a CANON_HOME, a project opened before with a changed page, `--page`, `--json --page` together (the same object), no git, a missing folder for `--page`, and a removed, `git rm`ed, renamed, moved, new and committed page. Nothing was written but the page.
+- Not tried: a real browser, a running app, and an address of a repository. The Keeper fetches an address when it opens it, so review of an address still uses the network, and git writes its fetch into the app's home, because a program that is started isn't held back by `readonly.js`.

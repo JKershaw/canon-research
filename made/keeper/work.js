@@ -12,6 +12,7 @@ import { Mapped } from './sources.js'
 import { onLine } from './packs.js'
 import { message } from './messages.js'
 import { changes } from './history.js'
+import { stamped } from './review.js'
 
 const KINDS = ['read', 'build', 'check', 'sort', 'say', 'light', 'explain']
 const own = (k, ...p) => path.join(k.canon, ...p)
@@ -486,7 +487,7 @@ function prune(k, m) {
 
 /** The answers that still count for the files that lie there: those of the build that was tried last, or that was in use, if it had the same files. */
 function answersFor(m, k, part, number) {
-  const all = m.answers[part.name] ?? [], live = hashOf(path.join(k.root, part.at)), use = inUse(m, part.name)
+  const all = (m.answers[part.name] ?? []).filter(a => a.dropped == null), live = hashOf(path.join(k.root, part.at)), use = inUse(m, part.name)
   const tried = [...new Set([...all.toReversed().map(a => a.build), use?.number].filter(b => b != null))]
   const same = build => {
     if (use?.number === build && !foreign(k, m, part).length) return true
@@ -575,7 +576,7 @@ export function saidFile(k, m, entries) {
   // The last answer to each of its lines, given or found since it was decided, about what is in use.
   const last = (a, since) => {
     const own = entries.findLast(e => e.page === a.page && e.line === a.line); if (own) return own.answer === true
-    return Object.entries(m.answers).some(([part, l]) => { const e = l.findLast(e => e.page === a.page && e.line === a.line); return e?.answer === true && (e.when ?? '') >= since && (e.build == null || e.build === inUse(m, part)?.number) })
+    return Object.entries(m.answers).some(([part, l]) => { const e = l.findLast(e => e.page === a.page && e.line === a.line && e.dropped == null); return e?.answer === true && (e.when ?? '') >= since && (e.build == null || e.build === inUse(m, part)?.number) })
   }
   const list = m.said.map(s => { const about = [s.about ?? []].flat(); return s.state === 'to_build' && about.length && about.every(a => a.line && last(a, s.since ?? s.when)) ? { ...s, state: 'settled', settled: stamp() } : s })
   return JSON.stringify(list) === JSON.stringify(m.said) ? [] : [{ at: own(k, 'said.json'), data: toJson(list) }]
@@ -591,18 +592,18 @@ export const tried = (k, number, answers) => act(k, async m => {
   const lines = new Map(readJson(at(k, job.number, 'lines.json'), []).map(l => [l.number, l])), pictures = {}
   const part = partNamed(m, job.part), about = aboutOf(k, job.number), builds = (about.builds ?? []).map(b => m.job(b)).filter(Boolean)
   const build = part.whole ? null : builds.find(b => b.part === part.name)?.number ?? about.with?.[part.name] ?? inUse(m, part.name)?.number ?? null
-  const now = m.lines.get(part.name), list = [...(m.answers[part.name] ?? [])], entries = []
+  const now = m.lines.get(part.name), list = [...(m.answers[part.name] ?? [])], entries = [], rev = await stamped(k)
   let decide = [...m.decide], next = Math.max(0, ...decide.map(i => i.number)) + 1
   const last = new Map(answers.filter(a => a && lines.has(Number(a.line)) && [true, false, null].includes(a.answer)).map(a => [Number(a.line), a]))
   for (const [n, a] of [...last].sort((x, y) => x[0] - y[0])) {
     const l = lines.get(n)
     // Whoever looks for what was missed gives a new answer only where something isn't true. The others keep theirs, and it is remembered that somebody has looked twice.
-    if (job.missed && a.answer !== false) { const e = a.answer && list.findLast(x => x.page === l.page && x.line === l.line && x.build === build); if (e) list[list.indexOf(e)] = { ...e, twice: true }; continue }
+    if (job.missed && a.answer !== false) { const e = a.answer && list.findLast(x => x.page === l.page && x.line === l.line && x.build === build && x.dropped == null); if (e) list[list.indexOf(e)] = { ...e, twice: true }; continue }
     const firm = now.find(x => x.page === l.page && x.text === l.line)?.firm
     const pic = picture(k, job.number, a.picture, 'seen')
     if (pic) pictures[n] = pic
-    const e = { page: l.page, line: l.line, answer: a.answer, ...(a.saw != null ? { saw: String(a.saw) } : {}), ...(pic ? { picture: pic } : {}), by: job.worker ?? 'an AI', build, check: job.number, when: stamp() }
-    const old = list.filter(x => x.page === l.page && x.line === l.line), before = old.at(-1), decision = old.findLast(x => x.by === 'person' || x.accepted)
+    const e = { page: l.page, line: l.line, answer: a.answer, ...(a.saw != null ? { saw: String(a.saw) } : {}), ...(pic ? { picture: pic } : {}), by: job.worker ?? 'an AI', build, check: job.number, when: stamp(), ...rev }
+    const old = list.filter(x => x.page === l.page && x.line === l.line && x.dropped == null), before = old.at(-1), decision = old.findLast(x => x.by === 'person' || x.accepted)
     const shown = before && before.answer !== true && !before.accepted && before.by !== 'person'     // it was shown again since, and nobody has said it is all right
     const stays = a.answer !== true && !firm && decision && !shown && (decision.accepted || decision.answer === true)
     // Until somebody has compared what was seen then and now.
@@ -658,6 +659,13 @@ export const lit = (k, round) => act(k, async m => {
   return { number }
 })
 
+/** What the sorter recommends, why, and what can go on without an answer, kept beside the thing. Nothing is made up for them. */
+function sorterSays(f) {
+  const text = v => (typeof v === 'string' && v.trim() ? v.trim() : null)
+  const letter = text(f.recommended ?? f.recommend)
+  return { recommended: letter && (f.answers ?? []).some((a, i) => (a.letter ?? String.fromCharCode(97 + i)).toLowerCase() === letter.toLowerCase()) ? letter.toLowerCase() : null, because: text(f.because ?? f.why ?? (letter ? f.reason : null)), continues: text(f.continues) }
+}
+
 export const sorted = (k, { decide: found = [], other = [], mend = [], job, again, beside } = {}) => act(k, async m => {
   const by = m.job(job) ?? m.jobs.findLast(j => ['sort', 'say'].includes(j.kind)), from = by?.number ?? job ?? 0
   let list = [...m.decide], next = Math.max(0, ...list.map(i => i.number)) + 1
@@ -673,7 +681,7 @@ export const sorted = (k, { decide: found = [], other = [], mend = [], job, agai
   if (again) list = list.map(i => (i.state === 'open' && i.job && m.job(i.job)?.kind === 'sort' ? { ...i, state: 'dropped' } : i))
   for (const f of found) {
     const kind = ['not_true', 'cannot_tell', 'decided', 'contradiction', 'light', 'packs', 'said', 'round'].includes(f.kind) ? f.kind : by?.kind === 'say' ? 'said' : 'not_true'
-    const item = { number: 0, kind, about: [f.about ?? []].flat().map(a => ({ page: a.page, line: a.line ?? null })), text: String(f.text ?? '') + (m.decide.filter(i => i.state === 'open' && !i.job && i.reason && meant(f, i)).map(i => ` You had accepted it, because: ${i.reason}`)[0] ?? ''), ...(kind === 'round' ? { round: f.round } : {}), ...(f.must === false ? { must: false } : {}), seen: f.seen ?? null, picture: keptPicture(k, from, f.picture), answers: ownWords(f).answers.map((a, i) => withWords({ ...a, letter: a.letter ?? String.fromCharCode(97 + i), text: a.text, does: a.does ?? 'nothing' }, a.changes)), state: 'open', answer: null, job: from || null }
+    const item = { number: 0, kind, about: [f.about ?? []].flat().map(a => ({ page: a.page, line: a.line ?? null })), text: String(f.text ?? '') + (m.decide.filter(i => i.state === 'open' && !i.job && i.reason && meant(f, i)).map(i => ` You had accepted it, because: ${i.reason}`)[0] ?? ''), ...(kind === 'round' ? { round: f.round } : {}), ...(f.must === false ? { must: false } : {}), ...sorterSays(f), seen: f.seen ?? null, picture: keptPicture(k, from, f.picture), answers: ownWords(f).answers.map((a, i) => withWords({ ...a, letter: a.letter ?? String.fromCharCode(97 + i), text: a.text, does: a.does ?? 'nothing' }, a.changes)), state: 'open', answer: null, job: from || null }
     // What was on the list before is brought up to date. Of what is found now, and of what people have said, each is a thing of its own.
     const old = kind === 'said' ? -1 : list.findIndex(i => ['open', 'later'].includes(i.state) && i.job && !numbers.includes(i.number) && key(i) === key(item) && item.about.some(a => a.line))
     if (old >= 0) { item.number = list[old].number; item.state = list[old].state; list[old] = item } else { item.number = next++; list.push(item) }
@@ -688,9 +696,10 @@ export const sorted = (k, { decide: found = [], other = [], mend = [], job, agai
     const line = typeof o === 'number' ? null : o.text ?? (typeof o.line === 'string' ? o.line : null), number = typeof o === 'number' ? o : o.number ?? (typeof o.line === 'number' ? o.line : null)
     if (o.part && partNamed(m, o.part).name !== name) continue
     const text = line ?? m.lines.get(name)?.find(x => x.number === number)?.text
-    const hit = e => e.line === text && (!o.page || e.page === o.page), at = l.findLastIndex(e => hit(e) && e.check != null)
+    const hit = e => e.line === text && (!o.page || e.page === o.page) && e.dropped == null, at = l.findLastIndex(e => hit(e) && e.check != null)
     if (at < 0) continue
-    if (l[at].by === 'person' && l[at].answer === true) l.splice(at, 1)
+    // It no longer counts, and stays in the record, marked as dropped by this sorter.
+    if (l[at].by === 'person' && l[at].answer === true) l[at] = { ...l[at], dropped: from || true }
     else if (l[at].accepted) {
       const { accepted, ...rest } = l[at]
       l[at] = rest

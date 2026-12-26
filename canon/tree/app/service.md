@@ -45,6 +45,8 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `folders` | `{ [at] }` | `{ at, up, folders: [{ name, has }], near: [{ name, at, changed }] }`, for finding a folder. `has` is true if there is a description in it, and `near` holds the projects that the app found by itself |
 | `find` | `{ words }` | `[{ page, line, text }]` |
 | `explained` | | `{ when, text }`, or `null` |
+| `review` | | One snapshot of how the project stands, as [Review](keeper/review.md) says: the revision, every line in one list with why its answers count, the gaps, what waits for the owner, the work going on and the spend |
+| `compare` | `{ [from], [to] }` | Two versions side by side, as [Review](keeper/review.md#two-versions-side-by-side) says, without replacing either |
 | `offer` | `{ kind, … }` | What would be done, and the most it could cost. See below |
 
 `next` is the next step, `{ text, button, to }`. While a part is to be mended, because an answer or the sorter says `mend` and it hasn't been built since, the next step is to build it, even if it was built and nobody has opened it yet: it never says that such a part is built and to open it. `to` is `{ go: PLACE }` for a place in the picture, `{ show: NAME }` for one of the names above, `{ open: PART }`, `{ offer: { … } }`, or `null`.
@@ -79,7 +81,7 @@ The promise is refused with `{ code, message, next }`, and over the network the 
 | `refuse` | `{ number }` | Refuses the link of this Harbour job, as [Workers](work/workers.md) says. Answers `{ number, refused }`, or is refused when nothing is linked or something has been taken in |
 | `stop` | `{ [number] }` | Stops this job, or all. Answers `{ stopped, asked }`: `asked` are those of them that go on somewhere else and were only asked to stop, because nobody has confirmed it yet |
 | `open`, `close` | `{ part, [number], [agreed] }` | Starts what was made, or ends it. `open` answers `{ port, address, printed }`. `address` is `null` if it has none |
-| `share` | `{ folder, [agreed] }` | Writes a [copy to show](window/copy.md) |
+| `share` | `{ folder, [agreed], [compare] }` | Writes a [copy to show](window/copy.md). `compare` is the side that the copy's comparison starts from, as in `compare`, and is `agreed` without it |
 
 What is in `offer`, `start`, `stop`, `refuse`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
 

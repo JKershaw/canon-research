@@ -1,0 +1,21 @@
+{
+  "number": 73,
+  "kind": "sort",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-25T19:55:25.808Z",
+  "ended": "2026-12-25T20:00:08.735Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.435595,
+  "dollars": 2,
+  "minutes": 10,
+  "harbour": {
+    "job": null,
+    "dispatch_id": null,
+    "spool": null,
+    "refused": [],
+    "stop": null
+  }
+}

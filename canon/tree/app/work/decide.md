@@ -31,4 +31,6 @@ The one list of what waits for the owner. Everything on it can be answered with 
 
 After a check, an AI goes through everything that came of it: the lines that aren't true, those that nobody could tell, what the builders decided and wrote down, and what somebody said. It finds the causes, as [Faults](../../process/faults.md) says, and writes for each what to change on which page. This is the **sorter**. What it can cost is named with the check, and agreed to together with it. If nobody has sorted yet, the list holds what the app knows by itself, in the order above, without suggestions.
 
+- For each thing it puts to the owner, the sorter also names the answer it recommends, why in a sentence, and what can go on without an answer, or says that it recommends none. The app keeps them beside the thing in `decide.json`, shows them wherever the thing is shown, and never makes them up. (S3, U4)
+
 The sorter changes nothing. It only suggests, and it can be wrong.

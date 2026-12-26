@@ -1,0 +1,61 @@
+{
+  "number": 99,
+  "kind": "build",
+  "part": "work",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-26T00:24:07.996Z",
+  "ended": "2026-12-26T00:24:07.996Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": true,
+  "opened": "2026-12-26T00:24:07.996Z",
+  "made_from": {
+    "app/work.md": "b1742cff5f00be0f8495c9e46f14407d6efcef838d51a6962d449710940d44b9",
+    "app/work/workers.md": "2693916d2a2ab4d82e8b90a4f7d11bb5148901b56c46a174e486856a91cbaf8e",
+    "app/work/round.md": "906f44c7a032bd29d8c071b8cf0f7b63c0eeac62a3f5ab9a93917c17c35a8bce",
+    "app/work/decide.md": "19ce9a1264c548cc3c5b64399f2d7a2914b692103a6c3ea9201dd4506e4fd194",
+    "app/work/say.md": "8360694cd103cbb49f50d33d6866780816c530a0bc85767a8bbc293473da05e0",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "117faa6d5f02d8089cd53eef14232ab2823e06bc72c3c953ab6a5f8248f53c45",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "18a86bc4071606c9032d6df7061094297bc9e0874a7123de31cbeb12243f0863",
+    "parts/window": "640cff3cac882e3d5d486deb28fc2c679dcdc9f17bab7ff59ef40f1304c8637a",
+    "parts/command": "d9d07a8d34e4e8c0270bdc6439a460a837fb1b3b132e923e157735930211d071",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd"
+  },
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    }
+  ]
+}

@@ -1,15 +1,17 @@
 # Working on Canon now
 
-For whoever makes the next change. It was true on 25 December 2026, with Canon app 1.4.0-c5.6. If something here is wrong, mend it in the same commit as your change.
+For whoever makes the next change. It was true on 26 December 2026, with Canon app 1.4.0-c5.7. If something here is wrong, mend it in the same commit as your change.
 
 ## What is current, and what is history
 
 | Where | What |
 | --- | --- |
-| [`canon/tree/`](canon/tree/canon.md) | The pages, 58 of them. They are the source. [`canon/canon.json`](canon/canon.json) says which page is which part |
+| [`canon/tree/`](canon/tree/canon.md) | The pages, 61 of them. They are the source. [`canon/canon.json`](canon/canon.json) says which page is which part |
 | [`made/`](made/) | What was built from them: `keeper`, `work`, `window`, `picture`, `workbench`, `app` (the command) and `website`. Don't mend it by hand. Each part's `NOTES.md` is from its builder |
 | `.canon/` | Canon's own record of what was built, tried and decided. Its big files aren't in git |
 | `docs/` | The public site. `docs/canon-app.tgz` is what people install, `docs/demo/` the demo. **A push to `main` publishes it** |
+| [`products/`](products/README.md) | Descriptions of Harbour and Harbour OS that Canon can assess, each a project of its own, and [how they connect](products/connections.md). They aren't parts of Canon |
+| [`canon/proposals/`](canon/proposals/) | What was proposed, word for word, and which pages carry it |
 | `research/`, `lab/`, `archives/`, `CANON.md`, `VISION.md`, the rest of `canon/` | The research. `CANON.md` describes an earlier engine and not the app. Keep it as it is |
 
 How to say things to a builder or a checker is on [What to say](canon/tree/process/messages.md). [Checking](canon/tree/process/checking.md), [Faults](canon/tree/process/faults.md) and [Letting it out](canon/tree/process/letting-out.md) say how the work goes.
@@ -19,10 +21,10 @@ How to say things to a builder or a checker is on [What to say](canon/tree/proce
 You need Node 22 or later. This writes only to a new folder:
 
 ```bash
-T=$(mktemp -d) && node made/app/pack.js $T/pkg && (cd $T/pkg && npm pack --silent --pack-destination ..) && npm install --prefix $T/inst $T/canon-app-*.tgz && export PATH=$T/inst/node_modules/.bin:$PATH CANON_HOME=$T/home && canon --version && cmp $T/canon-app-*.tgz docs/canon-app.tgz && echo "the same as the public one"
+T=$(mktemp -d) && node made/app/pack.js $T/pkg docs/demo && (cd $T/pkg && npm pack --silent --pack-destination ..) && npm install --prefix $T/inst $T/canon-app-*.tgz && export PATH=$T/inst/node_modules/.bin:$PATH CANON_HOME=$T/home && canon --version && cmp $T/canon-app-*.tgz docs/canon-app.tgz && echo "the same as the public one"
 ```
 
-`CANON_HOME` keeps it apart from a Canon that you use yourself. In the same terminal, `canon` opens the window for the folder that you are in. `CANON_NO_BROWSER=1` only prints the address. `canon stop --all` ends it.
+`docs/demo` goes into the package as `example/`, the dated copy of Canon on itself that the window offers as "See how Canon stood on itself". `CANON_HOME` keeps it apart from a Canon that you use yourself. In the same terminal, `canon` opens the window for the folder that you are in. `CANON_NO_BROWSER=1` only prints the address. `canon stop --all` ends it.
 
 ## Change something
 
@@ -51,6 +53,8 @@ There are three kinds of checks, and none stands for another:
 As it stands:
 
 - **1.4.0-c5.5 is committed and published** (25 December 2026). It adds `canon relay`, the owner's relay to Harbour, as [Workers](canon/tree/app/work/workers.md#the-owners-relay) says. It is for whoever chooses Harbour, on their own computer, through their own signed-in Harbour client, and nothing else changes without it. It does one pass and ends: it brings back what has finished before it sends anything new, names each attempt once and looks it up before sending, so a restart or a lost reply never sends twice, brings back only evidence, once, writes `late.json` instead of using a result that came after the app had decided, and `--pending` and `--report` say what waits and what needs the owner. The manifest of a Harbour job now names its `kind`. Canon built it on a copy of itself, builds 71 to 79, with hosted Harbour builders, and a fresh checker tried the relay's lines (the record of those jobs stays with the owner, because it names folders of that computer). Its tests: `cd made/work && node --test test/*.test.js`, with a pretend Harbour client and no network.
+- **1.4.0-c5.7** (26 December 2026, round two of the proposal of 25 December): every project opens on **Review**, the one snapshot that the window, `canon review --json` and `canon review --page` share, with the same id ([Review](canon/tree/app/keeper/review.md)). Each line keeps every observation with who, where from, which revision, when and on what basis, says which are superseded and which disagree, and a decision carries what the sorter recommends and why. `canon compare` puts two versions side by side without replacing either. The package carries `docs/demo`, a dated copy of Canon on itself, and [Products](canon/tree/products.md) says what Canon, Harbour and Harbour OS each own, with the descriptions of the other two in `products/`. The pages came first; Canon built it on a copy of itself (builds 83 to 98) with hosted Harbour builders through `canon relay`, and fresh checkers who saw only the pages and the candidate tried the new lines (jobs 87, 88, 92, 100, 101, 104). Its own record of those jobs leaves out the Harbour job, dispatch and spool, which name things of the owner's computer.
+  Not yet so, as the last checks found: `unknown` doesn't name the whole when its checker reported no cost (keeper 170); when the sorter recommends nothing, its reason is lost (keeper 180, 181); with a part that needs another that was rebuilt, the `agreed` side of `canon compare` can count a line otherwise than `canon review` of that commit (keeper 184), and the side of a saved snapshot says which parts were built from what its lines look like rather than from its builds (keeper 186). The Overview says how many lines of a part aren't true rather than how many are (window 68). 170, 180, 181 and 184 were found by the last check, when this round had no builder left to mend them; 186 had its two mends; window 68 is about the Overview as it was before.
 - **1.4.0-c5.6** (25 December 2026, the owner's decision): a job that the owner stopped is reported as stopped, with when, and never as lost or collected too late. Canon built it (builds 82 and 83), and a fresh check found the stale-or-other line true now. Not yet so, as that check found: a run of `canon relay` that writes `late.json` for a job that was lost because it was collected too late ends with 0, though the owner has to ask for the work again. And the app's limit for a job counts the time it waits in Harbour's queue: a review with 10 minutes that waited 12 there was cut off before it began, and the relay rightly used none of it.
   From the check of 1.4.0-c5.5 (21 lines, 18 true): an answer that leaves out both `manifest_sha256` and `files` is refused with a message that names only the first; that is from 1.4.0-c5.4. Line 68 of Workers nobody could tell from a worker's folder. Nobody has tried `canon relay` on Windows or Linux.
 - **1.4.0-c5.4** (25 December 2026) It is 1.4.0 with the Harbour way of working (`kind: "harbour"`, [Workers](canon/tree/app/work/workers.md)): a job is linked to one Harbour dispatch, which can be refused; what comes back for another dispatch isn't used; `canon stop JOB` stops one job; a late `stop.confirmed` counts; a sort keeps everything past ten. Canon built it on a copy of itself, builds 49 to 70, with stand-in workers. An independent check ran 23 cases with no change from the version before, and four of its five promises held. Not yet so: a `stop.confirmed` that names another dispatch is taken as confirmed, a late one written while the app was closed isn't seen after it opens again, and an answer that comes together with its `dispatch.json` is taken in before there is a chance to refuse the link. 1.4.0 is `aa3725a`, and `git show aa3725a:docs/canon-app.tgz` is its package.
