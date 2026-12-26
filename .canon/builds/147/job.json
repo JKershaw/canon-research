@@ -1,0 +1,21 @@
+{
+  "number": 147,
+  "kind": "sort",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-26T13:57:59.180Z",
+  "ended": "2026-12-26T13:58:21.691Z",
+  "state": "stopped",
+  "why": "Stop was asked for. Harbour hasn't confirmed it yet, and whatever comes back from this job is not used.",
+  "cost": null,
+  "dollars": 1.87,
+  "minutes": 10,
+  "harbour": {
+    "job": null,
+    "dispatch_id": null,
+    "spool": null,
+    "refused": [],
+    "stop": "asked"
+  }
+}
