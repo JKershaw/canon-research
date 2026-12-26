@@ -2,7 +2,7 @@
 import { picture as draw } from './picture/picture.js'
 import { link, watch, takeWord, findCopy, ask, act, listen, picture, Refused } from './api.js'
 import { h, add, plain, rich, cut, upper, many, count, dollars, day, on, span, sha, reach } from './help.js'
-import { views } from './views.js'
+import { views, harbourLine } from './views.js'
 import { visit, ownCopy, CANON } from './open.js'
 import { openEdit, drafts, fitting } from './edit.js'
 import { openBench, closeBench, showOnBench, renewBench } from './light.js'
@@ -368,7 +368,7 @@ function work(small) { // what is going on, in a white box that can be seen from
   const title = h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j))
   if (small) return h('button.work.small', { press: () => show('job', j.number), 'data-key': 'work' }, title, ' ', since)
   setTimeout(clockwork)
-  return h('div.work', h('div', title, ' ', since), last ? h('p.soft', `${count(f.length) === String(f.length) ? f.length : upper(count(f.length))} ${f.length === 1 ? 'file' : 'files'}, ${last.name.split('/').pop()} `, when) : h('p.soft', 'No files yet'), j.cost != null && [h('p.soft', `${dollars(j.cost)} so far`), PAID()], list.length > 1 && h('p.soft', `and ${count(list.length - 1)} more`),
+  return h('div.work', h('div', title, ' ', since), last ? h('p.soft', `${count(f.length) === String(f.length) ? f.length : upper(count(f.length))} ${f.length === 1 ? 'file' : 'files'}, ${last.name.split('/').pop()} `, when) : h('p.soft', 'No files yet'), j.cost != null && [h('p.soft', `${dollars(j.cost)} so far`), PAID()], j.harbour && h('p.soft', harbourLine(j)), list.length > 1 && h('p.soft', `and ${count(list.length - 1)} more`),
     h('p.soft', S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close the window meanwhile.'),
     h('div.row', h('button.btn', { press: () => show('job', j.number), 'data-key': 'work' }, 'Look'), can() && h('button.btn', { 'data-key': 'stop', press: press(() => act('stop', list.length > 1 ? {} : { number: j.number })) }, list.length > 1 ? 'Stop all' : 'Stop')))
 }
@@ -541,7 +541,7 @@ export function setView(to) {
   if (to === S.view || !S.project || S.starting) return
   if (S.tour) endTour()
   const benched = S.show === 'bench', lit = S.light && atPage() && !S.show, at = to === 'plain' ? (isHome() ? '' : S.line != null ? S.at : S.page) : S.at
-  if (benched || ['pages', 'find', 'say'].includes(S.show) || (S.show === 'edit' && to === 'picture')) { S.show = null; S.arg = null; S.depth = 0 }
+  if (benched || ['pages', 'review', 'find', 'say'].includes(S.show) || (S.show === 'edit' && to === 'picture')) { S.show = null; S.arg = null; S.depth = 0 }
   if (S.lit) { S.lit = null; P?.show() }
   formAt(null); keepPlace(); S.view = to; S.at = at; S.light = to === 'picture' && benched
   if (to === 'plain' && lit) { S.show = 'bench'; S.arg = { page: S.page }; S.depth = 1; S.from = at }
@@ -587,9 +587,11 @@ function described() {
   if (!begun) {
     begun = true
     const st = history.state, at = st?.at ?? new URLSearchParams(location.search).get('at') ?? ''
-    S.at = at; read(at); S.light = !!st?.light; S.show = views[st?.show] ? st.show : null; S.arg = S.show ? st.arg ?? null : null; S.depth = S.show ? st.depth || 0 : 0; S.from = st?.from; S.n = st?.n || 0
+    S.at = at; read(at); S.light = !!st?.light; S.show = views[st?.show] || ['pages', 'review'].includes(st?.show) ? st.show : null; S.arg = S.show ? st.arg ?? null : null; S.depth = S.show ? st.depth || 0 : 0; S.from = st?.from; S.n = st?.n || 0
     let kept = null; try { kept = localStorage.getItem(VIEW()) } catch {}
-    S.view = st?.view || kept || S.project.view || (S.copy ? 'picture' : 'plain'); if (plainView()) S.light = false
+    S.view = st?.view || kept || S.project.view || 'plain'; if (plainView()) S.light = false
+    // Every project that has a description opens on Review in the plain view, a copy as well, whichever view was used last.
+    if (!st && !at) { S.view = 'plain'; S.show = 'review'; S.arg = null; S.depth = 0; S.from = ''; S.light = false }
     layout(); viewed(); putPlace(st?.y ?? null)
     if (S.light) glow()
     if (at && !plainView()) { expect = at; P.go(at) }

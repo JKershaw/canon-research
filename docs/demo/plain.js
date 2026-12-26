@@ -3,8 +3,9 @@ import { S, can, first, pageOf, titleOf, partOf, partName, inPart, lineOf, wants
 import { ask, act, picture } from './api.js'
 import { h, add, plain, upper, many, count, dollars, day, on, sha, safe } from './help.js'
 import { blocksOf, resolve } from './markdown.js'
-import { views, howPart, saysOf, changeName, tellAnswer } from './views.js'
+import { views, howPart, saysOf, changeName, tellAnswer, harbourLine } from './views.js'
 import { openEdit, draftOf, keep, drop, editView } from './edit.js'
+import { review, fetchReview, staleReview, reviewReady, seenWhen } from './review.js'
 
 const $ = id => document.getElementById(id)
 const list = v => Array.isArray(v) ? v : []
@@ -46,7 +47,7 @@ const kidsOf = id => numbers().kids.get(id) || []
 
 /** What the overview needs beside the status: what is to decide, and what has happened. */
 let past = null, old = true, asking = null
-export const stale = () => { old = true }
+export const stale = () => { old = true; staleReview() }
 function remember() {
   if (!old && past) return
   if (asking) return
@@ -68,7 +69,7 @@ const again = (box, build) => { // new contents, with the focus where it was
   box.replaceChildren(...[kids].flat(9).filter(k => k != null && k !== false))
   if (f) [...box.querySelectorAll('[data-key]')].find(e => e.dataset.key === f)?.focus({ preventScroll: true })
 }
-const atTab = () => S.show === 'pages' ? 'pages' : S.show === 'say' ? 'say' : !S.show && S.at === '' ? 'overview' : null
+const atTab = () => S.show === 'pages' ? 'pages' : S.show === 'review' ? 'review' : S.show === 'say' ? 'say' : !S.show && S.at === '' ? 'overview' : null
 const goBack = () => S.one ? cancelOne() : S.n > 0 ? history.back() : S.show ? close() : show('pages')
 export function drawTop() {
   const box = $('top'), p = plainView(), one = (to, t) => h('button', { 'aria-pressed': String(S.view === to), 'data-key': to, press: () => setView(to) }, t)
@@ -137,7 +138,7 @@ function chrome() { // the column at the left, or the row at the bottom
   if (S.phone) {
     if (S.show === 'pages') { if (!tabs.contains(find)) tabs.replaceChildren(h('div', { id: 'dock' }, find)) }
     const row = h('div.tabrow', editing ? [h('button.btn.cancel', { 'data-key': 'cancel', press: cancel }, 'Cancel'), h('button.btn.main.save', { 'data-key': 'save', press: press(save) }, 'Save')]
-      : [place('overview', 'Overview', () => goTo(''), job && tab !== 'overview' && h('small', job.kind === 'build' ? 'building …' : job.state === 'waiting' ? 'waiting …' : 'working …')), place('pages', 'Pages', () => tab === 'pages' ? $('plain').scrollTo(0, 0) : show('pages')), say_ && place('say', 'Say it', () => tab !== 'say' && show('say')),
+      : [place('review', 'Review', () => tab !== 'review' && show('review')), place('overview', 'Overview', () => goTo(''), job && tab !== 'overview' && h('small', job.kind === 'build' ? 'building …' : job.state === 'waiting' ? 'waiting …' : 'working …')), place('pages', 'Pages', () => tab === 'pages' ? $('plain').scrollTo(0, 0) : show('pages')), say_ && place('say', 'Say it', () => tab !== 'say' && show('say')),
         !S.show && S.at !== '' && can() && h('button.btn', { 'data-key': 'edit', press: editPage }, draftOf(S.page) ? 'Go on writing' : 'Edit')])
     const f = tabs.contains(document.activeElement) && document.activeElement.dataset.key
     if (S.show === 'pages') { tabs.querySelector('.tabrow')?.remove(); tabs.append(row) } else tabs.replaceChildren(row)
@@ -147,7 +148,7 @@ function chrome() { // the column at the left, or the row at the bottom
   if (!nav.querySelector('.navtop')) nav.replaceChildren(h('div.navtop'), h('h2', 'Pages'), h('div', { id: 'dockwide' }), h('div.treeh'), h('div.navend'))
   if (!nav.contains(find)) nav.querySelector('#dockwide').append(find)
   const y = nav.scrollTop
-  again(nav.querySelector('.navtop'), () => [goneBox(), place('overview', 'Overview', () => goTo('')), say_ && place('say', 'Say it', () => tab !== 'say' && show('say')), job && tab !== 'overview' && h('button.sidework', { 'data-key': 'work', press: () => goTo('') }, h('b', doing(job)), job.state === 'waiting' ? ' waits' : '')])
+  again(nav.querySelector('.navtop'), () => [goneBox(), place('review', 'Review', () => tab !== 'review' && show('review')), place('overview', 'Overview', () => goTo('')), say_ && place('say', 'Say it', () => tab !== 'say' && show('say')), job && tab !== 'overview' && h('button.sidework', { 'data-key': 'work', press: () => goTo('') }, h('b', doing(job)), job.state === 'waiting' ? ' waits' : '')])
   again(nav.querySelector('.treeh'), tree)
   nav.scrollTop = y
 }
@@ -162,16 +163,17 @@ export function drawPlain(force) {
   const el = $('plain'); el.hidden = false
   if (S.at && !S.show) { let more = false; for (const p of chain(S.page).slice(0, -1)) if (p.id !== first() && !open().has(p.id)) { open().add(p.id); more = true } if (more) keepOpen() }
   remember(); chrome()
-  if (S.show && S.show !== 'pages') { if (S.show !== 'offer' || el.firstChild) return }
-  const key = S.show === 'pages' ? 'pages' : S.at === '' ? 'overview' : 'page ' + S.page, fresh = el.dataset.key !== key
+  if (S.show && S.show !== 'pages' && S.show !== 'review') { if (S.show !== 'offer' || el.firstChild) return }
+  if (S.show === 'review') fetchReview(() => drawPlain(true))
+  const key = S.show === 'pages' ? 'pages' : S.show === 'review' ? 'review' : S.at === '' ? 'overview' : 'page ' + S.page, fresh = el.dataset.key !== key
   if (!fresh && !going && !force && busy()) return
   // The sentence and what is to decide come a moment later. Waiting for them is better than words that jump.
-  const lacks = S.copy ? !past : key === 'overview' ? !past : key !== 'pages' && (!S.near.get(S.page) || !past)
+  const lacks = key === 'review' ? !reviewReady() : S.copy ? !past : key === 'overview' ? !past : key !== 'pages' && (!S.near.get(S.page) || !past)
   if (lacks && !force) { if (waited?.key !== key + S.at) { waited = { key: key + S.at, until: Date.now() + 500 }; setTimeout(() => { if (waited?.key === key + S.at) drawPlain() }, 510) } if (Date.now() < waited.until || (!fresh && !going)) return } else waited = null
   if (fresh) { if (!busy() || S.one?.page !== S.page) S.one = null; form = null; marks = new Map([...marks].filter(([id]) => id === S.page)); if (thrown && thrown.page !== S.page) thrown = null }
   const to_ = going, held = !to_ && anchor(el), f = el.contains(document.activeElement) && document.activeElement.dataset.key
   going = null
-  const body = S.show === 'pages' ? [h('div.body.pages', h('h1.vh', { tabindex: '-1' }, 'Pages'), h('div.treeh', tree()))] : S.at === '' ? overview() : page(pageOf(S.page))
+  const body = S.show === 'pages' ? [h('div.body.pages', h('h1.vh', { tabindex: '-1' }, 'Pages'), h('div.treeh', tree()))] : S.show === 'review' ? review() : S.at === '' ? overview() : page(pageOf(S.page))
   el.replaceChildren(...body.flat(9).filter(Boolean)); el.dataset.key = key; grow()
   if (to_) {
     const l = to_.y == null && S.line != null ? el.querySelector(`[data-line="${S.line}"]`) : null
@@ -218,7 +220,7 @@ function overview() {
   return [h('div.head', h('h1.vh', { tabindex: '-1' }, 'Overview'), copyLine(), h('p.say', s.text), s.below, main_(s.main), s.main?.costs && h('p.soft.asks', asksFirst(s.main.costs)),
     rows.length ? h('ul.plist', rows.map(t => row(plain(t.text), titleOf(list(t.about)[0]?.page ?? first()), () => decideAt(t), null, 'decide ' + t.number)), todo.length > 3 ? row(`${upper(count(todo.length - 3))} more`, null, () => show('decide')) : null) : null, quiet_(s.quiet)),
   h('div.body',
-    jobs.map(j => h('div.going', h('div', h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j)), h('p.soft', j.state === 'waiting' ? 'It begins when there is room for it.' : [h('span', { 'data-since': j.started || '' }), ' so far. '], j.cost != null && `${dollars(j.cost)} until now. `, S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close this window meanwhile.')),
+    jobs.map(j => h('div.going', h('div', h('b', (j.state === 'waiting' ? 'Waiting: ' : '') + doing(j)), h('p.soft', j.state === 'waiting' ? 'It begins when there is room for it.' : [h('span', { 'data-since': j.started || '' }), ' so far. '], j.cost != null && `${dollars(j.cost)} until now. `, j.harbour && `${harbourLine(j)}. `, S.status.stays === false ? 'Keep this window open until it is finished.' : 'You can close this window meanwhile.')),
       h('div.row', h('button.btn', { 'data-key': 'look ' + j.number, press: () => show('job', j.number) }, 'Look'), can() && h('button.btn', { 'data-key': 'stop ' + j.number, press: press(() => act('stop', { number: j.number })) }, 'Stop')))),
     parts.length ? [h('h2', 'Parts'), all.all ? h('p.soft', howMany(all)) : null,
       h('ul.plist.parts', parts.map(p => { const c = numbers().all.get(p.page), how = howPart(p), s = p.not_true ? 'not' : p.state === 'changed' || p.state === 'perhaps_changed' ? 'changed' : p.cannot_tell ? 'cant' : p.state === 'done' ? 'true' : null; return h('li', to(p.page, { cls: '.prow', key: 'part ' + p.name }, h('span.m', h('b', partName(p.name)), h('span.soft', h('span' + (p.not_true ? '.red' : ''), how.join('. ')), p.built && h('span.when', `built ${on(p.built)}`))), s ? [sign(s), hidden(SAYS[s])] : null)) }))] : null,
@@ -254,7 +256,7 @@ function line(tag, l, inner, more) {
   const mark = marks.get(l.page)?.find(m => sameLine(m.now, l.text))
   return h(tag + '.ln' + (is ? '.open' : '') + (s === 'none' && !is ? '.flat' : ''), { 'data-line': l.number }, button,
     h('div.w', { on: { click: e => { if (e.target.closest('a, button') || String(getSelection())) return; toggle(l.number) } } }, h('span', inner)), more,
-    bad ? h('p.saw', s === 'not' ? h('span.red', 'Not true.') : h('b', 'Nobody could tell.'), ' ', plain(l.saw)) : null,
+    bad ? h('p.saw', s === 'not' ? h('span.red', 'Not true.') : h('b', 'Nobody could tell.'), ' ', plain(l.saw), seenWhen(l.page, l.text)) : null,
     bad && !is && can() && l.part != null ? h('button.txt.now', { 'data-key': 'now ' + l.number, press: () => toggle(l.number) }, s === 'not' ? 'Put it right' : 'Say how it is') : null,
     mark ? h('p.saw', { role: 'status' }, h('b', mark.said || 'Saved.'), mark.was != null && ` Before, it said: “${plain(mark.was)}” `, mark.was != null && h('button.txt', { 'data-key': 'undo ' + l.number, press: press(() => putBack(l, mark)) }, 'Put it back')) : null,
     thrown?.number === l.number && thrown.page === l.page ? h('p.saw', { role: 'status' }, 'What you wrote was thrown away. ', h('button.txt', { 'data-key': 'bring', press: () => { const t = thrown; thrown = null; editLine(l.page, l.number, t.text) } }, 'Bring it back')) : null,

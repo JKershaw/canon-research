@@ -21,6 +21,23 @@ export async function visit(place, { branch, page, name } = {}) {
 /** Puts somebody else's project into a new folder in the home folder, and opens it there at the same place. */
 export const ownCopy = button => press(async () => { const at = S.at, r = await act('copy'); await visit(r.place, { page: at, name: 'Your own copy' }) })(button)
 
+/** The copy to show of Canon on itself that came with the app, at /example/, if it did. It is only for looking, and starts nothing. */
+let example = null
+const exampleAt = () => new URL('/example/', location.href)
+function findExample() {
+  return example ||= fetch(new URL('project.json', exampleAt()), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(c => c?.ask?.project ? c : null).catch(() => null)
+}
+/** "See how Canon stood on itself", with the day and revision of the example, or nothing if there is none. */
+export function exampleButton() {
+  const box = h('span.example')
+  findExample().then(c => {
+    if (!c) return
+    const r = c.ask.review?.snapshot?.revision
+    box.replaceWith(h('button.item.place.example', { 'data-key': 'example', press: () => { location.href = exampleAt().href } }, h('span', h('b', 'See how Canon stood on itself'), h('small', `As it was ${day(c.day || c.ask.review?.snapshot?.taken) || 'on a day that wasn’t recorded'}, ${r ? 'revision ' + String(r).slice(0, 12) : 'on a revision that wasn’t recorded'}. Only for looking: it needs no network and starts nothing.`))))
+  })
+  return box
+}
+
 const short = place => String(place).replace(/^https:\/\//, '')
 const row = (p, soft) => h('button.item.place', { press: press(() => visit(p.at ?? p.place, { branch: p.branch, name: p.name })), title: p.at ?? p.place }, h('span', h('b', p.name), h('small', soft)))
 const found = p => row(p, [short(p.at), p.changed && `. Changed ${day(p.changed)}`])
@@ -52,7 +69,7 @@ function browser(box) {
 }
 
 /** The three ways to open something, typing last. `before` are the projects that were opened before, as they are shown. */
-export async function opening({ before, most = 3 } = {}) {
+export async function opening({ before, most = 3, noExample } = {}) {
   const at = S.project.looking ? undefined : S.project.kind === 'elsewhere' ? S.project.place : S.project.place.replace(/[\\/][^\\/]+[\\/]?$/, '') || '/'
   const [folders, projects] = await Promise.all([ask('folders').catch(() => null), before ? null : ask('projects').catch(() => null)])
   const near = list(folders?.near), known_ = list(projects).filter(p => p.place !== S.project.place && !near.some(n => n.at === p.place))
@@ -71,6 +88,7 @@ export async function opening({ before, most = 3 } = {}) {
   q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go.click() } }
   return h('div.opening',
     before ? [near.length ? h('section', h('h3', 'Nearby'), few(near.map(found), most)) : null, before] : [...near.map(found), ...known_.map(known)].length ? h('section', few([...near.map(found), ...known_.map(known)], most)) : null,
+    noExample ? null : h('div.items', exampleButton()),
     h('section', h('div.row', h('button.btn', { 'aria-expanded': 'false', press: b => { fresh.hidden = !fresh.hidden; b.setAttribute?.('aria-expanded', String(!fresh.hidden)); if (!fresh.hidden) name.focus() } }, 'Start something new'), h('button.btn', { press: choose }, 'Choose a folder…')), fresh, waits, folderBox),
     h('section', h('label', { for: 'place' }, 'Or type it: a folder on this computer, or the address of a project'), h('div.own', q, go), h('small', 'What is opened by its address is only for looking.')))
 }
@@ -109,8 +127,8 @@ function loose(p, emblem) {
 const folderOf = p => String(p.place || p.name || '').replace(/[\\/]+$/, '').split(/[\\/]/).pop()
 function anotherProject() {
   const other = h('div')
-  return h('div.other', h('button.btn', { press: press(async () => { if (other.firstChild) return other.replaceChildren(); other.replaceChildren(await opening()); other.scrollIntoView({ block: 'nearest' }) }) }, 'Open a project'),
-    h('button.btn', { press: press(() => visit(CANON, { name: 'Canon' })) }, 'Open Canon’s own description, as an example'), other)
+  return h('div.other', h('button.btn', { press: press(async () => { if (other.firstChild) return other.replaceChildren(); other.replaceChildren(await opening({ noExample: true })); other.scrollIntoView({ block: 'nearest' }) }) }, 'Open a project'),
+    h('button.btn', { press: press(() => visit(CANON, { name: 'Canon' })) }, 'Open Canon’s own description, as an example'), h('div.items', exampleButton()), other)
 }
 const THREE = [['You write', 'what you want, in plain words.'], ['An AI builds it', 'on this computer.'], ['Every line shows', 'whether it’s true. If not, you change the words and not the code.']]
 function ways() { // the roads between the circles
