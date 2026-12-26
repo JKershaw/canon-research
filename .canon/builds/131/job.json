@@ -30,7 +30,7 @@
     "parts/work": "308f04b0f1961cd90f756be55da312cca549d3a0d49ed3d294b84d3fe48dd9ff",
     "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "node",
@@ -67,5 +67,6 @@
     "spool": null,
     "refused": [],
     "stop": null
-  }
+  },
+  "was_in_use": "2026-12-26T13:22:59.121Z"
 }

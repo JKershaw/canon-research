@@ -6618,7 +6618,7 @@
         "does": "nothing"
       }
     ],
-    "state": "open",
+    "state": "dropped",
     "answer": null,
     "job": null,
     "part": "keeper",
@@ -7467,6 +7467,222 @@
         "letter": "c",
         "text": "It is all right as it is",
         "does": "accept"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 227,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)"
+      }
+    ],
+    "text": "The pages don't say it: How is 'most like it' measured, and is a line paired even when it shares no words with any other? The builder chose: By the words they share, as the app already measures it for what changed in a page. Every line of the fewer is paired, in order, so that together they are as alike as can be; when two choices are as good, the earlier line is taken, as before.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "How is 'most like it' measured, and is a line paired even when it shares no words with any other?"
+  },
+  {
+    "number": 228,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)"
+      }
+    ],
+    "text": "The pages don't say it: In which order do the lines of such a place come in `pages`? The builder chose: In the order of the side with more lines, each removed or added line where it stood. Before, the edited ones came first, then the removed, then the added.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "In which order do the lines of such a place come in `pages`?"
+  },
+  {
+    "number": 229,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`disagreements` are the lines that are conflicting on either side. `unknowns` say in words what can't be compared: a side that isn't built, a side that is a snapshot, which doesn't say what was built, lines that weren't tried on what is built on one side or both, which isn't the same as never tried, since they may have been tried on an earlier build, and evidence without a revision. Where an unknown is about lines, `unknownLines` names them: for each of its rows in `unknowns`, at the same place, the list of their refs, or an empty list. (U2, E2)"
+      }
+    ],
+    "text": "The pages don't say it: What does the row say? The builder chose: \"On SIDE, N lines weren't tried on what is built there.\" (or \"one line wasn't\"). Each line's own `why` in `review` still says whether it was tried on an earlier build.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "keeper",
+    "asked": "What does the row say?"
+  },
+  {
+    "number": 230,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "A decision shows its question, its answers, the recommended one, or that there is no recommendation, and the sorter's reason in either case, as its own sentence in the sorter's words, such as \"Recommended: b. The sorter's reason: The bell is too loud.\", with one full stop at its end, then what can go on without an answer and the lines it is about as links. The terminal says the same. (S3)"
+      }
+    ],
+    "text": "The pages don't say it: What becomes of a reason that ends in more than one full stop, or in an ellipsis, and what is said when there is a recommendation but no reason? The builder chose: All full stops at the end are taken off and exactly one is put back, so \"…\" written as dots becomes one full stop. Without a reason only \"Recommended: b.\" is said; the earlier \"without a reason given\" is gone.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "What becomes of a reason that ends in more than one full stop, or in an ellipsis, and what is said when there is a recommendation but no reason?"
+  },
+  {
+    "number": 231,
+    "kind": "decided",
+    "about": [
+      {
+        "page": "app/command/review.md",
+        "line": "`--json` prints the object and nothing else, and `--page FILE` writes it as one HTML file in the same way as the review's page, with the object in `<script type=\"application/json\" id=\"canon-compare\">`, every count a link to its lines, also each number of lines under what isn't known, and each change said in words. Where nothing is unknown, the page and the terminal say so, and never show an empty heading. (S2, S4)"
+      }
+    ],
+    "text": "The pages don't say it: How are the lines under what isn't known listed on the compare page? The builder chose: The number in the row (\"3 lines\", \"One line\") links to #unknown-N, a list after the Not known list titled with the row's words, each line shown by its ref with an id unknown-N-M. Only refs are shown, because a ref is of one side and the compare object can't say the words of every side's line for sure. A row whose words hold no number gets its count in brackets as the link.",
+    "seen": null,
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "Yes, keep that",
+        "does": "keep"
+      },
+      {
+        "letter": "b",
+        "text": "It makes no difference",
+        "does": "nothing"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null,
+    "part": "command",
+    "asked": "How are the lines under what isn't known listed on the compare page?"
+  },
+  {
+    "number": 232,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "`totals` is `{ lines, works, fails, unclear, untried, stale, conflicting }`, the number in each list, and `lines` is their sum. For each part, `lines` is the same as in `canon status` at the same moment, and so is each count but for the lines in `conflicting`. Each of those has `last`, the list that its last answer alone would have put it in, so that the two can be compared. (S4)"
+      }
+    ],
+    "text": "This line isn't true: \"`totals` is `{ lines, works, fails, unclear, untried, stale, conflicting }`, the number in each list, and `lines` is their sum. For each part, `lines` is the same as in `canon status` at the same moment, and so is each count but for the lines in `conflicting`. Each of those has `last`, the list that its last answer alone would have put it in, so that the two can be compared. (S4)\"",
+    "seen": "totals counts equal list lengths and lines is their sum; per part, lines and each count equal `canon status --json` (true+accepted, not_true, cannot_tell, stale) when conflicting lines are counted by their `last` — checked with a script in p1 after several checks. But `last` isn't what its last answer alone would give: beta:4 had checker yes, owner yes, then a later check said no; review shows answer 'no' (from the last observation) yet last 'works'. Same for alpha:3 (last answer 'unclear', last 'works'). It follows status's counting of the owner's yes, not the last answer.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
+      }
+    ],
+    "state": "open",
+    "answer": null,
+    "job": null
+  },
+  {
+    "number": 233,
+    "kind": "not_true",
+    "about": [
+      {
+        "page": "app/keeper/review.md",
+        "line": "A check that finds a line not so, or can't tell, after the owner had accepted it or said that it is so, is the checker's observation with the checker's own answer, and its `basis` says that the owner had accepted it, or said yes, before. The owner's word that holds on until somebody compares what was seen is the owner's observation, with the owner's own words and time, never those of the checker, and it is listed once, where the owner gave it, so that the list stays oldest first. (U2, B2)"
+      }
+    ],
+    "text": "This line isn't true: \"A check that finds a line not so, or can't tell, after the owner had accepted it or said that it is so, is the checker's observation with the checker's own answer, and its `basis` says that the owner had accepted it, or said yes, before. The owner's word that holds on until somebody compares what was seen is the owner's observation, with the owner's own words and time, never those of the checker, and it is listed once, where the owner gave it, so that the list stays oldest first. (U2, B2)\"",
+    "seen": "Project tries/tmp/p1 (git). Case 'said yes': `canon answer alpha 3 yes`, `canon answer beta 4 yes`, then a pretend checker (`canon check --again --worker FILE --trust`) said can't tell / no: review shows the check's observation with the checker's own answer and basis \"tried by a checker who didn't build it; the owner had said yes before\", the owner's yes listed once at its own time with its own words — correct. Case 'accepted': `canon accept alpha 2 \"red is fine as orange\"` and `canon accept beta 2 \"apples later\"`, then the checker said no (alpha:2) and can't tell (beta:2): the check's basis is only \"tried by a checker who didn't build it\" — it never says the owner had accepted it before. Also the owner's 'accepted' observation carries saw \"pretend saw for 2 c1\", the earlier checker's words, not the owner's.",
+    "picture": null,
+    "answers": [
+      {
+        "letter": "a",
+        "text": "The words are right, so build it again",
+        "does": "build"
+      },
+      {
+        "letter": "b",
+        "text": "It is all right as it is",
+        "does": "accept"
+      },
+      {
+        "letter": "c",
+        "text": "It is so, I have looked",
+        "does": "right"
       }
     ],
     "state": "open",

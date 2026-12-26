@@ -26,6 +26,9 @@ const total = (t, list) => t?.[list] ?? 0
 const unrecordedOf = review => LISTS.flatMap(list => (review[list] ?? []).filter(line => (line.observations ?? []).some(o => o.revision === null)).map(line => ({ line, list })))
 /** The Keeper's sentence about them: its number becomes the link to their list. */
 const UNRECORDED = /^(One line|\d+ lines)( (?:has|have) evidence whose revision wasn't recorded\.)$/
+/** What a decision recommends, then the sorter's reason in its own words as a sentence of its own, with one full stop at its end. */
+const recommends = one => one.recommended ? `Recommended: ${one.recommended}.` : 'There is no recommendation.'
+const reasonOf = one => { const said = one.reason == null ? '' : plain(one.reason).trim().replace(/[.\s]+$/, ''); return said ? `The sorter's reason: ${said}.` : null }
 
 /** What `canon review` prints: the top of the page, as text. */
 export function text(review) {
@@ -38,7 +41,7 @@ export function text(review) {
   out.push('', review.decisions?.length ? 'Yours to decide:' : 'Yours to decide: nothing.')
   for (const one of review.decisions ?? []) {
     out.push(`  ${one.number}. ${plain(one.question)}`, ...(one.options ?? []).map(option => `     ${option.letter}) ${plain(option.text)}${one.recommended === option.letter ? ' (recommended)' : ''}`))
-    out.push(one.recommended ? `     Recommended: ${one.recommended}${one.reason ? `, because ${plain(one.reason)}` : ', without a reason given'}.` : '     There is no recommendation.')
+    out.push(`     ${[recommends(one), reasonOf(one)].filter(Boolean).join(' ')}`)
     if (one.continues) out.push(`     Without an answer, this can go on: ${plain(one.continues)}`)
     if (one.about?.length) out.push(`     About ${one.about.join(', ')}.`)
   }
@@ -148,7 +151,7 @@ export function page(review) {
   const gaps = (review.gaps ?? []).map(ref => { const line = lineOf(review, ref); return `<li>${link(ref)}: ${line ? `${esc(WORDS[line.list])}${line.firm ? ', firm' : ''}. ${esc(plain(line.text))}` : 'not in the lists'}</li>` })
   const decisions = (review.decisions ?? []).map(one => `<li id="decision-${one.number}" class="card"><p><b>${one.number}. ${esc(plain(one.question))}</b></p>`
     + `<ul>${(one.options ?? []).map(option => `<li>${esc(option.letter)}) ${esc(plain(option.text))}${one.recommended === option.letter ? ' <b>(recommended)</b>' : ''}</li>`).join('')}</ul>`
-    + `<p>${one.recommended ? `Recommended: <b>${esc(one.recommended)}</b>${one.reason ? `, because ${esc(plain(one.reason))}` : ', without a reason given'}.` : 'There is no recommendation.'}</p>`
+    + `<p>${one.recommended ? `Recommended: <b>${esc(one.recommended)}</b>.` : 'There is no recommendation.'}${reasonOf(one) ? ` ${esc(reasonOf(one))}` : ''}</p>`
     + `<p>${one.continues ? `Without an answer, this can go on: ${esc(plain(one.continues))}` : 'It isn\'t said what can go on without an answer.'}</p>`
     + `<p class="soft">${one.about?.length ? `About ${one.about.map(link).join(', ')}.` : 'It isn\'t said which lines it is about.'}</p></li>`)
   const body = `<h1>${esc(review.project?.name ?? 'Review')}</h1>
@@ -202,6 +205,8 @@ export function sideOf(given) {
 
 /** What `canon compare` prints. Of the lines that changed, only the first few, because the page has all of them. */
 const SHOWN = 12
+/** The number of lines in a sentence of what isn't known, which becomes the link to their list. */
+const LINES = /\b(?:one line|\d+ lines)\b/i
 export function compareText(c) {
   const n = c.counts ?? {}, out = []
   for (const [name, about] of [['From', c.from], ['To', c.to]]) out.push(`${name}: ${sideRows(about).join(', ')}.`, ...sideSays(about).map(row => `  ${row}`))
@@ -211,7 +216,7 @@ export function compareText(c) {
   out.push('', c.behaviour?.length ? 'Behaves differently:' : 'Behaves differently: nothing.', ...(c.behaviour ?? []).map(one => `  ${one.ref}  ${plain(one.says)}`))
   out.push('', c.evidence?.length ? 'Known differently:' : 'Known differently: nothing.', ...(c.evidence ?? []).map(one => `  ${one.ref}  ${plain(one.says)}`))
   out.push('', c.disagreements?.length ? 'Disagreements:' : 'Disagreements: none.', ...(c.disagreements ?? []).map(one => `  ${one.ref}  ${plain(one.says)} ${plain(one.text)}`))
-  out.push('', 'Not known:', ...(c.unknowns ?? []).map(row => `  ${plain(row)}`))
+  out.push('', c.unknowns?.length ? 'Not known:' : 'Not known: nothing.', ...(c.unknowns ?? []).map(row => `  ${plain(row)}`))
   return out.join('\n')
 }
 
@@ -221,6 +226,8 @@ export function comparePage(c) {
   const rows = CHANGES.map(one => [one, (c.pages ?? []).flatMap(p => (p.lines ?? []).filter(row => row.change === one).map(row => ({ ...row, page: p.page })))])
   const at = (list, i) => `${list}-${i + 1}`
   const side = (name, about) => `<div class="card"><h3>${name}</h3><p>${sideRows(about).map(esc).join(', ')}.</p>${sideSays(about).map(row => `<p${about?.built === false ? ' class="state"' : ''}>${esc(row)}</p>`).join('')}</div>`
+  // Each row of what isn't known, with the refs of its lines from `unknownLines`, row for row, and an id of its own for their list.
+  const unknowns = (c.unknowns ?? []).map((row, i) => ({ said: plain(row), id: `unknown-${i + 1}`, lines: c.unknownLines?.[i] ?? [] }))
   const refs = (id, title, list, words) => `<details id="${id}"><summary>${title}: <a href="#${id}">${list.length}</a></summary>${list.length ? `<ul class="lines">${list.map(words).join('')}</ul>` : '<p>None.</p>'}</details>`
   const body = `<h1>Two versions side by side</h1>
 <p class="note">Neither side is replaced. This page doesn't change by itself.</p>
@@ -234,7 +241,8 @@ ${refs('evidence', 'Known differently', c.evidence ?? [], one => `<li class="lin
 ${refs('disagreements', 'Disagreements', c.disagreements ?? [], one => `<li class="line conflicting"><p><code>${esc(one.ref)}</code> <span class="state">conflicting</span> <span class="page">${esc(one.page)}</span></p><p>${esc(plain(one.text))}</p><p>${esc(plain(one.says))}</p></li>`)}
 </section>
 <h2>Not known</h2>
-<ul>${(c.unknowns ?? []).map(row => `<li>${esc(plain(row))}</li>`).join('')}</ul>`
+${unknowns.length ? `<ul>${unknowns.map(({ said, id, lines }) => { const m = lines.length ? said.match(LINES) : null; return `<li>${!lines.length ? esc(said) : m ? `${esc(said.slice(0, m.index))}<a href="#${id}">${esc(m[0])}</a>${esc(said.slice(m.index + m[0].length))}` : `${esc(said)} (<a href="#${id}">${lines.length}</a>)`}</li>` }).join('')}</ul>` : '<p>Nothing.</p>'}
+${unknowns.filter(row => row.lines.length).map(({ said, id, lines }) => refs(id, `The lines of “${esc(said)}”`, lines, (ref, i) => `<li id="${id}-${i + 1}" class="line"><p><code>${esc(ref)}</code></p></li>`)).join('\n')}`
   return html('Two versions side by side', body, embedded('canon-compare', c))
 }
 

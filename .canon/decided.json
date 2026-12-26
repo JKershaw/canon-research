@@ -61,12 +61,6 @@
     },
     {
       "page": "app/keeper/review.md",
-      "line": "`disagreements` are the lines that are conflicting on either side. `unknowns` say in words what can't be compared: a side that isn't built, a side that is a snapshot, which doesn't say what was built, lines that nobody tried on one side or both, and evidence without a revision. (U2, E2)",
-      "asked": "What does `unknowns` say for a side that is a snapshot?",
-      "decided": "\"Snapshot ID doesn't say what was built from its pages, because it is a snapshot, so how it behaves can't be known from it.\", in place of the sentence that it isn't built."
-    },
-    {
-      "page": "app/keeper/review.md",
       "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision, and also when a build of the part is in use that it wasn't made on and `canon status` doesn't count it for that build. The one that `canon status` counts for the build in use, such as the owner's yes that holds on after a new build, or the owner's answer before anything was built, is never shown as superseded while it counts. So `review` and `canon status` always count the same answer. It stays in the list, marked so, with `by` what superseded it: the first later observation on a later build, or else the build in use. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)",
       "asked": "When an older build is put back in use, are the observations on the newer build, which isn't in use, superseded?",
       "decided": "Yes. `canon status` doesn't count them for the build in use, so they are superseded, by the first later observation on a later build, or else by the build in use."
@@ -106,6 +100,24 @@
       "line": "`evidence` lists the lines that have observations on one side that the other doesn't have, each `{ ref, added, removed }`, also a line that is only on one side, added or removed, when it has observations there. (E2)",
       "asked": "What does a removed or added line say, and what of a line that only moved on its page?",
       "decided": "Its `says` is \"The line is only on SIDE, with N observations there.\", with `ref` from the side it is on. A line that diff shows as removed in one place and added in another is on both sides, so it is compared with itself once, as any other line on both sides."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)",
+      "asked": "How is 'most like it' measured, and is a line paired even when it shares no words with any other?",
+      "decided": "By the words they share, as the app already measures it for what changed in a page. Every line of the fewer is paired, in order, so that together they are as alike as can be; when two choices are as good, the earlier line is taken, as before."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)",
+      "asked": "In which order do the lines of such a place come in `pages`?",
+      "decided": "In the order of the side with more lines, each removed or added line where it stood. Before, the edited ones came first, then the removed, then the added."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`disagreements` are the lines that are conflicting on either side. `unknowns` say in words what can't be compared: a side that isn't built, a side that is a snapshot, which doesn't say what was built, lines that weren't tried on what is built on one side or both, which isn't the same as never tried, since they may have been tried on an earlier build, and evidence without a revision. Where an unknown is about lines, `unknownLines` names them: for each of its rows in `unknowns`, at the same place, the list of their refs, or an empty list. (U2, E2)",
+      "asked": "What does the row say?",
+      "decided": "\"On SIDE, N lines weren't tried on what is built there.\" (or \"one line wasn't\"). Each line's own `why` in `review` still says whether it was tried on an earlier build."
     }
   ],
   "command": [
@@ -144,6 +156,18 @@
       "line": "Every number on the page is a link to the list of the lines behind it, also the number of lines whose evidence has no revision, under what isn't known, and every gap to its line. Each line shows its words, its state as a word, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that it wasn't tried and that there is no evidence. (S1, U2)",
       "asked": "Where the lines whose evidence has no revision are listed, since each line already has its place in one of the six lists.",
       "decided": "In a list of their own after the lines behind the numbers, at #unrecorded, shown as in the other lists. Only \"N lines\" of the Keeper's sentence is the link, and the list is there with None. when there are no such lines."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "A decision shows its question, its answers, the recommended one, or that there is no recommendation, and the sorter's reason in either case, as its own sentence in the sorter's words, such as \"Recommended: b. The sorter's reason: The bell is too loud.\", with one full stop at its end, then what can go on without an answer and the lines it is about as links. The terminal says the same. (S3)",
+      "asked": "What becomes of a reason that ends in more than one full stop, or in an ellipsis, and what is said when there is a recommendation but no reason?",
+      "decided": "All full stops at the end are taken off and exactly one is put back, so \"…\" written as dots becomes one full stop. Without a reason only \"Recommended: b.\" is said; the earlier \"without a reason given\" is gone."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "`--json` prints the object and nothing else, and `--page FILE` writes it as one HTML file in the same way as the review's page, with the object in `<script type=\"application/json\" id=\"canon-compare\">`, every count a link to its lines, also each number of lines under what isn't known, and each change said in words. Where nothing is unknown, the page and the terminal say so, and never show an empty heading. (S2, S4)",
+      "asked": "How are the lines under what isn't known listed on the compare page?",
+      "decided": "The number in the row (\"3 lines\", \"One line\") links to #unknown-N, a list after the Not known list titled with the row's words, each line shown by its ref with an id unknown-N-M. Only refs are shown, because a ref is of one side and the compare object can't say the words of every side's line for sure. A row whose words hold no number gets its count in brackets as the link."
     }
   ],
   "work": [

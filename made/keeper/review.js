@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { load, overview, inUse, changedSince, counted } from './model.js'
 import { refuse, readText } from './store.js'
-import { sha } from './pages.js'
+import { sha, alike } from './pages.js'
 import { hashRows, isLitter } from './parts.js'
 import * as git from './git.js'
 import { openThings, stands } from './deeds.js'
@@ -315,16 +315,34 @@ function builtAbout(kind, parts, label) {
 }
 const keyed = lines => new Map(lines.map(l => [l.page + '\n' + l.text, l]))
 
-/** The lines of one page on both sides, as { change, was, is }. Lines that stand between the same neighbours are edited. */
+/** Pairs each line of the shorter list with a line of the longer one, keeping their order, so that together they are as alike as can be (by `alike` of pages.js, the words they share).
+ *  Where two choices are as good, the earlier one is taken. Answers, for each line of the longer list, the index of its pair or -1. */
+function pairUp(short, long) {
+  const s = short.length, l = long.length, room = i => l - (s - i)
+  const best = Array.from({ length: s + 1 }, () => new Float64Array(l + 1))
+  const score = Array.from({ length: s }, (_, i) => long.map(c => alike(short[i], c)))
+  for (let i = s - 1; i >= 0; i--) for (let j = room(i); j >= 0; j--) best[i][j] = Math.max(score[i][j] + best[i + 1][j + 1], j < room(i) ? best[i][j + 1] : -Infinity)
+  const to = new Array(l).fill(-1)
+  for (let i = 0, j = 0; i < s; j++) if (j === room(i) || score[i][j] + best[i + 1][j + 1] >= best[i][j + 1]) to[j] = i++
+  return to
+}
+/** The lines of one page on both sides, as { change, was, is }. Lines that stand between the same neighbours are edited.
+ *  Where more went than came there, or more came than went, each of the fewer is paired with the one most like it, in their order. */
 function diff(a, b) {
   const n = a.length, mm = b.length, t = Array.from({ length: n + 1 }, () => new Int32Array(mm + 1))
   for (let i = n - 1; i >= 0; i--) for (let j = mm - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1])
   const out = [], gone = [], come = []
   const flush = () => {
-    const both = Math.min(gone.length, come.length)
-    for (let x = 0; x < both; x++) out.push({ change: 'edited', was: gone[x], is: come[x] })
-    for (const g of gone.slice(both)) out.push({ change: 'removed', was: g, is: null })
-    for (const c of come.slice(both)) out.push({ change: 'added', was: null, is: c })
+    if (!gone.length || !come.length || gone.length === come.length) {
+      const both = Math.min(gone.length, come.length)
+      for (let x = 0; x < both; x++) out.push({ change: 'edited', was: gone[x], is: come[x] })
+      for (const g of gone.slice(both)) out.push({ change: 'removed', was: g, is: null })
+      for (const c of come.slice(both)) out.push({ change: 'added', was: null, is: c })
+    } else if (gone.length > come.length) {
+      pairUp(come, gone).forEach((x, y) => out.push(x < 0 ? { change: 'removed', was: gone[y], is: null } : { change: 'edited', was: gone[y], is: come[x] }))
+    } else {
+      pairUp(gone, come).forEach((x, y) => out.push(x < 0 ? { change: 'added', was: null, is: come[y] } : { change: 'edited', was: gone[x], is: come[y] }))
+    }
     gone.length = 0; come.length = 0
   }
   let i = 0, j = 0
@@ -377,17 +395,20 @@ export async function compare(k, { from, to } = {}) {
     seenRefs.add(l.ref)
     disagreements.push({ ref: l.ref, page: l.page, text: l.text, on: [which], says: `Its evidence disagrees on ${named(s)}.` })
   }
-  const unknowns = []
+  // `unknownLines` stands beside `unknowns`, row for row: the refs of the lines that a row is about, or [].
+  const unknowns = [], unknownLines = []
+  const unknown = (says, refs = []) => { unknowns.push(says); unknownLines.push(refs) }
   for (const s of [a, b]) {
-    if (s.about.built === null) unknowns.push(`${named(s)[0].toUpperCase() + named(s).slice(1)} doesn't say what was built from its pages, because it is a snapshot, so how it behaves can't be known from it.`)
-    else if (s.unrecorded) unknowns.push(`${named(s)[0].toUpperCase() + named(s).slice(1)} is a commit that holds no record of what was built or tried, because \`.canon/\` isn't in it, so how it behaves can't be known from it.`)
-    else if (!s.about.built) unknowns.push(`${named(s)[0].toUpperCase() + named(s).slice(1)} isn't built, so nothing can be known about how it behaves.`)
-    else if (s.about.built === 'partly') { const no = s.about.parts.filter(p => !p.built).map(p => p.part); unknowns.push(`On ${named(s)}, ${listed(no)} ${no.length > 1 ? 'weren\'t' : 'wasn\'t'} built from these pages, so nothing can be known about how ${no.length > 1 ? 'they behave' : 'it behaves'} there.`) }
-    const untried = [...s.lines.values()].filter(l => l.state === 'untried').length
-    if (untried) unknowns.push(`On ${named(s)}, ${untried === 1 ? 'one line was' : `${untried} lines were`} never tried.`)
-    const bare = [...s.lines.values()].filter(l => l.observations.some(o => o.revision === null)).length
-    if (bare) unknowns.push(`On ${named(s)}, ${bare === 1 ? 'one line has' : `${bare} lines have`} evidence without a revision.`)
-    if (s.partial) unknowns.push(`A snapshot only holds the lines of pages that belong to a part, so other pages of ${named(s)} can't be compared.`)
+    if (s.about.built === null) unknown(`${named(s)[0].toUpperCase() + named(s).slice(1)} doesn't say what was built from its pages, because it is a snapshot, so how it behaves can't be known from it.`)
+    else if (s.unrecorded) unknown(`${named(s)[0].toUpperCase() + named(s).slice(1)} is a commit that holds no record of what was built or tried, because \`.canon/\` isn't in it, so how it behaves can't be known from it.`)
+    else if (!s.about.built) unknown(`${named(s)[0].toUpperCase() + named(s).slice(1)} isn't built, so nothing can be known about how it behaves.`)
+    else if (s.about.built === 'partly') { const no = s.about.parts.filter(p => !p.built).map(p => p.part); unknown(`On ${named(s)}, ${listed(no)} ${no.length > 1 ? 'weren\'t' : 'wasn\'t'} built from these pages, so nothing can be known about how ${no.length > 1 ? 'they behave' : 'it behaves'} there.`) }
+    // A line in `untried` may have been tried on an earlier build, so it isn't called never tried.
+    const untried = [...s.lines.values()].filter(l => l.state === 'untried').map(l => l.ref)
+    if (untried.length) unknown(`On ${named(s)}, ${untried.length === 1 ? 'one line wasn\'t' : `${untried.length} lines weren't`} tried on what is built there.`, untried)
+    const bare = [...s.lines.values()].filter(l => l.observations.some(o => o.revision === null)).map(l => l.ref)
+    if (bare.length) unknown(`On ${named(s)}, ${bare.length === 1 ? 'one line has' : `${bare.length} lines have`} evidence without a revision.`, bare)
+    if (s.partial) unknown(`A snapshot only holds the lines of pages that belong to a part, so other pages of ${named(s)} can't be compared.`)
   }
-  return { from: a.about, to: b.about, counts, pages, behaviour, evidence, disagreements, unknowns }
+  return { from: a.about, to: b.about, counts, pages, behaviour, evidence, disagreements, unknowns, unknownLines }
 }
