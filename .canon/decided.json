@@ -24,34 +24,250 @@
   ],
   "keeper": [
     {
-      "page": "app/keeper/files.md",
+      "page": "app/keeper/review.md",
+      "line": "Two observations that aren't superseded and that disagree, one that it works and one that it doesn't or that nobody could tell, make the line `conflicting`, whichever of them came last. Being newer doesn't make an answer win. An acceptance is a decision and not an observation that disagrees. (U2)",
+      "asked": "Which observations count for conflicting, and whether a stale line can be conflicting",
+      "decided": "Only those about the build in use (for the whole, all that aren't superseded). A stale line stays stale, as in status."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`gaps` are the most consequential differences, at most five, as `ref`s: firm lines that aren't true first, then other lines that aren't true, then conflicting lines, then those that nobody could tell, then stale firm lines that were last seen failing, then other stale firm lines, each in the order of the parts in `canon.json`. (S1, U4)",
+      "asked": "Where the whole goes among the parts",
+      "decided": "First, before the parts, as in status"
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`compare` is asked with `{ from, to }`, and changes nothing. Each side is `agreed`, the pages as they are in the last commit, `proposed`, the pages as they are in the folder now, a git revision of the project, or a snapshot that `review` gave, as an object. Without them `from` is `agreed` and `to` is `proposed`. (S2, D2)",
+      "asked": "What `agreed` is in a project without git",
+      "decided": "An empty side whose label says there is no agreed version. A revision is refused as not_found"
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "Every answer that was ever given to a line with these words is kept, the old ones too, and a new answer never replaces an old one in the record. (U2, U3)",
+      "asked": "What happens to the owner's carried answer that a sorter says no longer holds, which used to be deleted",
+      "decided": "It stays in answers.json with `dropped: SORT NUMBER`, counts no more, and shows as superseded by that sort"
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "Each line is `{ ref, part, number, page, text, firm, answer, by, when, saw, revision, observations }`. `ref` is `PART:NUMBER`, as `canon answer` takes it, with the project's name for the whole. `answer`, `by`, `when`, `saw` and `revision` are those of the last observation. A line in `untried` has them as `null`, because nothing counts for what is in use. Its `observations` still hold any earlier ones, each superseded, and `why` says either that nobody has ever tried it and there is no evidence, or that only an earlier build was tried and when. A stale line's `why` says what changed. (U2, U3)",
+      "asked": "What does an untried line's `why` say when its only evidence is the owner's answer from before anything was built, and which time is 'when'?",
+      "decided": "'It was only answered before it was built, last on WHEN, and build N is in use now, so nothing counts for it yet.' Otherwise 'Only an earlier build was tried (build B), last on WHEN, …'. WHEN is the `when` of the last observation, or 'at a time that wasn't recorded'."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "For `agreed` and a revision, the states and observations of a side are those in `.canon/` of that commit, and for `proposed` those in the folder now. A side that is a snapshot brings its own. A line of a commit is `stale` when a part that it uses is another one in that commit than the one it was tried with, as `review` finds it in a folder, from the files of the parts in that commit. So a commit that the folder is at, with no changes, has the same lists and the same `snapshot` as `review` gives there, as long as no job is going on and no budget is set, which aren't in a commit. (S2, E2)",
+      "asked": "When can a part's folder not be read whole from a commit, so that nothing is claimed about it?",
+      "decided": "When it holds a link or a submodule, a file that can't be read from the commit, or files that git ignores in the folder now (such as node_modules), because those are hashed on disk but are in no commit. Then no line of a part that uses it is called stale on that side."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "An observation is `superseded` when a later one was made on a later build of the same part, or, for the whole, on a later revision, and also when a build of the part is in use that it wasn't made on and `canon status` doesn't count it for that build. The one that `canon status` counts for the build in use, such as the owner's yes that holds on after a new build, or the owner's answer before anything was built, is never shown as superseded while it counts. So `review` and `canon status` always count the same answer. It stays in the list, marked so, with `by` what superseded it: the first later observation on a later build, or else the build in use. A line whose only answers about the build in use agree is in the list of that answer, and the superseded ones don't make it conflicting. (U3)",
+      "asked": "When an older build is put back in use, are the observations on the newer build, which isn't in use, superseded?",
+      "decided": "Yes. `canon status` doesn't count them for the build in use, so they are superseded, by the first later observation on a later build, or else by the build in use."
+    },
+    {
+      "page": "app/keeper/review.md",
       "line": null,
-      "asked": "How the next step words a mend that is due",
-      "decided": "\"N lines in PART aren't true, and the software is to be mended. Build PART again.\", with the button Build PART"
+      "asked": "When no build of a part is in use, which observations are superseded?",
+      "decided": "An observation on a build is superseded by a later observation on a later build. One that names no build isn't, since it is about what is there now."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": null,
+      "asked": "When does a commit hold no record of Canon's at all?",
+      "decided": "When it has neither .canon/answers.json nor anything under .canon/builds/. A commit with only answers.json, or only builds, has a record, and keeps the labels it had."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": null,
+      "asked": "What does the unknowns entry for such a commit say?",
+      "decided": "The same as the label, naming the side: \"The agreed side is a commit that holds no record of what was built or tried, because `.canon/` isn't in it, so how it behaves can't be known from it.\" It takes the place of \"isn't built\". The entry about lines never tried stays."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": null,
+      "asked": "What are built and parts of such a commit?",
+      "decided": "false, as before, because the line only changes the label and unknowns. The first commit of a project, from before anything was built, also gets the new label when it has no .canon/."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "A check that finds a line not so, or can't tell, after the owner had accepted it or said that it is so, is the checker's observation with the checker's own answer, and its `basis` says that the owner had accepted it, or said yes, before. The owner's word that holds on until somebody compares what was seen is the owner's observation, with the owner's own words and time, never those of the checker, and it is listed once, where the owner gave it, so that the list stays oldest first. (U2, B2)",
+      "asked": "Now that the owner's held-on yes is no longer listed after the check, a line's own answer, by, when and saw (those of the last observation) are the checker's no or can't tell. Is that right, and what about `last`?",
+      "decided": "Yes, as the pages say they are those of the last observation. `last` of a conflicting line still says the list that `canon status` puts it in (works), so the two can still be compared, and the lists are unchanged."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`evidence` lists the lines that have observations on one side that the other doesn't have, each `{ ref, added, removed }`, also a line that is only on one side, added or removed, when it has observations there. (E2)",
+      "asked": "What does a removed or added line say, and what of a line that only moved on its page?",
+      "decided": "Its `says` is \"The line is only on SIDE, with N observations there.\", with `ref` from the side it is on. A line that diff shows as removed in one place and added in another is on both sides, so it is compared with itself once, as any other line on both sides."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)",
+      "asked": "How is 'most like it' measured, and is a line paired even when it shares no words with any other?",
+      "decided": "By the words they share, as the app already measures it for what changed in a page. Every line of the fewer is paired, in order, so that together they are as alike as can be; when two choices are as good, the earlier line is taken, as before."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`pages` holds, for each page on either side, `{ page, change, lines }`, where `change` is `added`, `removed`, `edited` or `unchanged`, and each line is `{ change, was, is, ref }`, with the same four. A line that stands where another one stood, between the same neighbours, is `edited`, with both words; where more lines went than came there, or more came than went, each that stays is paired with the one most like it, in their order, and the others are `removed` or `added`. So a line that was taken away above one that was edited is `removed`, and the edited one keeps its own old words. `counts` gives the number of lines of each of the four. (S2)",
+      "asked": "In which order do the lines of such a place come in `pages`?",
+      "decided": "In the order of the side with more lines, each removed or added line where it stood. Before, the edited ones came first, then the removed, then the added."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "`disagreements` are the lines that are conflicting on either side. `unknowns` say in words what can't be compared: a side that isn't built, a side that is a snapshot, which doesn't say what was built, lines that weren't tried on what is built on one side or both, which isn't the same as never tried, since they may have been tried on an earlier build, and evidence without a revision. Where an unknown is about lines, `unknownLines` names them: for each of its rows in `unknowns`, at the same place, the list of their refs, or an empty list. (U2, E2)",
+      "asked": "What does the row say?",
+      "decided": "\"On SIDE, N lines weren't tried on what is built there.\" (or \"one line wasn't\"). Each line's own `why` in `review` still says whether it was tried on an earlier build."
     }
   ],
   "command": [
     {
+      "page": "app/command/review.md",
+      "line": "`canon compare [FROM] [TO]` prints the answer of `compare` for these two sides: `agreed`, `proposed`, a git revision, or a FILE that `canon review --json` wrote. Without them it compares `agreed` with `proposed`. (S2, D2)",
+      "asked": "How is a FILE told apart from a git revision, and what file is taken?",
+      "decided": "A name that is a file is read as that file, otherwise it is a revision. The file may be what `canon review --json` wrote, or a page of `canon review --page`, whose embedded snapshot is used. Anything else is refused with 1."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "It prints first what each side is, with its revision and its snapshot, and says of a side that isn't built that it is a proposal without a build. Then how many lines were added, removed, edited and are unchanged, the lines whose behaviour or evidence is different, the disagreements, and what is unknown. (S2, E2)",
+      "asked": "Does the terminal list every line that changed?",
+      "decided": "After the counts it names the first 12 lines that were added, removed or edited, and says how many more there are; `--page FILE` has all of them."
+    },
+    {
       "page": "app/command.md",
-      "line": null,
-      "asked": "The version marker of this build",
-      "decided": "1.4.0-c5.4"
+      "line": "`canon share FOLDER`: Writes a [copy to show](window/copy.md). `--compare FROM` chooses what its comparison starts from, such as the revision of the release before",
+      "asked": "What may FROM be for share?",
+      "decided": "The same as for `canon compare`: agreed, proposed, a git revision, or a FILE that `canon review --json` wrote."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`node pack.js FOLDER EXAMPLE` also puts the [copy to show](window/copy.md) in the folder `EXAMPLE` into the package as `example/`, unchanged. Canon's own package is made with `docs/demo`, Canon on itself, so that whoever installs it can look at a dated example that needs no network. Without `EXAMPLE` there is no `example/`, and nothing else changes. (S1, O5)",
+      "asked": "What if EXAMPLE isn't a copy to show?",
+      "decided": "pack.js stops with 1 and makes no package if EXAMPLE isn't a folder with project.json and index.html, as `canon share` writes them. Everything in it, also .canon-copy.json, is copied byte for byte."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "`canon review` without `--json` or `--page` prints the same as the top of the page, as text, with the `ref` of each gap, and ends with 0. (S1)",
+      "asked": "How is the state of a conflicting line counted in the text?",
+      "decided": "The counts read 'N work, N fail, N conflict, N nobody could tell, N not tried, N stale', in the order of the page; a decision also shows its reason, what can go on and the refs it is about."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "Every number on the page is a link to the list of the lines behind it, also the number of lines whose evidence has no revision, under what isn't known, and every gap to its line. Each line shows its words, its state as a word, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that it wasn't tried and that there is no evidence. (S1, U2)",
+      "asked": "Where the lines whose evidence has no revision are listed, since each line already has its place in one of the six lists.",
+      "decided": "In a list of their own after the lines behind the numbers, at #unrecorded, shown as in the other lists. Only \"N lines\" of the Keeper's sentence is the link, and the list is there with None. when there are no such lines."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "A decision shows its question, its answers, the recommended one, or that there is no recommendation, and the sorter's reason in either case, as its own sentence in the sorter's words, such as \"Recommended: b. The sorter's reason: The bell is too loud.\", with one full stop at its end, then what can go on without an answer and the lines it is about as links. The terminal says the same. (S3)",
+      "asked": "What becomes of a reason that ends in more than one full stop, or in an ellipsis, and what is said when there is a recommendation but no reason?",
+      "decided": "All full stops at the end are taken off and exactly one is put back, so \"…\" written as dots becomes one full stop. Without a reason only \"Recommended: b.\" is said; the earlier \"without a reason given\" is gone."
+    },
+    {
+      "page": "app/command/review.md",
+      "line": "`--json` prints the object and nothing else, and `--page FILE` writes it as one HTML file in the same way as the review's page, with the object in `<script type=\"application/json\" id=\"canon-compare\">`, every count a link to its lines, also each number of lines under what isn't known, and each change said in words. Where nothing is unknown, the page and the terminal say so, and never show an empty heading. (S2, S4)",
+      "asked": "How are the lines under what isn't known listed on the compare page?",
+      "decided": "The number in the row (\"3 lines\", \"One line\") links to #unknown-N, a list after the Not known list titled with the row's words, each line shown by its ref with an id unknown-N-M. Only refs are shown, because a ref is of one side and the compare object can't say the words of every side's line for sure. A row whose words hold no number gets its count in brackets as the link."
     }
   ],
   "work": [
     {
-      "page": "app/work/workers.md",
+      "page": "app/window/copy.md",
+      "line": "Nothing in a copy can start, stop or refuse work, or change anything: no **Build**, **Check**, **Stop**, **Edit** or answer to a decision is shown, and the work that was going on when it was made isn't shown as going on. (O1)",
+      "asked": "How does a copy not show the work that was going on?",
+      "decided": "`status.working` and `review.working` are empty, and jobs that were still waiting or running are left out of `jobs` and `job` altogether, instead of being given a state they never had."
+    },
+    {
+      "page": "app/window/copy.md",
       "line": null,
-      "asked": "How soon a later stop.confirmed is noticed",
-      "decided": "The app looks every 3 seconds while it runs, and at every start, for jobs whose record says Stop was only asked for."
+      "asked": "The copy's `review` differs from the live one (no work going on, no paths). Which `id` does it carry?",
+      "decided": "The id is made again from what the copy holds, the Keeper's way (SHA-256 of the JSON without `id` and `taken`), so the same id still means the same content. With no work going on and no paths in it, it equals the live id."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "It leaves out the workers' commands, the messages to them, the paths on this computer, who made a change, and for a Harbour job its job, dispatch and spool, so that a copy names no dispatch. That a job was done by Harbour stays. (O1, O3) Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.",
+      "asked": "What stays of a Harbour job, and what about its IDs in other texts?",
+      "decided": "The job keeps `worker` and `harbour: { stop }`; its job ID, dispatch ID, refused dispatches and spool are taken out, and wherever they stand in another text (a why, an answer, what has happened) they are written as `…`. The window then calls it 'Harbour, not linked to a dispatch yet', which is the window's wording."
+    },
+    {
+      "page": "app/service.md",
+      "line": "`share`: `{ folder, [agreed], [compare] }`: Writes a [copy to show](window/copy.md). `compare` is the side that the copy's comparison starts from, as in `compare`, and is `agreed` without it",
+      "asked": "What if `compare` names a side that doesn't exist?",
+      "decided": "`share` is refused with the Keeper's refusal (such as `not_found` 'There is no revision nope here.') and writes nothing."
+    },
+    {
+      "page": "app/work.md",
+      "line": "`node work/app.js` serves the folders `window/`, `picture/` and `workbench/` that lie beside it, and `example/` at `/example/` if the package has one. That folder is a [copy to show](window/copy.md) and holds only what is public, so it needs no secret word, and nothing there can ask or do anything. (S1, O1)",
+      "asked": "How is it made sure that nothing at /example/ can ask or do anything, when it has the app's own address?",
+      "decided": "Everything under /example/ is sent with a Content-Security-Policy that lets it load and connect only to /example/ on that address, so its pages can't reach /ask, /do or /news, also with a word that lies in the same browser. `example/` counts only if it has an index.html, and it never goes into a copy that `share` writes."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "For each thing it puts to the owner, the sorter also names the answer it recommends, why in a sentence, and what can go on without an answer, or says that it recommends none. The app keeps them beside the thing in `decide.json` as `recommended`, `reason` and `continues`, and never makes them up. (S3, U4)",
+      "asked": "What if the answer the sorter recommends is one the app leaves out, because its words cannot be put on the page?",
+      "decided": "Then nothing is recommended for that thing; the reason and what can go on are still kept. No other answer is recommended in its place."
     }
   ],
   "window": [
     {
-      "page": "app/window.md",
+      "page": "app/window/plain.md",
+      "line": "It is what the window opens with. [The picture](../picture.md) shows the same project from above, for looking around and for seeing where something is missing. One switch at the top, **Plain** and **Picture**, stands in the same place in both. It keeps the place: whoever reads a page and switches is at that page in the picture, and the other way round. The app remembers for each project which of them was used last, and still opens every project that has a description on Review. (S1) A [copy to show](copy.md) opens with Review in the plain view as well, and the picture is one press away.",
+      "asked": "What does \"opens\" mean when somebody reloads, goes back, or follows an address with a place in it?",
+      "decided": "Only a fresh load without a place (?at=) and without a history entry opens on Review in the plain view. A reload, Back, or an address to a page keeps that place and view."
+    },
+    {
+      "page": "app/window/plain.md",
+      "line": "The total or list that somebody opened stays open when they look elsewhere and come back, and after the window was closed and opened again. (O5)",
+      "asked": "Where is it kept, and for whom?",
+      "decided": "In this browser's localStorage, for each project (or each copy's address), together with the comparison that was chosen."
+    },
+    {
+      "page": "app/window/plain.md",
+      "line": "Then **Compare**, which puts two versions side by side: the agreed description, the proposed one, an earlier revision from [what has changed](../keeper/projects.md#what-has-changed), or, in a copy, the side that it was made with. It shows what each side is, its revision and snapshot, how many lines were added, removed, edited and are unchanged, the lines themselves with their old and new words, what behaves or is known differently, the disagreements and what is unknown. A side that isn't built says that it is a proposal without a build. Neither side is replaced. (S2, D2, E2)",
+      "asked": "Is it compared at once, and are unchanged lines listed?",
+      "decided": "It starts as agreed to proposed and asks only when Compare is pressed (and again on opening, if it was open). Unchanged lines are counted, not listed."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "Nothing in a copy can start, stop or refuse work, or change anything: no **Build**, **Check**, **Stop**, **Edit** or answer to a decision is shown, and the work that was going on when it was made isn't shown as going on. (O1)",
+      "asked": "Is the work that was going on shown at all?",
+      "decided": "Not as going on anywhere. Review says only how many jobs were going on when the copy was made, and that nothing goes on in a copy."
+    },
+    {
+      "page": "app/window/plain.md",
+      "line": "Pressing a total opens its lines right below it, and pressing it again closes them. Each line has its words, its page, and its observations, each with its answer, who, where it came from, the revision, when, why it counts and what was seen, with \"not recorded\" for what isn't known and \"superseded\" where it is. A line without any says that nobody has tried it and that there is no evidence. (S1, U2)",
+      "asked": "A line without observations whose `why` from the Keeper already says that nobody tried it: say it again?",
+      "decided": "No. The `why` is shown once; the window's own sentence \"Nobody has tried it yet, so there is no evidence.\" stands only when there are no observations and the `why` doesn't already say so. A superseded observation says \"superseded by\" what superseded it, when the Keeper names it."
+    },
+    {
+      "page": "app/keeper/review.md",
       "line": null,
-      "asked": "Where the Not this dispatch button stands",
-      "decided": "Only in the view of the job, beside Stop, and only while the job goes on and is linked."
+      "asked": "How Compare shows a side that is built \"partly\", and its `parts`.",
+      "decided": "Built says \"Yes, every part\", \"Partly: only some parts\" or \"No\". The Keeper's label stands below it in bold for a side that isn't fully built, plain for one that is. Under it each part says \"built from these pages\" or \"not built from these pages\"."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "It leaves out the workers' commands, the messages to them, the paths on this computer, who made a change, and for a Harbour job its job, dispatch and spool, so that a copy names no dispatch. That a job was done by Harbour stays. (O1, O3) Of what somebody wrote about a change it takes only the first line. In notes, answers and what checkers saw, this person's home folder is written as `~` and a worker's folder as `…`. Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.",
+      "asked": "What a Harbour job says in a copy, where Work keeps only `harbour.stop`.",
+      "decided": "\"done by Harbour\", with how Stop stood if it was asked or confirmed, instead of \"not linked to a dispatch yet\"."
+    },
+    {
+      "page": "app/window/plain.md",
+      "line": "Then the gaps, at most five, each a line as above, and then what is open for the owner: each decision with its question, its answers, the one that is recommended with its reason, or that none is, with the reason that the sorter gave for that, and what can go on without an answer, or, when the sorter gave a reason and named nothing that can go on, that nothing can; when nobody sorted it, that this isn't said. And the lines it is about. Pressing one opens it in [Yours to decide](../work/decide.md), where it can be answered. (S3, U4)",
+      "asked": "How is the sorter’s reason shown when nothing is recommended?",
+      "decided": "As a sentence of its own after \"Nothing is recommended.\": \"The sorter’s reason: …\", in the sorter’s own words, so that its capital letter doesn’t stand in the middle of a sentence."
+    },
+    {
+      "page": "app/window/plain.md",
+      "line": "Then the gaps, at most five, each a line as above, and then what is open for the owner: each decision with its question, its answers, the one that is recommended with its reason, or that none is, with the reason that the sorter gave for that, and what can go on without an answer, or, when the sorter gave a reason and named nothing that can go on, that nothing can; when nobody sorted it, that this isn't said. And the lines it is about. Pressing one opens it in [Yours to decide](../work/decide.md), where it can be answered. (S3, U4)",
+      "asked": "When nobody sorted a decision, does the line about the recommendation also say that it isn’t said?",
+      "decided": "No. It still says \"Nothing is recommended.\", as before; only the line about what can go on says \"It isn’t said what can go on without an answer.\""
+    },
+    {
+      "page": "app/window.md",
+      "line": "When the app came with an example, which is a [copy to show](window/copy.md) of Canon on itself at `/example/`, this start, the empty folder and the list of projects have **See how Canon stood on itself**, in each of them right after \"Canon itself\" where that is shown, also when other projects are listed, with the day and revision of that example. It opens the example, which is for looking only, needs no network and starts nothing. (S1, O5, O1)",
+      "asked": "Does \"See how Canon stood on itself\" count as one of the three rows in sight at the start, and where is it when Canon itself is behind \"Show N more\"?",
+      "decided": "It doesn’t count: when Canon itself is in sight, one more row is in sight. When Canon itself is behind \"Show N more\", the example comes with it. Where Canon itself isn’t listed, it stands after the list as before."
     }
   ]
 }

@@ -38,7 +38,7 @@ async function main() {
     typed = parse(words)
     const { command, args, options } = typed
     screen.json = Boolean(options.json)
-    if (!LONE.includes(command)) project = await new Project({ place: options.in, branch: options.branch, reaches: ['stop', 'wait'].includes(command) }).open()
+    if (!LONE.includes(command)) project = await new Project({ place: options.in, branch: options.branch, reaches: ['stop', 'wait'].includes(command), still: ['review', 'compare'].includes(command) }).open()
     const result = await all[command](project, { args, options, terminal: attended() })
     const { answer, code, stays } = result && Object.hasOwn(result, 'answer') && Object.hasOwn(result, 'code') ? result : { answer: result, code: 0 }
     if (screen.json) process.stdout.write(JSON.stringify(answer ?? null) + '\n')

@@ -35,6 +35,7 @@ All of this is firm.
 `import { service, find } from './work.js'`
 
 - `const s = await service({ keeper, place, home, shelf, window, port })` gives `s.ask`, `s.do` and `s.news` for everything in [Asking and doing](service.md). `keeper` is the Keeper's object for this project. With `window`, a list of folders, it also listens, and serves their files to a browser, the first one at `/` and each of the others at `/NAME/`. Then `s.address` is its address with the word. `s.end()` ends it.
+- `node work/app.js` serves the folders `window/`, `picture/` and `workbench/` that lie beside it, and `example/` at `/example/` if the package has one. That folder is a [copy to show](window/copy.md) and holds only what is public, so it needs no secret word, and nothing there can ask or do anything. (S1, O1)
 - `await find({ place, home })` gives the same three functions for a service that is running already, over the network, with `address`, or `null` if there is none.
 
 Work can be done by a worker on this computer or, relayed by hand, by Harbour, as [Workers](work/workers.md) says. Either way the round, the checks, the line accounting and the conditions for putting a build in use are the same, also for a build that is fetched after the app was started again.

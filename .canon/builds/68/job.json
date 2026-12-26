@@ -33,7 +33,7 @@
     "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
     "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "node",
@@ -71,5 +71,6 @@
       "name": "building-agent",
       "chosen": true
     }
-  ]
+  ],
+  "was_in_use": "2026-12-25T22:45:44.421Z"
 }

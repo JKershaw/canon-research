@@ -1,0 +1,39 @@
+{
+  "number": 142,
+  "kind": "check",
+  "part": "command",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-26T13:29:21.067Z",
+  "ended": "2026-12-26T13:41:05.778Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.458477,
+  "dollars": 5.32,
+  "minutes": 60,
+  "made_from": {
+    "app/command.md": "3b548ad7215ed222bea9b2ad60658471210ecac08441965665922a3083c00b94",
+    "app/command/review.md": "5e3b4c90639cbafffa445ed337d614a5cf6ba2fdfddf6cf2c57218cf7a4843f9",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "117faa6d5f02d8089cd53eef14232ab2823e06bc72c3c953ab6a5f8248f53c45",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/website": "8b95635e8f50292cf6692524dce41b296b6b37ad46b4d5510f63e2863c7f6756",
+    "parts/picture": "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/keeper": "4339a5b21a7136579f041f13bcbda187b1af4119151dd4c19819bc9a717dcbe8",
+    "parts/work": "308f04b0f1961cd90f756be55da312cca549d3a0d49ed3d294b84d3fe48dd9ff",
+    "parts/window": "c8dc281b825c10c8d9dbd332bb7f56382c7e4496cb5e604614c0c4bee81f8833",
+    "parts/command": "c6502ea30deb4b1cbcc16a8bcc201b96ba9c24ba9e695676c874a62fa5cbc884"
+  },
+  "harbour": {
+    "job": null,
+    "dispatch_id": null,
+    "spool": null,
+    "refused": [],
+    "stop": null
+  }
+}

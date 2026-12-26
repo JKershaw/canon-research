@@ -28,7 +28,7 @@
     "parts/work": "f6218323c22fb1b84605d5d56696cdc24fc0943224cb1b9e06d484cb07bb30d4",
     "parts/keeper": "b178b1aad7977517a5b0f5b6930c2a994e828d5d44e8f065e40971277c888080"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "node",
@@ -50,5 +50,6 @@
       "name": "claude-code",
       "chosen": false
     }
-  ]
+  ],
+  "was_in_use": "2026-12-25T22:45:44.820Z"
 }

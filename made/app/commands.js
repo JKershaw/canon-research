@@ -10,6 +10,7 @@ import { guide, page as canonPage } from './guide.js'
 import { print, attended, yes } from './terminal.js'
 import { begin, follow, agreeing, over, endedAs } from './working.js'
 import { open, endAll, remove } from './everywhere.js'
+import { text as reviewText, page as reviewPage, compareText, comparePage, sideOf, writePage } from './review.js'
 import { STATES, ENDED, difference, doing, going, harbourText, indent, list, many, money, paid, plain, quote, stamp, table } from './show.js'
 
 const all = {}
@@ -179,6 +180,24 @@ all.status = async (project, { options }) => {
   if (status.cost != null) print('', `It has cost ${paid(status.cost)}.`)
   if (status.left != null) print(`${status.cost == null ? '\n' : ''}${money(status.left)} may still be spent.`)
   return status
+}
+
+// The window, the text, the JSON and the page all show the one answer of `review`, and `compare` is shown the same way.
+all.review = async (project, { options }) => {
+  await ready(project, options, { empty: true })
+  const review = await project.ask('review')
+  if (options.page) { const file = writePage(options.page, reviewPage(review)); if (!options.json) print(`The snapshot ${String(review.snapshot?.id ?? '').slice(0, 12)} is in ${file}.`); return review }
+  print(reviewText(review))
+  return review
+}
+
+all.compare = async (project, { args, options }) => {
+  await ready(project, options, { empty: true })
+  const [from, to] = args.map(sideOf)
+  const compared = await project.ask('compare', { ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) })
+  if (options.page) { const file = writePage(options.page, comparePage(compared)); if (!options.json) print(`The comparison is in ${file}.`); return compared }
+  print(compareText(compared))
+  return compared
 }
 
 all.pages = async (project, { options }) => {
@@ -794,7 +813,7 @@ all.share = async (project, { args, options }) => {
   const what = await ready(project, options)
   const folder = path.resolve(args[0].replace(/^~(?=\/|$)/, os.homedir()))
   print('The pages, the notes, the answers and what was seen go into the copy word for word. Read them before you show it to anybody.')
-  const answer = await agreeing(options, agreed => project.briefly(service => service.do('share', { folder, ...(agreed.length ? { agreed } : {}) })))
+  const answer = await agreeing(options, agreed => project.briefly(service => service.do('share', { folder, ...(agreed.length ? { agreed } : {}), ...(options.compare ? { compare: sideOf(options.compare) } : {}) })))
   print('', `The copy of ${what.name} is in ${answer.folder}. Put that folder on any web host.`, 'Opened as a file it doesn\'t work, because browsers don\'t load it that way.')
   return answer
 }

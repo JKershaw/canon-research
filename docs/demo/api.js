@@ -77,7 +77,9 @@ async function send(path, options = {}) {
 }
 
 const copied = {
-  status: (a, i) => i.page ? { ...a.status, next: null } : a.status,
+  // What was going on when the copy was made isn't going on in it.
+  status: (a, i) => a.status && { ...a.status, working: [], ...(i.page && { next: null }) },
+  compare: a => a.compare ?? null,
   bench: (a, i) => a.bench?.[i.page], job: (a, i) => a.job?.[i.number], versions: (a, i) => a.versions?.[i.page] || [],
   packs: (a, i) => i.name ? (a.packs || []).filter(p => p.name === i.name) : a.packs || [],
   find(a, i) {

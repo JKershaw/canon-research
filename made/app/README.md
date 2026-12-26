@@ -35,6 +35,7 @@ Everything can also be done in a terminal. `canon help` lists the commands, and 
 - A round whose result is worse than what is in use is on the list of what is yours to decide.
 - What doesn't start isn't put in use.
 - Most of what somebody found untrue in 1.3 is mended.
+- `canon review` shows how a project stands as one snapshot, also as one page to send, and `canon compare` puts two versions side by side.
 
 ## What nobody has tried
 

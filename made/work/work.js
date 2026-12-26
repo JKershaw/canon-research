@@ -47,7 +47,7 @@ function newsroom() {
 }
 
 /** The service for one project. With `window` it also listens on this computer. */
-export async function service({ keeper, place: given, home: homeGiven, shelf, window, port, branch }) {
+export async function service({ keeper, place: given, home: homeGiven, shelf, window, example, port, branch }) {
   const place = placeOf(given), home = homeOf(homeGiven)
   await fs.mkdir(path.join(home, 'work'), { recursive: true, mode: 0o700 })
   const room = newsroom()
@@ -155,7 +155,7 @@ export async function service({ keeper, place: given, home: homeGiven, shelf, wi
       return at
     }
     endShown = () => shown && fs.rm(shown, { recursive: true, force: true })
-    net = server({ service: result, word: () => word, olderWindows, window, picture: light })
+    net = server({ service: result, word: () => word, olderWindows, window, example, picture: light })
     let wanted = port
     if (wanted == null) wanted = (await ports({ keep: work.keep, place, home, branch }).port(null)).port
     let got

@@ -36,10 +36,12 @@ try {
   })
   const shelf = [path.join(beside, 'canon'), path.join(beside, '..', 'canon')].find(existsSync)
   const window = ['window', 'picture', 'workbench'].map(name => path.join(beside, name)).filter((folder, at) => at === 0 || existsSync(folder))
+  // A copy to show that came with the package. It is served at /example/, and is no window of this project.
+  const example = [path.join(beside, 'example')].find(folder => existsSync(path.join(folder, 'index.html'))) ?? null
   const { keeper: make } = await import(new URL('../keeper/keeper.js', import.meta.url))
   keeper = await make({ place, branch, home, shelf })
   const port = Number(process.env.PORT)
-  running = await service({ keeper, place, home, shelf, window, branch, ...(inWebContainer() && port ? { port } : {}) })
+  running = await service({ keeper, place, home, shelf, window, example, branch, ...(inWebContainer() && port ? { port } : {}) })
   if (!ending) {
     await announce(claimed, running)
     if (running.says) console.log(running.says)

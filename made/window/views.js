@@ -1,7 +1,7 @@
 // Everything that opens as a surface over the picture.
 import { stillHere, S, P, can, pageOf, titleOf, partOf, partName, inPart, lineOf, below, show, close, back, goTo, load, say, wrong, press, agree, agreeing, withPaid, PAID, openPart, putBack, swatch, news, placeOf, doing, VERB, margin, svg, renew, follow } from './window.js'
 import { ask, act, picture, Refused } from './api.js'
-import { h, add, plain, rich, cut, upper, many, count, dollars, minutes, day, on, clock, span, difference, changed } from './help.js'
+import { h, add, plain, rich, cut, upper, many, count, tally, dollars, minutes, day, on, clock, span, difference, changed } from './help.js'
 import { drafts, openEdit, editView, moveView, removeView } from './edit.js'
 import { openBench } from './light.js'
 import { start, projects, visit, ownCopy } from './open.js'
@@ -28,7 +28,7 @@ export const howPart = p => {
   const n = lines(p), t = (p.true || 0) + (p.accepted || 0)
   if (p.state === 'never_built') return [S.project.own ? 'Your own stays as it is, and there is no second one yet' : 'Never built']
   if (p.state === 'unknown') return [can() ? 'It was there already, and nobody has tried it yet' : 'It isn’t known what was built and what is true']
-  const said = [p.not_true ? `${p.not_true} of ${n} ${n === 1 ? 'line' : 'lines'} ${p.not_true === 1 ? 'isn’t' : 'aren’t'} true` : p.cannot_tell ? `Nobody could tell about ${many(p.cannot_tell, 'line')}` : n && t === n ? (p.accepted ? `${p.true} of ${n} lines are true, and ${p.accepted === 1 ? 'one was' : count(p.accepted) + ' were'} accepted` : n === 1 ? 'Its line is true' : `All ${n} lines are true`) : t ? `${t} of ${n} lines are true, the others weren’t tried` : 'Built, and nobody has tried it yet']
+  const said = [p.not_true || p.cannot_tell ? (n === 1 ? (p.not_true ? 'Its line isn’t true' : 'Nobody could tell about its line') : tally({ all: n, good: t, not: p.not_true, cant: p.cannot_tell })) : n && t === n ? (p.accepted ? `${p.true} of ${n} lines are true, and ${p.accepted === 1 ? 'one was' : count(p.accepted) + ' were'} accepted` : n === 1 ? 'Its line is true' : `All ${n} lines are true`) : t ? `${t} of ${n} lines are true, the others weren’t tried` : 'Built, and nobody has tried it yet']
   if (p.state === 'changed') said.push('Changed since it was built'); if (p.state === 'perhaps_changed') said.push(list(p.replaced).length ? `${upper(someParts(p.replaced))}, which it uses, ${p.replaced.length === 1 ? 'is another one' : 'are others'} now` : 'The page about the whole has changed since')
   return said
 }
@@ -357,7 +357,7 @@ const ENDED = { waiting: 'Waiting', running: 'Going on', done: 'Finished', faile
 const advice = why => /not logged in|\/login|signed in/i.test(why || '') ? ['Claude Code isn’t signed in. Type ', h('code', 'claude'), ' in a terminal once and sign in there. Then try again.'] : /limit|quota|429/i.test(why || '') ? 'A limit was reached. Try again later, or choose another worker or a higher amount.' : /not found|ENOENT|127/i.test(why || '') ? 'The worker couldn’t be started. Look whether it is installed, or choose another one when you try again.' : 'Try it again, or look at what the worker answered.'
 const kindName = j => jobName(j).replace(/^Ask others$/, 'Asked others' + (list(j.pages).length ? ' about ' + j.pages.map(titleOf).join(', ') : ''))
 /** Which Harbour dispatch a job is linked to, and how its Stop stands, in a few words. Empty for any other job. */
-export const harbourLine = j => !j?.harbour ? '' : [j.harbour.dispatch_id ? `Harbour dispatch ${j.harbour.dispatch_id}` : 'Harbour, not linked to a dispatch yet', list(j.harbour.refused).length ? `refused: ${list(j.harbour.refused).join(', ')}` : '', j.harbour.stop === 'asked' ? 'Stop asked, not confirmed yet' : j.harbour.stop === 'confirmed' ? 'Stop confirmed' + (j.harbour.confirmed ? ' ' + day(j.harbour.confirmed) + ', ' + clock(j.harbour.confirmed) : '') : ''].filter(Boolean).join('; ')
+export const harbourLine = j => !j?.harbour ? '' : [j.harbour.dispatch_id ? `Harbour dispatch ${j.harbour.dispatch_id}` : S.copy ? 'done by Harbour' : 'Harbour, not linked to a dispatch yet', list(j.harbour.refused).length ? `refused: ${list(j.harbour.refused).join(', ')}` : '', j.harbour.stop === 'asked' ? 'Stop asked, not confirmed yet' : j.harbour.stop === 'confirmed' ? 'Stop confirmed' + (j.harbour.confirmed ? ' ' + day(j.harbour.confirmed) + ', ' + clock(j.harbour.confirmed) : '') : ''].filter(Boolean).join('; ')
 async function refuseLink(j) {
   if (!await agree({ title: `Not dispatch ${j.harbour.dispatch_id}?`, says: ['This job is no longer linked to that dispatch, and nothing that names it is used. The job waits until the driver names the right one.', 'That can only be done while nothing that came back has been taken in.'], yes: 'Not this dispatch' })) return
   const r = await act('refuse', { number: j.number }); say(`The link to dispatch ${r.refused} was refused. Job ${j.number} waits for the right one.`)

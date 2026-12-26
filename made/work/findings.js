@@ -96,7 +96,8 @@ export async function thing(one, { pages, lines, kind, job, extra = {} }) {
   }
   let lost = false
   let list = []
-  for (const answer of Array.isArray(one.answers) ? one.answers : []) {
+  const given = Array.isArray(one.answers) ? one.answers : []
+  for (const [at, answer] of given.entries()) {
     if (!words(answer?.text) || !DOES.includes(answer.does)) continue
     const own = await wordsOf(answer.changes, pages)
     lost ||= own.lost
@@ -104,7 +105,7 @@ export async function thing(one, { pages, lines, kind, job, extra = {} }) {
     if (own.lost && !own.changes.length) continue
     // Whatever it was called, one that has words writes them: as what is so already, or as something new.
     const does = !own.changes.length ? answer.does : ['keep', 'right'].includes(answer.does) ? 'keep' : 'change'
-    list.push({ text: answer.text.trim(), does, ...(own.changes.length ? { changes: own.changes } : {}) })
+    list.push({ text: answer.text.trim(), does, ...(own.changes.length ? { changes: own.changes } : {}), [GIVEN]: at })
   }
   // Words that stand beside the answers belong to the one that says that it changes the page.
   const beside = await wordsOf(one.changes, pages)
@@ -117,9 +118,24 @@ export async function thing(one, { pages, lines, kind, job, extra = {} }) {
   list = list.map(answer => answer.does === 'change' && !answer.changes ? { ...answer, does: 'nothing' } : answer)
   if (!list.length) list = (USUAL[kind] ?? [['It is settled.', 'nothing']]).map(([text, does]) => ({ text, does }))
   if (list.length === 1 && list[0].does !== 'nothing') list.push({ text: 'Leave it as it is.', does: 'nothing' })
+  const answers = list.slice(0, 4).map((answer, at) => ({ letter: 'abcd'[at], ...answer }))
   return {
     kind, about, text: one.text.trim() + (lost ? ' (A change was suggested whose old words aren\'t on the page. It was left out.)' : ''), seen: words(one.seen) ?? words(one.saw), picture: null,
-    answers: list.slice(0, 4).map((answer, at) => ({ letter: 'abcd'[at], ...answer })), state: 'open', answer: null, job, ...extra,
+    ...recommends(one, given, answers),
+    answers: answers.map(({ [GIVEN]: _, ...answer }) => answer), state: 'open', answer: null, job, ...extra,
   }
+}
+
+const GIVEN = Symbol('given')
+/**
+ * What the sorter recommends, why, and what can go on without an answer (decide.md, "Who makes it").
+ * `recommended` names one of the sorter's own answers by its letter, `a` for the first. It is the letter
+ * of that answer as it is kept, or null if the sorter named none, or one that was left out. Nothing is made up.
+ */
+function recommends(one, given, answers) {
+  const named = typeof one.recommended === 'string' ? one.recommended.trim().toLowerCase() : null
+  const at = named && /^[a-z]$/.test(named) ? named.charCodeAt(0) - 97 : -1
+  const kept = at >= 0 && at < given.length ? answers.find(answer => answer[GIVEN] === at) : null
+  return { recommended: kept?.letter ?? null, reason: words(one.reason) ?? null, continues: words(one.continues) ?? null }
 }
 export { flat, words, existsSync }

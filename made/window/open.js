@@ -21,10 +21,35 @@ export async function visit(place, { branch, page, name } = {}) {
 /** Puts somebody else's project into a new folder in the home folder, and opens it there at the same place. */
 export const ownCopy = button => press(async () => { const at = S.at, r = await act('copy'); await visit(r.place, { page: at, name: 'Your own copy' }) })(button)
 
+/** The copy to show of Canon on itself that came with the app, at /example/, if it did. It is only for looking, and starts nothing. */
+let example = null
+const exampleAt = () => new URL('/example/', location.href)
+function findExample() {
+  return example ||= fetch(new URL('project.json', exampleAt()), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(c => c?.ask?.project ? c : null).catch(() => null)
+}
+/** "See how Canon stood on itself", with the day and revision of the example, or nothing if there is none. */
+export function exampleButton() {
+  const box = h('span.example')
+  findExample().then(c => {
+    if (!c) return
+    const r = c.ask.review?.snapshot?.revision
+    box.replaceWith(h('button.item.place.example', { 'data-key': 'example', press: () => { location.href = exampleAt().href } }, h('span', h('b', 'See how Canon stood on itself'), h('small', `As it was ${day(c.day || c.ask.review?.snapshot?.taken) || 'on a day that wasn’t recorded'}, ${r ? 'revision ' + String(r).slice(0, 12) : 'on a revision that wasn’t recorded'}. Only for looking: it needs no network and starts nothing.`))))
+  })
+  return box
+}
+
 const short = place => String(place).replace(/^https:\/\//, '')
 const row = (p, soft) => h('button.item.place', { press: press(() => visit(p.at ?? p.place, { branch: p.branch, name: p.name })), title: p.at ?? p.place }, h('span', h('b', p.name), h('small', soft)))
 const found = p => row(p, [short(p.at), p.changed && `. Changed ${day(p.changed)}`])
 const known = p => row(p, [short(p.place), `. ${p.how}`, p.when && `. Changed ${day(p.when)}`, p.looking && '. Only for looking', p.open && '. Open now'])
+
+/** Puts "See how Canon stood on itself" right after the row of Canon itself, if one of `places` is it. Says how many are then in sight, or null if it isn't there. */
+function besideCanon(rows, places, most) {
+  const i = places.indexOf(CANON)
+  if (i < 0) return null
+  rows.splice(i + 1, 0, exampleButton())
+  return i < most ? most + 1 : most
+}
 
 /** The first few, and a button for the others. */
 function few(all, most) {
@@ -52,7 +77,7 @@ function browser(box) {
 }
 
 /** The three ways to open something, typing last. `before` are the projects that were opened before, as they are shown. */
-export async function opening({ before, most = 3 } = {}) {
+export async function opening({ before, most = 3, noExample } = {}) {
   const at = S.project.looking ? undefined : S.project.kind === 'elsewhere' ? S.project.place : S.project.place.replace(/[\\/][^\\/]+[\\/]?$/, '') || '/'
   const [folders, projects] = await Promise.all([ask('folders').catch(() => null), before ? null : ask('projects').catch(() => null)])
   const near = list(folders?.near), known_ = list(projects).filter(p => p.place !== S.project.place && !near.some(n => n.at === p.place))
@@ -69,8 +94,10 @@ export async function opening({ before, most = 3 } = {}) {
   const fresh = h('div.new', { hidden: true }, h('label', { for: 'fresh' }, 'What is it called?'), h('div.own', name, make), h('small', 'A folder with this name is made in ', h('code', home || 'your own folder'), '. That costs nothing.'))
   const q = h('input', { id: 'place', placeholder: '/home/me/project, or NAME/PROJECT', autocapitalize: 'none', autocomplete: 'off', spellcheck: 'false', inputmode: 'url' }), go = h('button.btn', { press: press(() => q.value.trim() ? visit(q.value.trim()) : q.focus()) }, 'Open it')
   q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go.click() } }
+  const rows = [...near.map(found), ...known_.map(known)], inList = !before && !noExample && besideCanon(rows, [...near.map(n => n.at), ...known_.map(p => p.place)], most)
   return h('div.opening',
-    before ? [near.length ? h('section', h('h3', 'Nearby'), few(near.map(found), most)) : null, before] : [...near.map(found), ...known_.map(known)].length ? h('section', few([...near.map(found), ...known_.map(known)], most)) : null,
+    before ? [near.length ? h('section', h('h3', 'Nearby'), few(near.map(found), most)) : null, before] : rows.length ? h('section', few(rows, inList || most)) : null,
+    noExample || inList ? null : h('div.items', exampleButton()),
     h('section', h('div.row', h('button.btn', { 'aria-expanded': 'false', press: b => { fresh.hidden = !fresh.hidden; b.setAttribute?.('aria-expanded', String(!fresh.hidden)); if (!fresh.hidden) name.focus() } }, 'Start something new'), h('button.btn', { press: choose }, 'Choose a folder…')), fresh, waits, folderBox),
     h('section', h('label', { for: 'place' }, 'Or type it: a folder on this computer, or the address of a project'), h('div.own', q, go), h('small', 'What is opened by its address is only for looking.')))
 }
@@ -81,7 +108,8 @@ export const projects = {
     const all = list(await ask('projects')), mine = p => p.place === S.project.place
     const off = p => press(async () => { if (await agree({ title: `Take ${p.name} off the list?`, says: ['Nothing is deleted. It comes back when somebody opens it again.'], yes: 'Take it off' })) { await act('forget', { place: p.place }); renew(true) } })
     const line = p => h('div.folder', mine(p) ? h('button.item.place', { press: close }, h('span', h('b', p.name), h('small', short(p.place), `. ${p.how}`, '. You are looking at it now'))) : known(p), h('button.btn', { 'aria-label': `Take ${p.name} off the list`, press: off(p) }, 'Take off'))
-    return opening({ before: all.length ? h('section', h('h3', 'Opened before'), few([...all].sort((a, b) => !!b.open - !!a.open || ((a.when ?? '') < (b.when ?? '') ? 1 : -1)).map(line), 8)) : h('p', 'Nothing was opened before.') })
+    const sorted = [...all].sort((a, b) => !!b.open - !!a.open || ((a.when ?? '') < (b.when ?? '') ? 1 : -1)), lines = sorted.map(line), inList = besideCanon(lines, sorted.map(p => p.place), 8)
+    return opening({ noExample: !!inList, before: all.length ? h('section', h('h3', 'Opened before'), few(lines, inList || 8)) : h('p', 'Nothing was opened before.') })
   },
 }
 
@@ -109,8 +137,8 @@ function loose(p, emblem) {
 const folderOf = p => String(p.place || p.name || '').replace(/[\\/]+$/, '').split(/[\\/]/).pop()
 function anotherProject() {
   const other = h('div')
-  return h('div.other', h('button.btn', { press: press(async () => { if (other.firstChild) return other.replaceChildren(); other.replaceChildren(await opening()); other.scrollIntoView({ block: 'nearest' }) }) }, 'Open a project'),
-    h('button.btn', { press: press(() => visit(CANON, { name: 'Canon' })) }, 'Open Canon’s own description, as an example'), other)
+  return h('div.other', h('button.btn', { press: press(async () => { if (other.firstChild) return other.replaceChildren(); other.replaceChildren(await opening({ noExample: true })); other.scrollIntoView({ block: 'nearest' }) }) }, 'Open a project'),
+    h('button.btn', { press: press(() => visit(CANON, { name: 'Canon' })) }, 'Open Canon’s own description, as an example'), h('div.items', exampleButton()), other)
 }
 const THREE = [['You write', 'what you want, in plain words.'], ['An AI builds it', 'on this computer.'], ['Every line shows', 'whether it’s true. If not, you change the words and not the code.']]
 function ways() { // the roads between the circles

@@ -16,7 +16,11 @@ export const isLitter = p => /(^|\/)(\.DS_Store|Thumbs\.db)$/.test(p)
 
 /** One hash over the names and the bytes of all files in a folder, or null if there are none. */
 export function hashOf(dir) {
-  const rows = [...walk(dir)].filter(([p, f]) => !f.folder && !isLitter(p)).map(([p, f]) => `${p}\0${hashAt(path.join(dir, p), f.sig)}\n`)
+  return hashRows([...walk(dir)].filter(([p, f]) => !f.folder && !isLitter(p)).map(([p, f]) => [p, hashAt(path.join(dir, p), f.sig)]))
+}
+/** The hash of `hashOf` from [path in the folder, hash of its bytes], so that a folder in a commit hashes as it would on disk. */
+export function hashRows(files) {
+  const rows = files.map(([p, hash]) => `${p}\0${hash}\n`)
   return rows.length ? sha(rows.sort().join('')) : null
 }
 
@@ -34,14 +38,15 @@ export const madeWith = folders => Object.fromEntries([...folders].map(([name, d
 
 /** The names of the parts that this one uses and that are others now than when it was built or last checked. Marks the lines that were tried with the ones before as `stale`. */
 export function replaced(m, part, use, lines) {
-  if (part.whole || !use || m.looking) return []
+  // A model that is only for looking has no folder on disk to hash, unless it brings the hashes of its parts (a commit, from review.js).
+  if (part.whole || !use || (m.looking && !m.partHashes)) return []
   const around = neighbours(m, part)
   if (!around.length) return []
   // A line was tried with something. One that no worker has tried counts from the last check of this build, or from the build.
   const checks = (m.answers[part.name] ?? []).filter(a => a.build === use.number && a.check != null).map(a => a.check)
   const last = (checks.length && m.job(Math.max(...checks))) || use
   m.hashes ??= new Map()
-  const now = name => { if (!m.hashes.has(name)) m.hashes.set(name, hashOf(path.join(m.place, m.parts.find(p => p.name === name).at))); return m.hashes.get(name) }
+  const now = name => { if (!m.hashes.has(name)) m.hashes.set(name, m.partHashes ? m.partHashes.get(name) ?? null : hashOf(path.join(m.place, m.parts.find(p => p.name === name).at))); return m.hashes.get(name) }
   // Work from an earlier version of the app doesn't say it, and then nobody claims that something was replaced.
   const others = job => around.filter(name => { const was = job.made_from?.[KEY + name]; return was && now(name) && was !== now(name) })
   const known = new Map(), out = new Set()
